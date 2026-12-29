@@ -42,8 +42,6 @@ class ProductCacheController {
 	 * @internal
 	 *
 	 * @param ProductCache $product_cache The product cache instance.
-	 *
-	 * @return void
 	 */
 	final public function init( ProductCache $product_cache ): void {
 		$this->product_cache = $product_cache;
@@ -60,8 +58,6 @@ class ProductCacheController {
 	 * Check feature flag and register hooks on WordPress init.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return void
 	 */
 	public function on_init(): void {
 		if ( ! FeaturesUtil::feature_is_enabled( self::FEATURE_NAME ) ) {
@@ -78,8 +74,6 @@ class ProductCacheController {
 	 * after enabling the feature flag.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return void
 	 */
 	public function register_hooks(): void {
 		// Handle direct WordPress post updates (bypassing CRUD).
@@ -107,8 +101,6 @@ class ProductCacheController {
 	 * performance impact.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return void
 	 */
 	public function set_product_cache_group_as_non_persistent(): void {
 		wp_cache_add_non_persistent_groups( array( $this->product_cache->get_object_type() ) );
@@ -121,8 +113,6 @@ class ProductCacheController {
 	 *
 	 * @param int      $post_id The post ID.
 	 * @param \WP_Post $post    The post object.
-	 *
-	 * @return void
 	 */
 	public function invalidate_product_cache_on_clean( $post_id, $post ): void {
 		$post_id = (int) $post_id;
@@ -143,8 +133,6 @@ class ProductCacheController {
 	 * @since 10.5.0
 	 *
 	 * @param int $post_id The post ID to check and invalidate.
-	 *
-	 * @return void
 	 */
 	public function invalidate_product_cache( $post_id ): void {
 		$post_id   = (int) $post_id;
@@ -163,8 +151,6 @@ class ProductCacheController {
 	 *
 	 * @param int $meta_id   The ID of the metadata entry.
 	 * @param int $object_id The ID of the object the metadata is for.
-	 *
-	 * @return void
 	 */
 	public function invalidate_product_cache_by_meta( $meta_id, $object_id ): void {
 		$object_id = (int) $object_id;

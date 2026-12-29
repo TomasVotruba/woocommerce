@@ -123,8 +123,6 @@ class Dom_Document_Helper {
 	 * The document is loaded with LIBXML_HTML_NOIMPLIED (no implicit html/body wrapper), so the
 	 * top-level nodes are the fragment's own roots. Useful for reading back what remains after
 	 * elements have been removed.
-	 *
-	 * @return string
 	 */
 	public function get_root_html(): string {
 		$html = '';

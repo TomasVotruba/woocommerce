@@ -93,7 +93,6 @@ class ItemQuantityLimits {
 	 * @since 11.2.0
 	 * @param float      $qty     Requested quantity.
 	 * @param WC_Product $product Product being added.
-	 * @return void
 	 * @throws \Exception When the quantity is below the allowed minimum.
 	 */
 	public function validate_new_item_quantity( float $qty, WC_Product $product ): void {
@@ -122,7 +121,6 @@ class ItemQuantityLimits {
 	 * @param WC_Order $order The order the posted items belong to.
 	 * @param array    $items Posted items, as parsed from the serialized form data
 	 *                        (the same shape wc_save_order_items receives).
-	 * @return void
 	 * @throws \Exception When a quantity is below the item's allowed minimum.
 	 */
 	public function validate_posted_item_quantities( WC_Order $order, array $items ): void {
@@ -173,7 +171,6 @@ class ItemQuantityLimits {
 	 * @since 11.2.0
 	 * @param string $name Product or order item name.
 	 * @param float  $min  Minimum accepted quantity.
-	 * @return \Exception
 	 */
 	private function below_min_exception( string $name, float $min ): \Exception {
 		return new \Exception(

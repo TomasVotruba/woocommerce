@@ -194,8 +194,6 @@ class McpEndpointRemoval {
 
 	/**
 	 * Check whether the removal notice should show to the current user.
-	 *
-	 * @return bool
 	 */
 	private function should_show_removed_notice(): bool {
 		return 'yes' === get_option( self::FEATURE_OPTION )
@@ -225,8 +223,6 @@ class McpEndpointRemoval {
 
 	/**
 	 * Check whether an MCP adapter is loaded, from the MCP Adapter plugin or any other plugin.
-	 *
-	 * @return bool
 	 */
 	private static function is_mcp_adapter_available(): bool {
 		return (bool) wc_get_container()->get( LegacyProxy::class )->call_function( 'class_exists', 'WP\MCP\Core\McpAdapter' );
@@ -260,7 +256,6 @@ class McpEndpointRemoval {
 	 *
 	 * @param WP_REST_Request $request The REST request.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
-	 * @return WP_REST_Response
 	 */
 	public function get_endpoint_removed_response( WP_REST_Request $request ): WP_REST_Response {
 		$params     = $request->get_json_params();

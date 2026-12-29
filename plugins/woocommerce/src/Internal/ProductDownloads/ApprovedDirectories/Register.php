@@ -62,8 +62,6 @@ class Register {
 
 	/**
 	 * Supplies the name of the database table used to store approved directories.
-	 *
-	 * @return string
 	 */
 	public function get_table(): string {
 		global $wpdb;
@@ -74,8 +72,6 @@ class Register {
 	 * Returns a string indicating the current mode.
 	 *
 	 * May be one of: 'disabled', 'enabled', 'migrating'.
-	 *
-	 * @return string
 	 */
 	public function get_mode(): string {
 		$current_mode = get_option( $this->mode_option, self::MODE_DISABLED );
@@ -88,8 +84,6 @@ class Register {
 	 * May be one of: 'disabled', 'enabled', 'migrating'.
 	 *
 	 * @param string $mode One of the values contained within self::MODES.
-	 *
-	 * @return bool
 	 */
 	public function set_mode( string $mode ): bool {
 		if ( ! in_array( $mode, self::MODES, true ) ) {
@@ -111,8 +105,6 @@ class Register {
 	 *
 	 * @param string $url     The URL of the approved directory.
 	 * @param bool   $enabled If the rule is enabled.
-	 *
-	 * @return int
 	 */
 	public function add_approved_directory( string $url, bool $enabled = true ): int {
 		$url      = $this->prepare_url_for_upsert( $url );
@@ -147,8 +139,6 @@ class Register {
 	 * @param int    $id      The ID of the approved directory to be updated.
 	 * @param string $url     The new URL for the specified option.
 	 * @param bool   $enabled If the rule is enabled.
-	 *
-	 * @return bool
 	 */
 	public function update_approved_directory( int $id, string $url, bool $enabled = true ): bool {
 		$url           = $this->prepare_url_for_upsert( $url );
@@ -176,8 +166,6 @@ class Register {
 	 * Indicates if the specified URL is already an approved directory.
 	 *
 	 * @param string $url The URL to check.
-	 *
-	 * @return bool
 	 */
 	public function approved_directory_exists( string $url ): bool {
 		return (bool) $this->get_by_url( $url );
@@ -240,8 +228,6 @@ class Register {
 	 * @throws URLException If the provided URL is badly formed.
 	 *
 	 * @param string $download_url The URL to check.
-	 *
-	 * @return bool
 	 */
 	public function is_valid_path( string $download_url ): bool {
 		global $wpdb;
@@ -290,8 +276,6 @@ class Register {
 	 * @throws URLException                 If the URL was invalid.
 	 *
 	 * @param string $url The string URL to be normalized and trailing-slashed.
-	 *
-	 * @return string
 	 */
 	private function prepare_url_for_upsert( string $url ): string {
 		$url = trailingslashit( $this->normalize_url( $url ) );
@@ -311,8 +295,6 @@ class Register {
 	 * @throws URLException If the URL is badly formed.
 	 *
 	 * @param string $url The URL to be normalized.
-	 *
-	 * @return string
 	 */
 	private function normalize_url( string $url ): string {
 		$url = untrailingslashit( trim( $url ) );
@@ -340,8 +322,6 @@ class Register {
 	 *     @type int       $per_page The number of results to retrieve per page.
 	 *     @type string    $search   Term to search for.
 	 * }
-	 *
-	 * @return array
 	 */
 	public function list( array $args ): array {
 		global $wpdb;
@@ -421,8 +401,6 @@ class Register {
 	 * Delete the approved directory identified by the supplied ID.
 	 *
 	 * @param int $id The ID of the rule to be deleted.
-	 *
-	 * @return bool
 	 */
 	public function delete_by_id( int $id ): bool {
 		global $wpdb;
@@ -437,8 +415,6 @@ class Register {
 
 	/**
 	 * Delete the entirev approved directory list.
-	 *
-	 * @return bool
 	 */
 	public function delete_all(): bool {
 		global $wpdb;
@@ -455,8 +431,6 @@ class Register {
 	 * Enable the approved directory identified by the supplied ID.
 	 *
 	 * @param int $id The ID of the rule to be deleted.
-	 *
-	 * @return bool
 	 */
 	public function enable_by_id( int $id ): bool {
 		global $wpdb;
@@ -474,8 +448,6 @@ class Register {
 	 * Disable the approved directory identified by the supplied ID.
 	 *
 	 * @param int $id The ID of the rule to be deleted.
-	 *
-	 * @return bool
 	 */
 	public function disable_by_id( int $id ): bool {
 		global $wpdb;
@@ -490,8 +462,6 @@ class Register {
 
 	/**
 	 * Enables all Approved Download Directory rules in a single operation.
-	 *
-	 * @return bool
 	 */
 	public function enable_all(): bool {
 		global $wpdb;
@@ -506,8 +476,6 @@ class Register {
 
 	/**
 	 * Disables all Approved Download Directory rules in a single operation.
-	 *
-	 * @return bool
 	 */
 	public function disable_all(): bool {
 		global $wpdb;
@@ -526,8 +494,6 @@ class Register {
 	 * param $enabled is set to false).
 	 *
 	 * @param bool $enabled Controls whether enabled or disabled directory rules are counted.
-	 *
-	 * @return int
 	 */
 	public function count( bool $enabled = true ): int {
 		global $wpdb;

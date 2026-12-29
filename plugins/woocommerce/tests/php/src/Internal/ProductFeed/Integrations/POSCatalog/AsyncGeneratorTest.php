@@ -462,8 +462,6 @@ class AsyncGeneratorTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for removing an already-exported product between chunks.
-	 *
-	 * @return array
 	 */
 	public function provider_removed_product(): array {
 		return array(

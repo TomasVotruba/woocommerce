@@ -14,8 +14,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Set up test
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -25,8 +23,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Outputs structured data through the footer hook.
-	 *
-	 * @return string
 	 */
 	private function output_footer_structured_data(): string {
 		// The test bootstrap retains this deprecated core callback, which is unrelated to structured data.
@@ -306,8 +302,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test is_valid_gtin function
-	 *
-	 * @return void
 	 */
 	public function test_is_valid_gtin(): void {
 
@@ -349,8 +343,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test prepare_gtin function
-	 *
-	 * @return void
 	 */
 	public function test_prepare_gtin(): void {
 		$this->assertEquals( $this->structured_data->prepare_gtin( '123-456-78' ), '12345678' );
@@ -917,8 +909,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test simple product offer structured data includes offer-level price currency.
-	 *
-	 * @return void
 	 */
 	public function test_simple_product_offer_includes_offer_level_price_currency(): void {
 		$product = WC_Helper_Product::create_simple_product();
@@ -938,8 +928,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox An active sale offer includes the sale price and dates with daylight saving offsets.
-	 *
-	 * @return void
 	 */
 	public function test_simple_product_offer_on_sale_uses_sale_price_at_offer_level(): void {
 		update_option( 'timezone_string', 'America/New_York' );
@@ -1029,8 +1017,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox valueAddedTaxIncluded is present in product structured data when taxes are enabled.
-	 *
-	 * @return void
 	 */
 	public function test_product_structured_data_includes_vat_when_taxes_enabled(): void {
 		// Enable taxes.
@@ -1071,8 +1057,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox valueAddedTaxIncluded is not present in product structured data when taxes are disabled.
-	 *
-	 * @return void
 	 */
 	public function test_product_structured_data_excludes_vat_when_taxes_disabled(): void {
 		// Disable taxes.
@@ -1113,8 +1097,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox valueAddedTaxIncluded is present in order structured data when taxes are enabled.
-	 *
-	 * @return void
 	 */
 	public function test_order_structured_data_includes_vat_when_taxes_enabled(): void {
 		// Enable taxes with prices inclusive of tax.
@@ -1150,8 +1132,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox valueAddedTaxIncluded is not present in order structured data when taxes are disabled.
-	 *
-	 * @return void
 	 */
 	public function test_order_structured_data_excludes_vat_when_taxes_disabled(): void {
 		// Disable taxes.
@@ -1269,8 +1249,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 	 * When a variable product page is requested for a single, fully-specified variation, the offer
 	 * should describe that variation with a single Offer and exact price (no AggregateOffer range),
 	 * and reference the parent product group.
-	 *
-	 * @return void
 	 */
 	public function test_variable_product_with_selected_variation_uses_single_offer(): void {
 		update_option( 'timezone_string', 'UTC' );
@@ -1318,8 +1296,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 	/**
 	 * A GTIN uniquely identifies a single trade item, so a selected variation without its own GTIN
 	 * must not inherit the parent product's GTIN.
-	 *
-	 * @return void
 	 */
 	public function test_variable_product_selected_variation_does_not_inherit_parent_gtin(): void {
 		$product = WC_Helper_Product::create_variation_product();
@@ -1347,8 +1323,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 	/**
 	 * Without a fully-specified variation selection, the variable product keeps the AggregateOffer
 	 * price range (no behavior change).
-	 *
-	 * @return void
 	 */
 	public function test_variable_product_without_full_selection_uses_aggregate_offer(): void {
 		$product   = WC_Helper_Product::create_variation_product();
@@ -1382,8 +1356,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 	/**
 	 * When a fully-specified selection matches more than one variation (a concrete variation and an
 	 * overlapping "Any" variation), the price is ambiguous, so the parent AggregateOffer is kept.
-	 *
-	 * @return void
 	 */
 	public function test_variable_product_with_ambiguous_selection_uses_aggregate_offer(): void {
 		$product = WC_Helper_Product::create_variation_product();
@@ -1410,8 +1382,6 @@ class WC_Structured_Data_Test extends \WC_Unit_Test_Case {
 	/**
 	 * A private variation matching the same selection must not block the single Offer for the
 	 * published variation, because `find_matching_product_variation()` only resolves published ones.
-	 *
-	 * @return void
 	 */
 	public function test_variable_product_ignores_private_variation_when_counting_matches(): void {
 		$product = WC_Helper_Product::create_variation_product();

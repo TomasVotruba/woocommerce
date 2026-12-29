@@ -17,8 +17,6 @@ use PHPUnit\Framework\TestCase;
 class ImportInstallThemeTest extends TestCase {
 	/**
 	 * Tear down the test.
-	 *
-	 * @return void
 	 */
 	protected function tearDown(): void {
 		Mockery::close();

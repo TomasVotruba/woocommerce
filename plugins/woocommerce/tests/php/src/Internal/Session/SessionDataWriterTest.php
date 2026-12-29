@@ -229,8 +229,6 @@ class SessionDataWriterTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Read the stored session row.
-	 *
-	 * @return array
 	 */
 	private function get_stored(): array {
 		global $wpdb;

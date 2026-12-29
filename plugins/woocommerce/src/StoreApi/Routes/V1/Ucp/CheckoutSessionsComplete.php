@@ -66,8 +66,6 @@ class CheckoutSessionsComplete extends AbstractCheckoutRoute {
 
 	/**
 	 * Cancel the order this request created: a retry finds no record of it, and would make another beside it.
-	 *
-	 * @return void
 	 */
 	protected function discard_unsaved_work(): void {
 		if ( null !== $this->unsaved_hand_off ) {
@@ -335,7 +333,6 @@ class CheckoutSessionsComplete extends AbstractCheckoutRoute {
 	 * Only a parameter named exactly `profile`, outside a quoted value, counts.
 	 *
 	 * @param string $header UCP-Agent header value.
-	 * @return string
 	 */
 	private function agent_profile_host( string $header ): string {
 		$profile = Utils::quoted_header_parameter( $header, 'profile' );
@@ -355,7 +352,6 @@ class CheckoutSessionsComplete extends AbstractCheckoutRoute {
 	 *
 	 * @param string               $checkout_id Checkout identifier.
 	 * @param array<string, mixed> $cart Cart response.
-	 * @return \WP_REST_Response
 	 */
 	private function already_handed_off_response( string $checkout_id, array $cart ): \WP_REST_Response {
 		// Read again, so an order paid while this request ran is reported as it now stands.

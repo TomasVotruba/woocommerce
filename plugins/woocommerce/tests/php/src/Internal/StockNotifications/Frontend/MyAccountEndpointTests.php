@@ -84,7 +84,6 @@ class MyAccountEndpointTests extends \WC_Unit_Test_Case {
 	 *
 	 * @param int    $user_id User id.
 	 * @param string $status  Notification status.
-	 * @return Notification
 	 */
 	private function create_notification( int $user_id, string $status = NotificationStatus::ACTIVE ): Notification {
 		$user    = \get_user_by( 'id', $user_id );
@@ -104,7 +103,6 @@ class MyAccountEndpointTests extends \WC_Unit_Test_Case {
 	 * Build an endpoint wired to the given management service, or the real one.
 	 *
 	 * @param NotificationManagementService|null $service Service to inject; defaults to the container's.
-	 * @return MyAccountEndpoint
 	 */
 	private function make_endpoint( ?NotificationManagementService $service = null ): MyAccountEndpoint {
 		$endpoint = new MyAccountEndpoint();

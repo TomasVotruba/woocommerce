@@ -28,8 +28,6 @@ class PaymentInfo {
 	 * Get info about the card used for payment on an order.
 	 *
 	 * @param WC_Abstract_Order $order The order in question.
-	 *
-	 * @return array
 	 */
 	public static function get_card_info( WC_Abstract_Order $order ): array {
 		$method = $order->get_payment_method();
@@ -71,8 +69,6 @@ class PaymentInfo {
 	 * Generate a CSS-compatible SVG icon of a card brand.
 	 *
 	 * @param string $brand The brand of the card.
-	 *
-	 * @return string
 	 */
 	private static function get_card_icon( ?string $brand ): string {
 		$brand = strtolower( (string) $brand );
@@ -91,8 +87,6 @@ class PaymentInfo {
 	 * @see https://docs.stripe.com/api/charges/object#charge_object-payment_method_details
 	 *
 	 * @param WC_Abstract_Order $order The order in question.
-	 *
-	 * @return array
 	 */
 	private static function get_wcpay_card_info( WC_Abstract_Order $order ): array {
 		if ( 'woocommerce_payments' !== $order->get_payment_method() ) {

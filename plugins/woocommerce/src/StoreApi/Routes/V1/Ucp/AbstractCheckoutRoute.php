@@ -29,8 +29,6 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 
 	/**
 	 * The capability this route answers for.
-	 *
-	 * @return string
 	 */
 	protected function capability(): string {
 		return Utils::CAPABILITY_CHECKOUT;
@@ -42,7 +40,6 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 	 * Empty: these routes take no payment, and `complete` hands the buyer to the store instead.
 	 *
 	 * @param string $status Response status, `success` or `error`.
-	 * @return array
 	 */
 	protected function ucp_metadata( string $status ): array {
 		$metadata                     = parent::ucp_metadata( $status );
@@ -71,8 +68,6 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 
 	/**
 	 * Whether the request still owns its checkout, which one that outlived its claim does not.
-	 *
-	 * @return bool
 	 */
 	protected function owns_checkout(): bool {
 		return null !== $this->claim && $this->claim->is_held();
@@ -151,15 +146,11 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 
 	/**
 	 * Undo what a request that lost its claim did outside its session, which was not saved.
-	 *
-	 * @return void
 	 */
 	protected function discard_unsaved_work(): void {}
 
 	/**
 	 * Build the response refusing a request that lost its claim to another.
-	 *
-	 * @return \WP_REST_Response
 	 */
 	protected function taken_over_response(): \WP_REST_Response {
 		return $this->ucp_error( 'CONFLICT', __( 'This checkout session was taken over by another request. Please try again.', 'woocommerce' ), 'recoverable', 409, '$.status' );
@@ -239,7 +230,6 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 	 * it is locked until the store accepts or cancels that payment, or a second order would be made.
 	 *
 	 * @param array<string, mixed> $state Checkout state.
-	 * @return bool
 	 */
 	protected function awaits_confirmation( array $state ): bool {
 		$order = empty( $state['order_id'] ) ? null : wc_get_order( (int) $state['order_id'] );
@@ -298,7 +288,6 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 	 * Whether the handed-off order can still be paid, as it can after a cancellation that failed.
 	 *
 	 * @param array<string, mixed> $state Checkout state.
-	 * @return bool
 	 */
 	protected function hand_off_is_payable( array $state ): bool {
 		$order = empty( $state['order_id'] ) ? null : wc_get_order( (int) $state['order_id'] );
@@ -310,8 +299,6 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 	 * Refuse a request whose order was paid, or put on hold, while it ran, as if it had arrived a moment later.
 	 *
 	 * An order still payable is one that could not be cancelled, which a retry may yet do.
-	 *
-	 * @return \WP_REST_Response
 	 */
 	protected function refuse_kept_order(): \WP_REST_Response {
 		$refusal = $this->open_checkout( true );
@@ -329,8 +316,6 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 
 	/**
 	 * Fingerprint what a handed-off order is built from: cart contents and total, coupons, addresses and shipping choice.
-	 *
-	 * @return string
 	 */
 	protected function hand_off_fingerprint(): string {
 		return hash(
@@ -361,7 +346,6 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 	 * Build the response refusing a change to a checkout in a state that does not take one.
 	 *
 	 * @param string $message Why the change is refused; defaults to the checkout being completed or canceled.
-	 * @return \WP_REST_Response
 	 */
 	protected function ucp_conflict( string $message = '' ): \WP_REST_Response {
 		if ( '' === $message ) {
@@ -383,7 +367,6 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 	 * @param int                  $http_status HTTP status.
 	 * @param array|null           $cart Store API cart response already built for this request, or null to build it.
 	 * @param array<string, mixed> $context Optional `messages` and `discount_codes`, as {@see CheckoutMapper::build_checkout()} takes them.
-	 * @return \WP_REST_Response
 	 */
 	protected function checkout_response( string $checkout_id, array $state, int $http_status = 200, ?array $cart = null, array $context = array() ): \WP_REST_Response {
 		$order_id = (int) ( $state['order']['id'] ?? 0 );
@@ -419,7 +402,6 @@ abstract class AbstractCheckoutRoute extends AbstractCartRoute {
 	 * its name, and a price that is the product's current one rather than the one paid.
 	 *
 	 * @param \WC_Order $order The paid or on-hold order.
-	 * @return array
 	 */
 	private function order_as_cart( \WC_Order $order ): array {
 		$cart     = (array) json_decode( (string) wp_json_encode( $this->schema_controller->get( OrderSchema::IDENTIFIER )->get_item_response( $order ) ), true );

@@ -154,15 +154,12 @@ if ( ! class_exists( \WP_Theme_JSON::class ) ) {
 		 * Merge another theme.json into this one.
 		 *
 		 * @param WP_Theme_JSON $theme_json Theme JSON to merge.
-		 * @return void
 		 */
 		public function merge( WP_Theme_JSON $theme_json ): void {
 		}
 
 		/**
 		 * Get styles for block nodes.
-		 *
-		 * @return array
 		 */
 		public function get_styles_block_nodes(): array {
 			return array();
@@ -172,7 +169,6 @@ if ( ! class_exists( \WP_Theme_JSON::class ) ) {
 		 * Get styles for a specific block.
 		 *
 		 * @param string $block_name Block name.
-		 * @return array
 		 */
 		public function get_styles_for_block( string $block_name ): array {
 			return array();
@@ -180,8 +176,6 @@ if ( ! class_exists( \WP_Theme_JSON::class ) ) {
 
 		/**
 		 * Get raw data.
-		 *
-		 * @return array
 		 */
 		public function get_raw_data(): array {
 			return array();
@@ -256,8 +250,6 @@ if ( ! class_exists( \WP_Block_Templates_Registry::class ) ) {
 
 		/**
 		 * Get singleton instance.
-		 *
-		 * @return self
 		 */
 		public static function get_instance(): self {
 			if ( null === self::$instance ) {
@@ -270,7 +262,6 @@ if ( ! class_exists( \WP_Block_Templates_Registry::class ) ) {
 		 * Checks if a template is registered.
 		 *
 		 * @param string $name Template name.
-		 * @return bool
 		 */
 		public function is_registered( string $name ): bool {
 			return isset( self::$registered_templates[ $name ] );
@@ -467,8 +458,6 @@ if ( ! class_exists( \WP_REST_Templates_Controller::class ) ) {
 
 		/**
 		 * Returns the schema configured via $GLOBALS['wc_ee_test_schema'].
-		 *
-		 * @return array
 		 */
 		public function get_item_schema(): array {
 			return $GLOBALS['wc_ee_test_schema'] ?? array( 'properties' => array() );

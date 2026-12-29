@@ -81,8 +81,6 @@ class PlatformRegistry {
 
 	/**
 	 * Returns the entire array of registered platform configurations.
-	 *
-	 * @return array
 	 */
 	public function get_platforms(): array {
 		return $this->platforms;

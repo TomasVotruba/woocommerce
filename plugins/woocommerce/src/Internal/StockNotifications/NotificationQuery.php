@@ -41,8 +41,6 @@ class NotificationQuery {
 	 * The data store is only registered while the feature is enabled, so
 	 * `WC_Data_Store::load()` throws when it is off. Every query in this class
 	 * goes through here so all of them fail soft instead of fataling.
-	 *
-	 * @return \WC_Data_Store|null
 	 */
 	private static function load_data_store(): ?\WC_Data_Store {
 		try {

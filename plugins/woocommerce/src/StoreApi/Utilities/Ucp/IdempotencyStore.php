@@ -172,7 +172,6 @@ class IdempotencyStore {
 	 * @param string $key Idempotency key.
 	 * @param int    $status HTTP status of the response.
 	 * @param mixed  $data Response body, JSON encoded on the way in.
-	 * @return void
 	 */
 	public static function finalize( string $key, int $status, $data ): void {
 		global $wpdb;
@@ -195,7 +194,6 @@ class IdempotencyStore {
 	 * Drop a record, releasing the key.
 	 *
 	 * @param string $key Idempotency key.
-	 * @return void
 	 */
 	public static function delete( string $key ): void {
 		global $wpdb;
@@ -210,8 +208,6 @@ class IdempotencyStore {
 
 	/**
 	 * How long a completed record answers a retry, in seconds.
-	 *
-	 * @return int
 	 */
 	public static function retention_seconds(): int {
 		/**
@@ -231,7 +227,6 @@ class IdempotencyStore {
 	 * Whether a completed record is past retention and no longer answers for its key.
 	 *
 	 * @param array<string, mixed> $record Row as `find()` returns it.
-	 * @return bool
 	 */
 	public static function has_expired( array $record ): bool {
 		if ( self::STATE_COMPLETED !== (string) ( $record['state'] ?? '' ) || empty( $record['completed_at'] ) ) {
@@ -243,8 +238,6 @@ class IdempotencyStore {
 
 	/**
 	 * Delete expired records.
-	 *
-	 * @return void
 	 */
 	public static function cleanup(): void {
 		global $wpdb;

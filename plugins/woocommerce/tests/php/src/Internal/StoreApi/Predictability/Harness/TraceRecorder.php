@@ -253,7 +253,6 @@ class TraceRecorder {
 	 * @param string|null $kind  Kind, or null.
 	 * @param string[]    $kinds For a batch envelope, the kinds it carries.
 	 * @param string      $cart  Cart name.
-	 * @return string
 	 */
 	private function context( string $route, ?string $kind, array $kinds, string $cart ): string {
 		$key = $route . '|' . (string) $kind . '|' . implode( ',', $kinds ) . '|' . $cart;

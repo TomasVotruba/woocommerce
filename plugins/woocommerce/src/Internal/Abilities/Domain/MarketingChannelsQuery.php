@@ -32,8 +32,6 @@ class MarketingChannelsQuery extends AbstractDomainAbility implements AbilityDef
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -42,8 +40,6 @@ class MarketingChannelsQuery extends AbstractDomainAbility implements AbilityDef
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -112,8 +108,6 @@ class MarketingChannelsQuery extends AbstractDomainAbility implements AbilityDef
 	/**
 	 * Check the same permission as the marketing channels REST route.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.5.0
 	 */
 	public static function can_query_marketing_channels(): bool {
@@ -181,7 +175,6 @@ class MarketingChannelsQuery extends AbstractDomainAbility implements AbilityDef
 	 * Get a channel as the ability returns it, without a status or URL that is not usable.
 	 *
 	 * @param MarketingChannelInterface $channel Registered channel.
-	 * @return array
 	 * @throws \RuntimeException When an extension field cannot be read.
 	 */
 	private static function prepare_channel( MarketingChannelInterface $channel ): array {
@@ -234,8 +227,6 @@ class MarketingChannelsQuery extends AbstractDomainAbility implements AbilityDef
 
 	/**
 	 * Get the output schema of one channel.
-	 *
-	 * @return array
 	 */
 	private static function get_channel_output_schema(): array {
 		$schema = array(

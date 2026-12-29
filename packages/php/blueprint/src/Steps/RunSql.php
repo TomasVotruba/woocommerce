@@ -59,7 +59,6 @@ class RunSql extends Step {
 	 * @param array  $row   Row data keyed by column name.
 	 * @param string $table Unprefixed table name.
 	 * @param string $type  One of insert, insert ignore, replace into.
-	 * @return self
 	 */
 	public static function from_table_row( array $row, string $table, string $type = 'replace into' ): self {
 		return new self( (string) Util::array_to_insert_sql( $row, self::TABLE_PREFIX_PLACEHOLDER . $table, $type ) );

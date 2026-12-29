@@ -75,7 +75,6 @@ class WC_Admin_Reports {
 	 * Check whether a hook has callbacks besides the one of this class that is running it.
 	 *
 	 * @param string $hook_name Hook name.
-	 * @return bool
 	 */
 	private static function has_other_callbacks( string $hook_name ): bool {
 		global $wp_filter;
@@ -112,7 +111,6 @@ class WC_Admin_Reports {
 	 *
 	 * @param int  $order_id Order ID (unused, exists for compatibility between the hooks we are integrating with).
 	 * @param bool $defer    Whether to defer the deletion or execute.
-	 * @return void
 	 */
 	public static function delete_legacy_reports_transients( int $order_id, bool $defer = true ): void {
 		// Deferring is only making sense on sites without object cache enabled (if enabled, no SQLs being executed).

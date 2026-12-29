@@ -49,7 +49,6 @@ class WebflowRealDataIntegrationTest extends WC_Unit_Test_Case {
 	 * @param mixed  $preempt Always ignored (we always preempt).
 	 * @param array  $args    Request args.
 	 * @param string $url     Request URL.
-	 * @return array
 	 */
 	public function handle_request( $preempt, $args, $url ): array {
 		unset( $preempt, $args );
@@ -74,7 +73,6 @@ class WebflowRealDataIntegrationTest extends WC_Unit_Test_Case {
 	 * 200 OK with body helper.
 	 *
 	 * @param string $body Response body.
-	 * @return array
 	 */
 	private function ok( string $body ): array {
 		return array(
@@ -87,8 +85,6 @@ class WebflowRealDataIntegrationTest extends WC_Unit_Test_Case {
 	 * A two-product list: one simple, one variable. Mirrors Webflow v2 shape — products
 	 * wrap a `product` object and a `skus` array, category is an array of CMS item IDs,
 	 * prices use minor units, sku-properties is null on simple products.
-	 *
-	 * @return string
 	 */
 	private function products_response(): string {
 		return wp_json_encode(
@@ -200,8 +196,6 @@ class WebflowRealDataIntegrationTest extends WC_Unit_Test_Case {
 	/**
 	 * Collections response: the Categories collection plus an unrelated one, so the
 	 * fetcher must discriminate by slug.
-	 *
-	 * @return string
 	 */
 	private function collections_response(): string {
 		return wp_json_encode(
@@ -226,8 +220,6 @@ class WebflowRealDataIntegrationTest extends WC_Unit_Test_Case {
 	 * Categories collection items. Note: `cat-missing` is intentionally absent here
 	 * so we can assert the fetcher silently drops unresolved IDs (matches real
 	 * archived-category behavior).
-	 *
-	 * @return string
 	 */
 	private function categories_response(): string {
 		return wp_json_encode(

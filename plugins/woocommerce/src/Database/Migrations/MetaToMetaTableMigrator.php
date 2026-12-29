@@ -150,7 +150,6 @@ abstract class MetaToMetaTableMigrator extends TableMigrator {
 	 * @since 10.4.0
 	 *
 	 * @param array $batch List of data to generate delete SQL for. Should be in same format as output of $this->fetch_data_for_migration_for_ids.
-	 * @return string
 	 */
 	private function generate_delete_sql_for_batch( array $batch ): string {
 		global $wpdb;

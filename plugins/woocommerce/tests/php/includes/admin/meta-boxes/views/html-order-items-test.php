@@ -251,7 +251,6 @@ class WC_Admin_Meta_Box_Order_Items_View_Test extends WC_Unit_Test_Case {
 	 * Parses an HTML fragment and returns an XPath object for it.
 	 *
 	 * @param string $html The HTML fragment.
-	 * @return DOMXPath
 	 */
 	private function get_xpath_for_html( string $html ): DOMXPath {
 		$document       = new DOMDocument();

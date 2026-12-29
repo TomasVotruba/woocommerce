@@ -57,8 +57,6 @@ class CustomShippingProvider extends AbstractShippingProvider {
 
 	/**
 	 * Get the key of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_key(): string {
 		return $this->key;
@@ -66,8 +64,6 @@ class CustomShippingProvider extends AbstractShippingProvider {
 
 	/**
 	 * Get the name of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string {
 		return $this->name;
@@ -75,8 +71,6 @@ class CustomShippingProvider extends AbstractShippingProvider {
 
 	/**
 	 * Get the icon URL of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_icon(): string {
 		return $this->icon;

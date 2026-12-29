@@ -20,8 +20,6 @@ interface SettingsSectionInterface {
 	/**
 	 * Get the parent WooCommerce settings page id.
 	 *
-	 * @return string
-	 *
 	 * @since 10.9.0
 	 */
 	public function get_parent_page_id(): string;
@@ -29,16 +27,12 @@ interface SettingsSectionInterface {
 	/**
 	 * Get the section id.
 	 *
-	 * @return string
-	 *
 	 * @since 10.9.0
 	 */
 	public function get_id(): string;
 
 	/**
 	 * Get the section label.
-	 *
-	 * @return string
 	 *
 	 * @since 10.9.0
 	 */
@@ -48,7 +42,6 @@ interface SettingsSectionInterface {
 	 * Get legacy settings for this section.
 	 *
 	 * @param \WC_Settings_Page $parent_page Parent settings page.
-	 * @return array
 	 *
 	 * @since 10.9.0
 	 */
@@ -70,7 +63,6 @@ interface SettingsSectionInterface {
 	 * Supported values are `form_post` and `none`.
 	 *
 	 * @param \WC_Settings_Page $parent_page Parent settings page.
-	 * @return string
 	 *
 	 * @since 10.9.0
 	 */

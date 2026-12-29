@@ -70,7 +70,6 @@ class Reviews {
 	 * Gets the required capability to access the reviews page and manage product reviews.
 	 *
 	 * @param string $context The context for which the capability is needed (e.g. `view` or `moderate`).
-	 * @return string
 	 */
 	public static function get_capability( string $context = 'view' ): string {
 
@@ -90,8 +89,6 @@ class Reviews {
 	/**
 	 * Registers the Product Reviews submenu page.
 	 *
-	 * @return void
-	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
 	public function add_reviews_page(): void {
@@ -110,8 +107,6 @@ class Reviews {
 
 	/**
 	 * Retrieves the URL to the product reviews page.
-	 *
-	 * @return string
 	 */
 	public static function get_reviews_page_url(): string {
 		return add_query_arg(
@@ -127,8 +122,6 @@ class Reviews {
 	 * Determines whether the current page is the reviews page.
 	 *
 	 * @global WP_Screen $current_screen
-	 *
-	 * @return bool
 	 */
 	public function is_reviews_page(): bool {
 		global $current_screen;
@@ -138,8 +131,6 @@ class Reviews {
 
 	/**
 	 * Loads the JavaScript required for inline replies and quick edit.
-	 *
-	 * @return void
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
@@ -156,7 +147,6 @@ class Reviews {
 	 * Determines if the object is a review or a reply to a review.
 	 *
 	 * @param WP_Comment|mixed $object Object to check.
-	 * @return bool
 	 */
 	protected function is_review_or_reply( $object ): bool {
 
@@ -185,8 +175,6 @@ class Reviews {
 	 * This ajax callback is registered with a lower priority than WordPress core's so that our code can run
 	 * first. If the supplied comment ID is not a review or a reply to a review, then we `return` early from this method
 	 * to allow the WordPress core callback to take over.
-	 *
-	 * @return void
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
@@ -259,8 +247,6 @@ class Reviews {
 	 * This ajax callback is registered with a lower priority than WordPress core's so that our code can run
 	 * first. If the supplied comment ID is not a review or a reply to a review, then we `return` early from this method
 	 * to allow the WordPress core callback to take over.
-	 *
-	 * @return void
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
@@ -408,8 +394,6 @@ class Reviews {
 	/**
 	 * Displays notices on the Reviews page.
 	 *
-	 * @return void
-	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
 	public function display_notices(): void {
@@ -420,8 +404,6 @@ class Reviews {
 
 	/**
 	 * May display the bulk action admin notice.
-	 *
-	 * @return void
 	 */
 	protected function maybe_display_reviews_bulk_action_notice(): void {
 
@@ -432,8 +414,6 @@ class Reviews {
 
 	/**
 	 * Gets the applicable bulk action admin notice messages.
-	 *
-	 * @return array
 	 */
 	protected function get_bulk_action_notice_messages(): array {
 
@@ -558,8 +538,6 @@ class Reviews {
 
 	/**
 	 * Returns a new instance of `ReviewsListTable`, with the screen argument specified.
-	 *
-	 * @return ReviewsListTable
 	 */
 	protected function make_reviews_list_table(): ReviewsListTable {
 		return new ReviewsListTable( array( 'screen' => $this->reviews_page_hook ? $this->reviews_page_hook : 'product_page_product-reviews' ) );
@@ -567,8 +545,6 @@ class Reviews {
 
 	/**
 	 * Initializes the list table.
-	 *
-	 * @return void
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
@@ -580,8 +556,6 @@ class Reviews {
 
 	/**
 	 * Registers the screen options for the Reviews page.
-	 *
-	 * @return void
 	 */
 	private function add_screen_options(): void {
 		add_screen_option(
@@ -626,7 +600,6 @@ class Reviews {
 	 * @since 11.3.0
 	 *
 	 * @param int $per_page Number of reviews to show per page.
-	 * @return int
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
@@ -637,8 +610,6 @@ class Reviews {
 
 	/**
 	 * Renders the Reviews page.
-	 *
-	 * @return void
 	 */
 	public function render_reviews_list_table(): void {
 

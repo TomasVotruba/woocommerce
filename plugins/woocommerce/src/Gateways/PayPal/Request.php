@@ -75,7 +75,6 @@ class Request {
 	 * @param WC_Order $order Order object.
 	 * @param string   $payment_source The payment source.
 	 * @param array    $js_sdk_params Extra parameters for a PayPal JS SDK (Buttons) request.
-	 * @return array|null
 	 * @throws Exception If the PayPal order creation fails.
 	 */
 	public function create_paypal_order(
@@ -181,7 +180,6 @@ class Request {
 	 * Get PayPal order details.
 	 *
 	 * @param string $paypal_order_id The ID of the PayPal order.
-	 * @return array
 	 * @throws Exception If the PayPal order details request fails.
 	 * @throws Exception If the PayPal order details are not found.
 	 */
@@ -216,7 +214,6 @@ class Request {
 	 * @param string|null   $action_url The URL to authorize or capture the payment.
 	 * @param string        $action The action to perform. Either 'authorize' or 'capture'.
 	 * @param bool          $is_retry Whether the payment is being retried.
-	 * @return void
 	 * @throws Exception If the PayPal payment authorization or capture fails.
 	 */
 	public function authorize_or_capture_payment( ?WC_Order $order, ?string $action_url, string $action = PayPalConstants::PAYMENT_ACTION_CAPTURE, bool $is_retry = false ): void {
@@ -317,7 +314,6 @@ class Request {
 	 * Capture a PayPal payment that has been authorized.
 	 *
 	 * @param WC_Order|null $order Order object.
-	 * @return void
 	 * @throws Exception If the PayPal payment capture fails.
 	 */
 	public function capture_authorized_payment( ?WC_Order $order ): void {
@@ -451,7 +447,6 @@ class Request {
 	 * @param string   $paypal_order_id The PayPal order ID.
 	 * @param string   $action_url The action URL.
 	 * @param string   $action The action.
-	 * @return void
 	 * @throws Exception If the PayPal patch invoice_id request fails.
 	 */
 	private function handle_duplicate_invoice_id( WC_Order $order, string $paypal_order_id, string $action_url, string $action ): void {
@@ -510,7 +505,6 @@ class Request {
 	 * Generate a unique invoice ID for the order.
 	 *
 	 * @param WC_Order $order Order object.
-	 * @return string
 	 */
 	private function generate_paypal_invoice_id_with_unique_suffix( WC_Order $order ): string {
 		$prefix          = $this->gateway->get_option( 'invoice_prefix' );
@@ -528,7 +522,6 @@ class Request {
 	 * Get the authorization ID for the PayPal payment.
 	 *
 	 * @param WC_Order $order Order object.
-	 * @return string|null
 	 */
 	private function get_authorization_id_for_capture( WC_Order $order ): ?string {
 		$paypal_order_id  = $order->get_meta( PayPalConstants::PAYPAL_ORDER_META_ORDER_ID, true );
@@ -647,7 +640,6 @@ class Request {
 	 *
 	 * @param int|string $http_code The HTTP code of the response.
 	 * @param array      $response_data The response data.
-	 * @return string|null
 	 */
 	private function get_approve_link( $http_code, array $response_data ): ?string {
 		// See https://developer.paypal.com/docs/api/orders/v2/#orders_create.
@@ -672,7 +664,6 @@ class Request {
 	 * @param WC_Order $order Order object.
 	 * @param string   $payment_source The payment source.
 	 * @param array    $js_sdk_params Extra parameters for a PayPal JS SDK (Buttons) request.
-	 * @return array
 	 *
 	 * @throws Exception If the order items cannot be built.
 	 */
@@ -826,7 +817,6 @@ class Request {
 	 * Get the amount data  for the PayPal order purchase unit field.
 	 *
 	 * @param WC_Order|null $order Order object.
-	 * @return array
 	 */
 	public function get_paypal_order_purchase_unit_amount( ?WC_Order $order ): array {
 		if ( ! $order ) {
@@ -864,7 +854,6 @@ class Request {
 	 * and by later steps to identify the order.
 	 *
 	 * @param WC_Order $order Order object.
-	 * @return string
 	 * @throws Exception If the custom ID is too long.
 	 */
 	private function get_paypal_order_custom_id( WC_Order $order ): string {
@@ -895,7 +884,6 @@ class Request {
 	 * Returns an empty array if any of the items (amount, quantity) are invalid.
 	 *
 	 * @param WC_Order $order Order object.
-	 * @return array
 	 */
 	private function get_paypal_order_items( WC_Order $order ): array {
 		$items = array();
@@ -931,7 +919,6 @@ class Request {
 	 * Get the subtotal for all items, before discounts.
 	 *
 	 * @param WC_Order $order Order object.
-	 * @return float
 	 */
 	private function get_paypal_order_items_subtotal( WC_Order $order ): float {
 		$total = 0;
@@ -947,7 +934,6 @@ class Request {
 	 *
 	 * @param WC_Order       $order Order object.
 	 * @param \WC_Order_Item $item Order item.
-	 * @return float
 	 */
 	private function get_paypal_order_item_amount( WC_Order $order, \WC_Order_Item $item ): float {
 		if ( OrderItemType::FEE === $item->get_type() && $item instanceof \WC_Order_Item_Fee ) {
@@ -958,8 +944,6 @@ class Request {
 
 	/**
 	 * Get the value for the intent field in the create-order request.
-	 *
-	 * @return string
 	 */
 	private function get_paypal_order_intent(): string {
 		$payment_action = $this->gateway->get_option( 'paymentaction' );
@@ -974,7 +958,6 @@ class Request {
 	 * Get the shipping preference for the PayPal create-order request.
 	 *
 	 * @param WC_Order $order Order object.
-	 * @return string
 	 */
 	private function get_paypal_shipping_preference( WC_Order $order ): string {
 		if ( ! $order->needs_shipping() ) {
@@ -1075,7 +1058,6 @@ class Request {
 	 * Normalize PayPal order shipping country code.
 	 *
 	 * @param string $country_code Country code to normalize.
-	 * @return string|null
 	 */
 	private function normalize_paypal_order_shipping_country_code( string $country_code ): ?string {
 		// Normalize to uppercase.
@@ -1224,7 +1206,6 @@ class Request {
 	 *
 	 * @param  string  $text Text to limit.
 	 * @param  integer $limit Limit size in characters.
-	 * @return string
 	 */
 	private function limit_length( string $text, int $limit = 127 ): string {
 		$str_limit = $limit - 3;

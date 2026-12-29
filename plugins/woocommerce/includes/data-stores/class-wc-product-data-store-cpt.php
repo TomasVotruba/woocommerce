@@ -1061,7 +1061,6 @@ class WC_Product_Data_Store_CPT extends WC_Data_Store_WP implements WC_Object_Da
 	 *
 	 * @since 10.8.0
 	 * @param int $product_id Product ID.
-	 * @return void
 	 */
 	public function refresh_product_lookup_table( int $product_id ): void {
 		$product_id = absint( $product_id );
@@ -2850,8 +2849,6 @@ class WC_Product_Data_Store_CPT extends WC_Data_Store_WP implements WC_Object_Da
 
 	/**
 	 * Check if the COGS value column from the product meta lookup table can be used.
-	 *
-	 * @return bool
 	 */
 	protected function use_cogs_lookup_column(): bool {
 		$cogs_controller = wc_get_container()->get( CostOfGoodsSoldController::class );

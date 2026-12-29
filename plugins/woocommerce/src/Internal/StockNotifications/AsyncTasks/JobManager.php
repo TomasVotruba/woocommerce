@@ -113,7 +113,6 @@ class JobManager {
 	 * Schedule the next batch for a product.
 	 *
 	 * @param int $product_id The product ID.
-	 * @return bool
 	 */
 	public function schedule_next_batch_for_product( int $product_id ): bool {
 

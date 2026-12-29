@@ -22,8 +22,6 @@ class SetupTaskDismiss extends AbstractDomainAbility implements AbilityDefinitio
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -32,8 +30,6 @@ class SetupTaskDismiss extends AbstractDomainAbility implements AbilityDefinitio
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */

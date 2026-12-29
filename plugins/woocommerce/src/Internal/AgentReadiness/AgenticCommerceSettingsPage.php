@@ -102,7 +102,6 @@ class AgenticCommerceSettingsPage extends \WC_Settings_Page {
 	 * A page title for a dropdown. Tags are removed and entities decoded, so a stored title shows as the merchant wrote it.
 	 *
 	 * @param \WP_Post $page Page.
-	 * @return string
 	 */
 	private static function page_title( \WP_Post $page ): string {
 		return html_entity_decode( wp_strip_all_tags( get_the_title( $page ) ), ENT_QUOTES, 'UTF-8' );

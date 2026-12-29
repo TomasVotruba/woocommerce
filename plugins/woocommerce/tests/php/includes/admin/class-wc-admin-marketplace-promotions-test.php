@@ -164,7 +164,6 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * Build the "none of these add-on plugins active" exclusion rule.
 	 *
 	 * @param string[] $extra_slugs Extra directory slugs to add to the exclusion list.
-	 * @return array
 	 */
 	private function add_on_exclusion_rule( array $extra_slugs = array() ): array {
 		$operands = array_map(
@@ -223,7 +222,6 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param int $order_threshold   order_count >= value.
 	 * @param int $product_threshold product_count >= value.
-	 * @return array
 	 */
 	private function pilot_rules( int $order_threshold = 0, int $product_threshold = 0 ): array {
 		return array(

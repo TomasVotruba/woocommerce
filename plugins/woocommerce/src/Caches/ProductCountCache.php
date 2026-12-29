@@ -50,8 +50,6 @@ class ProductCountCache {
 	 *
 	 * @param string   $product_type     The post type (e.g. 'product', 'product_variation').
 	 * @param string[] $product_statuses One or more statuses to add.
-	 *
-	 * @return void
 	 */
 	private function ensure_statuses_for_type( string $product_type, array $product_statuses ): void {
 		if ( empty( $product_statuses ) ) {
@@ -73,8 +71,6 @@ class ProductCountCache {
 	 *
 	 * @param string $product_type   The post type (e.g. 'product', 'product_variation').
 	 * @param string $product_status The status of the product.
-	 *
-	 * @return string
 	 */
 	private function get_cache_key( string $product_type, string $product_status ): string {
 		return $this->cache_prefix . '_' . $product_type . '_' . $product_status;
@@ -84,8 +80,6 @@ class ProductCountCache {
 	 * Get the cache key for saved statuses of the given product type.
 	 *
 	 * @param string $product_type The post type (e.g. 'product', 'product_variation').
-	 *
-	 * @return string
 	 */
 	private function get_saved_statuses_cache_key( string $product_type ): string {
 		return $this->cache_prefix . '_' . $product_type . '_statuses';
@@ -96,8 +90,6 @@ class ProductCountCache {
 	 *
 	 * @param string $product_type   The post type (e.g. 'product', 'product_variation').
 	 * @param string $product_status The status of the product.
-	 *
-	 * @return bool
 	 */
 	public function is_cached( string $product_type, string $product_status ): bool {
 		return false !== wp_cache_get( $this->get_cache_key( $product_type, $product_status ) );
@@ -109,8 +101,6 @@ class ProductCountCache {
 	 * @param string $product_type   The post type (e.g. 'product', 'product_variation').
 	 * @param string $product_status The status slug of the product.
 	 * @param int    $value          The value to set.
-	 *
-	 * @return bool
 	 */
 	public function set( string $product_type, string $product_status, int $value ): bool {
 		$this->ensure_statuses_for_type( $product_type, array( $product_status ) );
@@ -212,8 +202,6 @@ class ProductCountCache {
 	 *
 	 * @param string   $product_type     The post type (e.g. 'product', 'product_variation').
 	 * @param string[] $product_statuses The statuses to flush. Flushes all known statuses if empty.
-	 *
-	 * @return void
 	 */
 	public function flush( string $product_type = 'product', array $product_statuses = array() ): void {
 		$flush_saved_statuses = false;

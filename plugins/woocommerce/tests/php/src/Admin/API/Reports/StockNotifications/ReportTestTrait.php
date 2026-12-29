@@ -64,7 +64,6 @@ trait ReportTestTrait {
 	 *
 	 * @param string $route  Route.
 	 * @param array  $params Query parameters.
-	 * @return WP_REST_Response
 	 */
 	private function request( string $route, array $params ): WP_REST_Response {
 		$request = new WP_REST_Request( 'GET', $route );

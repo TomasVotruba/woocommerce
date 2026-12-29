@@ -107,7 +107,6 @@ class WC_Template_Loader {
 	 * as both conventions should be supported.
 	 *
 	 * @param object $taxonomy Object taxonomy to check.
-	 * @return boolean
 	 */
 	private static function taxonomy_has_block_template( $taxonomy ): bool {
 		if ( taxonomy_is_product_attribute( $taxonomy->taxonomy ) ) {

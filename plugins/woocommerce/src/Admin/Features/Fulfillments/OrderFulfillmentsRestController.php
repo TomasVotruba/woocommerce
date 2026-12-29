@@ -43,8 +43,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the WooCommerce REST API namespace for the class.
-	 *
-	 * @return string
 	 */
 	protected function get_rest_api_namespace(): string {
 		return 'order_fulfillments';
@@ -754,8 +752,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the arguments for the get order fulfillments endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_args_for_get_fulfillments(): array {
 		return array(
@@ -770,8 +766,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the get order fulfillments endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_get_fulfillments(): array {
 		$schema          = $this->get_base_schema();
@@ -786,8 +780,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the arguments for the create fulfillment endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_args_for_create_fulfillment(): array {
 		return $this->get_write_args_for_fulfillment( true );
@@ -795,8 +787,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the create fulfillment endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_create_fulfillment(): array {
 		$schema               = $this->get_base_schema();
@@ -807,8 +797,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the arguments for the get fulfillment endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_args_for_get_fulfillment(): array {
 		return array(
@@ -829,8 +817,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the get fulfillment endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_get_fulfillment(): array {
 		$schema               = $this->get_base_schema();
@@ -842,8 +828,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the arguments for the update fulfillment endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_args_for_update_fulfillment(): array {
 		return $this->get_write_args_for_fulfillment( false );
@@ -851,8 +835,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the update fulfillment endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_update_fulfillment(): array {
 		$schema               = $this->get_base_schema();
@@ -865,8 +847,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the arguments for the delete fulfillment endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_args_for_delete_fulfillment(): array {
 		return array(
@@ -894,8 +874,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the delete fulfillment endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_delete_fulfillment(): array {
 		$schema               = $this->get_base_schema();
@@ -913,8 +891,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the arguments for the get fulfillment meta endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_args_for_get_fulfillment_meta(): array {
 		return array(
@@ -935,8 +911,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the get fulfillment meta endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_get_fulfillment_meta(): array {
 		$schema          = $this->get_base_schema();
@@ -953,8 +927,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the arguments for the update fulfillment meta endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_args_for_update_fulfillment_meta(): array {
 		return array(
@@ -985,8 +957,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the update fulfillment meta endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_update_fulfillment_meta(): array {
 		$schema          = $this->get_base_schema();
@@ -1003,8 +973,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the arguments for the delete fulfillment meta endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_args_for_delete_fulfillment_meta(): array {
 		return array(
@@ -1030,8 +998,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the delete fulfillment meta endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_delete_fulfillment_meta(): array {
 		$schema          = $this->get_base_schema();
@@ -1048,8 +1014,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the arguments for the get tracking number details endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_args_for_get_tracking_number_details(): array {
 		return array(
@@ -1070,8 +1034,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the get tracking number details endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_get_tracking_number_details(): array {
 		$schema               = $this->get_base_schema();
@@ -1235,8 +1197,6 @@ class OrderFulfillmentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the meta data.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_meta_data(): array {
 		return array(

@@ -24,8 +24,6 @@ trait CorePayPalGatewayTrait {
 
 	/**
 	 * The payment providers service whose cache these helpers must invalidate.
-	 *
-	 * @return PaymentsProviders
 	 */
 	abstract protected function get_payments_providers_service(): PaymentsProviders;
 

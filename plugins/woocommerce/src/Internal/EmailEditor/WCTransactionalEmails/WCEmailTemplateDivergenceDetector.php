@@ -174,8 +174,6 @@ class WCEmailTemplateDivergenceDetector {
 	 *
 	 * Hook: `init`.
 	 *
-	 * @return void
-	 *
 	 * @since 10.9.0
 	 */
 	public static function register_meta(): void {
@@ -246,7 +244,6 @@ class WCEmailTemplateDivergenceDetector {
 	 * @param int    $user_id   The current user ID.
 	 * @param string $cap       The capability being requested.
 	 * @param array  $caps      The full set of caps the user must have.
-	 * @return bool
 	 *
 	 * @since 10.9.0
 	 */
@@ -280,8 +277,6 @@ class WCEmailTemplateDivergenceDetector {
 	 * contract WC fires from {@see \WC_Install::newly_installed()} after the
 	 * fresh-install flag flips.
 	 *
-	 * @return void
-	 *
 	 * @since 10.9.0
 	 */
 	public static function mark_backfill_complete_on_fresh_install(): void {
@@ -298,8 +293,6 @@ class WCEmailTemplateDivergenceDetector {
 	 *
 	 * Early-returns when the RSM-149 backfill has not yet flagged completion, so
 	 * we never classify a half-populated set of posts.
-	 *
-	 * @return void
 	 *
 	 * @since 10.8.0
 	 */
@@ -522,8 +515,6 @@ class WCEmailTemplateDivergenceDetector {
 
 	/**
 	 * Return the logger instance, lazily creating it the first time.
-	 *
-	 * @return Email_Editor_Logger_Interface
 	 */
 	private static function get_logger(): Email_Editor_Logger_Interface {
 		if ( null === self::$logger ) {

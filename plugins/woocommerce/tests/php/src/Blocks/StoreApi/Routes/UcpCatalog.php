@@ -359,8 +359,6 @@ class UcpCatalog extends ControllerTestCase {
 
 	/**
 	 * Price filters every catalog route refuses.
-	 *
-	 * @return array
 	 */
 	public function provider_malformed_price_filters(): array {
 		return array(
@@ -529,8 +527,6 @@ class UcpCatalog extends ControllerTestCase {
 
 	/**
 	 * Price filters for the helper's variations, priced 10, 15, 16, 17, 18 and 19.
-	 *
-	 * @return array
 	 */
 	public function provider_variant_price_filters(): array {
 		return array(
@@ -941,7 +937,6 @@ class UcpCatalog extends ControllerTestCase {
 	 *
 	 * @param array $products Mapped products.
 	 * @param int   $product_id Product id to find.
-	 * @return array
 	 */
 	private function find_product( array $products, int $product_id ): array {
 		foreach ( $products as $product ) {

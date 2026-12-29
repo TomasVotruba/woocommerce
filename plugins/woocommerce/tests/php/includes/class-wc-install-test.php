@@ -297,8 +297,6 @@ class WC_Install_Test extends \WC_Unit_Test_Case {
 	/**
 	 * Documents the expected behavior of `WC_Install::is_new_install()`, and describes certain characteristics such as
 	 * a lazy approach to invoking post counts.
-	 *
-	 * @return void
 	 */
 	public function test_is_new_install(): void {
 		// Determining if we are in a new install is based on the following factors.
@@ -644,8 +642,6 @@ class WC_Install_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test that order stats table schema includes fulfillment_status column for new installations with fulfillments feature enabled.
-	 *
-	 * @return void
 	 */
 	public function test_order_stats_schema_includes_fulfillment_status_for_new_install_with_fulfillments_feature_enabled(): void {
 		// Mock is_new_install to return true.
@@ -686,8 +682,6 @@ class WC_Install_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test that order stats table schema does not includes fulfillment_status column for new installations without fulfillments feature enabled.
-	 *
-	 * @return void
 	 */
 	public function test_order_stats_schema_does_not_include_fulfillment_status_for_new_install_without_fulfillments_feature_enabled(): void {
 		// Ensure the fulfillments feature is disabled (a prior test class may have enabled it).
@@ -726,8 +720,6 @@ class WC_Install_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test that order stats table schema excludes fulfillment_status column for existing installations without the column.
-	 *
-	 * @return void
 	 */
 	public function test_order_stats_schema_excludes_fulfillment_status_for_existing_install_without_column(): void {
 		// Mock is_new_install to return false.
@@ -767,8 +759,6 @@ class WC_Install_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test that order stats table schema includes fulfillment_status column for existing installations with the column.
-	 *
-	 * @return void
 	 */
 	public function test_order_stats_schema_includes_fulfillment_status_for_existing_install_with_column(): void {
 		// Mock is_new_install to return false.

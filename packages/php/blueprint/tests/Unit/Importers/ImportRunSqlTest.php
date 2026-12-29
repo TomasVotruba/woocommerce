@@ -95,8 +95,6 @@ class ImportRunSqlTest extends TestCase {
 
 	/**
 	 * Data provider for invalid query types.
-	 *
-	 * @return array
 	 */
 	public function invalid_queries_provider(): array {
 		return array(
@@ -173,8 +171,6 @@ class ImportRunSqlTest extends TestCase {
 
 	/**
 	 * Data provider for SQL injection patterns.
-	 *
-	 * @return array
 	 */
 	public function sql_injection_patterns_provider(): array {
 		return array(
@@ -311,7 +307,6 @@ class ImportRunSqlTest extends TestCase {
 	 *
 	 * @param string $sql_contents The SQL query.
 	 * @param string $name        The name of the SQL step.
-	 * @return stdClass
 	 */
 	private function create_sql_schema( string $sql_contents, string $name ): stdClass {
 		$schema                = new stdClass();

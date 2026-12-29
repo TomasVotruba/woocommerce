@@ -100,7 +100,6 @@ class BacsGatewaySettingsSchema extends AbstractPaymentGatewaySettingsSchema {
 	 * Get values for BACS-specific special fields.
 	 *
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
-	 * @return array
 	 */
 	protected function get_special_field_values( WC_Payment_Gateway $gateway ): array {
 		return array(
@@ -112,7 +111,6 @@ class BacsGatewaySettingsSchema extends AbstractPaymentGatewaySettingsSchema {
 	 * Check if a field is a special field for BACS.
 	 *
 	 * @param string $field_id Field ID.
-	 * @return bool
 	 */
 	public function is_special_field( string $field_id ): bool {
 		return 'account_details' === $field_id;
@@ -145,7 +143,6 @@ class BacsGatewaySettingsSchema extends AbstractPaymentGatewaySettingsSchema {
 	 *
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
 	 * @param array              $values  Validated special field values.
-	 * @return void
 	 */
 	public function update_special_fields( WC_Payment_Gateway $gateway, array $values ): void {
 		foreach ( $values as $field_id => $value ) {

@@ -52,8 +52,6 @@ class KomojuTest extends WC_Unit_Test_Case {
 	 * Get a fake KOMOJU gateway object for testing.
 	 *
 	 * @param array $extra_props Optional. Additional gateway properties to apply on top of the defaults.
-	 *
-	 * @return FakePaymentGateway
 	 */
 	private function get_fake_gateway( array $extra_props = array() ): FakePaymentGateway {
 		return new FakePaymentGateway(

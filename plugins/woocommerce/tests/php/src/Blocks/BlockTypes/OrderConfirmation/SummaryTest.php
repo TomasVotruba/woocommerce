@@ -44,7 +44,6 @@ class SummaryTest extends WC_Unit_Test_Case {
 	 * Render the block content with full view permission.
 	 *
 	 * @param WC_Order $order Order to render.
-	 * @return string
 	 */
 	private function render( WC_Order $order ): string {
 		$sut = new class() extends SummaryBlock {

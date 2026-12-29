@@ -528,7 +528,6 @@ AND status NOT IN ( 'wc-auto-draft', 'trash', 'auto-draft' )
 	 * Check whether an order or refund already has a row in the order stats table.
 	 *
 	 * @param int $order_id Order or refund ID.
-	 * @return bool
 	 */
 	private static function has_order_stats_row( $order_id ): bool {
 		global $wpdb;
@@ -626,7 +625,6 @@ AND status NOT IN ( 'wc-auto-draft', 'trash', 'auto-draft' )
 	 *
 	 * @internal
 	 * @since 11.5.0
-	 * @return bool
 	 */
 	public static function has_active_one_off_batch(): bool {
 		$action_hook = self::get_action( self::PROCESS_PENDING_ORDERS_BATCH_ACTION );
@@ -670,7 +668,6 @@ AND status NOT IN ( 'wc-auto-draft', 'trash', 'auto-draft' )
 	 * @internal
 	 * @param mixed $old_value The old value of the option.
 	 * @param mixed $new_value The new value of the option.
-	 * @return void
 	 */
 	public static function handle_analytics_option_change( $old_value, $new_value ): void {
 		if ( 'no' === $new_value ) {
@@ -688,7 +685,6 @@ AND status NOT IN ( 'wc-auto-draft', 'trash', 'auto-draft' )
 	 * @internal
 	 * @param string $option The option name.
 	 * @param mixed  $value  The option value.
-	 * @return void
 	 */
 	public static function handle_analytics_option_added( $option, $value ): void {
 		unset( $option );
@@ -1263,7 +1259,6 @@ AND status NOT IN ( 'wc-auto-draft', 'trash', 'auto-draft' )
 	 * @internal
 	 * @since 11.0.0
 	 * @param int $order_id Order or refund ID that failed to import.
-	 * @return void
 	 */
 	public static function record_failed_order_import( $order_id ): void {
 		$order_id = absint( $order_id );
@@ -1296,7 +1291,6 @@ AND status NOT IN ( 'wc-auto-draft', 'trash', 'auto-draft' )
 	 * @internal
 	 * @since 11.0.0
 	 * @param int $order_id Order or refund ID to remove.
-	 * @return void
 	 */
 	public static function clear_failed_order_import( $order_id ): void {
 		$order_id = absint( $order_id );
@@ -1331,7 +1325,6 @@ AND status NOT IN ( 'wc-auto-draft', 'trash', 'auto-draft' )
 	 *
 	 * @internal
 	 * @since 11.0.0
-	 * @return void
 	 */
 	public static function reset_failed_order_imports_overflow(): void {
 		$failed = self::get_failed_order_imports();
@@ -1378,7 +1371,6 @@ AND status NOT IN ( 'wc-auto-draft', 'trash', 'auto-draft' )
 	 * @internal
 	 * @since 10.5.0 Introduced as a private method.
 	 * @since 11.0.0 Made public.
-	 * @return bool
 	 */
 	public static function is_scheduled_import_enabled(): bool {
 		$value = get_option( self::SCHEDULED_IMPORT_OPTION, false );

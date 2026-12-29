@@ -55,8 +55,6 @@ class CouponCodeLookupInvalidator {
 	/**
 	 * Register the WordPress hooks that cover coupon changes made outside the WC_Coupon CRUD.
 	 *
-	 * @return void
-	 *
 	 * @since 11.2.0
 	 *
 	 * @internal
@@ -99,7 +97,6 @@ class CouponCodeLookupInvalidator {
 	 * Delete the cached coupon ids for the given code.
 	 *
 	 * @param string $code Coupon code.
-	 * @return void
 	 *
 	 * @since 11.2.0
 	 */
@@ -118,8 +115,6 @@ class CouponCodeLookupInvalidator {
 	 * regardless of the code representation they were primed under, and the meta cache of every
 	 * WC_Coupon along with them. Meant for bulk changes such as migrations that rewrite many
 	 * codes; single coupon changes use invalidate().
-	 *
-	 * @return void
 	 *
 	 * @since 11.2.0
 	 */
@@ -184,7 +179,6 @@ class CouponCodeLookupInvalidator {
 	 * @param string   $new_status New post status.
 	 * @param string   $old_status Old post status.
 	 * @param \WP_Post $post       Post object.
-	 * @return void
 	 *
 	 * @since 11.2.0
 	 *
@@ -210,7 +204,6 @@ class CouponCodeLookupInvalidator {
 	 * @param int      $post_id     Post id.
 	 * @param \WP_Post $post_after  Post object after the update.
 	 * @param \WP_Post $post_before Post object before the update.
-	 * @return void
 	 *
 	 * @since 11.5.0
 	 *
@@ -238,7 +231,6 @@ class CouponCodeLookupInvalidator {
 	 *
 	 * @param int      $post_id Post id.
 	 * @param \WP_Post $post    Post object.
-	 * @return void
 	 *
 	 * @since 11.2.0
 	 *

@@ -39,8 +39,6 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 10.9.0
 	 */
 	public static function get_name(): string {
@@ -49,8 +47,6 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 10.9.0
 	 */
@@ -291,8 +287,6 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Derive a site-specific key for product scan cursors.
-	 *
-	 * @return string
 	 */
 	private static function get_cursor_key(): string {
 		return hash_hmac( 'sha256', 'woocommerce/products-query/cursor/' . get_current_blog_id(), wp_salt( 'auth' ), true );
@@ -303,7 +297,6 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 *
 	 * @param string $date Stored creation date of the last selected row.
 	 * @param int    $id   Product ID of that row.
-	 * @return string
 	 */
 	private static function encode_cursor( string $date, int $id ): string {
 		$nonce = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
@@ -446,7 +439,6 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * Check product read access.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 *
 	 * @since 10.9.0
 	 */
@@ -458,8 +450,6 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability output schema.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		$schema                        = self::get_collection_output_schema( 'products', self::get_product_output_schema() );
@@ -481,8 +471,6 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		$schema = array(
@@ -571,7 +559,6 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * Schema of a filter that takes term IDs.
 	 *
 	 * @param string $description Filter description.
-	 * @return array
 	 */
 	private static function get_term_filter_input_schema( string $description ): array {
 		return array(

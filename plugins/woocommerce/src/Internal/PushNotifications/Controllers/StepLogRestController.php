@@ -92,8 +92,6 @@ class StepLogRestController extends RestApiControllerBase {
 	 * Distinct from the URL namespace, because the filter keys one class per
 	 * value and sibling controllers share the URL namespace.
 	 *
-	 * @return string
-	 *
 	 * @since 11.3.0
 	 */
 	protected function get_rest_api_namespace(): string {
@@ -102,8 +100,6 @@ class StepLogRestController extends RestApiControllerBase {
 
 	/**
 	 * Registers the routes.
-	 *
-	 * @return void
 	 *
 	 * @since 11.3.0
 	 */
@@ -206,7 +202,6 @@ class StepLogRestController extends RestApiControllerBase {
 	 *
 	 * @param WP_REST_Request $request The request object.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
-	 * @return WP_REST_Response
 	 *
 	 * @since 11.3.0
 	 */
@@ -229,7 +224,6 @@ class StepLogRestController extends RestApiControllerBase {
 	 *
 	 * @param WP_REST_Request $request The request object.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
-	 * @return WP_REST_Response
 	 *
 	 * @since 11.3.0
 	 */
@@ -244,7 +238,6 @@ class StepLogRestController extends RestApiControllerBase {
 	 *
 	 * @param WP_REST_Request $request The request object.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
-	 * @return WP_REST_Response
 	 *
 	 * @since 11.3.0
 	 */
@@ -259,7 +252,6 @@ class StepLogRestController extends RestApiControllerBase {
 	 *
 	 * @param WP_REST_Request $request The request object.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
-	 * @return WP_REST_Response
 	 *
 	 * @since 11.3.0
 	 */
@@ -271,8 +263,6 @@ class StepLogRestController extends RestApiControllerBase {
 
 	/**
 	 * The `from` and `to` arguments every route accepts, as Unix timestamps.
-	 *
-	 * @return array
 	 */
 	private function get_range_args(): array {
 		return array(
@@ -307,7 +297,6 @@ class StepLogRestController extends RestApiControllerBase {
 	 *
 	 * @param WP_REST_Request $request The request object.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
-	 * @return int
 	 */
 	private function get_limit( WP_REST_Request $request ): int {
 		$limit = (int) $request->get_param( 'limit' );

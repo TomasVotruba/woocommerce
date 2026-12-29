@@ -216,7 +216,6 @@ class ProductPageIntegration {
 	 * Whether a product page should get the BIS form, or the notice shown in its place.
 	 *
 	 * @param WC_Product $product Product object.
-	 * @return bool
 	 */
 	private function should_render_form( WC_Product $product ): bool {
 		return Config::allows_signups()
@@ -232,8 +231,6 @@ class ProductPageIntegration {
 	 *
 	 * WP_Block::render() sets WP_Block_Supports::$block_to_render around the callback,
 	 * and the block fires its buffered template hooks before rendering inner blocks.
-	 *
-	 * @return bool
 	 */
 	private function is_rendering_inside_add_to_cart_with_options(): bool {
 		return isset( \WP_Block_Supports::$block_to_render['blockName'] )
@@ -245,7 +242,6 @@ class ProductPageIntegration {
 	 *
 	 * @param WC_Product $product    Product object.
 	 * @param bool       $is_visible Whether the form is visible on page load, rather than revealed by JS for a selected variation.
-	 * @return void
 	 */
 	private function render_form( WC_Product $product, bool $is_visible ): void {
 
@@ -328,7 +324,6 @@ class ProductPageIntegration {
 	 * Display the account required message.
 	 *
 	 * @param WC_Product $product Product object.
-	 * @return void
 	 */
 	public function display_account_required( WC_Product $product ): void {
 
@@ -360,7 +355,6 @@ class ProductPageIntegration {
 	 *
 	 * @param WC_Product   $product Product object.
 	 * @param Notification $notification Notification object.
-	 * @return void
 	 */
 	public function display_already_signed_up( WC_Product $product, Notification $notification ): void {
 
@@ -395,7 +389,6 @@ class ProductPageIntegration {
 	 * Display the form.
 	 *
 	 * @param WC_Product $product Product object.
-	 * @return void
 	 */
 	public function display_form( WC_Product $product ): void {
 		$this->print_form( $product, $this->is_visible_on_load( $product ) );
@@ -407,7 +400,6 @@ class ProductPageIntegration {
 	 * @param WC_Product $product                 Product object.
 	 * @param bool       $is_visible              Whether the form is visible on page load.
 	 * @param int[]      $signed_up_variation_ids Variations the shopper already joined, listed on the form for JS.
-	 * @return void
 	 */
 	private function print_form( WC_Product $product, bool $is_visible, array $signed_up_variation_ids = array() ): void {
 
@@ -476,7 +468,6 @@ class ProductPageIntegration {
 	 * Whether the classic form is visible on page load, rather than revealed by JS for a selected variation.
 	 *
 	 * @param WC_Product $product Product object.
-	 * @return bool
 	 */
 	private function is_visible_on_load( WC_Product $product ): bool {
 		// When a variable has no purchasable variations, allow for signups on the parent product.

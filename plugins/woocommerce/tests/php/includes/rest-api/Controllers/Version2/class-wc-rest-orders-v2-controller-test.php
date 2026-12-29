@@ -359,8 +359,6 @@ class WC_REST_Order_V2_Controller_Test extends WC_REST_Unit_Test_case {
 	/**
 	 * Describes the behavior of order creation (and updates) when the provided customer ID is valid
 	 * as well as when it is invalid (ie, the customer does not belong to the current blog).
-	 *
-	 * @return void
 	 */
 	public function test_valid_and_invalid_customer_ids(): void {
 		$customer_a = WC_Helper_Customer::create_customer( 'bob', 'staysafe', 'bob@rest-orders-controller.email' );
@@ -428,8 +426,6 @@ class WC_REST_Order_V2_Controller_Test extends WC_REST_Unit_Test_case {
 
 	/**
 	 * Every request key that maps to an order item type accepting meta data.
-	 *
-	 * @return array
 	 */
 	public function provide_reserved_meta_key_line_types(): array {
 		return array(

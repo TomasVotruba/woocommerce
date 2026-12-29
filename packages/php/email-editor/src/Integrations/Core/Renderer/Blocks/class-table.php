@@ -29,7 +29,6 @@ class Table extends Abstract_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		// Extract table content and caption from figure wrapper if present.
@@ -154,7 +153,6 @@ class Table extends Abstract_Block_Renderer {
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
 	 * @param bool              $is_striped_table Whether this is a striped table.
-	 * @return string
 	 */
 	private function process_table_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context, bool $is_striped_table = false ): string {
 		$html = new \WP_HTML_Tag_Processor( $block_content );

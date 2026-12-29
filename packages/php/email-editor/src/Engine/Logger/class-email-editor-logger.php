@@ -34,7 +34,6 @@ class Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 * Set the logger.
 	 *
 	 * @param Email_Editor_Logger_Interface $logger Logger instance.
-	 * @return void
 	 */
 	public function set_logger( Email_Editor_Logger_Interface $logger ): void {
 		$this->logger = $logger;
@@ -45,7 +44,6 @@ class Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function emergency( string $message, array $context = array() ): void {
 		$this->logger->emergency( $message, $context );
@@ -56,7 +54,6 @@ class Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function alert( string $message, array $context = array() ): void {
 		$this->logger->alert( $message, $context );
@@ -67,7 +64,6 @@ class Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function critical( string $message, array $context = array() ): void {
 		$this->logger->critical( $message, $context );
@@ -78,7 +74,6 @@ class Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function error( string $message, array $context = array() ): void {
 		$this->logger->error( $message, $context );
@@ -89,7 +84,6 @@ class Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function warning( string $message, array $context = array() ): void {
 		$this->logger->warning( $message, $context );
@@ -100,7 +94,6 @@ class Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function notice( string $message, array $context = array() ): void {
 		$this->logger->notice( $message, $context );
@@ -111,7 +104,6 @@ class Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function info( string $message, array $context = array() ): void {
 		$this->logger->info( $message, $context );
@@ -122,7 +114,6 @@ class Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function debug( string $message, array $context = array() ): void {
 		$this->logger->debug( $message, $context );
@@ -134,7 +125,6 @@ class Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 * @param string $level   The log level.
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function log( string $level, string $message, array $context = array() ): void {
 		$this->logger->log( $level, $message, $context );

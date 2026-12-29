@@ -603,7 +603,6 @@ class WC_Download_Handler {
 	 *                                 extension derived from the response headers, instead of being replaced by
 	 *                                 the remote-announced filename. Ignored when `$filename` renders empty, since
 	 *                                 there is then nothing to preserve.
-	 * @return string
 	 */
 	public static function resolve_filename_from_response_headers( array $response_headers, $filename, bool $preserve_filename = false ): string {
 		if ( ! is_string( $filename ) ) {
@@ -1040,8 +1039,6 @@ class WC_Download_Handler {
 	 * @param int|null                 $user_id         The user ID, if known.
 	 * @param string|null              $user_ip_address The download IP address, if known.
 	 * @param bool                     $defer           If tracking the download should be deferred.
-	 *
-	 * @return void
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */

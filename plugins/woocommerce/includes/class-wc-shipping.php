@@ -414,7 +414,6 @@ class WC_Shipping {
 	 * Generate the shipping-rate cache hash for a package.
 	 *
 	 * @param array $package_to_hash Package of cart items.
-	 * @return string
 	 */
 	private function get_package_hash( array $package_to_hash ): string {
 		// The rate taxes depend on the tax address, so a new tax address must not reuse saved rates.

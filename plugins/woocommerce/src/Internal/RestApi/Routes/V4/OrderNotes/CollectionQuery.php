@@ -24,8 +24,6 @@ use WC_Order;
 final class CollectionQuery extends AbstractCollectionQuery {
 	/**
 	 * Get query schema.
-	 *
-	 * @return array
 	 */
 	public function get_query_schema(): array {
 		return array(
@@ -44,7 +42,6 @@ final class CollectionQuery extends AbstractCollectionQuery {
 	 * Prepares query args.
 	 *
 	 * @param WP_REST_Request $request The request object.
-	 * @return array
 	 */
 	public function get_query_args( WP_REST_Request $request ): array {
 		$args = array(
@@ -79,7 +76,6 @@ final class CollectionQuery extends AbstractCollectionQuery {
 	 *
 	 * @param array           $query_args The query arguments.
 	 * @param WP_REST_Request $request The request object.
-	 * @return array
 	 */
 	public function get_query_results( array $query_args, WP_REST_Request $request ): array {
 		remove_filter( 'comments_clauses', array( 'WC_Comments', 'exclude_order_comments' ), 10, 1 );

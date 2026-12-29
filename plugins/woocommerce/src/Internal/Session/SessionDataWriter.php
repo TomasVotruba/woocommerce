@@ -66,7 +66,6 @@ class SessionDataWriter {
 	 * @param array $stored  Session data in storage now.
 	 * @param array $current Session data in this request.
 	 * @param array $loaded  Session data as this request loaded it.
-	 * @return array
 	 */
 	private function apply_changes( array $stored, array $current, array $loaded ): array {
 		foreach ( array_keys( $current + $loaded ) as $key ) {

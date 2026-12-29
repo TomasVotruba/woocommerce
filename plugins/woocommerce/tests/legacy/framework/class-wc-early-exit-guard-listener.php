@@ -105,8 +105,6 @@ final class WC_Early_Exit_Guard_Listener implements TestListener {
 
 	/**
 	 * Explain why the run ended early, or return null when it finished.
-	 *
-	 * @return string|null
 	 */
 	public function early_exit_message(): ?string {
 		if ( $this->open_suites <= 0 ) {
@@ -148,7 +146,6 @@ final class WC_Early_Exit_Guard_Listener implements TestListener {
 	 * Name a test the way PHPUnit reports it.
 	 *
 	 * @param Test $test The test.
-	 * @return string
 	 */
 	private static function test_name( Test $test ): string {
 		return $test instanceof TestCase ? get_class( $test ) . '::' . $test->getName() : get_class( $test );

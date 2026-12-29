@@ -81,8 +81,6 @@ class WC_Product_Variable_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Reload the class-owned variable product for the current transaction.
-	 *
-	 * @return WC_Product_Variable
 	 */
 	private function get_variation_product_fixture(): WC_Product_Variable {
 		$product = wc_get_product( self::$product_id );
@@ -119,7 +117,6 @@ class WC_Product_Variable_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 	 * Create a variable product with children using the supplied stock statuses.
 	 *
 	 * @param string[] $stock_statuses Child stock statuses.
-	 * @return WC_Product_Variable
 	 */
 	private function create_variable_product_with_child_stock_statuses( array $stock_statuses ): WC_Product_Variable {
 		$product = new WC_Product_Variable();
@@ -1256,7 +1253,6 @@ class WC_Product_Variable_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 	 * Parse a variable product prices transient and return the hashes only.
 	 *
 	 * @param string $transient_name Name of the transient to parse.
-	 * @return array
 	 */
 	private function get_keys_for_json_encoded_transient( string $transient_name ): array {
 		return array_keys( array_filter( (array) json_decode( strval( get_transient( $transient_name ) ), true ) ) );

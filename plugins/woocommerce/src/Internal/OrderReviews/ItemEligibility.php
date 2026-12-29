@@ -479,7 +479,6 @@ class ItemEligibility {
 	 * @param int      $product_id   Product id.
 	 * @param int      $variation_id Variation id (0 for simple products).
 	 * @param WC_Order $order        Order being reviewed.
-	 * @return WP_Comment|null
 	 */
 	private static function find_existing_review( int $product_id, int $variation_id, WC_Order $order ): ?WP_Comment {
 		$email    = $order->get_billing_email();

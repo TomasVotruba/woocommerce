@@ -51,7 +51,6 @@ final class WebhookObservers {
 	 * @since 11.4.0
 	 *
 	 * @param string $hook Currently firing hook.
-	 * @return bool
 	 */
 	public static function is_suppressed( string $hook ): bool {
 		return self::$suppressed && isset( self::HOOKS[ $hook ] );
@@ -63,7 +62,6 @@ final class WebhookObservers {
 	 * @since 11.4.0
 	 *
 	 * @param string $topic Webhook topic.
-	 * @return bool
 	 */
 	public static function is_observer_topic( string $topic ): bool {
 		$parts = explode( '.', $topic, 3 );

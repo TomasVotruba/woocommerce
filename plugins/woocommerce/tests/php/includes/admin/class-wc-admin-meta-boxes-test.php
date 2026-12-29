@@ -51,8 +51,6 @@ class WC_Admin_Meta_Boxes_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Calls the WC_Admin_Meta_Boxes::output_errors() method, capturing and returning the output.
-	 *
-	 * @return string
 	 */
 	private function get_meta_box_error_output(): string {
 		ob_start();

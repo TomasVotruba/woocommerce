@@ -205,7 +205,6 @@ class Assets_Manager_Test extends \Email_Editor_Integration_Test_Case {
 	 * Create a user with the given role.
 	 *
 	 * @param string $role User role.
-	 * @return int
 	 */
 	private function create_user( string $role ): int {
 		$user_id = self::factory()->user->create( array( 'role' => $role ) );
@@ -217,7 +216,6 @@ class Assets_Manager_Test extends \Email_Editor_Integration_Test_Case {
 	 * Create an email post.
 	 *
 	 * @param string $content Post content.
-	 * @return \WP_Post
 	 */
 	private function create_email( string $content ): \WP_Post {
 		$post = self::factory()->post->create_and_get(
@@ -252,8 +250,6 @@ class Assets_Manager_Test extends \Email_Editor_Integration_Test_Case {
 
 	/**
 	 * Get the data passed to the preloading middleware, whichever script handle carries it.
-	 *
-	 * @return array
 	 */
 	private function get_preloaded_data(): array {
 		$prefix = 'wp.apiFetch.use( wp.apiFetch.createPreloadingMiddleware( ';

@@ -350,8 +350,6 @@ class TracedCarts {
 	 * Each request is a list: label, method, path, body (an array, or a callable that receives the last cart and
 	 * returns the body), and options: "kind", "parts" (the kind of each batch part), "between" (code run before the
 	 * request, outside it) and "fails" (the request is meant to fail; every other request must succeed).
-	 *
-	 * @return array
 	 */
 	public function carts(): array {
 		$simple     = $this->products['simple']->get_id();
@@ -963,7 +961,6 @@ class TracedCarts {
 	 *
 	 * @param array $cart       Cart from a response.
 	 * @param int   $product_id Product or parent product ID.
-	 * @return string
 	 */
 	public function key_of( array $cart, int $product_id ): string {
 		foreach ( $cart['items'] ?? array() as $item ) {
@@ -1021,7 +1018,6 @@ class TracedCarts {
 	 * The cart a response holds: its body, a 409 error's cart, or a batch's last cart.
 	 *
 	 * @param array $response Response.
-	 * @return array|null
 	 */
 	private function cart_of( array $response ): ?array {
 		$body = $response['body'];

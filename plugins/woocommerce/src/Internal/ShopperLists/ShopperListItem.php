@@ -175,7 +175,6 @@ class ShopperListItem {
 	 *
 	 * @param \WC_Product $variation_product     Variation product.
 	 * @param array       $requested_attributes  Variation attributes supplied by the caller, keyed by `attribute_<slug>`.
-	 * @return array
 	 */
 	private static function resolve_variation_attributes( \WC_Product $variation_product, array $requested_attributes ): array {
 		$parent = wc_get_product( $variation_product->get_parent_id() );

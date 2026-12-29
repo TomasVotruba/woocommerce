@@ -497,7 +497,6 @@ class PushNotificationsTest extends WC_Unit_Test_Case {
 	 *
 	 * @param WP_REST_Request $request The request to dispatch.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
-	 * @return WP_REST_Response
 	 */
 	private function dispatch_as_shop_manager_while_disabled( WP_REST_Request $request ): WP_REST_Response {
 		add_filter( 'woocommerce_enhanced_push_notifications_disabled', '__return_true' );
@@ -554,8 +553,6 @@ class PushNotificationsTest extends WC_Unit_Test_Case {
 		$controller = new class() extends PushTokenRestController {
 			/**
 			 * Stands in for a request WPCOM signed with the Jetpack blog token.
-			 *
-			 * @return bool
 			 */
 			protected function is_signed_with_blog_token(): bool {
 				return true;

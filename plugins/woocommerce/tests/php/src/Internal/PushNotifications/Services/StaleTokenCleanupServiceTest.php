@@ -525,7 +525,6 @@ class StaleTokenCleanupServiceTest extends WC_Unit_Test_Case {
 	 * Makes WordPress refuse to delete the given posts.
 	 *
 	 * @param int[] $ids The post IDs.
-	 * @return void
 	 */
 	private function refuse_deletion_of( array $ids ): void {
 		add_filter(
@@ -550,7 +549,6 @@ class StaleTokenCleanupServiceTest extends WC_Unit_Test_Case {
 	 * Converts days to seconds.
 	 *
 	 * @param int $days The number of days.
-	 * @return int
 	 */
 	private function days( int $days ): int {
 		return $days * DAY_IN_SECONDS;
@@ -558,8 +556,6 @@ class StaleTokenCleanupServiceTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Returns {@see self::NOW} as a Unix timestamp.
-	 *
-	 * @return int
 	 */
 	private function now(): int {
 		return (int) strtotime( self::NOW . ' UTC' );

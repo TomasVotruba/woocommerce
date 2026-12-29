@@ -113,15 +113,11 @@ class PushNotificationStatusRestControllerTest extends WC_Unit_Test_Case {
 	 * Builds a controller that reports every request as signed with the Jetpack
 	 * blog token, wired up by hand because the container cannot resolve a
 	 * subclass declared here.
-	 *
-	 * @return PushNotificationStatusRestController
 	 */
 	private function create_blog_token_signed_controller(): PushNotificationStatusRestController {
 		$controller = new class() extends PushNotificationStatusRestController {
 			/**
 			 * Stands in for a request WPCOM signed with the Jetpack blog token.
-			 *
-			 * @return bool
 			 */
 			protected function is_signed_with_blog_token(): bool {
 				return true;

@@ -76,8 +76,6 @@ class MarketingCampaign {
 
 	/**
 	 * Returns the marketing campaign's unique identifier.
-	 *
-	 * @return string
 	 */
 	public function get_id(): string {
 		return $this->id;
@@ -85,8 +83,6 @@ class MarketingCampaign {
 
 	/**
 	 * Returns the marketing campaign type.
-	 *
-	 * @return MarketingCampaignType
 	 */
 	public function get_type(): MarketingCampaignType {
 		return $this->type;
@@ -94,8 +90,6 @@ class MarketingCampaign {
 
 	/**
 	 * Returns the title of the marketing campaign.
-	 *
-	 * @return string
 	 */
 	public function get_title(): string {
 		return $this->title;
@@ -103,8 +97,6 @@ class MarketingCampaign {
 
 	/**
 	 * Returns the URL to manage the marketing campaign.
-	 *
-	 * @return string
 	 */
 	public function get_manage_url(): string {
 		return $this->manage_url;
@@ -112,8 +104,6 @@ class MarketingCampaign {
 
 	/**
 	 * Returns the cost of the marketing campaign with the currency.
-	 *
-	 * @return Price|null
 	 */
 	public function get_cost(): ?Price {
 		return $this->cost;
@@ -121,8 +111,6 @@ class MarketingCampaign {
 
 	/**
 	 * Returns the sales of the marketing campaign with the currency.
-	 *
-	 * @return Price|null
 	 */
 	public function get_sales(): ?Price {
 		return $this->sales;

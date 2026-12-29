@@ -25,7 +25,6 @@ class MarketingSpecs {
 	 * Load knowledge base posts from WooCommerce.com
 	 *
 	 * @param string|null $topic The topic of marketing knowledgebase to retrieve.
-	 * @return array
 	 */
 	public function get_knowledge_base_posts( ?string $topic ): array {
 		// Default to the marketing topic (if no topic is set on the kb component).

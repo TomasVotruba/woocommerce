@@ -23,8 +23,6 @@ trait ProductTermWriteTrait {
 
 	/**
 	 * Resource being changed.
-	 *
-	 * @return string
 	 */
 	public function get_resource(): string {
 		return 'product_term';

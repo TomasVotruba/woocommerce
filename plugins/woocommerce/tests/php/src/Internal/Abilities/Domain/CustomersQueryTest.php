@@ -85,7 +85,6 @@ class CustomersQueryTest extends \WC_Unit_Test_Case {
 	 * @param int    $user_id User ID, or 0 for a guest.
 	 * @param string $status  Order status.
 	 * @param string $email   Billing email of a guest order.
-	 * @return \WC_Order
 	 */
 	private function order( int $user_id, string $status = OrderStatus::COMPLETED, string $email = '' ): \WC_Order {
 		$order = wc_create_order(

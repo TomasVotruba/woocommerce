@@ -112,7 +112,6 @@ class WCEmailTemplateSyncTracker {
 	 * @internal
 	 *
 	 * @param callable|null $recorder Receives `(string $event_name, array $payload)`. Pass null to restore default.
-	 * @return void
 	 */
 	public static function set_event_recorder( ?callable $recorder ): void {
 		self::$event_recorder = $recorder;
@@ -133,7 +132,6 @@ class WCEmailTemplateSyncTracker {
 	 *
 	 * @param string              $event_name The event name (without the `wcadmin_` prefix).
 	 * @param array<string,mixed> $payload    Event properties.
-	 * @return void
 	 */
 	private static function record( string $event_name, array $payload ): void {
 		try {
@@ -158,7 +156,6 @@ class WCEmailTemplateSyncTracker {
 	 * and the per-`(post_id, template_version_to)` dedup transient.
 	 *
 	 * @param int $post_id The `woo_email` post that just became eligible.
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -203,7 +200,6 @@ class WCEmailTemplateSyncTracker {
 	 * rather than computed.
 	 *
 	 * @param int $post_id The `woo_email` post that was just rewritten with canonical core content.
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -233,7 +229,6 @@ class WCEmailTemplateSyncTracker {
 	 * statically `false`.
 	 *
 	 * @param int $post_id The `woo_email` post that was just rewritten via selective merge.
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -264,8 +259,6 @@ class WCEmailTemplateSyncTracker {
 	 * - `posts_backfilled`: count of `woo_email` posts whose
 	 *   {@see WCEmailTemplateDivergenceDetector::BACKFILLED_META_KEY} flag is true.
 	 * - `wc_version`: current WooCommerce version string.
-	 *
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -360,8 +353,6 @@ class WCEmailTemplateSyncTracker {
 	 * `true` while the one-time RSM-149 backfill is rewriting post content so the
 	 * `_available` / `_applied` events do not storm during the migration. The
 	 * single `_backfill_completed` event covers that surface instead.
-	 *
-	 * @return bool
 	 */
 	private static function should_suppress(): bool {
 		return WCEmailTemplateSyncBackfill::is_backfilling();
@@ -372,7 +363,6 @@ class WCEmailTemplateSyncTracker {
 	 *
 	 * @param int    $post_id    The post ID.
 	 * @param string $version_to The current registry version for the email.
-	 * @return string
 	 */
 	private static function available_dedup_transient_key( int $post_id, string $version_to ): string {
 		return self::AVAILABLE_DEDUP_TRANSIENT_PREFIX . $post_id . '_' . md5( $version_to );
@@ -380,8 +370,6 @@ class WCEmailTemplateSyncTracker {
 
 	/**
 	 * Count `woo_email` posts flagged as backfilled by {@see WCEmailTemplateSyncBackfill}.
-	 *
-	 * @return int
 	 */
 	private static function count_backfilled_posts(): int {
 		$ids = get_posts(

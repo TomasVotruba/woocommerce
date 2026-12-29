@@ -38,8 +38,6 @@ class WcPayWelcomePage {
 
 	/**
 	 * Get class instance.
-	 *
-	 * @return ?WcPayWelcomePage
 	 */
 	public static function instance(): ?WcPayWelcomePage {
 		self::$instance = is_null( self::$instance ) ? new self() : self::$instance;
@@ -116,8 +114,6 @@ class WcPayWelcomePage {
 
 	/**
 	 * Check if the WooPayments plugin is active.
-	 *
-	 * @return boolean
 	 */
 	private function is_wcpay_active(): bool {
 		return class_exists( '\WC_Payments' );
@@ -127,8 +123,6 @@ class WcPayWelcomePage {
 	 * Check if the current incentive has been manually dismissed.
 	 *
 	 * @param array $incentive The incentive details.
-	 *
-	 * @return boolean
 	 */
 	private function is_incentive_dismissed( array $incentive ): bool {
 		/*

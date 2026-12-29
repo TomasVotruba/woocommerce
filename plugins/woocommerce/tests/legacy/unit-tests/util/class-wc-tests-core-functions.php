@@ -17,8 +17,6 @@ class WC_Tests_Core_Functions extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up test
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();

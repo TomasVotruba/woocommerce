@@ -69,8 +69,6 @@ final class ProductsOrderingMoveServiceTest extends WC_Unit_Test_Case {
 	 * Data provider for test_move.
 	 *
 	 * Columns: sorting_idx, previd_idx (-1 = none), nextid_idx (-1 = none), expected menu_orders [P1..P5].
-	 *
-	 * @return array
 	 */
 	public function move_provider(): array {
 		return array(
@@ -373,7 +371,6 @@ final class ProductsOrderingMoveServiceTest extends WC_Unit_Test_Case {
 	/**
 	 * @param string $name       Product name (controls reindex sort order via post_title ASC).
 	 * @param int    $menu_order Initial menu_order value.
-	 * @return int
 	 */
 	private function create_product( string $name, int $menu_order ): int {
 		$product = new \WC_Product_Simple();

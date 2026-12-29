@@ -30,8 +30,6 @@ class OrderAttributionControllerTest extends WP_UnitTestCase {
 	 * Sets up the fixture, for example, open a network connection.
 	 *
 	 * This method is called before each test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -62,8 +60,6 @@ class OrderAttributionControllerTest extends WP_UnitTestCase {
 	 * Tears down the fixture, for example, close a network connection.
 	 *
 	 * This method is called after each test to reset static state.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		// Reset the static flag between tests using reflection.
@@ -472,8 +468,6 @@ class OrderAttributionControllerTest extends WP_UnitTestCase {
 
 	/**
 	 * Enqueue the frontend scripts and return the data localized for `wc-order-attribution`.
-	 *
-	 * @return array
 	 */
 	private function get_localized_script_data(): array {
 		wp_deregister_script( 'wc-order-attribution' );

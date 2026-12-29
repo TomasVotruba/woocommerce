@@ -33,7 +33,6 @@ final class CouponResource extends WCDataResource {
 	 * The discount type of the coupon.
 	 *
 	 * @param \WC_Coupon $subject The object.
-	 * @return string
 	 */
 	public static function get_object_type( $subject ): string {
 		return $subject->get_discount_type();

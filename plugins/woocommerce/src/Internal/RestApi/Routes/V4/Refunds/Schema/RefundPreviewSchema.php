@@ -34,8 +34,6 @@ class RefundPreviewSchema extends AbstractSchema {
 	/**
 	 * Return all properties for the item schema.
 	 *
-	 * @return array
-	 *
 	 * @since 10.9.0
 	 */
 	public function get_item_schema_properties(): array {
@@ -53,7 +51,6 @@ class RefundPreviewSchema extends AbstractSchema {
 	 *
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
 	 *
-	 * @return array
 	 * @throws \LogicException Always — this method should never be called for the preview route.
 	 *
 	 * @since 10.9.0

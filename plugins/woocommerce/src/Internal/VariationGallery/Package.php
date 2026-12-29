@@ -44,7 +44,6 @@ class Package {
 	 * Whether the current store is in the former canary cohort.
 	 *
 	 * @deprecated 11.1.0 Use Package::is_enabled() instead.
-	 * @return bool
 	 */
 	public static function is_in_canary_cohort(): bool {
 		wc_deprecated_function( __METHOD__, '11.1.0', __CLASS__ . '::is_enabled' );
@@ -111,7 +110,6 @@ class Package {
 	 * Determine whether the migration is already pending or running.
 	 *
 	 * @param array<string, array<int, string>> $args Exact callback args for the migration action.
-	 * @return bool
 	 */
 	private static function has_pending_or_running_migration( array $args ): bool {
 		if ( null !== WC()->queue()->get_next( self::UPDATE_CALLBACK_HOOK, $args, self::UPDATE_CALLBACK_GROUP ) ) {

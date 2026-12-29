@@ -181,8 +181,6 @@ abstract class AbstractOrderConfirmationBlock extends AbstractBlock {
 
 	/**
 	 * Get the order key from the request.
-	 *
-	 * @return string
 	 */
 	private function get_request_order_key(): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -191,8 +189,6 @@ abstract class AbstractOrderConfirmationBlock extends AbstractBlock {
 
 	/**
 	 * Get the rules that decide who can see the order.
-	 *
-	 * @return OrderReceivedAccess
 	 */
 	private function get_order_received_access(): OrderReceivedAccess {
 		return wc_get_container()->get( OrderReceivedAccess::class );

@@ -331,8 +331,6 @@ class Batch extends ControllerTestCase {
 
 	/**
 	 * Data provider for paths that should be rejected by batch path validation.
-	 *
-	 * @return array
 	 */
 	public function invalid_batch_paths_data(): array {
 		return array(
@@ -370,8 +368,6 @@ class Batch extends ControllerTestCase {
 
 	/**
 	 * Data provider for paths that should pass batch path validation.
-	 *
-	 * @return array
 	 */
 	public function valid_batch_paths_data(): array {
 		return array(

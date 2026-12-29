@@ -164,8 +164,6 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Inputs that would collide with the category Summer or be stored differently than asked.
-	 *
-	 * @return array
 	 */
 	public function provide_conflicting_creates(): array {
 		return array(

@@ -262,8 +262,6 @@ class Products extends Task {
 	 *
 	 * Uses the shutdown hook so that bulk operations (e.g. trashing many products
 	 * at once) only trigger a single has_products() query instead of one per product.
-	 *
-	 * @return void
 	 */
 	private function revert_task_completion(): void {
 		delete_transient( self::HAS_PRODUCT_TRANSIENT );
@@ -280,8 +278,6 @@ class Products extends Task {
 	 * Re-check whether valid products still exist and revert task completion if none remain.
 	 *
 	 * Runs once at the end of the request via the shutdown hook.
-	 *
-	 * @return void
 	 */
 	public function maybe_revert_on_shutdown(): void {
 		self::$revert_scheduled = false;

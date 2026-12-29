@@ -96,7 +96,6 @@ final class WebhookCaptureRules {
 	 *
 	 * @param string  $hook Hook being captured.
 	 * @param mixed[] $args Arguments after the first.
-	 * @return bool
 	 */
 	public static function allows_context( string $hook, array $args ): bool {
 		$guard = self::FILTER_GUARDS[ $hook ][0] ?? null;
@@ -111,7 +110,6 @@ final class WebhookCaptureRules {
 	 *
 	 * @param string $hook Hook being captured.
 	 * @param mixed  $arg  First hook argument.
-	 * @return bool
 	 */
 	public static function allows_argument( string $hook, $arg ): bool {
 		if ( self::is_blocked_hook( $hook ) ) {
@@ -127,7 +125,6 @@ final class WebhookCaptureRules {
 	 * Read the context from the details of a formatted log entry.
 	 *
 	 * @param mixed $details Details of the log entry.
-	 * @return bool
 	 */
 	private static function allows_formatted_log( $details = null ): bool {
 		return self::allows_log_context( is_array( $details ) ? ( $details['context'] ?? null ) : null );
@@ -138,7 +135,6 @@ final class WebhookCaptureRules {
 	 *
 	 * @param mixed $level   Log level.
 	 * @param mixed $context Log context.
-	 * @return bool
 	 */
 	private static function allows_log_message( $level = null, $context = null ): bool {
 		return self::allows_log_context( $context );
@@ -148,7 +144,6 @@ final class WebhookCaptureRules {
 	 * Keep logs about webhook deliveries from starting another delivery.
 	 *
 	 * @param mixed $context Log context.
-	 * @return bool
 	 */
 	private static function allows_log_context( $context ): bool {
 		return ! is_array( $context ) || 'webhooks-delivery' !== ( $context['source'] ?? null );
@@ -159,7 +154,6 @@ final class WebhookCaptureRules {
 	 * A callback that contains an object is skipped, because the object would become part of the payload.
 	 *
 	 * @param mixed $callback Mail callback.
-	 * @return bool
 	 */
 	private static function allows_mail_callback( $callback ): bool {
 		if ( is_string( $callback ) ) {

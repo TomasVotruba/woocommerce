@@ -105,8 +105,6 @@ class OrderSchema extends AbstractSchema {
 	 * Note that context determines under which context data should be visible. For example, edit would be the context
 	 * used when getting records with the intent of editing them. embed context allows the data to be visible when the
 	 * item is being embedded in another response.
-	 *
-	 * @return array
 	 */
 	public function get_item_schema_properties(): array {
 		$schema = array(
@@ -603,7 +601,6 @@ class OrderSchema extends AbstractSchema {
 	 * @param WC_Order        $order Order instance.
 	 * @param WP_REST_Request $request Request object.
 	 * @param array           $include_fields Fields to include in the response.
-	 * @return array
 	 */
 	public function get_item_response( $order, WP_REST_Request $request, array $include_fields = array() ): array {
 		$dp   = is_null( $request['num_decimals'] ) ? wc_get_price_decimals() : absint( $request['num_decimals'] );
@@ -797,7 +794,6 @@ class OrderSchema extends AbstractSchema {
 	 * An order can be refunded when its status allows refunds and it has remaining refundable amount.
 	 *
 	 * @param WC_Order $order Order instance.
-	 * @return bool
 	 */
 	private function calculate_order_can_be_refunded( WC_Order $order ): bool {
 		if ( ! in_array( $order->get_status(), DataUtils::REFUNDABLE_STATUSES, true ) ) {

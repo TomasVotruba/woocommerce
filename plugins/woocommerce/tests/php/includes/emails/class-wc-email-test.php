@@ -602,7 +602,6 @@ class WC_Email_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $currency   Order currency.
 	 * @param string $email_type Email type.
-	 * @return WC_Email_Customer_Completed_Order
 	 */
 	private function create_completed_order_email( string $currency, string $email_type ): WC_Email_Customer_Completed_Order {
 		// WC_Emails adds this callback once, in its constructor, and the test hook snapshot removes it after the first test.
@@ -623,7 +622,6 @@ class WC_Email_Test extends \WC_Unit_Test_Case {
 	 * Create a plain-text email whose plain template outputs the given content.
 	 *
 	 * @param string $content Plain template output.
-	 * @return WC_Email
 	 */
 	private function create_plain_email_with_content( string $content ): WC_Email {
 		$email = new class() extends WC_Email {
@@ -652,8 +650,6 @@ class WC_Email_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create an email that opts out of Cc/Bcc support.
-	 *
-	 * @return WC_Email
 	 */
 	private function create_email_without_cc_bcc_support(): WC_Email {
 		return new class() extends WC_Email {

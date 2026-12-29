@@ -428,7 +428,6 @@ class DateFieldTypeTest extends WP_UnitTestCase {
 	 * Returns a registered date field, with the given constraints applied.
 	 *
 	 * @param array $constraints The min and/or max to apply.
-	 * @return array
 	 */
 	private function date_field( array $constraints = array() ): array {
 		return array_merge(
@@ -459,7 +458,6 @@ class DateFieldTypeTest extends WP_UnitTestCase {
 	 * Returns a Y-m-d date, resolved independently of the code under test.
 	 *
 	 * @param string $expression An absolute Y-m-d date, or an expression relative to today such as "+1 day".
-	 * @return string
 	 */
 	private function date_relative_to_today( string $expression ): string {
 		return ( new \DateTime( $expression, wp_timezone() ) )->format( 'Y-m-d' );

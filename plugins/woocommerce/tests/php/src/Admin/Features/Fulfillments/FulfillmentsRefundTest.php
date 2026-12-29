@@ -52,7 +52,6 @@ class FulfillmentsRefundTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param int $product_count Number of products to add.
 	 * @param int $quantity      Quantity per product.
-	 * @return WC_Order
 	 */
 	private function create_test_order( int $product_count = 2, int $quantity = 5 ): WC_Order {
 		$order = OrderHelper::create_order();
@@ -92,7 +91,6 @@ class FulfillmentsRefundTest extends \WC_Unit_Test_Case {
 	 * @param WC_Order $order Order to create fulfillment for.
 	 * @param array    $items Items to include in fulfillment.
 	 * @param bool     $is_fulfilled Whether the fulfillment is completed.
-	 * @return Fulfillment
 	 */
 	private function create_test_fulfillment( WC_Order $order, array $items, bool $is_fulfilled = false ): Fulfillment {
 		$fulfillment = FulfillmentsHelper::create_fulfillment(
@@ -117,7 +115,6 @@ class FulfillmentsRefundTest extends \WC_Unit_Test_Case {
 	 * @param array    $refund_items Items to refund with quantities.
 	 * @param float    $amount Refund amount.
 	 * @param string   $reason Refund reason.
-	 * @return \WC_Order_Refund
 	 */
 	private function create_test_refund( WC_Order $order, array $refund_items, float $amount = 10.0, string $reason = 'Test refund' ): \WC_Order_Refund {
 		$refund = wc_create_refund(

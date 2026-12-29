@@ -1017,7 +1017,6 @@ abstract class WC_Product_Importer implements WC_Importer_Interface {
 	 * A lone `"` is left as it is.
 	 *
 	 * @param string $segment Trimmed segment.
-	 * @return bool
 	 */
 	private function opens_quoted_value( string $segment ): bool {
 		return strlen( $segment ) > 1 && '"' === substr( $segment, 0, 1 ) && ( $this->is_self_closed_quoted_value( $segment ) || 1 === substr_count( $segment, '"' ) % 2 );
@@ -1028,7 +1027,6 @@ abstract class WC_Product_Importer implements WC_Importer_Interface {
 	 * A segment with more quotes, such as `"Pro" or "Max"`, is ambiguous and is left as it is.
 	 *
 	 * @param string $segment Trimmed segment.
-	 * @return bool
 	 */
 	private function is_self_closed_quoted_value( string $segment ): bool {
 		return strlen( $segment ) > 1 && '"' === substr( $segment, 0, 1 ) && '"' === substr( $segment, -1 ) && 2 === substr_count( $segment, '"' );
@@ -1039,7 +1037,6 @@ abstract class WC_Product_Importer implements WC_Importer_Interface {
 	 * with a quote that is not balanced inside the segment, such as `navy"` but not `15" Wheel"` or a lone `"`.
 	 *
 	 * @param string $segment Trimmed segment.
-	 * @return bool
 	 */
 	private function closes_quoted_value( string $segment ): bool {
 		return strlen( $segment ) > 1 && '"' === substr( $segment, -1 ) && 1 === substr_count( $segment, '"' ) % 2;

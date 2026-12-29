@@ -13,8 +13,6 @@ abstract class MarketingChannelWithProtectedLearnMoreUrl implements MarketingCha
 
 	/**
 	 * Return a URL that Core must not call.
-	 *
-	 * @return string
 	 */
 	protected function get_learn_more_url(): string {
 		return 'https://example.com/learn';

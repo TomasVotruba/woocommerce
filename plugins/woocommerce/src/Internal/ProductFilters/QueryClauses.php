@@ -35,7 +35,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 * @param Params $params The filter params.
-	 * @return void
 	 */
 	final public function init( Params $params ): void {
 		$this->params = $params;
@@ -49,7 +48,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *
 	 * @param array     $args     Query args.
 	 * @param \WP_Query $wp_query WP_Query object.
-	 * @return array
 	 */
 	public function add_query_clauses( array $args, \WP_Query $wp_query ): array {
 		if ( $wp_query->get( 'filter_stock_status' ) ) {
@@ -88,7 +86,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *
 	 * @param array     $args     Query args.
 	 * @param \WP_Query $wp_query WP_Query object.
-	 * @return array
 	 */
 	public function add_query_clauses_for_main_query( array $args, \WP_Query $wp_query ): array {
 		if (
@@ -119,7 +116,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *
 	 * @param array $args           Query args.
 	 * @param array $stock_statuses Stock statuses to be queried.
-	 * @return array
 	 */
 	public function add_stock_clauses( array $args, array $stock_statuses ): array {
 		$stock_statuses = array_filter( $stock_statuses );
@@ -155,7 +151,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *     @type int|string $min_price Optional. Min price.
 	 *     @type int|string $max_price Optional. Max Price.
 	 * }
-	 * @return array
 	 */
 	public function add_price_clauses( array $args, array $price_range ): array {
 		if ( ! isset( $price_range['min_price'] ) && ! isset( $price_range['max_price'] ) ) {
@@ -202,8 +197,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *         @type string   $query_type Query type. Accepts 'and' or 'or'.
 	 *     }
 	 * }
-	 *
-	 * @return array
 	 */
 	public function add_attribute_clauses( array $args, array $chosen_attributes ): array {
 		if ( empty( $chosen_attributes ) ) {
@@ -222,7 +215,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *
 	 * @param array $args              Query args.
 	 * @param array $chosen_attributes Chosen attributes.
-	 * @return array
 	 */
 	private function add_attribute_lookup_table_clauses( array $args, array $chosen_attributes ): array {
 		global $wpdb;
@@ -321,7 +313,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *
 	 * @param array $args              Query args.
 	 * @param array $chosen_attributes Chosen attributes.
-	 * @return array
 	 */
 	private function add_attribute_taxonomy_clauses( array $args, array $chosen_attributes ): array {
 		global $wpdb;
@@ -414,7 +405,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *         @type string[] $terms Chosen terms' slug.
 	 *     }
 	 * }
-	 * @return array
 	 */
 	public function add_taxonomy_clauses( array $args, array $chosen_taxonomies ): array {
 		if ( empty( $chosen_taxonomies ) ) {
@@ -513,7 +503,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 * Join wc_product_meta_lookup to posts if not already joined.
 	 *
 	 * @param string $sql SQL join.
-	 * @return string
 	 */
 	private function append_product_sorting_table_join( string $sql ): string {
 		return wc_get_container()->get( ProductUtil::class )->append_product_sorting_table_join( $sql );
@@ -524,8 +513,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *
 	 * This logic is used when prices are stored in the database differently to how they are being displayed, with regards
 	 * to taxes.
-	 *
-	 * @return boolean
 	 */
 	private function should_adjust_price_filters_for_displayed_taxes(): bool {
 		$display  = get_option( 'woocommerce_tax_display_shop' );
@@ -593,7 +580,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 *
 	 * @param float  $price_filter Price filter amount as entered.
 	 * @param string $tax_class Tax class for adjustment.
-	 * @return float
 	 */
 	private function adjust_price_filter_for_tax_class( float $price_filter, string $tax_class ): float {
 		$tax_display    = get_option( 'woocommerce_tax_display_shop' );
@@ -630,7 +616,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 * Get an array of attributes and terms selected from query arguments.
 	 *
 	 * @param array $query_vars The WP_Query arguments.
-	 * @return array
 	 */
 	private function get_chosen_attributes( array $query_vars ): array {
 		$chosen_attributes = array();
@@ -662,7 +647,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 	 * Get an array of taxonomies and terms selected from query arguments.
 	 *
 	 * @param array $query_vars The WP_Query arguments.
-	 * @return array
 	 */
 	private function get_chosen_taxonomies( array $query_vars ): array {
 		$chosen_taxonomies = array();
@@ -682,8 +666,6 @@ class QueryClauses implements QueryClausesGenerator, MainQueryClausesGenerator {
 
 	/**
 	 * Get attribute lookup table name.
-	 *
-	 * @return string
 	 */
 	private function get_lookup_table_name(): string {
 		return wc_get_container()->get( LookupDataStore::class )->get_lookup_table_name();

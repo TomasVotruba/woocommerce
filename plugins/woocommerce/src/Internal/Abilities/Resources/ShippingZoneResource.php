@@ -34,7 +34,6 @@ final class ShippingZoneResource extends AbstractResource {
 	 * The zone ID.
 	 *
 	 * @param \WC_Shipping_Zone $subject The shipping zone.
-	 * @return int
 	 */
 	public static function get_object_id( $subject ): int {
 		return (int) $subject->get_id();
@@ -44,7 +43,6 @@ final class ShippingZoneResource extends AbstractResource {
 	 * Always `shipping_zone`.
 	 *
 	 * @param \WC_Shipping_Zone $subject The shipping zone.
-	 * @return string
 	 */
 	public static function get_object_type( $subject ): string {
 		unset( $subject );
@@ -56,7 +54,6 @@ final class ShippingZoneResource extends AbstractResource {
 	 *
 	 * @param \WC_Shipping_Zone $subject The shipping zone.
 	 * @param int               $id      The zone ID.
-	 * @return void
 	 */
 	public static function clean_cache( $subject, int $id ): void {
 		unset( $subject, $id );

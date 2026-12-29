@@ -28,8 +28,6 @@ class PriceSeparatorsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider of stored separator values and their expected decoded forms.
-	 *
-	 * @return array
 	 */
 	public function separator_entity_data(): array {
 		return array(

@@ -287,7 +287,6 @@ class NewOrderNotificationTest extends WC_Unit_Test_Case {
 	 * Creates an order with a specific total.
 	 *
 	 * @param float $total The order total.
-	 * @return \WC_Order
 	 */
 	private function create_order_with_total( float $total ): \WC_Order {
 		$order = wc_create_order( array( 'status' => 'processing' ) );

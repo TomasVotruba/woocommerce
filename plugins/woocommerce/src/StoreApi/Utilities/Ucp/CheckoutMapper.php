@@ -24,7 +24,6 @@ class CheckoutMapper {
 	 * @param string               $checkout_id Checkout identifier.
 	 * @param array<string, mixed> $state Stored `status` and `continue_url`, the `order_id` of an order handed off for payment, and the `order` once paid.
 	 * @param array<string, mixed> $context Optional `messages` and `discount_codes`, as {@see CartMapper::build_cart()} takes them, and the `buyer_fields` to return.
-	 * @return array
 	 */
 	public function build_checkout( array $cart, string $checkout_id, array $state, array $context = array() ): array {
 		$payload  = ( new CartMapper() )->build_cart( $cart, $checkout_id, $context );
@@ -149,7 +148,6 @@ class CheckoutMapper {
 	 * The payment page takes no shipping choice, so an order handed off without one ships for free.
 	 *
 	 * @param array $cart Store API cart response.
-	 * @return bool
 	 */
 	private function has_shipping_option( array $cart ): bool {
 		$packages = (array) ( $cart['shipping_rates'] ?? array() );
@@ -192,8 +190,6 @@ class CheckoutMapper {
 
 	/**
 	 * Build the legal links the platform has to show the buyer, for the policy pages that are published.
-	 *
-	 * @return array
 	 */
 	private function policy_links(): array {
 		$pages = array(

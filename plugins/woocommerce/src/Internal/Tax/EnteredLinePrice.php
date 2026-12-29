@@ -55,7 +55,6 @@ class EnteredLinePrice {
 	 * Whether new lines get a snapshot: prices include tax, tax is on, and tax is rounded per line.
 	 *
 	 * @param bool $prices_include_tax Whether the order's or store's prices include tax.
-	 * @return bool
 	 */
 	private function splits_lines( bool $prices_include_tax ): bool {
 		return $prices_include_tax && wc_tax_enabled() && $this->rounds_per_line();
@@ -63,8 +62,6 @@ class EnteredLinePrice {
 
 	/**
 	 * Whether tax is rounded per line, so split amounts are whole.
-	 *
-	 * @return bool
 	 */
 	private function rounds_per_line(): bool {
 		return 'yes' !== get_option( 'woocommerce_tax_round_at_subtotal' );
@@ -147,7 +144,6 @@ class EnteredLinePrice {
 	 * Whether a line is split from its entered price and still matches its snapshot.
 	 *
 	 * @param WC_Order_Item_Product $item Order line.
-	 * @return bool
 	 */
 	public function is_split_line( WC_Order_Item_Product $item ): bool {
 		return null !== $this->get_snapshot( $item );
@@ -252,7 +248,6 @@ class EnteredLinePrice {
 	 * @param array                 $snapshot  Snapshot that matches the line.
 	 * @param array                 $split     Split of the entered price, in minor units.
 	 * @param int                   $rate_count Number of the customer's rates.
-	 * @return bool
 	 */
 	private function is_from_entered_price( WC_Order_Item_Product $item, array $snapshot, array $split, int $rate_count ): bool {
 		$recorded  = (float) ( $snapshot['subtotal'] ?? 0 ) * (float) $this->get_scale( $item, $snapshot ) * ( 10 ** wc_get_price_decimals() );
@@ -400,7 +395,6 @@ class EnteredLinePrice {
 	 * Get the ID of a line's product: the variation if there is one.
 	 *
 	 * @param WC_Order_Item_Product $item Order line.
-	 * @return int
 	 */
 	private function get_product_key( WC_Order_Item_Product $item ): int {
 		return (int) ( $item->get_variation_id() ? $item->get_variation_id() : $item->get_product_id() );
@@ -411,7 +405,6 @@ class EnteredLinePrice {
 	 *
 	 * @param WC_Order_Item_Product $item     Order line.
 	 * @param array                 $location Country, state, postcode and city.
-	 * @return array
 	 */
 	private function find_rates( WC_Order_Item_Product $item, array $location ): array {
 		return isset( $location['country'] ) ? WC_Tax::find_rates( array_merge( $location, array( 'tax_class' => $item->get_tax_class() ) ) ) : array();
@@ -423,7 +416,6 @@ class EnteredLinePrice {
 	 * @param mixed $recorded Amount in the snapshot.
 	 * @param mixed $current  Amount on the line.
 	 * @param float $scale    New quantity ÷ snapshot quantity.
-	 * @return bool
 	 */
 	private function is_scaled( $recorded, $current, float $scale ): bool {
 		return is_numeric( $recorded ) && is_numeric( $current ) && abs( (float) $current - (float) $recorded * $scale ) < $this->get_tolerance();
@@ -431,8 +423,6 @@ class EnteredLinePrice {
 
 	/**
 	 * Get the largest difference between an amount and its snapshot that still counts as equal.
-	 *
-	 * @return float
 	 */
 	private function get_tolerance(): float {
 		return min( self::TOLERANCE, 0.5 / ( 10 ** wc_get_price_decimals() ) );
@@ -444,7 +434,6 @@ class EnteredLinePrice {
 	 * @param array $recorded Taxes in the snapshot, keyed by rate ID.
 	 * @param array $current  Taxes on the line, keyed by rate ID.
 	 * @param float $scale    New quantity ÷ snapshot quantity.
-	 * @return bool
 	 */
 	private function are_scaled( array $recorded, array $current, float $scale ): bool {
 		foreach ( array_keys( $recorded + $current ) as $rate_id ) {
@@ -474,7 +463,6 @@ class EnteredLinePrice {
 	 * A whole number of minor units keeps the price decimals; an unrounded amount keeps the rounding precision.
 	 *
 	 * @param int|float $minor Amount in minor units.
-	 * @return string
 	 */
 	private function from_minor( $minor ): string {
 		$decimals = wc_get_price_decimals();
@@ -487,7 +475,6 @@ class EnteredLinePrice {
 	 * Convert taxes in minor units to amounts.
 	 *
 	 * @param array $taxes Taxes in minor units keyed by rate ID.
-	 * @return array
 	 */
 	private function taxes_from_minor( array $taxes ): array {
 		return array_map( array( $this, 'from_minor' ), $taxes );

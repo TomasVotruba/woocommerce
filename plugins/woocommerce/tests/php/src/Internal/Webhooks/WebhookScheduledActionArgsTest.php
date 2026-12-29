@@ -81,7 +81,6 @@ class WebhookScheduledActionArgsTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int   $webhook_id The webhook ID.
 	 * @param mixed $arg        The queued hook argument.
-	 * @return string
 	 */
 	private function get_args_column( int $webhook_id, $arg ): string {
 		$row = array(
@@ -102,7 +101,6 @@ class WebhookScheduledActionArgsTest extends WC_Unit_Test_Case {
 	 * Create an active webhook.
 	 *
 	 * @param string $topic The topic.
-	 * @return WC_Webhook
 	 */
 	private function create_webhook( string $topic ): WC_Webhook {
 		$webhook = new WC_Webhook();

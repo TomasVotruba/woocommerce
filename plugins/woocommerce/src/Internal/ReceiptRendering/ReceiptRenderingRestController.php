@@ -16,8 +16,6 @@ class ReceiptRenderingRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the WooCommerce REST API namespace for the class.
-	 *
-	 * @return string
 	 */
 	protected function get_rest_api_namespace(): string {
 		return 'order-receipts';

@@ -118,7 +118,6 @@ class WC_Extensions_Tracking {
 	 * Build the funnel_id event property, omitted when the id is missing or invalid.
 	 *
 	 * @param mixed $funnel_id Candidate id passed by the hook.
-	 * @return array
 	 */
 	private function get_funnel_id_properties( $funnel_id ): array {
 		$funnel_id = empty( $funnel_id ) ? '' : WC_Helper_API::validate_funnel_id( $funnel_id );

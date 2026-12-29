@@ -204,7 +204,6 @@ class StepLogRestControllerTest extends WC_Unit_Test_Case {
 	 * @param \WP_REST_Server $server The server.
 	 * @param string          $route  The route.
 	 * @param array           $params Query parameters.
-	 * @return array
 	 */
 	private function dispatch_as_wpcom( \WP_REST_Server $server, string $route, array $params = array() ): array {
 		$request = new WP_REST_Request( 'GET', $route );
@@ -220,8 +219,6 @@ class StepLogRestControllerTest extends WC_Unit_Test_Case {
 	/**
 	 * Creates a server whose step log routes accept every request, since a
 	 * Jetpack blog token signature cannot be produced in a unit test.
-	 *
-	 * @return \WP_REST_Server
 	 */
 	private function create_authorized_server(): \WP_REST_Server {
 		$controller = new class() extends StepLogRestController {

@@ -392,7 +392,6 @@ class PushTokensDataStore {
 	 *
 	 * @param int         $id         The post ID.
 	 * @param string|null $cutoff_gmt Optional GMT `Y-m-d H:i:s` datetime the token must have been registered before.
-	 * @return bool
 	 */
 	private function is_deletable_token( int $id, ?string $cutoff_gmt ): bool {
 		global $wpdb;
@@ -428,7 +427,6 @@ class PushTokensDataStore {
 	 *
 	 * @since 10.5.0
 	 * @param array $data Token data with keys: user_id, platform, origin, token (optional), device_uuid (optional).
-	 * @return null|PushToken
 	 * @throws PushTokenInvalidDataException If push token is missing data.
 	 */
 	public function get_by_token_or_device_id( array $data ): ?PushToken {
@@ -570,7 +568,6 @@ class PushTokensDataStore {
 	 * and what get_tokens_for_roles() returns.
 	 *
 	 * @since 11.3.0
-	 * @return int
 	 */
 	public function count_tokens(): int {
 		if ( null !== $this->token_count ) {
@@ -806,7 +803,6 @@ class PushTokensDataStore {
 	 * @since 11.2.0
 	 *
 	 * @param PushToken[] $push_tokens The tokens WPCOM accepted.
-	 * @return void
 	 */
 	public function record_last_sent_at( array $push_tokens ): void {
 		$timestamp = gmdate( 'Y-m-d H:i:s' );
@@ -844,8 +840,6 @@ class PushTokensDataStore {
 	 * failed one.
 	 *
 	 * @since 11.2.0
-	 *
-	 * @return void
 	 */
 	public function flush_last_sent_at(): void {
 		// Lets a later `record_last_sent_at()` re-assert the Action Scheduler
@@ -888,7 +882,6 @@ class PushTokensDataStore {
 	 * either way.
 	 *
 	 * @param array<int, string> $chunk Map of token post ID to GMT datetime.
-	 * @return void
 	 */
 	private function write_last_sent_at_chunk( array $chunk ): void {
 		global $wpdb;
@@ -1011,7 +1004,6 @@ class PushTokensDataStore {
 	 *
 	 * @param int[]  $post_ids The token post IDs affected.
 	 * @param string $error    What went wrong, and what was skipped as a result.
-	 * @return void
 	 */
 	private function warn_last_sent_at_not_recorded( array $post_ids, string $error ): void {
 		wc_get_logger()->warning(
@@ -1033,7 +1025,6 @@ class PushTokensDataStore {
 	 *
 	 * @since 10.5.0
 	 * @param int $id The push token ID.
-	 * @return array
 	 */
 	private function build_meta_array_from_database( int $id ): array {
 		$meta_by_key = array_fill_keys( static::SUPPORTED_META, null );

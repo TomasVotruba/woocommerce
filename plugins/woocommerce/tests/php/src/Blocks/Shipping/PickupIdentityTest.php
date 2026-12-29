@@ -72,7 +72,6 @@ class PickupIdentityTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $method_id Shipping method id.
 	 * @param array  $meta      Meta to put on the shipping line.
-	 * @return \WC_Order
 	 */
 	private function order_shipped_by( string $method_id, array $meta = array() ): \WC_Order {
 		$order = new \WC_Order();

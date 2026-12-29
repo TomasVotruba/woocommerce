@@ -1131,8 +1131,6 @@ class StockNotificationsDataStoreTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a saved notification last modified on 2024-01-01, read back from the database.
-	 *
-	 * @return Notification
 	 */
 	private function create_notification_modified_in_the_past(): Notification {
 		$notification = new Notification();
@@ -1165,7 +1163,6 @@ class StockNotificationsDataStoreTests extends \WC_Unit_Test_Case {
 	 *
 	 * @param int    $notification_id The notification ID.
 	 * @param string $meta_key        The meta key.
-	 * @return int
 	 */
 	private function count_meta_rows( int $notification_id, string $meta_key ): int {
 		global $wpdb;

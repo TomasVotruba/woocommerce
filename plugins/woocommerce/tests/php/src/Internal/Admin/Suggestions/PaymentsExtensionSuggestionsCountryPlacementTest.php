@@ -594,8 +594,6 @@ class PaymentsExtensionSuggestionsCountryPlacementTest extends WC_Unit_Test_Case
 	 * @param string $country   The country code.
 	 * @param array  $expected  The fixture entry.
 	 * @param array  $projected The projected actual sections.
-	 *
-	 * @return string
 	 */
 	private function describe_mismatch( string $country, array $expected, array $projected ): string {
 		$lines             = array(
@@ -640,8 +638,6 @@ class PaymentsExtensionSuggestionsCountryPlacementTest extends WC_Unit_Test_Case
 	 *                                     preserved only while it remains in the
 	 *                                     projected baseline's other_psp list; no
 	 *                                     replacement is inferred.
-	 *
-	 * @return string
 	 */
 	private function render_fixture_entry( string $country, array $sections, ?string $primary_offline ): string {
 		if ( null !== $primary_offline && in_array( $primary_offline, $sections['other_psp'] ?? array(), true ) ) {
@@ -680,8 +676,6 @@ class PaymentsExtensionSuggestionsCountryPlacementTest extends WC_Unit_Test_Case
 	 * Render a value as a PHP single-quoted string literal.
 	 *
 	 * @param string $value The value to render.
-	 *
-	 * @return string
 	 */
 	private static function render_php_string_literal( string $value ): string {
 		$escaped = str_replace(
@@ -714,8 +708,6 @@ class PaymentsExtensionSuggestionsCountryPlacementTest extends WC_Unit_Test_Case
 	 *
 	 * @param array  $sections      The fixture section map.
 	 * @param string $suggestion_id The suggestion ID.
-	 *
-	 * @return bool
 	 */
 	private static function fixture_contains_suggestion( array $sections, string $suggestion_id ): bool {
 		foreach ( $sections as $section ) {

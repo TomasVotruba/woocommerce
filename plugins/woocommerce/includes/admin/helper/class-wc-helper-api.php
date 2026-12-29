@@ -42,7 +42,6 @@ class WC_Helper_API {
 	 * @since 11.4.0
 	 *
 	 * @param mixed $funnel_id Candidate id.
-	 * @return string
 	 */
 	public static function validate_funnel_id( $funnel_id ): string {
 		return is_string( $funnel_id ) && preg_match( '/^[A-Za-z0-9_-]{1,64}$/D', $funnel_id ) ? $funnel_id : '';
@@ -117,7 +116,6 @@ class WC_Helper_API {
 	 * Add the access token and signature to the provided URL.
 	 *
 	 * @param string $url The URL to add the access token and signature to.
-	 * @return string
 	 */
 	public static function add_auth_parameters( string $url ): string {
 		$auth = WC_Helper_Options::get( 'auth' );

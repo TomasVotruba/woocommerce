@@ -117,7 +117,6 @@ class WC_Admin_List_Table_Coupons_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $column    Column name.
 	 * @param int    $coupon_id Coupon ID.
-	 * @return string
 	 */
 	private function render_column_text( string $column, int $coupon_id ): string {
 		return html_entity_decode( $this->render_column( $column, $coupon_id ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
@@ -128,7 +127,6 @@ class WC_Admin_List_Table_Coupons_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $column    Column name.
 	 * @param int    $coupon_id Coupon ID.
-	 * @return string
 	 */
 	private function render_column( string $column, int $coupon_id ): string {
 		$GLOBALS['post'] = get_post( $coupon_id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited

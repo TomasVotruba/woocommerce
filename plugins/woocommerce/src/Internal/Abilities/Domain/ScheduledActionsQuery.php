@@ -28,8 +28,6 @@ class ScheduledActionsQuery extends AbstractDomainAbility implements AbilityDefi
 	/**
 	 * Ability ID, stable once released.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -38,8 +36,6 @@ class ScheduledActionsQuery extends AbstractDomainAbility implements AbilityDefi
 
 	/**
 	 * Read-only, shop-manager-level registration.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -206,7 +202,6 @@ class ScheduledActionsQuery extends AbstractDomainAbility implements AbilityDefi
 	 * Translate the filters for the store, which accepts one bound for each of its two dates.
 	 *
 	 * @param array $filters Filters from the input.
-	 * @return array
 	 */
 	private static function get_store_query( array $filters ): array {
 		$query = array_intersect_key( $filters, array_flip( array( 'hook', 'group', 'status' ) ) );

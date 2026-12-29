@@ -433,8 +433,6 @@ class WC_Admin_Menus {
 
 	/**
 	 * Link to the order admin list table from the main WooCommerce menu.
-	 *
-	 * @return void
 	 */
 	public function orders_menu(): void {
 		if ( wc_get_container()->get( CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled() ) {

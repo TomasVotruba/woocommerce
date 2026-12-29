@@ -24,7 +24,6 @@ class BlockTypesController extends WC_Unit_Test_Case {
 	/**
 	 * Sets up a new TestedBlockTypesController so it can be tested.
 	 *
-	 * @return void
 	 * @throws \Exception If there is no dependency for the given identifier in the container the setup will fail.
 	 */
 	public function setUp(): void {

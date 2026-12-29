@@ -34,7 +34,6 @@ class ComingSoonRequestHandler {
 	 * @since 11.4.0
 	 *
 	 * @internal
-	 * @return bool
 	 */
 	public static function is_showing_coming_soon(): bool {
 		return true === self::$show_coming_soon;

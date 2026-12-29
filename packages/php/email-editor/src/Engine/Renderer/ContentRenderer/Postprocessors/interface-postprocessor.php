@@ -16,7 +16,6 @@ interface Postprocessor {
 	 * Postprocess the HTML.
 	 *
 	 * @param string $html HTML to postprocess.
-	 * @return string
 	 */
 	public function postprocess( string $html ): string;
 }

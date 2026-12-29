@@ -330,7 +330,6 @@ class VerificationControllerTest extends WC_Unit_Test_Case {
 	 * Extract the plaintext key from a verify URL.
 	 *
 	 * @param string $url Verify URL.
-	 * @return string
 	 */
 	private function key_from_url( string $url ): string {
 		$query = (string) wp_parse_url( $url, PHP_URL_QUERY );
@@ -343,7 +342,6 @@ class VerificationControllerTest extends WC_Unit_Test_Case {
 	 * Create a guest order with the given billing email (linkable to a matching customer).
 	 *
 	 * @param string $email Billing email.
-	 * @return \WC_Order
 	 */
 	private function create_guest_order( string $email ): \WC_Order {
 		$order = \WC_Helper_Order::create_order( 0 );
@@ -361,7 +359,6 @@ class VerificationControllerTest extends WC_Unit_Test_Case {
 	 * @param string $key      Plaintext key.
 	 * @param string $password Password to submit.
 	 * @param string $nonce    Nonce to submit; a valid one when empty.
-	 * @return string
 	 */
 	private function submit_verify_form( int $user_id, string $key, string $password, string $nonce = '' ): string {
 		$_POST = array(
@@ -398,7 +395,6 @@ class VerificationControllerTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int    $user_id Target user ID.
 	 * @param string $key     Plaintext key.
-	 * @return string
 	 */
 	private function open_verify_link( int $user_id, string $key ): string {
 		$_GET['wc_verify_email_user'] = (string) $user_id;

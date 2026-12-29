@@ -23,8 +23,6 @@ class Templates_Registry {
 	/**
 	 * Initialize the template registry.
 	 * This method should be called only once.
-	 *
-	 * @return void
 	 */
 	public function initialize(): void {
 		apply_filters( 'woocommerce_email_editor_register_templates', $this );
@@ -34,7 +32,6 @@ class Templates_Registry {
 	 * Register a template instance in the registry.
 	 *
 	 * @param Template $template The template to register.
-	 * @return void
 	 */
 	public function register( Template $template ): void {
 		if ( ! \WP_Block_Templates_Registry::get_instance()->is_registered( $template->get_name() ) ) {

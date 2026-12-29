@@ -58,7 +58,6 @@ abstract class ImportScheduler implements ImportInterface {
 	 *
 	 * @internal
 	 * @since 11.5.0
-	 * @return bool
 	 */
 	protected static function has_import_running(): bool {
 		$in_progress = self::queue()->search(

@@ -27,8 +27,6 @@ class ProductReviewTemplate extends AbstractBlock {
 	 *
 	 * @param WP_Comment[] $comments      The array of comments.
 	 * @param WP_Block     $block         Block instance.
-	 *
-	 * @return string
 	 */
 	protected function block_product_review_template_render_comments( array $comments, WP_Block $block ): string {
 		$content = '';

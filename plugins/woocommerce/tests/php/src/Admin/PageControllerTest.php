@@ -72,8 +72,6 @@ class PageControllerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Set things up before each test case.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		// Mock screen.
@@ -99,8 +97,6 @@ class PageControllerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Tear down after each test case.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		// Clean up users.
@@ -153,8 +149,6 @@ class PageControllerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Supplies the URL of the last attempted redirect, then resets ready for the next test.
-	 *
-	 * @return string
 	 */
 	private function get_redirect_attempt(): string {
 		$return              = $this->redirected_to;
@@ -165,8 +159,6 @@ class PageControllerTest extends WC_Unit_Test_Case {
 	/**
 	 * Trigger the redirect method and catch the exception to prevent exit().
 	 * Temporarily defines WP_ADMIN for this specific call only.
-	 *
-	 * @return void
 	 */
 	private function trigger_redirect_check(): void {
 		try {
@@ -692,8 +684,6 @@ class PageControllerTest extends WC_Unit_Test_Case {
 	 * Returns the menu titles of the sub pages registered under the given parent, in menu order.
 	 *
 	 * @param string $parent_path The parent menu slug.
-	 *
-	 * @return array
 	 */
 	private function get_submenu_titles( string $parent_path ): array {
 		global $submenu;

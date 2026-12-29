@@ -20,8 +20,6 @@ class ImportStepTest extends \WP_UnitTestCase {
 
 	/**
 	 * Set up the test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();

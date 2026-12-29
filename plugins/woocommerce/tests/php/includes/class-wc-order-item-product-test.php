@@ -172,8 +172,6 @@ class WC_Order_Item_Product_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_get_formatted_meta_data_backorder_display_label.
-	 *
-	 * @return array
 	 */
 	public function provide_display_label_scenarios(): array {
 		return array(
@@ -274,8 +272,6 @@ class WC_Order_Item_Product_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_get_formatted_meta_data_excludes_backorder_on_completed.
-	 *
-	 * @return array
 	 */
 	public function provide_backorder_meta_keys_to_seed(): array {
 		return array(

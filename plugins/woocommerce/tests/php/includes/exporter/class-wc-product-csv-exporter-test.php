@@ -45,7 +45,6 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 	 * Get prepared export row data via reflection.
 	 *
 	 * @param WC_Product_CSV_Exporter $exporter Exporter instance.
-	 * @return array
 	 */
 	private function get_exported_data( WC_Product_CSV_Exporter $exporter ): array {
 		$reflected_exporter = new ReflectionClass( WC_Product_CSV_Exporter::class );
@@ -110,7 +109,6 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 	 * Export the ID and MPN columns for a single product or variation.
 	 *
 	 * @param WC_Product $product Product to export.
-	 * @return string
 	 */
 	private function export_mpn_csv( WC_Product $product ): string {
 		$sut = new WC_Product_CSV_Exporter();

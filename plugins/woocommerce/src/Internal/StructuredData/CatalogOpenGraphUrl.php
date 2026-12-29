@@ -23,7 +23,6 @@ class CatalogOpenGraphUrl {
 	 * Get the current URL without the add-to-cart action or private share key.
 	 *
 	 * @since 11.4.0
-	 * @return string
 	 */
 	public function get_url(): string {
 		$url   = Utils::get_current_page_url();

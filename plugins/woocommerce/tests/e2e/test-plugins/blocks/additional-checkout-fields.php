@@ -52,7 +52,6 @@ class Additional_Checkout_Fields_Test_Helper {
 	/**
 	 * Registers custom checkout fields for the WooCommerce checkout form.
 	 *
-	 * @return void
 	 * @throws Exception If there is an error during the registration of the checkout fields.
 	 */
 	public function register_custom_checkout_fields(): void {

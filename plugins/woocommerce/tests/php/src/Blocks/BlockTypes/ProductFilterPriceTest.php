@@ -73,7 +73,6 @@ class ProductFilterPriceTest extends WC_Unit_Test_Case {
 	 * Render a Product Filters block holding a Price filter.
 	 *
 	 * @param array $price_ranges Prices where each range ends.
-	 * @return string
 	 */
 	private function render_price_filter( array $price_ranges ): string {
 		// The filters read the shop's main query, as on the Shop page.
@@ -114,7 +113,6 @@ class ProductFilterPriceTest extends WC_Unit_Test_Case {
 	 * Get the data the Price filter passes to its list or slider.
 	 *
 	 * @param string $output Rendered markup.
-	 * @return array|null
 	 */
 	private function get_price_context( string $output ): ?array {
 		$processor = new WP_HTML_Tag_Processor( $output );

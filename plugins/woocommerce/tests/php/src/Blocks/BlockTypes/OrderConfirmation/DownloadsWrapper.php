@@ -10,8 +10,6 @@ use Automattic\WooCommerce\Blocks\BlockTypes\OrderConfirmation\DownloadsWrapper 
 final class DownloadsWrapper extends \WP_UnitTestCase {
 	/**
 	 * Enable synchronous product attribute lookup updates for test fixtures.
-	 *
-	 * @return string
 	 */
 	public static function enable_direct_attribute_lookup_updates(): string {
 		return 'yes';
@@ -67,8 +65,6 @@ final class DownloadsWrapper extends \WP_UnitTestCase {
 
 	/**
 	 * A data provider.
-	 *
-	 * @return array
 	 */
 	public function provider_downloadable_products(): array {
 		return array(

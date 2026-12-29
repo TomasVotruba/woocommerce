@@ -31,8 +31,6 @@ class OrderShippingSchema extends AbstractLineItemSchema {
 	 * Note that context determines under which context data should be visible. For example, edit would be the context
 	 * used when getting records with the intent of editing them. embed context allows the data to be visible when the
 	 * item is being embedded in another response.
-	 *
-	 * @return array
 	 */
 	public function get_item_schema_properties(): array {
 		$schema = array(
@@ -87,7 +85,6 @@ class OrderShippingSchema extends AbstractLineItemSchema {
 	 * @param WC_Order_Item_Shipping $order_item Order item instance.
 	 * @param WP_REST_Request        $request Request object.
 	 * @param array                  $include_fields Fields to include in the response.
-	 * @return array
 	 */
 	public function get_item_response( $order_item, WP_REST_Request $request, array $include_fields = array() ): array {
 		$dp   = is_null( $request['num_decimals'] ) ? wc_get_price_decimals() : absint( $request['num_decimals'] );

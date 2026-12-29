@@ -53,8 +53,6 @@ class OrderItemSchemaTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Set up before test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();

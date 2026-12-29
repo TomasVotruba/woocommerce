@@ -37,7 +37,6 @@ class DriverAvailabilityServiceTest extends WC_Unit_Test_Case {
 	 * the supplied values, so get_status() logic can be exercised in isolation.
 	 *
 	 * @param array<string, bool> $state The driver state to simulate. Keys: sync_installed, sync_enabled, blog_connected, user_connected, proxy_enabled.
-	 * @return DriverAvailabilityService
 	 */
 	private function make_service( array $state ): DriverAvailabilityService {
 		$defaults = array(

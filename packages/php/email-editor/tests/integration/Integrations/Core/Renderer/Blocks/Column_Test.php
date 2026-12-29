@@ -222,7 +222,6 @@ class Column_Test extends \Email_Editor_Integration_Test_Case {
 	 * Return the opening tag of the column's outer cell.
 	 *
 	 * @param string $rendered Rendered column.
-	 * @return string
 	 */
 	private function get_column_cell_tag( string $rendered ): string {
 		preg_match( '/<td[^>]*wp-block-column[^>]*>/', $rendered, $matches );
@@ -258,7 +257,6 @@ class Column_Test extends \Email_Editor_Integration_Test_Case {
 	 * Renders a column with a background image and an optional size.
 	 *
 	 * @param string|null $size Background size saved on the block, or null for none.
-	 * @return string
 	 */
 	private function render_column_with_background_image( ?string $size ): string {
 		$parsed_column = $this->parsed_column;

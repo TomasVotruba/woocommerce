@@ -307,7 +307,6 @@ class DataStore extends SqlQuery implements DataStoreInterface {
 	 * Batch-prime post + meta caches for a list of IDs, plus their `_thumbnail_id` attachments.
 	 *
 	 * @param array $ids Post IDs to prime.
-	 * @return void
 	 */
 	protected static function prime_object_caches( array $ids ): void {
 		$ids = array_unique( array_filter( array_map( 'intval', $ids ) ) );

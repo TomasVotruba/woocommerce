@@ -91,8 +91,6 @@ class PaymentUtils {
 	 *
 	 * For the Checkout block only. The checkout shortcode and its pay-for-order page list the available
 	 * gateways themselves and use get_shortcode_checkout_payment_method().
-	 *
-	 * @return string
 	 */
 	public static function get_checkout_payment_method(): string {
 		$chosen_payment_method = self::get_session_payment_method();
@@ -114,7 +112,6 @@ class PaymentUtils {
 	 * @since 11.4.0
 	 *
 	 * @param array $gateways The gateways available for the cart, keyed by id and in display order.
-	 * @return string
 	 */
 	public static function get_shortcode_checkout_payment_method( array $gateways ): string {
 		$chosen_payment_method = self::get_session_payment_method();
@@ -133,7 +130,6 @@ class PaymentUtils {
 	 * @since 11.4.0
 	 *
 	 * @param array $gateways Payment gateways keyed by id.
-	 * @return bool
 	 */
 	public static function has_chosen_gateway( array $gateways ): bool {
 		return ! empty( wp_list_filter( $gateways, array( 'chosen' => true ) ) );
@@ -227,8 +223,6 @@ class PaymentUtils {
 	/**
 	 * The payment method remembered in the session, or '' when there is none or no session, as in
 	 * WP-CLI, cron and REST requests outside the checkout.
-	 *
-	 * @return string
 	 */
 	private static function get_session_payment_method(): string {
 		if ( ! WC()->session instanceof \WC_Session ) {

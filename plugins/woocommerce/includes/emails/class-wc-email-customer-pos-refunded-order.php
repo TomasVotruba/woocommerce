@@ -527,7 +527,6 @@ if ( ! class_exists( 'WC_Email_Customer_POS_Refunded_Order', false ) ) :
 		 * Check if this email template is available (can be manually selected) for the given order.
 		 *
 		 * @param WC_Order $order The order.
-		 * @return bool
 		 */
 		private function is_available_for_order( $order ): bool {
 			return PointOfSaleOrderUtil::is_order_paid_at_pos( $order )
@@ -538,7 +537,6 @@ if ( ! class_exists( 'WC_Email_Customer_POS_Refunded_Order', false ) ) :
 		 * Check if this email template is preferred (auto-selected) for the given order.
 		 *
 		 * @param WC_Order $order The order.
-		 * @return bool
 		 */
 		private function is_preferred_for_order( $order ): bool {
 			return PointOfSaleOrderUtil::is_order_paid_at_pos( $order )

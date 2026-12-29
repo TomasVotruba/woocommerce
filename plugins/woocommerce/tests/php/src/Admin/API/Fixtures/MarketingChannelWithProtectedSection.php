@@ -13,8 +13,6 @@ abstract class MarketingChannelWithProtectedSection implements MarketingChannelI
 
 	/**
 	 * Return section metadata that Core must not call.
-	 *
-	 * @return string
 	 */
 	protected function get_section(): string {
 		return 'cross-channels';

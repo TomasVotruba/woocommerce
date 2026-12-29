@@ -279,8 +279,6 @@ class Analytics {
 	 * (where the option was never set) never see the tool.
 	 *
 	 * @since 10.8.0
-	 *
-	 * @return bool
 	 */
 	private static function should_show_refund_fix_tool(): bool {
 		return ! OrderUtil::uses_new_full_refund_data()
@@ -289,8 +287,6 @@ class Analytics {
 
 	/**
 	 * Check whether the current execution context is a REST API request.
-	 *
-	 * @return bool
 	 */
 	private static function is_rest_request(): bool {
 		return Constants::is_true( 'REST_REQUEST' )
@@ -299,8 +295,6 @@ class Analytics {
 
 	/**
 	 * Check whether the current execution context is WP-CLI.
-	 *
-	 * @return bool
 	 */
 	private static function is_cli_request(): bool {
 		return Constants::is_true( 'WP_CLI' );
@@ -378,7 +372,6 @@ class Analytics {
 	 * @since 10.8.0
 	 *
 	 * @param int $min_order_id Exclusive lower bound on order_id; 0 for the first batch.
-	 * @return void
 	 * @throws \Exception On database error so Action Scheduler marks the job as failed.
 	 */
 	public function process_refund_fix_batch( $min_order_id = 0 ): void {
@@ -426,8 +419,6 @@ class Analytics {
 	 * where the write path was fixed, can have affected rows.
 	 *
 	 * @internal
-	 *
-	 * @return bool
 	 */
 	public static function is_refund_double_count_tool_applicable(): bool {
 		if ( ! OrderUtil::uses_new_full_refund_data() || OrderUtil::unknown_orders_data_store_in_use() ) {
@@ -486,7 +477,6 @@ class Analytics {
 	 * Merge changes into the stored double-counted refunds fix tool state.
 	 *
 	 * @param array $changes State keys to overwrite.
-	 * @return void
 	 */
 	private static function update_refund_double_count_state( array $changes ): void {
 		update_option( self::REFUND_DOUBLE_COUNT_OPTION, array_merge( self::get_fresh_refund_double_count_state(), $changes ), false );
@@ -496,7 +486,6 @@ class Analytics {
 	 * Whether a fix run is in progress. A run whose actions all died counts as not running.
 	 *
 	 * @param array $state Tool state from get_refund_double_count_state().
-	 * @return bool
 	 */
 	private static function is_refund_double_count_fix_running( array $state ): bool {
 		return self::REFUND_DOUBLE_COUNT_STATUS_RUNNING === $state['status']
@@ -509,7 +498,6 @@ class Analytics {
 	 * @phpstan-impure
 	 *
 	 * @param string $run_id Run ID passed to a batch.
-	 * @return bool
 	 */
 	private static function is_current_refund_double_count_run( string $run_id ): bool {
 		return self::is_running_state_of( self::get_fresh_refund_double_count_state(), $run_id );
@@ -520,7 +508,6 @@ class Analytics {
 	 *
 	 * @param array  $state  Tool state from get_refund_double_count_state().
 	 * @param string $run_id Run ID passed to a batch.
-	 * @return bool
 	 */
 	private static function is_running_state_of( array $state, string $run_id ): bool {
 		return '' !== $run_id && $run_id === $state['run_id'] && self::REFUND_DOUBLE_COUNT_STATUS_RUNNING === $state['status'];
@@ -647,7 +634,6 @@ class Analytics {
 	 * stuck "in progress" flag behind.
 	 *
 	 * @param string $hook Action Scheduler hook name.
-	 * @return bool
 	 */
 	private static function is_batch_pending_or_running( string $hook ): bool {
 		return ! empty(
@@ -669,7 +655,6 @@ class Analytics {
 	 * @param string $hook  Action Scheduler hook name.
 	 * @param array  $args  Arguments passed to the batch.
 	 * @param int    $delay Seconds to wait before the batch may run.
-	 * @return void
 	 */
 	private static function schedule_batch( string $hook, array $args, int $delay = 0 ): void {
 		WC()->queue()->schedule_single(
@@ -682,8 +667,6 @@ class Analytics {
 
 	/**
 	 * Maximum number of affected parent orders re-imported per fix batch.
-	 *
-	 * @return int
 	 */
 	private static function get_refund_double_count_batch_size(): int {
 		/**
@@ -698,8 +681,6 @@ class Analytics {
 
 	/**
 	 * Number of order IDs checked per fix batch.
-	 *
-	 * @return int
 	 */
 	private static function get_refund_double_count_range_size(): int {
 		/**
@@ -715,7 +696,6 @@ class Analytics {
 	/**
 	 * Highest order_id present in the order stats table (0 when empty).
 	 *
-	 * @return int
 	 * @throws \Exception On database error, so a failed query never becomes a run that
 	 *                    covers no orders and reports that nothing was found.
 	 */
@@ -810,7 +790,6 @@ class Analytics {
 	 *
 	 * @param int    $cursor Exclusive lower bound on the parent order ID.
 	 * @param string $run_id ID of the run that scheduled the batch.
-	 * @return void
 	 * @throws \Exception On database error so Action Scheduler marks the action as failed.
 	 */
 	public function process_refund_double_count_fix_batch( $cursor = 0, $run_id = '' ): void {
@@ -901,7 +880,6 @@ class Analytics {
 	 *
 	 * @param int|bool $days          Number of days to import; anything that is not an integer covers the full history.
 	 * @param bool     $skip_existing Whether the import skips already imported orders.
-	 * @return void
 	 */
 	public function maybe_cancel_refund_double_count_fix_on_regenerate( $days, $skip_existing ): void {
 		// The Import historical data UI omits `days` for "All", so REST passes null rather than false.
@@ -925,7 +903,6 @@ class Analytics {
 	 *
 	 * @param string $outcome         One of started, dismissed, refused_running or refused_full_refund_fix.
 	 * @param string $previous_status Run status before the click, or 'none'.
-	 * @return void
 	 */
 	private static function record_refund_double_count_tool_run( string $outcome, string $previous_status ): void {
 		self::record_refund_double_count_event(
@@ -942,7 +919,6 @@ class Analytics {
 	 *
 	 * @param array  $state  Tool state at the end of the run.
 	 * @param string $result complete or cancelled.
-	 * @return void
 	 */
 	private static function record_refund_double_count_fix_finished( array $state, string $result ): void {
 		self::record_refund_double_count_event(
@@ -964,7 +940,6 @@ class Analytics {
 	 *
 	 * @param string $name       Event name after the analytics_refund_double_count_ prefix.
 	 * @param array  $properties Event properties.
-	 * @return void
 	 */
 	private static function record_refund_double_count_event( string $name, array $properties ): void {
 		$properties['order_storage'] = OrderUtil::custom_orders_table_usage_is_enabled() ? 'hpos' : 'cpt';
@@ -981,8 +956,6 @@ class Analytics {
 
 	/**
 	 * Database engine and major.minor version, e.g. mariadb-10.11 or mysql-8.0.
-	 *
-	 * @return string
 	 */
 	private static function get_db_engine(): string {
 		global $wpdb;
@@ -1002,7 +975,6 @@ class Analytics {
 	 * look like unprocessed full refunds.
 	 *
 	 * @since 10.8.0
-	 * @return void
 	 */
 	public function ajax_check_refund_fix_needed(): void {
 		check_ajax_referer( 'woocommerce_refund_fix_check', 'nonce' );
@@ -1051,7 +1023,6 @@ class Analytics {
 	 * fix tool row on the WooCommerce > Status > Tools page.
 	 *
 	 * @since 10.8.0
-	 * @return void
 	 */
 	public function output_refund_fix_tool_js(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verified by WooCommerce tools framework.

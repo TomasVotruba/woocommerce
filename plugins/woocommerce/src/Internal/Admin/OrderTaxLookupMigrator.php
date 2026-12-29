@@ -224,8 +224,6 @@ class OrderTaxLookupMigrator implements BatchProcessorInterface, RegisterHooksIn
 	 * all written, drops whatever the order no longer carries.
 	 *
 	 * @param array $batch Batch of order ids, as returned by 'get_next_batch_to_process'.
-	 *
-	 * @return void
 	 */
 	public function process_batch( array $batch ): void {
 		global $wpdb;
@@ -441,7 +439,6 @@ class OrderTaxLookupMigrator implements BatchProcessorInterface, RegisterHooksIn
 	 * report reads orders through.
 	 *
 	 * @param int $order_id Order id.
-	 * @return bool
 	 */
 	private function order_has_stats_row( int $order_id ): bool {
 		global $wpdb;
@@ -461,7 +458,6 @@ class OrderTaxLookupMigrator implements BatchProcessorInterface, RegisterHooksIn
 	 * Highest order id a pass has been through.
 	 *
 	 * @param string $option Cursor option of the pass.
-	 * @return int
 	 */
 	private function get_cursor( string $option ): int {
 		return (int) get_option( $option, 0 );

@@ -42,8 +42,6 @@ class StoredUrl {
 
 	/**
 	 * Supplies the ID of the approved directory.
-	 *
-	 * @return int
 	 */
 	public function get_id(): int {
 		return $this->id;
@@ -51,8 +49,6 @@ class StoredUrl {
 
 	/**
 	 * Supplies the approved directory URL.
-	 *
-	 * @return string
 	 */
 	public function get_url(): string {
 		return $this->url;
@@ -60,8 +56,6 @@ class StoredUrl {
 
 	/**
 	 * Indicates if this rule is enabled or not (rules can be temporarily disabled).
-	 *
-	 * @return bool
 	 */
 	public function is_enabled(): bool {
 		return $this->enabled;

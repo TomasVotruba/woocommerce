@@ -39,8 +39,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 
 	/**
 	 * Set up the test.
-	 *
-	 * @return void
 	 */
 	protected function setUp(): void {
 		parent::setUp();
@@ -54,8 +52,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 
 	/**
 	 * Clean up after the test.
-	 *
-	 * @return void
 	 */
 	protected function tearDown(): void {
 		wp_set_current_user( 0 );
@@ -66,8 +62,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 
 	/**
 	 * Creates a Cart block instance for testing.
-	 *
-	 * @return Cart
 	 */
 	private function create_cart_block(): Cart {
 		$asset_api            = Package::container()->get( Api::class );
@@ -84,7 +78,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 			 * Expose enqueue_data for testing.
 			 *
 			 * @param array $attributes Block attributes.
-			 * @return void
 			 */
 			public function test_enqueue_data( array $attributes = array() ): void {
 				$this->enqueue_data( $attributes );
@@ -92,8 +85,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 
 			/**
 			 * Mock is_block_editor to return false (simulate frontend).
-			 *
-			 * @return bool
 			 */
 			protected function is_block_editor(): bool {
 				return false;
@@ -103,8 +94,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 
 	/**
 	 * Creates a Checkout block instance for testing.
-	 *
-	 * @return Checkout
 	 */
 	private function create_checkout_block(): Checkout {
 		$asset_api            = Package::container()->get( Api::class );
@@ -121,7 +110,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 			 * Expose enqueue_data for testing.
 			 *
 			 * @param array $attributes Block attributes.
-			 * @return void
 			 */
 			public function test_enqueue_data( array $attributes = array() ): void {
 				$this->enqueue_data( $attributes );
@@ -129,8 +117,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 
 			/**
 			 * Mock is_block_editor to return false (simulate frontend).
-			 *
-			 * @return bool
 			 */
 			protected function is_block_editor(): bool {
 				return false;
@@ -144,8 +130,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 	 * This test verifies that admins have access to the incompatibleExtensions data
 	 * on the frontend. We only check that the key exists (capability check),
 	 * not the specific plugin data (that's FeaturesUtil's responsibility).
-	 *
-	 * @return void
 	 */
 	public function test_cart_registers_incompatible_extensions_for_admin(): void {
 		wp_set_current_user( $this->admin_id );
@@ -161,8 +145,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 
 	/**
 	 * Test that incompatibleExtensions is NOT registered for customer users on Cart frontend.
-	 *
-	 * @return void
 	 */
 	public function test_cart_does_not_register_incompatible_extensions_for_customer(): void {
 		wp_set_current_user( $this->customer_id );
@@ -177,8 +159,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 
 	/**
 	 * Test that incompatibleExtensions is NOT registered for logged out users on Cart frontend.
-	 *
-	 * @return void
 	 */
 	public function test_cart_does_not_register_incompatible_extensions_for_guest(): void {
 		wp_set_current_user( 0 );
@@ -197,8 +177,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 	 * This test verifies that admins have access to the incompatibleExtensions data
 	 * on the frontend. We only check that the key exists (capability check),
 	 * not the specific plugin data (that's FeaturesUtil's responsibility).
-	 *
-	 * @return void
 	 */
 	public function test_checkout_registers_incompatible_extensions_for_admin(): void {
 		wp_set_current_user( $this->admin_id );
@@ -214,8 +192,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 
 	/**
 	 * Test that incompatibleExtensions is NOT registered for customer users on Checkout frontend.
-	 *
-	 * @return void
 	 */
 	public function test_checkout_does_not_register_incompatible_extensions_for_customer(): void {
 		wp_set_current_user( $this->customer_id );
@@ -230,8 +206,6 @@ class CartCheckoutIncompatibleExtensionsTest extends \WP_UnitTestCase {
 
 	/**
 	 * Test that incompatibleExtensions is NOT registered for logged out users on Checkout frontend.
-	 *
-	 * @return void
 	 */
 	public function test_checkout_does_not_register_incompatible_extensions_for_guest(): void {
 		wp_set_current_user( 0 );

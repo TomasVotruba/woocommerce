@@ -102,8 +102,6 @@ class ProductsStore {
 	 *
 	 * It also makes the raw data readable from the `woocommerce` store as
 	 * `state.products` and `state.productVariations`, without a copy.
-	 *
-	 * @return void
 	 */
 	private static function register_getters(): void {
 		if ( self::$getters_registered ) {

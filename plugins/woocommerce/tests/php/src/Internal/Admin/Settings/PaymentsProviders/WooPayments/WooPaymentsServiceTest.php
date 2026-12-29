@@ -259,7 +259,6 @@ class WooPaymentsServiceTest extends WC_Unit_Test_Case {
 	/**
 	 * Test get onboarding details when the extension is active but the onboarding is locked.
 	 *
-	 * @return void
 	 * @throws \Exception If a request is not mocked.
 	 */
 	public function test_get_onboarding_details_throws_with_onboarding_locked(): void {
@@ -599,7 +598,6 @@ class WooPaymentsServiceTest extends WC_Unit_Test_Case {
 	 * @param array $expected_wpcom_connection_state The expected WPCOM connection state.
 	 * @param array $account_state                   The account state.
 	 *
-	 * @return void
 	 * @throws \Exception If a request is not mocked.
 	 */
 	public function test_get_onboarding_details_steps(
@@ -11467,7 +11465,6 @@ class WooPaymentsServiceTest extends WC_Unit_Test_Case {
 	 * Helper method to mock data entry in the NOX profile.
 	 *
 	 * @param array $stored_data The step data to mock.
-	 * @return void
 	 */
 	private function mock_nox_profile_option( array $stored_data ): void {
 		$this->mockable_proxy->register_function_mocks(

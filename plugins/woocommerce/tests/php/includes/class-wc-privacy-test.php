@@ -8,8 +8,6 @@ use Automattic\WooCommerce\Enums\OrderStatus;
 class WC_Privacy_Test extends WC_Unit_Test_Case {
 	/**
 	 * @testdox When user accounts are deleted, their content should be preserved.
-	 *
-	 * @return void
 	 */
 	public function test_delete_inactive_accounts(): void {
 		$customer = WC_Helper_Customer::create_customer();
@@ -32,8 +30,6 @@ class WC_Privacy_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * @testdox Erasing the personal data of an order blanks the stored coupon usage identities.
-	 *
-	 * @return void
 	 */
 	public function test_remove_order_personal_data_blanks_coupon_usage_identities(): void {
 		$order = WC_Helper_Order::create_order( 0 );
@@ -50,8 +46,6 @@ class WC_Privacy_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * @testdox Cancelling an erased order lowers the coupon count without removing another order's row.
-	 *
-	 * @return void
 	 */
 	public function test_cancel_after_erasure_keeps_other_orders_coupon_usage(): void {
 		WC_Helper_Coupon::create_coupon( 'erased_release' );
@@ -85,8 +79,6 @@ class WC_Privacy_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * @testdox Erasing a customer removes their email records from coupons and keeps other people's.
-	 *
-	 * @return void
 	 */
 	public function test_customer_data_eraser_removes_coupon_email_records(): void {
 		$customer_id = WC_Helper_Customer::create_customer( 'eraseme', 'password', 'eraseme@example.com' )->get_id();
@@ -110,8 +102,6 @@ class WC_Privacy_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * @testdox Erasing an email with no account removes the records that hold it.
-	 *
-	 * @return void
 	 */
 	public function test_customer_data_eraser_removes_coupon_email_records_without_account(): void {
 		$coupon_id = WC_Helper_Coupon::create_coupon( 'erase_records_guest' )->get_id();
@@ -130,7 +120,6 @@ class WC_Privacy_Test extends WC_Unit_Test_Case {
 	 * @dataProvider customer_type_provider
 	 *
 	 * @param bool $registered Whether the erased customer has an account.
-	 * @return void
 	 */
 	public function test_erasers_remove_download_logs_of_anonymized_orders( bool $registered ): void {
 		update_option( 'woocommerce_erasure_request_removes_order_data', 'yes' );
@@ -160,8 +149,6 @@ class WC_Privacy_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * @testdox Erasing a registered customer also removes download logs of guest orders placed with their email.
-	 *
-	 * @return void
 	 */
 	public function test_erasers_remove_download_logs_of_guest_orders_of_registered_customer(): void {
 		update_option( 'woocommerce_erasure_request_removes_order_data', 'yes' );

@@ -140,8 +140,6 @@ class PaymentsProvidersTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_get_payment_gateways.
-	 *
-	 * @return array
 	 */
 	public function data_provider_test_get_payment_gateways(): array {
 		return array(
@@ -2938,8 +2936,6 @@ class PaymentsProvidersTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_remove_shell_payment_gateways.
-	 *
-	 * @return array
 	 */
 	public function data_provider_test_remove_shell_payment_gateways(): array {
 		return array(
@@ -3129,8 +3125,6 @@ class PaymentsProvidersTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for the test_update_payment_providers_order_map.
-	 *
-	 * @return array
 	 */
 	public function data_provider_test_update_payment_providers_order_map(): array {
 		$gateways = array(
@@ -6014,8 +6008,6 @@ class PaymentsProvidersTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Test that provider link types with mixed case are normalized to lowercase.
-	 *
-	 * @return void
 	 */
 	public function test_provider_links_normalize_mixed_case_types(): void {
 		// Arrange - Create a fake gateway that provides links with mixed-case types.
@@ -6064,8 +6056,6 @@ class PaymentsProvidersTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Test that provider links with disallowed URL schemes are filtered out.
-	 *
-	 * @return void
 	 */
 	public function test_provider_links_filter_disallowed_url_schemes(): void {
 		// Arrange - Create a fake gateway with various URL schemes.
@@ -6126,8 +6116,6 @@ class PaymentsProvidersTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Test that provider links are deduplicated by type and URL combination.
-	 *
-	 * @return void
 	 */
 	public function test_provider_links_deduplicate_by_type_and_url(): void {
 		// Arrange - Create a fake gateway with duplicate links (same type + URL).

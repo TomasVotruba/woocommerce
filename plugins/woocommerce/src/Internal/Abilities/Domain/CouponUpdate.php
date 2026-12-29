@@ -27,8 +27,6 @@ class CouponUpdate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_registration_args(): array {
@@ -157,7 +155,6 @@ class CouponUpdate extends ActionableAbility {
 	 * not-found error instead of a permission error.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 *
 	 * @since 11.4.0
 	 */
@@ -177,8 +174,6 @@ class CouponUpdate extends ActionableAbility {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(

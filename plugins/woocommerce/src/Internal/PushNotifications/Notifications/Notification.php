@@ -72,8 +72,6 @@ abstract class Notification {
 	 * or type (if there isn't a subtype) values attributed to notes in
 	 * WordPress.com.
 	 *
-	 * @return string
-	 *
 	 * @since 10.7.0
 	 */
 	abstract public function get_type(): string;
@@ -83,8 +81,6 @@ abstract class Notification {
 	 *
 	 * Returns null if the underlying resource no longer exists.
 	 *
-	 * @return array|null
-	 *
 	 * @since 10.7.0
 	 */
 	abstract public function to_payload(): ?array;
@@ -93,7 +89,6 @@ abstract class Notification {
 	 * Checks whether a meta key exists for this notification's resource.
 	 *
 	 * @param string $key The meta key.
-	 * @return bool
 	 *
 	 * @since 10.7.0
 	 */
@@ -104,7 +99,6 @@ abstract class Notification {
 	 *
 	 * @param string   $key       The meta key.
 	 * @param int|null $timestamp Unix timestamp to record. Defaults to the current time.
-	 * @return void
 	 *
 	 * @since 10.7.0
 	 */
@@ -117,7 +111,6 @@ abstract class Notification {
 	 * exists.
 	 *
 	 * @param string $key The meta key.
-	 * @return string
 	 *
 	 * @since 11.2.0
 	 */
@@ -127,7 +120,6 @@ abstract class Notification {
 	 * Deletes a meta key from this notification's resource.
 	 *
 	 * @param string $key The meta key.
-	 * @return void
 	 *
 	 * @since 10.8.0
 	 */
@@ -149,8 +141,6 @@ abstract class Notification {
 	 * {@see NotificationProcessor::process()} returns early when it is present,
 	 * so that product could never send that notification again.
 	 *
-	 * @return void
-	 *
 	 * @since 11.2.0
 	 */
 	public function reset_processing_meta(): void {
@@ -162,7 +152,6 @@ abstract class Notification {
 	 * Records the moment the store event fired.
 	 *
 	 * @param int $timestamp Unix timestamp.
-	 * @return void
 	 *
 	 * @since 11.2.0
 	 */
@@ -173,8 +162,6 @@ abstract class Notification {
 	/**
 	 * Returns the trigger time captured in this request, or null when this
 	 * instance was rebuilt in a later one.
-	 *
-	 * @return int|null
 	 *
 	 * @since 11.2.0
 	 */
@@ -204,7 +191,6 @@ abstract class Notification {
 	 * {@see StockNotification::hydrate()}.
 	 *
 	 * @param array<string, mixed> $data The notification data.
-	 * @return self
 	 *
 	 * @throws InvalidArgumentException If the type is unknown.
 	 *
@@ -241,8 +227,6 @@ abstract class Notification {
 	 * delivery-age monitoring. Falls back to the current time when no trigger
 	 * time was recorded (e.g. notifications already in flight when this shipped).
 	 *
-	 * @return string
-	 *
 	 * @since 11.2.0
 	 */
 	public function get_triggered_timestamp(): string {
@@ -257,7 +241,6 @@ abstract class Notification {
 	 * fetching it a second time.
 	 *
 	 * @param string $recorded_at The raw meta value, or an empty string when absent.
-	 * @return string
 	 *
 	 * @since 11.2.0
 	 */
@@ -275,8 +258,6 @@ abstract class Notification {
 	 * Returns a unique identifier for this notification, used for
 	 * deduplication.
 	 *
-	 * @return string
-	 *
 	 * @since 10.7.0
 	 */
 	public function get_identifier(): string {
@@ -285,8 +266,6 @@ abstract class Notification {
 
 	/**
 	 * Gets the resource ID.
-	 *
-	 * @return int
 	 *
 	 * @since 10.7.0
 	 */
@@ -390,7 +369,6 @@ abstract class Notification {
 	 * @deprecated 11.3.0 Use get_suppression_reason() instead.
 	 *
 	 * @param mixed $pref_value The user's stored preference value, or null.
-	 * @return bool
 	 *
 	 * @since 10.9.0
 	 */

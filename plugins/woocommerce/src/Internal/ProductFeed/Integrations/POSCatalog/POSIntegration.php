@@ -79,8 +79,6 @@ class POSIntegration implements IntegrationInterface {
 
 	/**
 	 * Initialize the REST API.
-	 *
-	 * @return void
 	 */
 	public function rest_api_init(): void {
 		// Only load the controller when necessary.

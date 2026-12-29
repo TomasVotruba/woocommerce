@@ -20,7 +20,6 @@ trait OrderLineItemValidationTrait {
 	 * Checks whether a line item is a custom item: one with no product, but a name and a total.
 	 *
 	 * @param array $line_item Line item data from the request.
-	 * @return bool
 	 */
 	private function is_custom_line_item( $line_item ): bool {
 		$has_product_reference = ! empty( $line_item['product_id'] ) || ! empty( $line_item['variation_id'] ) || ! empty( $line_item['sku'] );
@@ -35,7 +34,6 @@ trait OrderLineItemValidationTrait {
 	 * Otherwise a bad item fails the request after earlier items were already saved, along with any stock changes.
 	 *
 	 * @param mixed $line_items Line items from the request.
-	 * @return void
 	 * @throws \WC_REST_Exception When a new line item has no product reference, or its product doesn't exist.
 	 */
 	private function check_new_line_item_products( $line_items ): void {
@@ -71,7 +69,6 @@ trait OrderLineItemValidationTrait {
 	 *
 	 * @param array                  $line_item Line item data from the request.
 	 * @param \WC_Product|false|null $product   The product the line item resolves to.
-	 * @return void
 	 * @throws \WC_REST_Exception When the product doesn't exist.
 	 */
 	private function check_line_item_product( $line_item, $product ): void {

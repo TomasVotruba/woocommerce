@@ -21,7 +21,6 @@ interface Context_Aware_Preprocessor extends Preprocessor {
 	 * @param array{contentSize: string, wideSize?: string, allowEditing?: bool, allowCustomContentAndWideSize?: bool}            $layout Layout of the email.
 	 * @param array{spacing: array{padding: array{bottom: string, left?: string, right?: string, top: string}, blockGap: string}} $styles Styles of the email.
 	 * @param Rendering_Context|null                                                                                              $rendering_context Rendering context.
-	 * @return array
 	 */
 	public function preprocess_with_context( array $parsed_blocks, array $layout, array $styles, ?Rendering_Context $rendering_context = null ): array;
 }

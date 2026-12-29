@@ -19,7 +19,6 @@ class SettingsGroupsQuery extends AbstractDomainAbility implements AbilityDefini
 	 * Get the ability name.
 	 *
 	 * @since 11.4.0
-	 * @return string
 	 */
 	public static function get_name(): string {
 		return 'woocommerce/settings-groups-query';
@@ -29,7 +28,6 @@ class SettingsGroupsQuery extends AbstractDomainAbility implements AbilityDefini
 	 * Register the settings read.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -60,7 +58,6 @@ class SettingsGroupsQuery extends AbstractDomainAbility implements AbilityDefini
 	 *
 	 * @since 11.4.0
 	 * @param array $input Collection filters.
-	 * @return array
 	 */
 	public static function execute( array $input = array() ): array {
 		$items = array();
@@ -86,7 +83,6 @@ class SettingsGroupsQuery extends AbstractDomainAbility implements AbilityDefini
 	 * Load group metadata in CLI as well as REST requests.
 	 *
 	 * @internal
-	 * @return array
 	 */
 	public static function get_groups(): array {
 		WC()->register_wp_admin_settings();
@@ -113,8 +109,6 @@ class SettingsGroupsQuery extends AbstractDomainAbility implements AbilityDefini
 
 	/**
 	 * Get collection filters.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		return array(
@@ -148,8 +142,6 @@ class SettingsGroupsQuery extends AbstractDomainAbility implements AbilityDefini
 
 	/**
 	 * Get the group collection schema.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		$schema                        = self::get_collection_output_schema(

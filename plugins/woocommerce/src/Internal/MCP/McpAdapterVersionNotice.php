@@ -198,7 +198,6 @@ class McpAdapterVersionNotice {
 	 * Check whether an MCP Adapter version is older than the version WooCommerce abilities support.
 	 *
 	 * @param string|null $version The active MCP Adapter version, or null when no adapter is loaded.
-	 * @return bool
 	 */
 	public static function is_outdated( ?string $version ): bool {
 		return null !== $version && version_compare( $version, self::MIN_VERSION, '<' );

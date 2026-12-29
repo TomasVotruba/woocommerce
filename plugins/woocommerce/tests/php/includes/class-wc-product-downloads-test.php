@@ -204,8 +204,6 @@ class WC_Product_Download_Test extends WC_Unit_Test_Case {
 	 * We should use the same error message when rejecting files that do not exist as when we we reject
 	 * files in an unapproved directory, otherwise we are leaking information about the possible existence
 	 * of system files.
-	 *
-	 * @return void
 	 */
 	public function test_error_messages_do_not_leak_file_existence(): void {
 		/** @var Download_Directories $download_directories */

@@ -45,8 +45,6 @@ class ProductAttributeTermSchema extends TermSchema {
 
 	/**
 	 * Get the visual data property schema.
-	 *
-	 * @return array
 	 */
 	private function get_visual_property_schema(): array {
 		return array(

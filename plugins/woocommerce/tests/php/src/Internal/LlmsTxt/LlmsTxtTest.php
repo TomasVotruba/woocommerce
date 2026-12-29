@@ -77,8 +77,6 @@ class LlmsTxtTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Get the physical path checked by the readiness method.
-	 *
-	 * @return string
 	 */
 	private function site_root_file(): string {
 		if ( ! function_exists( 'get_home_path' ) ) {

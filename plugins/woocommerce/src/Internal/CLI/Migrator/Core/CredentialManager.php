@@ -84,8 +84,6 @@ class CredentialManager {
 	 *
 	 * @param string $platform_slug The platform slug to set up credentials for.
 	 * @param array  $required_fields An array of field_key => prompt_text for credentials to collect.
-	 *
-	 * @return void
 	 */
 	public function setup_credentials( string $platform_slug, array $required_fields ): void {
 		if ( empty( $required_fields ) ) {
@@ -105,8 +103,6 @@ class CredentialManager {
 	 * A backward-compatible wrapper for WP_CLI::readline().
 	 *
 	 * @param string $prompt The prompt to show to the user.
-	 *
-	 * @return string
 	 */
 	private function readline( string $prompt ): string {
 		if ( method_exists( 'WP_CLI', 'readline' ) ) {

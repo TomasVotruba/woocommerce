@@ -36,8 +36,6 @@ class ShippingZoneUpdate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_registration_args(): array {
@@ -99,8 +97,6 @@ class ShippingZoneUpdate extends ActionableAbility {
 
 	/**
 	 * Zones carry no extension fields.
-	 *
-	 * @return bool
 	 */
 	protected function writes_extension_fields(): bool {
 		return false;
@@ -202,7 +198,6 @@ class ShippingZoneUpdate extends ActionableAbility {
 	 *
 	 * @param \WC_Shipping_Zone $zone   Zone before the change.
 	 * @param string[]          $fields Fields the call changes.
-	 * @return array
 	 */
 	private static function get_previous_values( \WC_Shipping_Zone $zone, array $fields ): array {
 		$stored = array(
@@ -239,8 +234,6 @@ class ShippingZoneUpdate extends ActionableAbility {
 
 	/**
 	 * Get the input schema of the fields the ability changes.
-	 *
-	 * @return array
 	 */
 	private static function get_change_properties(): array {
 		return array(

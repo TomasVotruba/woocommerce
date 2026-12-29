@@ -26,7 +26,6 @@ class List_Block extends Abstract_Block_Renderer {
 	 * @param string            $block_content The block content.
 	 * @param array             $parsed_block The parsed block.
 	 * @param Rendering_Context $rendering_context The rendering context.
-	 * @return string
 	 */
 	public function render( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$content     = $this->render_content( $block_content, $parsed_block, $rendering_context );
@@ -41,7 +40,6 @@ class List_Block extends Abstract_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$html     = new \WP_HTML_Tag_Processor( $block_content );
@@ -89,7 +87,6 @@ class List_Block extends Abstract_Block_Renderer {
 	 * Items of nested lists are left alone; their own list block numbers them.
 	 *
 	 * @param string $block_content Block content containing the `<ol>` tag.
-	 * @return string
 	 */
 	private function number_reversed_list_items( string $block_content ): string {
 		$html = new \WP_HTML_Tag_Processor( $block_content );

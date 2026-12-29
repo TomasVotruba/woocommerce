@@ -23,8 +23,6 @@ class COTRedirectionControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Setup our SUT and start listening for redirects.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -50,8 +48,6 @@ class COTRedirectionControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Supplies the URL of the last attempted redirect, then resets ready for the next test.
-	 *
-	 * @return string
 	 */
 	private function get_redirect_attempt(): string {
 		$return              = $this->redirected_to;
@@ -86,8 +82,6 @@ class COTRedirectionControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Provides requests for both current and legacy WordPress admin hooks.
-	 *
-	 * @return array
 	 */
 	public function provide_admin_request_redirects(): array {
 		$requests = array(
@@ -139,8 +133,6 @@ class COTRedirectionControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test order editor redirects work (in relation to creating new orders).
-	 *
-	 * @return void
 	 */
 	public function test_redirects_to_the_new_order_screen(): void {
 		$this->sut->handle_hpos_admin_requests(
@@ -159,8 +151,6 @@ class COTRedirectionControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test order editor redirects work (in relation to existing orders).
-	 *
-	 * @return void
 	 */
 	public function test_redirects_to_the_order_editor_screen(): void {
 		$this->sut->handle_hpos_admin_requests(
@@ -190,8 +180,6 @@ class COTRedirectionControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Tests order list table redirects work.
-	 *
-	 * @return void
 	 */
 	public function test_redirects_to_the_order_admin_list_screen(): void {
 		$this->sut->handle_hpos_admin_requests(

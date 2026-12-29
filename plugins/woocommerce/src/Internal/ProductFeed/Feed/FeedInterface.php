@@ -18,8 +18,6 @@ interface FeedInterface {
 	/**
 	 * Start the feed.
 	 * This can create an empty file, eventually put something in it, or add a database entry.
-	 *
-	 * @return void
 	 */
 	public function start(): void;
 
@@ -27,14 +25,11 @@ interface FeedInterface {
 	 * Add an entry to the feed.
 	 *
 	 * @param array $entry The entry to add.
-	 * @return void
 	 */
 	public function add_entry( array $entry ): void;
 
 	/**
 	 * End the feed.
-	 *
-	 * @return void
 	 */
 	public function end(): void;
 

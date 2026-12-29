@@ -87,7 +87,6 @@ class Send_Preview_Email {
 	 * Renders the HTML content of the post
 	 *
 	 * @param \WP_Post $post The WordPress post object.
-	 * @return string
 	 */
 	public function render_html( $post ): string {
 		$subject  = $this->get_preview_email_subject( $post );
@@ -122,7 +121,6 @@ class Send_Preview_Email {
 	 * Get the subject of the preview email.
 	 *
 	 * @param \WP_Post $post The WordPress post object.
-	 * @return string
 	 */
 	public function get_preview_email_subject( $post ): string {
 		/**
@@ -155,7 +153,6 @@ class Send_Preview_Email {
 	 * Personalize the content.
 	 *
 	 * @param string $content HTML content.
-	 * @return string
 	 */
 	public function set_personalize_content( string $content ): string {
 		$current_user = wp_get_current_user();

@@ -186,7 +186,6 @@ class EligibilityService {
 	 * Check if notification is throttled.
 	 *
 	 * @param Notification $notification The notification object.
-	 * @return bool
 	 */
 	private function is_notification_throttled( Notification $notification ): bool {
 

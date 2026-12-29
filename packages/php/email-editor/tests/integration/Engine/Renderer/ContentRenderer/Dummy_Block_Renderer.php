@@ -18,7 +18,6 @@ class Dummy_Block_Renderer implements Block_Renderer {
 	 * @param string            $block_content The block content.
 	 * @param array             $parsed_block The parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	public function render( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		return $parsed_block['innerHTML'] ?? '';

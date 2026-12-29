@@ -322,8 +322,6 @@ class StoreConditionsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * The fix text the UCP address check shows now.
-	 *
-	 * @return string
 	 */
 	private function ucp_discovery_fix(): string {
 		$checks = array_column( $this->sut->all(), null, 'id' );

@@ -102,7 +102,6 @@ class CouponCode extends AbstractBlock {
 	 *
 	 * @param array $parsed_block Parsed block data.
 	 * @param array $fallback Fallback attributes.
-	 * @return array
 	 */
 	private function get_block_attributes( array $parsed_block, $fallback ): array {
 		$attributes = $parsed_block['attrs'] ?? $fallback ?? array();
@@ -113,7 +112,6 @@ class CouponCode extends AbstractBlock {
 	 * Extract coupon code from attributes.
 	 *
 	 * @param array $attributes Block attributes.
-	 * @return string
 	 */
 	private function get_coupon_code( array $attributes ): string {
 		$coupon_code = $attributes['couponCode'] ?? '';
@@ -124,7 +122,6 @@ class CouponCode extends AbstractBlock {
 	 * Get rendering context from block or create a new one.
 	 *
 	 * @param WP_Block|null $block Block instance.
-	 * @return Rendering_Context
 	 */
 	private function get_rendering_context( $block ): Rendering_Context {
 		if ( $block instanceof WP_Block
@@ -144,7 +141,6 @@ class CouponCode extends AbstractBlock {
 	 * @param string            $coupon_code Coupon code text.
 	 * @param array             $attributes Block attributes.
 	 * @param Rendering_Context $rendering_context Rendering context for style resolution.
-	 * @return string
 	 */
 	private function build_coupon_html( string $coupon_code, array $attributes, Rendering_Context $rendering_context ): string {
 		$block_styles = Styles_Helper::get_block_styles(
@@ -173,7 +169,6 @@ class CouponCode extends AbstractBlock {
 	 * Check if declarations contain a valid CSS background color.
 	 *
 	 * @param array $declarations CSS declarations.
-	 * @return bool
 	 */
 	private function has_valid_background_color( array $declarations ): bool {
 		if ( empty( $declarations['background-color'] ) ) {
@@ -217,7 +212,6 @@ class CouponCode extends AbstractBlock {
 	 * Check if a string is a valid CSS color value (hex, rgb, or hsl).
 	 *
 	 * @param string $value Value to check.
-	 * @return bool
 	 */
 	private function is_css_color_value( string $value ): bool {
 		return str_starts_with( $value, '#' )
@@ -230,7 +224,6 @@ class CouponCode extends AbstractBlock {
 	 *
 	 * @param string $coupon_html Coupon HTML content.
 	 * @param array  $parsed_block Parsed block data.
-	 * @return string
 	 */
 	private function wrap_for_email( string $coupon_html, array $parsed_block ): string {
 		$align = $this->get_alignment( $parsed_block );
@@ -265,7 +258,6 @@ class CouponCode extends AbstractBlock {
 	 * Get alignment from parsed block attributes.
 	 *
 	 * @param array $parsed_block Parsed block data.
-	 * @return string
 	 */
 	private function get_alignment( array $parsed_block ): string {
 		$allowed = array( 'left', 'center', 'right' );

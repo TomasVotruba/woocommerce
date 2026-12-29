@@ -410,7 +410,6 @@ class WooSubscriptionsNotes {
 	 * @param Note   $note        The note to check.
 	 * @param string $action_name The action name.
 	 * @param string $url         The expected action URL.
-	 * @return bool
 	 */
 	private static function has_action_url( Note $note, string $action_name, string $url ): bool {
 		foreach ( (array) $note->get_actions() as $action ) {

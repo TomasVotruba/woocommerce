@@ -73,7 +73,6 @@ class ReportExporterTest extends WC_Unit_Test_Case {
 	 * @param string $export_id  Export ID.
 	 * @param bool   $send_email Whether the export is emailed.
 	 * @param bool   $signed_in  Whether a merchant is signed in when the export is queued. The email is addressed to them.
-	 * @return void
 	 */
 	private function queue_stock_export( string $export_id, bool $send_email = true, bool $signed_in = true ): void {
 		wp_set_current_user( $signed_in ? $this->factory->user->create( array( 'role' => 'administrator' ) ) : 0 );
@@ -102,7 +101,6 @@ class ReportExporterTest extends WC_Unit_Test_Case {
 	 * Run the export pages that have been queued and not run yet, in the order they were queued.
 	 *
 	 * @param int $count Number of pages to run, or 0 to run until no queued page is left.
-	 * @return void
 	 */
 	private function run_queued_pages( int $count = 0 ): void {
 		for ( $run = 0; 0 === $count || $run < $count; $run++ ) {
@@ -138,7 +136,6 @@ class ReportExporterTest extends WC_Unit_Test_Case {
 	 * Get the path an export's file is written to.
 	 *
 	 * @param string $export_id Export ID.
-	 * @return string
 	 */
 	private function export_path( string $export_id ): string {
 		$exporter = new ReportCSVExporter();
@@ -205,7 +202,6 @@ class ReportExporterTest extends WC_Unit_Test_Case {
 	 * @param string $path     File path.
 	 * @param string $contents File contents.
 	 * @param int    $age      How long ago the file was written, in seconds.
-	 * @return void
 	 */
 	private function write_file( string $path, string $contents, int $age ): void {
 		file_put_contents( $path, $contents ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
@@ -598,8 +594,6 @@ class ReportExporterTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Sign in as a user allowed to view reports.
-	 *
-	 * @return void
 	 */
 	private function act_as_reports_user(): void {
 		wp_set_current_user( $this->factory->user->create( array( 'role' => 'administrator' ) ) );
@@ -609,7 +603,6 @@ class ReportExporterTest extends WC_Unit_Test_Case {
 	 * Build the parameters of a valid download link.
 	 *
 	 * @param array $extra Parameters to add to the request.
-	 * @return array
 	 */
 	private function download_request( array $extra = array() ): array {
 		return array_merge(

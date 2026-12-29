@@ -45,7 +45,6 @@ class CustomersQuery extends AbstractDomainAbility implements AbilityDefinition 
 	 * Get the ability name.
 	 *
 	 * @since 11.4.0
-	 * @return string
 	 */
 	public static function get_name(): string {
 		return 'woocommerce/customers-query';
@@ -55,7 +54,6 @@ class CustomersQuery extends AbstractDomainAbility implements AbilityDefinition 
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -86,7 +84,6 @@ class CustomersQuery extends AbstractDomainAbility implements AbilityDefinition 
 	 *
 	 * @since 11.4.0
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	public static function can_query_customers( $input = null ): bool {
 		return (bool) wc_rest_check_user_permissions( 'read' );
@@ -281,7 +278,6 @@ class CustomersQuery extends AbstractDomainAbility implements AbilityDefinition 
 	 *
 	 * @param string|null $date   MySQL date.
 	 * @param bool        $is_gmt Whether the column holds UTC rather than store time.
-	 * @return string|null
 	 */
 	private static function format_lookup_date( ?string $date, bool $is_gmt ): ?string {
 		if ( null === $date || '' === $date || 0 === strpos( $date, '0000-00-00' ) ) {
@@ -293,8 +289,6 @@ class CustomersQuery extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Get the ability output schema.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		$date   = array(
@@ -342,8 +336,6 @@ class CustomersQuery extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		$ids    = array(

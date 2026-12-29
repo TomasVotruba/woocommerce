@@ -71,7 +71,6 @@ final class PaymentRecovery {
 	 * @since 11.4.0
 	 *
 	 * @param WC_Order $order Order object.
-	 * @return bool
 	 */
 	public static function cart_belongs_to_order( WC_Order $order ): bool {
 		$cart = WC()->cart;
@@ -96,7 +95,6 @@ final class PaymentRecovery {
 	 * Cart item keys already cover the product, variation, attributes and extension cart item data.
 	 *
 	 * @param WC_Cart $cart Cart object.
-	 * @return string
 	 */
 	private static function get_cart_items_fingerprint( WC_Cart $cart ): string {
 		$quantities = array_map( 'strval', wp_list_pluck( $cart->get_cart_contents(), 'quantity' ) );
@@ -114,7 +112,6 @@ final class PaymentRecovery {
 	 * @since 11.4.0
 	 *
 	 * @param int $fallback_order_id Order to use when nothing was remembered, as in a session written before the key existed.
-	 * @return WC_Order|null
 	 */
 	public static function get_session_order_moved_past_payment( int $fallback_order_id = 0 ): ?WC_Order {
 		if ( ! WC()->session || ! WC()->cart ) {
@@ -171,7 +168,6 @@ final class PaymentRecovery {
 	 * @since 11.4.0
 	 *
 	 * @param WC_Order $order Order object.
-	 * @return bool
 	 */
 	public static function order_moved_past_payment( WC_Order $order ): bool {
 		/**

@@ -43,8 +43,6 @@ final class SettingsSectionRegistry {
 	/**
 	 * Get the registry instance.
 	 *
-	 * @return SettingsSectionRegistry
-	 *
 	 * @since 10.9.0
 	 */
 	public static function get_instance(): SettingsSectionRegistry {
@@ -114,7 +112,6 @@ final class SettingsSectionRegistry {
 	 *
 	 * @param string $parent_page_id Parent settings page id.
 	 * @param string $section_id Section id.
-	 * @return SettingsSectionInterface|null
 	 *
 	 * @since 10.9.0
 	 */
@@ -206,7 +203,6 @@ final class SettingsSectionRegistry {
 	 *
 	 * @param string $parent_page_id Parent settings page id.
 	 * @param string $section_id Section id.
-	 * @return bool
 	 */
 	private function is_reserved_checkout_section_id( string $parent_page_id, string $section_id ): bool {
 		if ( 'checkout' !== $parent_page_id || ! function_exists( 'WC' ) ) {
@@ -263,7 +259,6 @@ final class SettingsSectionRegistry {
 	 * Normalize page and section identifiers.
 	 *
 	 * @param string $id Identifier.
-	 * @return string
 	 */
 	private function normalize_id( string $id ): string {
 		return sanitize_title( $id );

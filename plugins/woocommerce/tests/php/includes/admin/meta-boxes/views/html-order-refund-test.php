@@ -29,7 +29,6 @@ class Html_Order_Refund_Test extends WC_Unit_Test_Case {
 	 * Create a refund on a throwaway order, attributed to the given user.
 	 *
 	 * @param int $user_id The user to attribute the refund to.
-	 * @return WC_Order_Refund
 	 */
 	private function create_refund_attributed_to( int $user_id ): WC_Order_Refund {
 		$order = WC_Helper_Order::create_order();

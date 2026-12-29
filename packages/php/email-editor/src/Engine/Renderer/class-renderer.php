@@ -109,7 +109,6 @@ class Renderer {
 	 * @param string   $language Email language.
 	 * @param string   $meta_robots Optional string. Can be left empty for sending, but you can provide a value (e.g. noindex, nofollow) when you want to display email html in a browser.
 	 * @param string   $template_slug Optional block template slug used for cases when email doesn't have associated template.
-	 * @return array
 	 */
 	public function render( \WP_Post $post, string $subject, string $pre_header, string $language, string $meta_robots = '', string $template_slug = '' ): array {
 		if ( ! $template_slug ) {
@@ -206,7 +205,6 @@ class Renderer {
 	 * @param string $pre_header An email preheader or preview text is the short snippet of text that follows the subject line in an inbox. See https://kb.mailpoet.com/article/418-preview-text.
 	 * @param string $language Email language.
 	 * @param string $meta_robots Optional string. Can be left empty for sending, but you can provide a value (e.g. noindex, nofollow) when you want to display email html in a browser.
-	 * @return array
 	 *
 	 * @since 2.16.0
 	 */
@@ -237,7 +235,6 @@ class Renderer {
 	 *
 	 * @param string            $template HTML template.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function apply_html_attributes( string $template, Rendering_Context $rendering_context ): string {
 		$processor = new \WP_HTML_Tag_Processor( $template );
@@ -293,7 +290,6 @@ class Renderer {
 	 * Preserves personalization tags by replacing them with unique placeholders (not inside comments).
 	 *
 	 * @param string $template HTML template.
-	 * @return string
 	 */
 	private function preserve_personalization_tags( string $template ): string {
 		$this->personalization_tag_placeholders = array();
@@ -319,7 +315,6 @@ class Renderer {
 	 * Restores personalization tags from placeholders
 	 *
 	 * @param string $text Text content.
-	 * @return string
 	 */
 	private function restore_personalization_tags( string $text ): string {
 		if ( empty( $this->personalization_tag_placeholders ) ) {

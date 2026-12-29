@@ -102,8 +102,6 @@ class WC_Cart_Functions_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Creates a cart with a coupon and renders its discount HTML.
-	 *
-	 * @return string
 	 */
 	private function get_coupon_html_for_cart(): string {
 		$product = WC_Helper_Product::create_simple_product();

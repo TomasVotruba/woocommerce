@@ -159,7 +159,6 @@ class AddressProviderController {
 	 * Check if a specific provider is registered and available.
 	 *
 	 * @param string $provider_id The provider ID to check.
-	 * @return bool
 	 */
 	public function is_provider_available( string $provider_id ): bool {
 
@@ -176,8 +175,6 @@ class AddressProviderController {
 	 * Get the preferred provider; this is what was selected in the WooCommerce "preferred provider" setting *or* the
 	 * first registered provider if no preference was set. If the provider selected in WC Settings is not registered
 	 * anymore, it will fall back to the first registered provider. Any other case will return an empty string.
-	 *
-	 * @return string
 	 */
 	public function get_preferred_provider(): string {
 

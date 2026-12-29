@@ -186,8 +186,6 @@ final class Wishlist extends AbstractBlock {
 	 * `data-wp-each-child` elements so first paint is populated. Composes
 	 * the shared row markup with the Wishlist-specific "Add to cart"
 	 * action button.
-	 *
-	 * @return string
 	 */
 	private function render_template_markup(): string {
 		$row_inner = ShopperListRenderer::render_template_common_row()
@@ -200,7 +198,6 @@ final class Wishlist extends AbstractBlock {
 	 * `data-wp-each-child` after hydration.
 	 *
 	 * @param array<int, array<string, mixed>> $items Schema-shape items.
-	 * @return string
 	 */
 	private function render_items_markup( array $items ): string {
 		$markup = '';
@@ -215,7 +212,6 @@ final class Wishlist extends AbstractBlock {
 	 * markup with the Wishlist-specific "Add to cart" button.
 	 *
 	 * @param array<string, mixed> $item Schema-shape item.
-	 * @return string
 	 */
 	private function render_item_markup( array $item ): string {
 		$row_inner = ShopperListRenderer::render_ssr_common_row( $item, $this->get_remove_label_template() )
@@ -227,8 +223,6 @@ final class Wishlist extends AbstractBlock {
 	 * Template-mode markup for the "Add to cart" action button. iAPI
 	 * substitutes the per-row state through `data-wp-bind--hidden` and
 	 * `data-wp-bind--disabled`.
-	 *
-	 * @return string
 	 */
 	private function render_template_add_to_cart(): string {
 		ob_start();
@@ -253,7 +247,6 @@ final class Wishlist extends AbstractBlock {
 	 * swapping the row out. Starts hidden when the row isn't purchasable.
 	 *
 	 * @param array<string, mixed> $item Schema-shape item.
-	 * @return string
 	 */
 	private function render_ssr_add_to_cart( array $item ): string {
 		$is_hidden = empty( $item['is_purchasable'] );
@@ -289,7 +282,6 @@ final class Wishlist extends AbstractBlock {
 	 * `<div>`.
 	 *
 	 * @param string $content Rendered inner-block content (typically the heading HTML).
-	 * @return string
 	 */
 	private function render_header_markup( string $content ): string {
 		if ( '' === $content ) {
@@ -304,7 +296,6 @@ final class Wishlist extends AbstractBlock {
 	 * `state.isEmpty` for runtime transitions.
 	 *
 	 * @param array<int, array<string, mixed>> $items Schema-shape items.
-	 * @return string
 	 */
 	private function render_empty_markup( array $items ): string {
 		return ShopperListRenderer::render_empty_state(

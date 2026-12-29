@@ -514,7 +514,6 @@ class ProductsQueryTest extends WC_Unit_Test_Case {
 	 * Query one product by ID and check the result against the output schema.
 	 *
 	 * @param int $product_id Product ID.
-	 * @return array
 	 */
 	private function query_single( int $product_id ): array {
 		$result = ProductsQuery::execute( array( 'id' => $product_id ) );
@@ -532,7 +531,6 @@ class ProductsQueryTest extends WC_Unit_Test_Case {
 	 * @param string $file  File name.
 	 * @param string $title Attachment title.
 	 * @param string $alt   Alt text.
-	 * @return int
 	 */
 	private function create_image( string $file, string $title, string $alt ): int {
 		$attachment_id = self::factory()->attachment->create_object(

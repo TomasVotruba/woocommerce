@@ -442,7 +442,6 @@ if ( ! class_exists( 'WC_Email_Customer_POS_Completed_Order', false ) ) :
 		 * Check if this email template is applicable for the given order.
 		 *
 		 * @param WC_Order $order The order.
-		 * @return bool
 		 */
 		private function is_applicable_for_order( $order ): bool {
 			return PointOfSaleOrderUtil::is_order_paid_at_pos( $order )

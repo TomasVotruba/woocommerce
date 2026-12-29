@@ -256,7 +256,6 @@ class ShopperListItemSchema extends AbstractSchema {
 	 * Get the displayable name for the live product.
 	 *
 	 * @param \WC_Product $product Live product instance.
-	 * @return string
 	 */
 	private function get_name( \WC_Product $product ): string {
 		$prepared = $this->prepare_html_response( $product->get_title() );
@@ -270,7 +269,6 @@ class ShopperListItemSchema extends AbstractSchema {
 	 * the gallery isn't needed at the row level.
 	 *
 	 * @param \WC_Product $product Live product instance.
-	 * @return array
 	 */
 	private function get_images( \WC_Product $product ): array {
 		$image_id = (int) $product->get_image_id();
@@ -292,7 +290,6 @@ class ShopperListItemSchema extends AbstractSchema {
 	 * `ProductSchema::price_html` / `ProductImage::render`.
 	 *
 	 * @param \WC_Product|null $product Live product instance, or null for tombstones.
-	 * @return string
 	 */
 	private function get_image_html( ?\WC_Product $product ): string {
 		$image_id = $product instanceof \WC_Product ? (int) $product->get_image_id() : 0;
@@ -309,7 +306,6 @@ class ShopperListItemSchema extends AbstractSchema {
 	 * here is a thin subset of cart-item prices.
 	 *
 	 * @param \WC_Product $product Live product instance.
-	 * @return array
 	 */
 	private function get_prices( \WC_Product $product ): array {
 		$decimals      = wc_get_price_decimals();

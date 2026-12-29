@@ -60,7 +60,6 @@ class CartTokenSourceSniff implements Sniff {
 	 *
 	 * @param File $phpcsFile The file being scanned.
 	 * @param int  $stackPtr  Position of the variable token.
-	 * @return void
 	 */
 	private function process_superglobal( File $phpcsFile, int $stackPtr ): void {
 		$tokens = $phpcsFile->getTokens();
@@ -106,7 +105,6 @@ class CartTokenSourceSniff implements Sniff {
 	 *
 	 * @param File $phpcsFile The file being scanned.
 	 * @param int  $open      Position of the opening square bracket.
-	 * @return bool
 	 */
 	private function is_assignment_target( File $phpcsFile, int $open ): bool {
 		$tokens = $phpcsFile->getTokens();
@@ -126,7 +124,6 @@ class CartTokenSourceSniff implements Sniff {
 	 *
 	 * @param File $phpcsFile The file being scanned.
 	 * @param int  $stackPtr  Position of the string token.
-	 * @return void
 	 */
 	private function process_request_header( File $phpcsFile, int $stackPtr ): void {
 		$tokens = $phpcsFile->getTokens();

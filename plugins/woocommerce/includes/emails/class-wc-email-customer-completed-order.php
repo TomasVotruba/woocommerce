@@ -82,8 +82,6 @@ if ( ! class_exists( 'WC_Email_Customer_Completed_Order', false ) ) :
 
 		/**
 		 * Check whether the current order contains only virtual products.
-		 *
-		 * @return bool
 		 */
 		private function is_virtual_only_order(): bool {
 			if ( ! $this->object instanceof WC_Order ) {

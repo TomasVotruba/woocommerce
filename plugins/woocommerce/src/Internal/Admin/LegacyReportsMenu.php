@@ -74,8 +74,6 @@ final class LegacyReportsMenu {
 
 	/**
 	 * Whether the legacy Reports menu item should be shown.
-	 *
-	 * @return bool
 	 */
 	private function should_show(): bool {
 		$show = ! $this->is_new_store()
@@ -105,8 +103,6 @@ final class LegacyReportsMenu {
 	 *
 	 * Until admin_init records the initial version on a fresh install, the current version is used. A missing
 	 * or malformed initial version (e.g. stores installed before 9.2.0) counts as an existing store.
-	 *
-	 * @return bool
 	 */
 	private function is_new_store(): bool {
 		$initial_version = get_option( WC_Install::INITIAL_INSTALLED_VERSION );
@@ -127,8 +123,6 @@ final class LegacyReportsMenu {
 	 *
 	 * Analytics also applies woocommerce_admin_reports, so hooking it isn't enough on its own: the filtered
 	 * legacy reports must contain a report core doesn't define, or a core report with a different callback.
-	 *
-	 * @return bool
 	 */
 	private function has_extension_reports(): bool {
 		if ( has_action( 'wc_reports_tabs' ) || has_filter( 'wc_admin_reports_path' ) ) {
@@ -166,7 +160,6 @@ final class LegacyReportsMenu {
 	 * Append the class WordPress uses to hide admin elements when JavaScript is enabled.
 	 *
 	 * @param mixed $classes Existing menu item classes.
-	 * @return string
 	 */
 	private static function add_hide_class( $classes ): string {
 		$classes = is_string( $classes ) ? trim( $classes ) : '';

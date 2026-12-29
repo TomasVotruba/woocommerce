@@ -111,7 +111,6 @@ class ControllerTest extends WC_Unit_Test_Case {
 	 *
 	 * @param array  $customer       Customer record for the row.
 	 * @param string $payment_method Payment gateway id for the row.
-	 * @return array
 	 */
 	private function get_item( array $customer, string $payment_method = '' ): array {
 		return array(

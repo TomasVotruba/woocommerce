@@ -696,7 +696,6 @@ class ProductSchema extends AbstractSchema {
 	 * Prime hierarchical terms cache to reduce queries while generating terms lists in get_item_response method.
 	 *
 	 * @param \WC_Product $product Product instance.
-	 * @return void
 	 */
 	private function prime_product_hierarchical_taxonomies_cache( \WC_Product $product ): void {
 		$term_hierarchy_ids = array();

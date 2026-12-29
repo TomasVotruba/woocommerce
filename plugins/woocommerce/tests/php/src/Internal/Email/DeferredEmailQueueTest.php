@@ -720,8 +720,6 @@ class DeferredEmailQueueTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get the test action queue instance.
-	 *
-	 * @return \WC_Admin_Test_Action_Queue
 	 */
 	private function get_test_queue(): \WC_Admin_Test_Action_Queue {
 		$queue = \WC_Queue::instance();
@@ -952,8 +950,6 @@ class DeferredEmailQueueTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get a payment gateway available in the test environment.
-	 *
-	 * @return \WC_Payment_Gateway
 	 */
 	private function get_test_payment_gateway(): \WC_Payment_Gateway {
 		$gateways = \WC()->payment_gateways()->payment_gateways();
@@ -968,8 +964,6 @@ class DeferredEmailQueueTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a stock notification available in the test environment.
-	 *
-	 * @return StockNotification
 	 */
 	private function create_test_stock_notification(): StockNotification {
 		$product      = \WC_Helper_Product::create_simple_product();

@@ -175,7 +175,6 @@ class BlockEmailRenderer {
 	 * and must not affect outgoing emails.
 	 *
 	 * @param \WC_Email $email WooCommerce email.
-	 * @return \WP_Post|null
 	 */
 	private function get_email_post_by_wc_email( \WC_Email $email ): ?\WP_Post {
 		$email_post = $this->template_manager->get_email_post( $email->id );

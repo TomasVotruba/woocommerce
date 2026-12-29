@@ -191,8 +191,6 @@ class WC_Customer_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 	/**
 	 * Even if the stored meta data is incorrect/corrupted in some fashion, it should not generally be possible to fetch
 	 * an order belonging to another user via the `get_last_customer_order` method.
-	 *
-	 * @return void
 	 */
 	public function test_get_last_customer_order_safety(): void {
 		$customer_a = CustomerHelper::create_customer( 'bill', 'basket', 'bill@buy.good' );

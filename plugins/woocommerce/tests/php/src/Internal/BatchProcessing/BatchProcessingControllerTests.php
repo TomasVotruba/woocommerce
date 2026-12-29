@@ -607,8 +607,6 @@ class BatchProcessingControllerTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Get a no-op batch processor.
-	 *
-	 * @return BatchProcessorInterface
 	 */
 	private function get_processor_stub(): BatchProcessorInterface {
 		//phpcs:disable Squiz.Commenting
@@ -887,8 +885,6 @@ class BatchProcessingControllerTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Scheduler lookup failures to exercise.
-	 *
-	 * @return array
 	 */
 	public function failed_shutdown_lookup_provider(): array {
 		return array(

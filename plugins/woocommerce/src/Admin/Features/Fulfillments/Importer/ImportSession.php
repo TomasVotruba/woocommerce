@@ -118,7 +118,6 @@ final class ImportSession {
 	 * @param bool               $notify        Whether to fire customer notifications during the import run.
 	 * @param bool               $update        Whether to update existing fulfillments on tracking-number match.
 	 * @param int                $attachment_id Attachment post created for the staged CSV by the upload handler.
-	 * @return self
 	 */
 	public static function create( int $user_id, string $file, string $delimiter, array $headers, int $total, bool $notify, bool $update, int $attachment_id = 0 ): self {
 		$replaced = self::active_for_user( $user_id );
@@ -168,8 +167,6 @@ final class ImportSession {
 	 * Whether the session is stored and its cleanup is scheduled.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return bool
 	 */
 	public function persisted(): bool {
 		return $this->persisted;
@@ -347,7 +344,6 @@ final class ImportSession {
 	 * full TTL is assumed, which is the latest the transient can expire.
 	 *
 	 * @param string $payload_key Session payload transient key.
-	 * @return int
 	 */
 	private static function remaining_ttl( string $payload_key ): int {
 		if ( wp_using_ext_object_cache() ) {
@@ -372,7 +368,6 @@ final class ImportSession {
 	 * @since 11.4.0
 	 *
 	 * @param string $path Absolute path to check.
-	 * @return bool
 	 */
 	public static function is_staged_path( string $path ): bool {
 		if ( '' === $path ) {
@@ -438,7 +433,6 @@ final class ImportSession {
 	 * @since 11.4.0
 	 *
 	 * @param int $user_id User ID.
-	 * @return self|null
 	 */
 	public static function active_for_user( int $user_id ): ?self {
 		$token = get_transient( self::INDEX_PREFIX . $user_id );
@@ -504,8 +498,6 @@ final class ImportSession {
 	 * Session token.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return string
 	 */
 	public function token(): string {
 		return $this->token;
@@ -515,8 +507,6 @@ final class ImportSession {
 	 * Absolute path to the staged CSV file.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return string
 	 */
 	public function file(): string {
 		return (string) ( $this->data['file'] ?? '' );
@@ -537,8 +527,6 @@ final class ImportSession {
 	 * Size of the staged CSV when the session was created, in bytes.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return int
 	 */
 	public function file_size(): int {
 		return (int) ( $this->data['file_size'] ?? 0 );
@@ -595,8 +583,6 @@ final class ImportSession {
 	 * Effective CSV delimiter for this session.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return string
 	 */
 	public function delimiter(): string {
 		$delimiter = (string) ( $this->data['delimiter'] ?? ',' );
@@ -618,8 +604,6 @@ final class ImportSession {
 	 * Number of non-blank data rows after the header, as counted at prepare time.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return int
 	 */
 	public function total(): int {
 		return (int) ( $this->data['total'] ?? 0 );
@@ -629,8 +613,6 @@ final class ImportSession {
 	 * Cumulative processed-row count.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return int
 	 */
 	public function processed(): int {
 		return (int) ( $this->data['processed'] ?? 0 );
@@ -640,8 +622,6 @@ final class ImportSession {
 	 * Whether customer notifications should fire during the import run.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return bool
 	 */
 	public function notify_customer(): bool {
 		return ! empty( $this->data['notify_customer'] );
@@ -651,8 +631,6 @@ final class ImportSession {
 	 * Whether existing fulfillments should be updated on tracking-number match.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return bool
 	 */
 	public function update_existing(): bool {
 		return ! empty( $this->data['update_existing'] );
@@ -718,8 +696,6 @@ final class ImportSession {
 	 * Byte offset in the CSV reached by the import run.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return int
 	 */
 	public function byte_offset(): int {
 		return (int) ( $this->data['byte_offset'] ?? 0 );
@@ -874,8 +850,6 @@ final class ImportSession {
 	 * counted rows hit a read failure, and the rows it did not reach are still expected.
 	 *
 	 * @since 11.5.0
-	 *
-	 * @return bool
 	 */
 	public function done(): bool {
 		return $this->processed() >= $this->total();
@@ -888,8 +862,6 @@ final class ImportSession {
 	 * file is gone: a file that could not be deleted is left to its scheduled cleanup.
 	 *
 	 * @since 11.5.0
-	 *
-	 * @return bool
 	 */
 	public function completed(): bool {
 		return ! empty( $this->data['completed'] );
@@ -991,8 +963,6 @@ final class ImportSession {
 	 * Owning user ID.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return int
 	 */
 	public function user_id(): int {
 		return $this->user_id;
@@ -1034,8 +1004,6 @@ final class ImportSession {
 
 	/**
 	 * Generate an opaque session token.
-	 *
-	 * @return string
 	 */
 	private static function generate_token(): string {
 		try {

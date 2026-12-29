@@ -51,8 +51,6 @@ class CustomerUpdate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_registration_args(): array {
@@ -102,7 +100,6 @@ class CustomerUpdate extends ActionableAbility {
 	 *
 	 * @since 11.4.0
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	public static function can_edit_customer( $input = array() ): bool {
 		$customer_id = self::get_id_from_input( $input );
@@ -122,7 +119,6 @@ class CustomerUpdate extends ActionableAbility {
 	 * The customers REST API rules, plus the filter that can lock the address fields on the user profile screen.
 	 *
 	 * @param int $user_id User ID.
-	 * @return bool
 	 */
 	private static function can_edit_user( int $user_id ): bool {
 		if ( ! wc_rest_check_user_permissions( 'edit', $user_id ) ) {
@@ -295,7 +291,6 @@ class CustomerUpdate extends ActionableAbility {
 	 * The error for an ID that names no customer, or one whose user no longer loads.
 	 *
 	 * @param int $customer_id Analytics customer ID.
-	 * @return \WP_Error
 	 */
 	private static function not_found( int $customer_id ): \WP_Error {
 		return new \WP_Error(
@@ -308,8 +303,6 @@ class CustomerUpdate extends ActionableAbility {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(

@@ -81,8 +81,6 @@ class FileController {
 
 	/**
 	 * Get the file size limit that determines when to rotate a file.
-	 *
-	 * @return int
 	 */
 	private function get_file_size_limit(): int {
 		$default = 5 * MB_IN_BYTES;
@@ -137,8 +135,6 @@ class FileController {
 	 *
 	 * @param string $source The source property of a log entry, which determines the filename.
 	 * @param int    $time   The time of the log entry as a Unix timestamp.
-	 *
-	 * @return string
 	 */
 	private function generate_filename( string $source, int $time ): string {
 		$file_id = File::generate_file_id( $source, null, $time );
@@ -414,8 +410,6 @@ class FileController {
 	 * Get the creation timestamp encoded in a file's name, or 0 if it doesn't use the standard format.
 	 *
 	 * @param File $file The file to get the timestamp from.
-	 *
-	 * @return int
 	 */
 	private function get_filename_timestamp( File $file ): int {
 		return $file->has_standard_filename() ? $file->get_created_timestamp() : 0;
@@ -752,8 +746,6 @@ class FileController {
 
 	/**
 	 * Calculate the size, in bytes, of the log directory.
-	 *
-	 * @return int
 	 */
 	public function get_log_directory_size(): int {
 		$bytes = 0;

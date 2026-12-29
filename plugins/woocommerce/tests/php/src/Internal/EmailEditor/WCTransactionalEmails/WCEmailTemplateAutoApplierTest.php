@@ -86,7 +86,6 @@ class WCEmailTemplateAutoApplierTest extends \WC_Unit_Test_Case {
 	 * with `$wp_error = true` does not bail with `invalid_page_template`.
 	 *
 	 * @param array $templates Existing page templates keyed by slug.
-	 * @return array
 	 */
 	public function whitelist_email_page_template( $templates ): array {
 		$templates                     = is_array( $templates ) ? $templates : array();
@@ -1025,7 +1024,6 @@ class WCEmailTemplateAutoApplierTest extends \WC_Unit_Test_Case {
 	 * is shaped: [ 'level' => 'info'|'warning'|'error', 'message' => string, 'context' => array ].
 	 *
 	 * @param array<int, array<string, mixed>> $sink Reference to the array that will receive entries.
-	 * @return \Automattic\WooCommerce\EmailEditor\Engine\Logger\Email_Editor_Logger_Interface
 	 */
 	private function build_recording_logger( array &$sink ): \Automattic\WooCommerce\EmailEditor\Engine\Logger\Email_Editor_Logger_Interface {
 		return new class( $sink ) implements \Automattic\WooCommerce\EmailEditor\Engine\Logger\Email_Editor_Logger_Interface {

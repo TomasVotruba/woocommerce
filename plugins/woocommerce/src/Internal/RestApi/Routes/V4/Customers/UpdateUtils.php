@@ -28,7 +28,6 @@ final class UpdateUtils {
 	 * @param WC_Customer     $customer Customer object.
 	 * @param WP_REST_Request $request  Request object.
 	 * @param bool            $creating Whether creating a new customer. Unused parameter.
-	 * @return void
 	 * @throws WC_REST_Exception If there's an error updating the customer.
 	 */
 	public function update_customer_from_request( WC_Customer $customer, WP_REST_Request $request, bool $creating = false ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
@@ -83,7 +82,6 @@ final class UpdateUtils {
 	 * @param WC_Customer $customer Customer object.
 	 * @param array       $address  Address data.
 	 * @param string      $type     Address type (billing or shipping).
-	 * @return void
 	 */
 	private function update_customer_address( WC_Customer $customer, array $address, string $type ): void {
 		$address = wc_clean( $address );
@@ -115,7 +113,6 @@ final class UpdateUtils {
 	 *
 	 * @param mixed           $item    Object to update.
 	 * @param WP_REST_Request $request Request object.
-	 * @return void
 	 * @throws WC_REST_Exception If there's an error updating additional fields.
 	 */
 	private function update_additional_fields_for_object( $item, WP_REST_Request $request ): void {
@@ -140,8 +137,6 @@ final class UpdateUtils {
 
 	/**
 	 * Get additional fields for this object.
-	 *
-	 * @return array
 	 */
 	private function get_additional_fields(): array {
 		$fields = array();
@@ -169,8 +164,6 @@ final class UpdateUtils {
 
 	/**
 	 * Get object type.
-	 *
-	 * @return string
 	 */
 	private function get_object_type(): string {
 		return 'user';

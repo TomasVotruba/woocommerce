@@ -125,7 +125,6 @@ class CheckoutReuseOrderCoupons extends \WP_Test_REST_TestCase {
 	 * @param string $code   Coupon code.
 	 * @param string $type   Discount type.
 	 * @param float  $amount Amount.
-	 * @return \WC_Coupon
 	 */
 	private function create_coupon( string $code, string $type = 'fixed_cart', float $amount = 1 ): \WC_Coupon {
 		$coupon = new \WC_Coupon();
@@ -144,7 +143,6 @@ class CheckoutReuseOrderCoupons extends \WP_Test_REST_TestCase {
 	 * @param string $method HTTP method.
 	 * @param string $path   Route path below /wc/store/v1/.
 	 * @param array  $body   Body parameters.
-	 * @return \WP_REST_Response
 	 */
 	private function store_api_request( string $method, string $path, array $body = array() ): \WP_REST_Response {
 		$request = new \WP_REST_Request( $method, '/wc/store/v1/' . $path );
@@ -194,8 +192,6 @@ class CheckoutReuseOrderCoupons extends \WP_Test_REST_TestCase {
 
 	/**
 	 * Send POST /checkout through a new route instance, as a new HTTP request would.
-	 *
-	 * @return \WP_REST_Response
 	 */
 	private function checkout(): \WP_REST_Response {
 		$this->register_new_checkout_route();
@@ -217,8 +213,6 @@ class CheckoutReuseOrderCoupons extends \WP_Test_REST_TestCase {
 
 	/**
 	 * The body the checkout block sends to POST /checkout.
-	 *
-	 * @return array
 	 */
 	private function checkout_body(): array {
 		$address = array(
@@ -245,7 +239,6 @@ class CheckoutReuseOrderCoupons extends \WP_Test_REST_TestCase {
 	 * Read a coupon's usage count from the database.
 	 *
 	 * @param \WC_Coupon $coupon Coupon.
-	 * @return int
 	 */
 	private function get_usage_count( \WC_Coupon $coupon ): int {
 		wp_cache_delete( $coupon->get_id(), 'post_meta' );

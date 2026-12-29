@@ -526,7 +526,6 @@ class WC_Comments_Tests extends \WC_Unit_Test_Case {
 	 * Count the comments on a post, approved or held for moderation.
 	 *
 	 * @param int $post_id Post ID.
-	 * @return int
 	 */
 	private function count_comments( int $post_id ): int {
 		return (int) get_comments(

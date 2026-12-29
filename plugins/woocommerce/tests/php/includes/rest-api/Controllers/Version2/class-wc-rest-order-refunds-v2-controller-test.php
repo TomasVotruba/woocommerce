@@ -79,8 +79,6 @@ class WC_REST_Order_Refunds_V2_Controller_Test extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Refund endpoint variants.
-	 *
-	 * @return array
 	 */
 	public static function data_provider_refund_failure_endpoints(): array {
 		return array(

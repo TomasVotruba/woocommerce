@@ -19,8 +19,6 @@ class WC_Shipping_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up test
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -465,7 +463,6 @@ class WC_Shipping_Test extends WC_Unit_Test_Case {
 	 * Get a package rates filter that counts recalculations.
 	 *
 	 * @param int $filter_calls Filter call count.
-	 * @return callable
 	 */
 	private function get_package_rates_counter( int &$filter_calls ): callable {
 		return function ( $rates ) use ( &$filter_calls ) {
@@ -476,8 +473,6 @@ class WC_Shipping_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Get a package for shipping hash tests.
-	 *
-	 * @return array
 	 */
 	private function get_package_hash_test_package(): array {
 		return array(

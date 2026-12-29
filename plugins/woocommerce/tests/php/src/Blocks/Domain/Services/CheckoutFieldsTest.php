@@ -698,7 +698,6 @@ class CheckoutFieldsTest extends WP_UnitTestCase {
 	 *
 	 * @param string $check_in  The value of the referenced field.
 	 * @param string $check_out The value of the field carrying the rule.
-	 * @return DocumentObject
 	 */
 	private function stay_document_object( string $check_in, string $check_out ): DocumentObject {
 		$document_object = new DocumentObject(

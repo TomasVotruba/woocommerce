@@ -43,8 +43,6 @@ class ProductUpdate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 10.9.0
 	 */
 	public static function get_registration_args(): array {
@@ -333,7 +331,6 @@ class ProductUpdate extends ActionableAbility {
 	 * that the type change deletes, else null.
 	 *
 	 * @param int $product_id Product ID.
-	 * @return \WP_Error|null
 	 */
 	private function get_changed_variations_error( int $product_id ): ?\WP_Error {
 		if ( ! $this->type_deletes ) {
@@ -386,7 +383,6 @@ class ProductUpdate extends ActionableAbility {
 	 * Check product update access.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 *
 	 * @since 10.9.0
 	 */
@@ -406,7 +402,6 @@ class ProductUpdate extends ActionableAbility {
 	 * Whether the input lists variations to delete.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	private static function input_deletes_variations( $input ): bool {
 		return ! empty( array_filter( array_column( $input['variations'] ?? array(), 'delete' ) ) );
@@ -423,7 +418,6 @@ class ProductUpdate extends ActionableAbility {
 	 *
 	 * @param \WC_Product $product Product before the change.
 	 * @param string      $type    New product type.
-	 * @return bool
 	 */
 	private static function type_change_deletes_variations( \WC_Product $product, string $type ): bool {
 		$from = $product->get_type();
@@ -448,7 +442,6 @@ class ProductUpdate extends ActionableAbility {
 	 *
 	 * @param \WC_Product $target Product with its new type.
 	 * @param string      $from   Old product type.
-	 * @return bool
 	 */
 	private static function filter_deletes_variations( \WC_Product $target, string $from ): bool {
 		$type = $target->get_type();
@@ -489,8 +482,6 @@ class ProductUpdate extends ActionableAbility {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return self::get_product_update_input_schema();

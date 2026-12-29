@@ -545,8 +545,6 @@ class OrderMilestoneEasterEggTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Returns the private milestone cache option name.
-	 *
-	 * @return string
 	 */
 	private function get_cache_option_name(): string {
 		$ref = new \ReflectionClass( OrderMilestoneEasterEgg::class );
@@ -555,8 +553,6 @@ class OrderMilestoneEasterEggTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Returns the private milestones complete option name.
-	 *
-	 * @return string
 	 */
 	private function get_complete_option_name(): string {
 		$ref = new \ReflectionClass( OrderMilestoneEasterEgg::class );

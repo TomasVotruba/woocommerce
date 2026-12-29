@@ -620,7 +620,6 @@ class QueryBuilder {
 	 * Get the active Product Filter URL query variables.
 	 *
 	 * @param array|null $filter_params Local selections, or null for global query vars.
-	 * @return array
 	 */
 	private function get_applied_filter_query_vars( ?array $filter_params = null ): array {
 		$params                          = wc_get_container()->get( Params::class );

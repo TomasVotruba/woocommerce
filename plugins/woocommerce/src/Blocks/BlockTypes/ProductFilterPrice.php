@@ -310,7 +310,6 @@ final class ProductFilterPrice extends AbstractBlock {
 	 *
 	 * @param int $min Minimum price, 0 for none.
 	 * @param int $max Maximum price, 0 for none.
-	 * @return string
 	 */
 	private static function get_price_range_value( int $min, int $max ): string {
 		if ( ! $min && ! $max ) {
@@ -325,7 +324,6 @@ final class ProductFilterPrice extends AbstractBlock {
 	 *
 	 * @param int $min Minimum price, 0 for none.
 	 * @param int $max Maximum price, 0 for none.
-	 * @return string
 	 */
 	private static function get_price_range_label( int $min, int $max ): string {
 		$format = fn( int $price ): string => html_entity_decode( wp_strip_all_tags( wc_price( $price, array( 'decimals' => 0 ) ) ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 );
@@ -367,7 +365,6 @@ final class ProductFilterPrice extends AbstractBlock {
 	 * Get the products this block shows, ignoring the price the shopper selected, so the slider and the range counts cover every price.
 	 *
 	 * @param WP_Block $block Block instance.
-	 * @return array
 	 */
 	private function get_query_vars_without_price( WP_Block $block ): array {
 		$query_vars = ProductCollectionUtils::get_query_vars( $block, 1 );

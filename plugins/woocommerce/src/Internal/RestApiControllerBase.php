@@ -106,8 +106,6 @@ abstract class RestApiControllerBase implements RegisterHooksInterface {
 	 * Get the WooCommerce REST API namespace for the class. It must be unique across all other derived classes
 	 * and the keys returned by the 'get_vX_controllers' methods in includes/rest-api/Server.php.
 	 * Note that this value is NOT related to the route namespace.
-	 *
-	 * @return string
 	 */
 	abstract protected function get_rest_api_namespace(): string;
 
@@ -147,7 +145,6 @@ abstract class RestApiControllerBase implements RegisterHooksInterface {
 	 * Return an WP_Error object for an internal server error, with exception information if the current user is an admin.
 	 *
 	 * @param Exception $exception The exception to maybe include information from.
-	 * @return WP_Error
 	 */
 	protected function internal_wp_error( Exception $exception ): WP_Error {
 		$data = array( 'status' => 500 );
@@ -246,8 +243,6 @@ abstract class RestApiControllerBase implements RegisterHooksInterface {
 
 	/**
 	 * Get the base schema for the REST API endpoints.
-	 *
-	 * @return array
 	 */
 	protected function get_base_schema(): array {
 		return array(

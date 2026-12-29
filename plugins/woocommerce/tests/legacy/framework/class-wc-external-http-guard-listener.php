@@ -91,7 +91,6 @@ final class WC_External_HTTP_Guard_Listener implements TestListener {
 	 *
 	 * @param string[] $blocked         The blocked requests.
 	 * @param bool     $any_before_test Whether any of them was sent outside the test.
-	 * @return string
 	 */
 	private static function failure_message( array $blocked, bool $any_before_test ): string {
 		$message = sprintf(

@@ -1960,8 +1960,6 @@ class WC_Product_CSV_Importer_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_parse_float_field_respects_decimal_separator.
-	 *
-	 * @return array
 	 */
 	public function provider_parse_float_field_decimal_separator(): array {
 		return array(
@@ -2611,8 +2609,6 @@ class WC_Product_CSV_Importer_Test extends \WC_Unit_Test_Case {
 	 *
 	 * The é character is the single byte 0xE9 in both ISO-8859-1 and Windows-1252, and the
 	 * two-byte sequence 0xC3 0xA9 in UTF-8.
-	 *
-	 * @return array
 	 */
 	public function provider_adjust_character_encoding(): array {
 		return array(
@@ -2745,8 +2741,6 @@ class WC_Product_CSV_Importer_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a simple product with every customs field set.
-	 *
-	 * @return WC_Product
 	 */
 	private function create_product_with_customs(): WC_Product {
 		$product = WC_Helper_Product::create_simple_product();

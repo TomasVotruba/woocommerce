@@ -61,7 +61,6 @@ class WC_REST_Shipping_Zone_Method_V4_Schema_Tests extends WC_Unit_Test_Case {
 	 *
 	 * @param string $name Zone name.
 	 * @param array  $locations Zone locations.
-	 * @return WC_Shipping_Zone
 	 */
 	private function create_shipping_zone( string $name = 'Test Zone', array $locations = array() ): WC_Shipping_Zone {
 		$zone = new WC_Shipping_Zone();

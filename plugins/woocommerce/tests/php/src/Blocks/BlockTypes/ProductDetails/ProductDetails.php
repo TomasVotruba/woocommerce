@@ -45,8 +45,6 @@ class ProductDetails extends \WP_UnitTestCase {
 	}
 	/**
 	 * Set up product and page for each test, and create an AssetDataRegistryMock.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -60,8 +58,6 @@ class ProductDetails extends \WP_UnitTestCase {
 
 	/**
 	 * Reset postdata after each test
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		parent::tearDown();
@@ -70,8 +66,6 @@ class ProductDetails extends \WP_UnitTestCase {
 
 	/**
 	 * Delete the product and page after all tests
-	 *
-	 * @return void
 	 */
 	public static function tearDownAfterClass(): void {
 		parent::tearDownAfterClass();

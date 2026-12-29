@@ -100,8 +100,6 @@ class ProductSettingsSchema extends AbstractSchema {
 
 	/**
 	 * Get the schema for individual setting fields.
-	 *
-	 * @return array
 	 */
 	private function get_field_schema(): array {
 		return array(
@@ -143,7 +141,6 @@ class ProductSettingsSchema extends AbstractSchema {
 	 * @param mixed           $item             Settings products instance.
 	 * @param WP_REST_Request $request          Request object.
 	 * @param array           $include_fields   Fields to include.
-	 * @return array
 	 */
 	public function get_item_response( $item, WP_REST_Request $request, array $include_fields = array() ): array {
 		$raw_settings = $item;

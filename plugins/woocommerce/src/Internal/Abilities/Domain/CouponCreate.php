@@ -27,8 +27,6 @@ class CouponCreate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_registration_args(): array {
@@ -103,8 +101,6 @@ class CouponCreate extends ActionableAbility {
 	/**
 	 * Check coupon create access.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.4.0
 	 */
 	public static function can_create_coupon(): bool {
@@ -113,8 +109,6 @@ class CouponCreate extends ActionableAbility {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		$properties                   = self::get_coupon_writable_properties_schema();

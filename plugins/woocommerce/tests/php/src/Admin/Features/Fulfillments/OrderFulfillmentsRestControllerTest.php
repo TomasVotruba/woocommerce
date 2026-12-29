@@ -2566,7 +2566,6 @@ class OrderFulfillmentsRestControllerTest extends WC_REST_Unit_Test_Case {
 	 * value and returns the value the API surfaces back for that key.
 	 *
 	 * @param string $date_fulfilled Value to send in `meta_data['_date_fulfilled']`.
-	 * @return string|null
 	 */
 	private function dispatch_create_with_date_fulfilled_meta( string $date_fulfilled ): ?string {
 		$order = WC_Helper_Order::create_order( get_current_user_id() );

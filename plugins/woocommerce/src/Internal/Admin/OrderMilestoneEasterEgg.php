@@ -225,7 +225,6 @@ class OrderMilestoneEasterEgg {
 	 * Used as a cheap pre-filter before running the full milestone count query.
 	 *
 	 * @param int $order_id The order ID to check.
-	 * @return bool
 	 */
 	public function is_qualifying_order( int $order_id ): bool {
 		$order = wc_get_order( $order_id );

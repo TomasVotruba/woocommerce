@@ -303,8 +303,6 @@ class WC_Auth_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Build a valid authorization request.
-	 *
-	 * @return array
 	 */
 	private function get_auth_request_data(): array {
 		return array(

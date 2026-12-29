@@ -185,8 +185,6 @@ class Coupon_Code_Generator {
 
 	/**
 	 * Generate a random coupon code in XXXX-XXXXXX-XXXX format.
-	 *
-	 * @return string
 	 */
 	private function generate_random_code(): string {
 		$characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';

@@ -1087,7 +1087,6 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 *
 	 * @param int   $user_id  ID of the user that was created or added to the site.
 	 * @param array $userdata Data the user was created with. Only user_register passes it.
-	 * @return void
 	 */
 	public static function handle_user_added( $user_id, $userdata = array() ): void {
 		if ( isset( $userdata['source'] ) ) {

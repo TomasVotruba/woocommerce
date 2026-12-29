@@ -24,7 +24,6 @@ class ProductTermsQuery extends AbstractDomainAbility implements AbilityDefiniti
 	 * Get the ability name.
 	 *
 	 * @since 11.4.0
-	 * @return string
 	 */
 	public static function get_name(): string {
 		return 'woocommerce/product-terms-query';
@@ -34,7 +33,6 @@ class ProductTermsQuery extends AbstractDomainAbility implements AbilityDefiniti
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		$output_schema                        = self::get_collection_output_schema( 'terms', self::get_product_term_output_schema() );
@@ -71,7 +69,6 @@ class ProductTermsQuery extends AbstractDomainAbility implements AbilityDefiniti
 	 *
 	 * @since 11.4.0
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	public static function can_query_terms( $input = array() ): bool {
 		return self::can_manage_product_terms( $input['taxonomy'], 'read' );
@@ -222,8 +219,6 @@ class ProductTermsQuery extends AbstractDomainAbility implements AbilityDefiniti
 
 	/**
 	 * Get the input schema.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		$schema = array(

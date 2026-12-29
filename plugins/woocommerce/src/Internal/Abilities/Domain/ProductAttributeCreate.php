@@ -30,7 +30,6 @@ class ProductAttributeCreate extends ActionableAbility {
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -59,7 +58,6 @@ class ProductAttributeCreate extends ActionableAbility {
 	 * Check product attribute create access.
 	 *
 	 * @since 11.4.0
-	 * @return bool
 	 */
 	public static function can_create_attribute(): bool {
 		return self::can_manage_product_attributes( 'create' );
@@ -139,8 +137,6 @@ class ProductAttributeCreate extends ActionableAbility {
 
 	/**
 	 * Get the input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(

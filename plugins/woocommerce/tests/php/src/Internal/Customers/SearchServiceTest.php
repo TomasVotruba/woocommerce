@@ -62,8 +62,6 @@ class SearchServiceTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test search when NOT looking up the HPOS order table.
-	 *
-	 * @return void
 	 */
 	public function test_find_user_ids_by_billing_email(): void {
 		$this->toggle_cot_feature_and_usage( false );
@@ -86,8 +84,6 @@ class SearchServiceTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test search when looking up the HPOS order table.
-	 *
-	 * @return void
 	 */
 	public function test_find_user_ids_by_billing_email_with_have_orders_flag(): void {
 		$this->toggle_cot_feature_and_usage( true );
@@ -116,7 +112,6 @@ class SearchServiceTest extends \WC_Unit_Test_Case {
 	 * @param string $username Username.
 	 * @param string $password Password.
 	 * @param string $email    Email.
-	 * @return \WC_Customer
 	 */
 	private function create_customer( string $username, string $password, string $email ): \WC_Customer {
 		$customer = CustomerHelper::create_customer( $username, $password, $email );
@@ -129,7 +124,6 @@ class SearchServiceTest extends \WC_Unit_Test_Case {
 	 * Wrapper around the helper, as injecting the billing in there cause some tests to fail.
 	 *
 	 * @param \WC_Customer $customer Customer object.
-	 * @return \WC_Order
 	 */
 	private function create_order_for( \WC_Customer $customer ): \WC_Order {
 		$order = new \WC_Order();

@@ -252,7 +252,6 @@ class ShippingDestinations {
 	 * @param array  $claims Earlier claims.
 	 * @param string $postcode Postcode.
 	 * @param string $country Country code.
-	 * @return bool
 	 */
 	private function postcode_is_claimed( array $claims, string $postcode, string $country ): bool {
 		$candidates = null;

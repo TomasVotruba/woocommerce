@@ -30,7 +30,6 @@ class SelectedVariationName {
 	 * @param WC_Product           $product              Variation product.
 	 * @param array<string, mixed> $variation_attributes Selected variation attributes.
 	 * @param bool                 $filter_custom_attributes Whether to filter custom attribute values for cart display.
-	 * @return string
 	 *
 	 * @since 11.2.0
 	 */

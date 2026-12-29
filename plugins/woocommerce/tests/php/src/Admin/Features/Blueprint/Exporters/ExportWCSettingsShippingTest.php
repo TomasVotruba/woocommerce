@@ -17,8 +17,6 @@ class ExportWCSettingsShippingTest extends WC_Unit_Test_Case {
 	/**
 	 * Build the exporter with a stubbed settings page so export() only yields
 	 * the shipping RunSql steps we care about here.
-	 *
-	 * @return ExportWCSettingsShipping
 	 */
 	private function get_exporter(): ExportWCSettingsShipping {
 		$setting_options_mock = $this->getMockBuilder( SettingOptions::class )

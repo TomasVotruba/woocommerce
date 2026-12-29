@@ -2339,7 +2339,6 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 * Input that replaces the product's attributes with a local one, dropping `pa_color`.
 	 *
 	 * @param \WC_Product $product Product to update.
-	 * @return array
 	 */
 	private function get_drop_color_input( \WC_Product $product ): array {
 		return array(
@@ -2357,7 +2356,6 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 * Create a user with only the given capabilities.
 	 *
 	 * @param string[] $capabilities Capabilities.
-	 * @return int
 	 */
 	private function create_user_with_caps( array $capabilities ): int {
 		$user = self::factory()->user->create_and_get( array( 'role' => 'subscriber' ) );
@@ -2370,8 +2368,6 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a variable product with one variation, for tests that need a variation but not several.
-	 *
-	 * @return \WC_Product_Variable
 	 */
 	private function create_single_variation_product(): \WC_Product_Variable {
 		list( $variable ) = WC_Helper_Product::create_variation_product_with_global_attributes(
@@ -2388,7 +2384,6 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $ability Ability name.
 	 * @param array  $input   Ability input.
-	 * @return array
 	 */
 	private function execute( string $ability, array $input ): array {
 		$result = wp_get_ability( $ability )->execute( $input );
@@ -2402,7 +2397,6 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 * Read a product through products-query, as an agent would after a write.
 	 *
 	 * @param int $product_id Product ID.
-	 * @return array
 	 */
 	private function query_product( int $product_id ): array {
 		return $this->execute( 'woocommerce/products-query', array( 'id' => $product_id ) )['products'][0];
@@ -2412,7 +2406,6 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 * Create an image attachment.
 	 *
 	 * @param string $file File name.
-	 * @return int
 	 */
 	private function create_image( string $file ): int {
 		return self::factory()->attachment->create_object(

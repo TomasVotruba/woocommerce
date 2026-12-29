@@ -19,8 +19,6 @@ class WC_Order_Factory_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Disable COT before the test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -30,8 +28,6 @@ class WC_Order_Factory_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Restore COT state after the test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		parent::tearDown();

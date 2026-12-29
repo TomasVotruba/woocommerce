@@ -34,7 +34,6 @@ final class ShippingMethodResource extends AbstractResource {
 	 * The instance ID of the method.
 	 *
 	 * @param \WC_Shipping_Method $subject The shipping method.
-	 * @return int
 	 */
 	public static function get_object_id( $subject ): int {
 		return (int) $subject->get_instance_id();
@@ -44,7 +43,6 @@ final class ShippingMethodResource extends AbstractResource {
 	 * The method ID, such as `flat_rate`.
 	 *
 	 * @param \WC_Shipping_Method $subject The shipping method.
-	 * @return string
 	 */
 	public static function get_object_type( $subject ): string {
 		return (string) $subject->id;
@@ -55,7 +53,6 @@ final class ShippingMethodResource extends AbstractResource {
 	 *
 	 * @param \WC_Shipping_Method $subject The shipping method.
 	 * @param int                 $id      The instance ID of the method.
-	 * @return void
 	 */
 	public static function clean_cache( $subject, int $id ): void {
 		$option     = $subject->get_instance_option_key();

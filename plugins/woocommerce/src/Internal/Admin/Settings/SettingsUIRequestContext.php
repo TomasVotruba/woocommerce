@@ -72,8 +72,6 @@ class SettingsUIRequestContext {
 
 	/**
 	 * Get the key of the current section.
-	 *
-	 * @return string
 	 */
 	public function get_current_section_key(): string {
 		return '' === $this->section ? 'default' : $this->section;
@@ -90,8 +88,6 @@ class SettingsUIRequestContext {
 
 	/**
 	 * Get the legacy settings page.
-	 *
-	 * @return \WC_Settings_Page
 	 */
 	public function get_settings_page(): \WC_Settings_Page {
 		return $this->settings_page;
@@ -99,8 +95,6 @@ class SettingsUIRequestContext {
 
 	/**
 	 * Get the page id.
-	 *
-	 * @return string
 	 */
 	public function get_page_id(): string {
 		return (string) $this->settings_page->get_id();

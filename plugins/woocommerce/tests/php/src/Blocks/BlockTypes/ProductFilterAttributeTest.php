@@ -217,7 +217,6 @@ class ProductFilterAttributeTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $output      Rendered block markup.
 	 * @param string $filter_type Expected filter type.
-	 * @return array|null
 	 */
 	private function get_attribute_filter_context( string $output, string $filter_type ): ?array {
 		$processor = new WP_HTML_Tag_Processor( $output );
@@ -242,7 +241,6 @@ class ProductFilterAttributeTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int  $attribute_id Attribute ID.
 	 * @param bool $show_counts  Whether to include product counts.
-	 * @return string
 	 */
 	private function render_attribute_filter_with_checkbox_list( int $attribute_id, bool $show_counts = false ): string {
 		$attribute_block = array(

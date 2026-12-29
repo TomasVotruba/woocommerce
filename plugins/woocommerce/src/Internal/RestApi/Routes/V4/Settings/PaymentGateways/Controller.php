@@ -48,8 +48,6 @@ class Controller extends AbstractController {
 	/**
 	 * Get the schema for the current resource. This use consumed by the AbstractController to generate the item schema
 	 * after running various hooks on the response.
-	 *
-	 * @return array
 	 */
 	protected function get_schema(): array {
 		// Use generic schema for schema generation.
@@ -168,8 +166,6 @@ class Controller extends AbstractController {
 	 * Get a gateway based on the current request object.
 	 *
 	 * @param string $id Gateway ID.
-	 *
-	 * @return WC_Payment_Gateway|null
 	 */
 	private function get_payment_gateway( $id ): ?WC_Payment_Gateway {
 		$payment_gateways = WC()->payment_gateways->payment_gateways();
@@ -180,7 +176,6 @@ class Controller extends AbstractController {
 	 * Get the appropriate schema for a payment gateway.
 	 *
 	 * @param string $gateway_id Gateway ID.
-	 * @return AbstractPaymentGatewaySettingsSchema
 	 */
 	private function get_schema_for_gateway( string $gateway_id ): AbstractPaymentGatewaySettingsSchema {
 		switch ( $gateway_id ) {

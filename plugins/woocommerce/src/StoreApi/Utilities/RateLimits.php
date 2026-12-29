@@ -46,7 +46,6 @@ class RateLimits extends WC_Rate_Limiter {
 	 * Gets a cache prefix.
 	 *
 	 * @param string $action_id Identifier of the action.
-	 * @return string
 	 */
 	protected static function get_cache_key( $action_id ): string {
 		return WC_Cache_Helper::get_cache_prefix( 'store_api_rate_limit' . $action_id );
@@ -98,8 +97,6 @@ class RateLimits extends WC_Rate_Limiter {
 	 * Returns current rate limit values using cache where possible.
 	 *
 	 * @param string $action_id Identifier of the action.
-	 *
-	 * @return object
 	 */
 	public static function get_rate_limit( string $action_id ): object {
 		$current_limit = self::get_cached( $action_id );
@@ -185,7 +182,6 @@ class RateLimits extends WC_Rate_Limiter {
 	 *
 	 * @param string $action_id Identifier of the action.
 	 * @param object $current_limit Current limit object with expiry and retries remaining.
-	 * @return bool
 	 */
 	protected static function set_cache( $action_id, $current_limit ): bool {
 		return wp_cache_set( self::get_cache_key( $action_id ), $current_limit, self::CACHE_GROUP );

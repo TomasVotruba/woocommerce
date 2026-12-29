@@ -117,8 +117,6 @@ class EndpointTest extends WC_Unit_Test_Case {
 	 * Run `gate_request()` and return where it redirected, or null if it did not.
 	 * `gate_request()` calls `exit` after `wp_safe_redirect()`, so the redirect
 	 * is intercepted and turned into an exception the test can catch.
-	 *
-	 * @return string|null
 	 */
 	private function capture_gate_redirect(): ?string {
 		$captured = null;
@@ -491,7 +489,6 @@ class EndpointTest extends WC_Unit_Test_Case {
 	 * block + registry plumbing.
 	 *
 	 * @param int $post_id Value to expose at `$instance->context['postId']`.
-	 * @return \WP_Block
 	 */
 	private function make_block_instance( int $post_id ): \WP_Block {
 		$instance          = $this->getMockBuilder( \WP_Block::class )

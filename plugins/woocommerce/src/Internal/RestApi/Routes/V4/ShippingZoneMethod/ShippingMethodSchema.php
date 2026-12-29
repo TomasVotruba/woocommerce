@@ -28,8 +28,6 @@ class ShippingMethodSchema extends AbstractSchema {
 
 	/**
 	 * Return all properties for the item schema
-	 *
-	 * @return array
 	 */
 	public function get_item_schema_properties(): array {
 		return array(

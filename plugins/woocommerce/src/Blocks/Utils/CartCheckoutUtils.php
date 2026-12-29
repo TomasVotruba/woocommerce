@@ -30,7 +30,6 @@ class CartCheckoutUtils {
 	 * This function cannot be used accurately before the `wp` action has been run.
 	 *
 	 * @param string $page_type The page type to check for.
-	 * @return bool|null
 	 */
 	private static function is_page_type( string $page_type ): ?bool {
 		if ( ! did_action( 'wp' ) ) {
@@ -59,8 +58,6 @@ class CartCheckoutUtils {
 
 	/**
 	 * Returns true on the cart page.
-	 *
-	 * @return bool
 	 */
 	public static function is_cart_page(): bool {
 		if ( null === self::$is_cart_page ) {
@@ -71,8 +68,6 @@ class CartCheckoutUtils {
 
 	/**
 	 * Returns true on the checkout page.
-	 *
-	 * @return bool
 	 */
 	public static function is_checkout_page(): bool {
 		if ( null === self::$is_checkout_page ) {

@@ -296,7 +296,6 @@ class MarketingChannelsQueryTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $slug      Channel slug.
 	 * @param array  $overrides Return values keyed by method name.
-	 * @return MarketingChannelInterface
 	 */
 	private function create_channel( string $slug, array $overrides = array() ): MarketingChannelInterface {
 		$values = array_merge(
@@ -348,8 +347,6 @@ class MarketingChannelsQueryTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a channel that throws when its setup status is read.
-	 *
-	 * @return MarketingChannelInterface
 	 */
 	private function create_broken_channel(): MarketingChannelInterface {
 		$channel = $this->createMock( MarketingChannelInterface::class );

@@ -244,8 +244,6 @@ class Controller extends AbstractController {
 
 	/**
 	 * Get the schema for the current resource.
-	 *
-	 * @return array
 	 */
 	protected function get_schema(): array {
 		return $this->item_schema->get_item_schema();
@@ -256,7 +254,6 @@ class Controller extends AbstractController {
 	 *
 	 * @param mixed           $item Payment method data.
 	 * @param WP_REST_Request $request Request object.
-	 * @return array
 	 */
 	protected function get_item_response( $item, WP_REST_Request $request ): array {
 		return $this->item_schema->get_item_response( $item, $request );

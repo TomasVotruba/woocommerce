@@ -37,8 +37,6 @@ class HtmlSanitizer {
 	 * the style element to be supplied.
 	 *
 	 * @param string $html The HTML to be sanitized.
-	 *
-	 * @return string
 	 */
 	public function styled_post_content( string $html ): string {
 		$rules          = wp_kses_allowed_html( 'post' );
@@ -59,8 +57,6 @@ class HtmlSanitizer {
 	 *     @type array $pre_processors  Callbacks to run before invoking `wp_kses()`.
 	 *     @type array $wp_kses_rules   Element names and attributes to allow, per `wp_kses()`.
 	 * }
-	 *
-	 * @return string
 	 */
 	public function sanitize( string $html, array $sanitizer_rules = self::LOW_HTML_BALANCED_TAGS_NO_LINKS ): string {
 		if ( isset( $sanitizer_rules['pre_processors'] ) && is_array( $sanitizer_rules['pre_processors'] ) ) {
@@ -84,8 +80,6 @@ class HtmlSanitizer {
 	 *
 	 * @param callable[] $callbacks The callbacks used to mutate the string.
 	 * @param string     $string    The string being processed.
-	 *
-	 * @return string
 	 */
 	private function apply_string_callbacks( array $callbacks, string $string ): string {
 		foreach ( $callbacks as $callback ) {

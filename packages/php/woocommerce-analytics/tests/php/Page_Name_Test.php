@@ -218,8 +218,6 @@ class Page_Name_Test extends BaseTestCase {
 
 	/**
 	 * Render the injected analytics script and return its markup.
-	 *
-	 * @return string
 	 */
 	private function render_analytics_data(): string {
 		ob_start();

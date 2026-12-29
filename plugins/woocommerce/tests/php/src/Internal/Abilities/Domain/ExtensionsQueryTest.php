@@ -842,7 +842,6 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	 * Build a search response.
 	 *
 	 * @param array $products Products to return.
-	 * @return array
 	 */
 	private function search_body( array $products ): array {
 		return array(
@@ -856,7 +855,6 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	 * Build the free Google for WooCommerce extension as the search returns it.
 	 *
 	 * @param array $overrides Fields to change.
-	 * @return array
 	 */
 	private function free_product( array $overrides = array() ): array {
 		return $this->product(
@@ -877,7 +875,6 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	 * Build a Marketplace product as the search returns it.
 	 *
 	 * @param array $overrides Fields to change.
-	 * @return array
 	 */
 	private function product( array $overrides = array() ): array {
 		return array_merge(

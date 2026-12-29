@@ -3041,7 +3041,6 @@ class PaymentsExtensionSuggestions {
 	 * @since 11.2.0
 	 *
 	 * @internal
-	 * @return void
 	 */
 	public function clear_cache(): void {
 		$this->country_extensions_memo      = array();

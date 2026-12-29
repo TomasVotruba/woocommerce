@@ -306,8 +306,6 @@ class HydrationTest extends \WP_UnitTestCase {
 
 			/**
 			 * Overrides the availability seam so tests can force the "functions unavailable" path deterministically.
-			 *
-			 * @return bool
 			 */
 			protected function store_notice_functions_available(): bool {
 				return $this->notice_functions_available;

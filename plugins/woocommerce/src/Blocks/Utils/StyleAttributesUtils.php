@@ -159,7 +159,6 @@ class StyleAttributesUtils {
 	 *
 	 * @param array          $style      Style attribute with presets, from get_style_with_presets().
 	 * @param \WP_Block_Type $block_type Block type, read for its skip serialization settings.
-	 * @return array
 	 */
 	private static function keep_skipped_styles( array $style, \WP_Block_Type $block_type ): array {
 		$is_skipped = static function ( string $group, ?string $feature ) use ( $block_type ): bool {
@@ -927,8 +926,6 @@ class StyleAttributesUtils {
 	 *
 	 * @since 11.4.0
 	 * @internal
-	 *
-	 * @return void
 	 */
 	public static function reset_global_styles_cache(): void {
 		self::$cached_global_styles = array();

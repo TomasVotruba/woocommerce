@@ -28,8 +28,6 @@ class WC_REST_Customers_V2_Controller_Tests extends WC_Unit_Test_Case {
 
 	/**
 	 * Test setup.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -335,7 +333,6 @@ class WC_REST_Customers_V2_Controller_Tests extends WC_Unit_Test_Case {
 	 * Count a user's meta rows holding the administrator role injected by the capabilities tests.
 	 *
 	 * @param int $user_id User ID.
-	 * @return int
 	 */
 	private function count_injected_capabilities_rows( int $user_id ): int {
 		global $wpdb;

@@ -245,7 +245,6 @@ class AbilitySchemaContractTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param string   $write_name Ability name, which is not a write when it does not end in -create or -update.
 	 * @param string[] $names      Registered ability names.
-	 * @return string|null
 	 */
 	private static function find_query( string $write_name, array $names ): ?string {
 		if ( ! preg_match( '/^(.+)-(create|update)$/', $write_name, $matches ) ) {
@@ -263,7 +262,6 @@ class AbilitySchemaContractTest extends \WC_Unit_Test_Case {
 	 * A registered ability; the providers list only registered names.
 	 *
 	 * @param string $name Ability name.
-	 * @return \WP_Ability
 	 * @throws \UnexpectedValueException When the ability is not registered.
 	 */
 	private static function get_ability( string $name ): \WP_Ability {
@@ -278,7 +276,6 @@ class AbilitySchemaContractTest extends \WC_Unit_Test_Case {
 	 * Key of the first top-level list property of an output schema that holds objects.
 	 *
 	 * @param array $schema Output schema.
-	 * @return string|null
 	 */
 	private static function get_list_key( array $schema ): ?string {
 		foreach ( (array) ( $schema['properties'] ?? array() ) as $key => $property ) {

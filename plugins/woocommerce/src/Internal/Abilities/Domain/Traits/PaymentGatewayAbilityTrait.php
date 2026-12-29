@@ -20,7 +20,6 @@ trait PaymentGatewayAbilityTrait {
 	 *
 	 * @param \WC_Payment_Gateway $gateway Gateway.
 	 * @param int                 $order   Checkout position.
-	 * @return array
 	 */
 	protected static function format_payment_gateway_for_response( \WC_Payment_Gateway $gateway, int $order ): array {
 		// The description getter runs checkout filters that may expect a cart.
@@ -40,7 +39,6 @@ trait PaymentGatewayAbilityTrait {
 	 * @since 11.5.0
 	 *
 	 * @param \WC_Payment_Gateway $gateway Gateway.
-	 * @return string
 	 */
 	protected static function get_payment_gateway_title( \WC_Payment_Gateway $gateway ): string {
 		return (string) ( $gateway->title ? $gateway->title : $gateway->get_option( 'title' ) );
@@ -48,8 +46,6 @@ trait PaymentGatewayAbilityTrait {
 
 	/**
 	 * Closed item shape, so no settings field can be added to the output.
-	 *
-	 * @return array
 	 */
 	protected static function get_payment_gateway_item_schema(): array {
 		return array(
@@ -80,8 +76,6 @@ trait PaymentGatewayAbilityTrait {
 
 	/**
 	 * Unknown-gateway error shared by the gateway abilities.
-	 *
-	 * @return \WP_Error
 	 */
 	protected static function payment_gateway_not_found(): \WP_Error {
 		return new \WP_Error(

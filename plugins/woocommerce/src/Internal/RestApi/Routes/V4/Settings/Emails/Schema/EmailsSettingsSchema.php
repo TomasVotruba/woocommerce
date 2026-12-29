@@ -64,8 +64,6 @@ class EmailsSettingsSchema extends AbstractSchema {
 
 	/**
 	 * Return all properties for the item schema.
-	 *
-	 * @return array
 	 */
 	public function get_item_schema_properties(): array {
 		return array(
@@ -171,8 +169,6 @@ class EmailsSettingsSchema extends AbstractSchema {
 
 	/**
 	 * Get the schema for individual setting fields.
-	 *
-	 * @return array
 	 */
 	private function get_field_schema(): array {
 		return array(
@@ -255,7 +251,6 @@ class EmailsSettingsSchema extends AbstractSchema {
 	 * Get flat key-value mapping of all setting values.
 	 *
 	 * @param WC_Email $email Email instance.
-	 * @return array
 	 */
 	private function get_values( WC_Email $email ): array {
 		$values      = array();
@@ -408,7 +403,6 @@ class EmailsSettingsSchema extends AbstractSchema {
 	 * Get grouped settings structure with field metadata.
 	 *
 	 * @param WC_Email $email Email instance.
-	 * @return array
 	 */
 	private function get_groups( WC_Email $email ): array {
 		$group = array(

@@ -851,7 +851,6 @@ class StoreOutputChecks {
 	 * @param string         $url       URL or path.
 	 * @param bool           $unknown   Whether a sitemap could not be loaded. Passed by reference.
 	 * @param string[]       $loops     Sitemaps that redirect in a loop. Passed by reference.
-	 * @return string|null
 	 */
 	private function sitemap_body( StoreResponses $responses, string $url, bool &$unknown, array &$loops ): ?string {
 		$response = $responses->get( $url );
@@ -1831,7 +1830,6 @@ class StoreOutputChecks {
 	 * A trailing ",-" or ".-" means zero cents. A dash anywhere else is not an amount.
 	 *
 	 * @param array<int, string> $chars Characters.
-	 * @return bool
 	 */
 	private static function characters_are_amount( array $chars ): bool {
 		if ( array() !== $chars && '-' === $chars[0] ) {

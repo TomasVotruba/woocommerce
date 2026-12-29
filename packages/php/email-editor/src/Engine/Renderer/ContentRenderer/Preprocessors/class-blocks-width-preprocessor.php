@@ -21,7 +21,6 @@ class Blocks_Width_Preprocessor implements Preprocessor {
 	 * @param array                                                                                                               $parsed_blocks Parsed blocks of the email.
 	 * @param array{contentSize: string}                                                                                          $layout Layout of the email.
 	 * @param array{spacing: array{padding: array{bottom: string, left?: string, right?: string, top: string}, blockGap: string}} $styles Styles of the email.
-	 * @return array
 	 */
 	public function preprocess( array $parsed_blocks, array $layout, array $styles ): array {
 		// Root padding is distributed to individual blocks by Spacing_Preprocessor
@@ -47,7 +46,6 @@ class Blocks_Width_Preprocessor implements Preprocessor {
 	 * @param array $layout Layout settings.
 	 * @param array $styles Styles with padding from parent context.
 	 * @param array $variables_map CSS variable names to resolved pixel values.
-	 * @return array
 	 */
 	private function calculate_widths( array $parsed_blocks, array $layout, array $styles, array $variables_map = array() ): array {
 		foreach ( $parsed_blocks as $key => $block ) {
@@ -132,7 +130,6 @@ class Blocks_Width_Preprocessor implements Preprocessor {
 	 * Only % and px are supported. A bare number is treated as %, because the editor saves percent values as numbers.
 	 *
 	 * @param mixed $width Saved width.
-	 * @return string
 	 */
 	private function normalize_width_input( $width ): string {
 		if ( is_numeric( $width ) ) {
@@ -147,7 +144,6 @@ class Blocks_Width_Preprocessor implements Preprocessor {
 	 *
 	 * @param string $current_width Current width.
 	 * @param float  $layout_width Layout width.
-	 * @return float
 	 */
 	private function convert_width_to_pixels( string $current_width, float $layout_width ): float {
 		$width = $layout_width;
@@ -165,7 +161,6 @@ class Blocks_Width_Preprocessor implements Preprocessor {
 	 * Parse number from string with pixels
 	 *
 	 * @param string $value Value with pixels.
-	 * @return float
 	 */
 	private function parse_number_from_string_with_pixels( string $value ): float {
 		return (float) str_replace( 'px', '', $value );
@@ -179,7 +174,6 @@ class Blocks_Width_Preprocessor implements Preprocessor {
 	 *
 	 * @param string $padding Padding value, with presets already resolved.
 	 * @param float  $block_width Block width in pixels.
-	 * @return float
 	 */
 	private function padding_to_pixels( string $padding, float $block_width ): float {
 		$percentage_px = Styles_Helper::resolve_percentage_to_px( $padding, $block_width );
@@ -213,7 +207,6 @@ class Blocks_Width_Preprocessor implements Preprocessor {
 	 * @param array $columns Columns.
 	 * @param float $columns_width Columns width.
 	 * @param array $variables_map CSS variable names to resolved pixel values.
-	 * @return array
 	 */
 	private function add_missing_column_widths( array $columns, float $columns_width, array $variables_map = array() ): array {
 		$columns_count_with_defined_width = 0;
@@ -264,7 +257,6 @@ class Blocks_Width_Preprocessor implements Preprocessor {
 	 *
 	 * @param array $columns Columns, each with a width set.
 	 * @param float $columns_width Columns width.
-	 * @return array
 	 */
 	private function shrink_overflowing_columns( array $columns, float $columns_width ): array {
 		$pixel_widths = array();

@@ -1033,7 +1033,6 @@ class SubmissionHandlerInjectionTest extends WC_Unit_Test_Case {
 	 *
 	 * @param array  $built Order fixture from make_order().
 	 * @param string $text  Review text.
-	 * @return WP_Comment
 	 */
 	private function submit_single_review( array $built, string $text ): WP_Comment {
 		$response = $this->submit_row( $built, array( 'text' => $text ) );
@@ -1169,7 +1168,6 @@ class SubmissionHandlerInjectionTest extends WC_Unit_Test_Case {
 	 *
 	 * @param array  $built Order fixture from make_order().
 	 * @param string $text  Prefilled review text.
-	 * @return string
 	 */
 	private function render_row( array $built, string $text ): string {
 		$item = $built['order']->get_item( $built['item_id'] );
@@ -1192,7 +1190,6 @@ class SubmissionHandlerInjectionTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int $comment_id Review ID.
 	 * @param int $product_id Product ID.
-	 * @return array|null
 	 */
 	private function get_store_api_review( int $comment_id, int $product_id ): ?array {
 		$request = new WP_REST_Request( 'GET', '/wc/store/v1/products/reviews' );
@@ -1213,7 +1210,6 @@ class SubmissionHandlerInjectionTest extends WC_Unit_Test_Case {
 	 * Count all comments on a product.
 	 *
 	 * @param int $product_id Product ID.
-	 * @return int
 	 */
 	private function count_comments( int $product_id ): int {
 		return (int) get_comments(
@@ -1275,7 +1271,6 @@ class SubmissionHandlerInjectionTest extends WC_Unit_Test_Case {
 	 *
 	 * @param \WC_Product[] $products  Products to add.
 	 * @param array         $overrides Optional first_name, last_name, email, ip, agent and customer_id.
-	 * @return WC_Order
 	 */
 	private static function make_order_for_products( array $products, array $overrides = array() ): WC_Order {
 		$order = new WC_Order();
@@ -1347,7 +1342,6 @@ class SubmissionHandlerInjectionTest extends WC_Unit_Test_Case {
 	 * Comment ID of the first row in a handler response.
 	 *
 	 * @param array $response Handler response.
-	 * @return int
 	 */
 	private function first_comment_id( array $response ): int {
 		$results = (array) ( $response['data']['results'] ?? array() );

@@ -228,7 +228,6 @@ final class DependencyDetection {
 	 * not from third-party extensions that may use similar handle naming.
 	 *
 	 * @param string $url Script URL.
-	 * @return bool
 	 */
 	private function is_woocommerce_script( string $url ): bool {
 		// Get the WooCommerce plugin URL (accounts for custom plugin directories).
@@ -251,7 +250,6 @@ final class DependencyDetection {
 	 * so we can skip them to reduce registry size.
 	 *
 	 * @param string $url Script URL.
-	 * @return bool
 	 */
 	private function is_wordpress_core_script( string $url ): bool {
 		return (bool) preg_match( '#/(wp-includes|wp-admin)/#', $url );

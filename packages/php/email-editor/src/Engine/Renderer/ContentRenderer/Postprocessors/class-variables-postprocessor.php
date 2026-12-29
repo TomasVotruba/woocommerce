@@ -38,7 +38,6 @@ class Variables_Postprocessor implements Postprocessor {
 	 * Postprocess the HTML.
 	 *
 	 * @param string $html HTML to postprocess.
-	 * @return string
 	 */
 	public function postprocess( string $html ): string {
 		$variables    = $this->theme_controller->get_variables_values_map();

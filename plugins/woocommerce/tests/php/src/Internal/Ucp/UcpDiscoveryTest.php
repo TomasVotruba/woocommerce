@@ -373,8 +373,6 @@ class UcpDiscoveryTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * The profile after a JSON round trip, as a client decodes it.
-	 *
-	 * @return array
 	 */
 	private function json_profile(): array {
 		return json_decode( (string) wp_json_encode( $this->sut->get_profile() ), true );

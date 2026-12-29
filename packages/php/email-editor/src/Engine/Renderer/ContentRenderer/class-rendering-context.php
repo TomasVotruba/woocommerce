@@ -57,8 +57,6 @@ class Rendering_Context {
 
 	/**
 	 * Returns WP_Theme_JSON instance that should be used during the email rendering.
-	 *
-	 * @return WP_Theme_JSON
 	 */
 	public function get_theme_json(): WP_Theme_JSON {
 		return $this->theme_json;
@@ -97,8 +95,6 @@ class Rendering_Context {
 
 	/**
 	 * Returns the width of the layout without padding.
-	 *
-	 * @return string
 	 */
 	public function get_layout_width_without_padding(): string {
 		$styles          = $this->get_theme_styles();
@@ -134,8 +130,6 @@ class Rendering_Context {
 
 	/**
 	 * Get the email language.
-	 *
-	 * @return string|null
 	 */
 	public function get_language(): ?string {
 		return $this->language;
@@ -175,8 +169,6 @@ class Rendering_Context {
 
 	/**
 	 * Whether this render should use right-to-left direction.
-	 *
-	 * @return bool
 	 */
 	public function is_rtl(): bool {
 		if ( isset( $this->email_context['is_rtl'] ) && is_bool( $this->email_context['is_rtl'] ) ) {
@@ -212,8 +204,6 @@ class Rendering_Context {
 
 	/**
 	 * Get the HTML/CSS text direction.
-	 *
-	 * @return string
 	 */
 	public function get_text_direction(): string {
 		return $this->is_rtl() ? 'rtl' : 'ltr';
@@ -221,8 +211,6 @@ class Rendering_Context {
 
 	/**
 	 * Get the default physical text alignment for this render.
-	 *
-	 * @return string
 	 */
 	public function get_default_text_align(): string {
 		return $this->is_rtl() ? 'right' : 'left';
@@ -230,8 +218,6 @@ class Rendering_Context {
 
 	/**
 	 * Get the physical start side.
-	 *
-	 * @return string
 	 */
 	public function get_start_side(): string {
 		return $this->is_rtl() ? 'right' : 'left';
@@ -239,8 +225,6 @@ class Rendering_Context {
 
 	/**
 	 * Get the physical end side.
-	 *
-	 * @return string
 	 */
 	public function get_end_side(): string {
 		return $this->is_rtl() ? 'left' : 'right';
@@ -250,7 +234,6 @@ class Rendering_Context {
 	 * Sanitize a text alignment value.
 	 *
 	 * @param mixed $alignment Alignment candidate.
-	 * @return string|null
 	 */
 	public function sanitize_text_align( $alignment ): ?string {
 		if ( ! is_string( $alignment ) ) {
@@ -263,7 +246,6 @@ class Rendering_Context {
 	 * Resolve a text alignment value with direction-aware default.
 	 *
 	 * @param mixed $alignment Alignment candidate.
-	 * @return string
 	 */
 	public function resolve_text_align( $alignment ): string {
 		return $this->sanitize_text_align( $alignment ) ?? $this->get_default_text_align();
@@ -273,7 +255,6 @@ class Rendering_Context {
 	 * Get the primary language subtag from a locale/language value.
 	 *
 	 * @param string|null $language Language or locale.
-	 * @return string|null
 	 */
 	private function get_primary_language_subtag( ?string $language ): ?string {
 		if ( null === $language || '' === trim( $language ) ) {

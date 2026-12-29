@@ -30,8 +30,6 @@ abstract class AbstractCatalogRoute extends AbstractRoute {
 
 	/**
 	 * The UCP capability this route serves, one of the Utils::CAPABILITY_* constants.
-	 *
-	 * @return string
 	 */
 	abstract protected function get_capability(): string;
 
@@ -39,7 +37,6 @@ abstract class AbstractCatalogRoute extends AbstractRoute {
 	 * Build the `ucp` envelope for a response from this route.
 	 *
 	 * @param string $status Response status, `success` or `error`.
-	 * @return array
 	 */
 	protected function ucp_metadata( string $status ): array {
 		return Utils::response_metadata( $this->get_capability(), $status );
@@ -92,8 +89,6 @@ abstract class AbstractCatalogRoute extends AbstractRoute {
 
 	/**
 	 * Request body arguments accepted by this route.
-	 *
-	 * @return array
 	 */
 	protected function get_request_args(): array {
 		return array(
@@ -179,8 +174,6 @@ abstract class AbstractCatalogRoute extends AbstractRoute {
 
 	/**
 	 * Get the product mapper for the response being built.
-	 *
-	 * @return UcpProductMapper
 	 */
 	protected function mapper(): UcpProductMapper {
 		if ( null === $this->mapper ) {
@@ -198,8 +191,6 @@ abstract class AbstractCatalogRoute extends AbstractRoute {
 
 	/**
 	 * Get the store's configured currency code.
-	 *
-	 * @return string
 	 */
 	protected function store_currency(): string {
 		return (string) get_woocommerce_currency();
@@ -211,8 +202,6 @@ abstract class AbstractCatalogRoute extends AbstractRoute {
 	 * @param \WP_REST_Request $request Request object.
 	 *
 	 * @phpstan-param \WP_REST_Request<array<string, mixed>> $request
-	 *
-	 * @return array
 	 */
 	protected function get_context( \WP_REST_Request $request ): array {
 		$raw = Utils::json_param( $request, 'context' );
@@ -239,7 +228,6 @@ abstract class AbstractCatalogRoute extends AbstractRoute {
 	 * @param string $message Error message.
 	 * @param string $severity Error severity.
 	 * @param int    $status HTTP status.
-	 * @return \WP_REST_Response
 	 */
 	protected function ucp_error( string $code, string $message, string $severity, int $status ): \WP_REST_Response {
 		return Utils::error_response( $this->get_capability(), $code, $message, $severity, $status );
@@ -301,7 +289,6 @@ abstract class AbstractCatalogRoute extends AbstractRoute {
 	 * woocommerce_product_visibility_options, and that setter would throw on the temporary value.
 	 *
 	 * @param \WC_Product $product Product, not a variation.
-	 * @return bool
 	 */
 	private static function is_reachable( \WC_Product $product ): bool {
 		if ( CatalogVisibility::SEARCH !== $product->get_catalog_visibility() ) {
@@ -337,7 +324,6 @@ abstract class AbstractCatalogRoute extends AbstractRoute {
 	 * @param array  $truncations Keyed by product id, from UcpProductMapper::take_truncations().
 	 * @param array  $products Mapped products, in response order.
 	 * @param string $path_prefix JSONPath of the products container.
-	 * @return array
 	 */
 	protected function truncation_messages( array $truncations, array $products, string $path_prefix ): array {
 		if ( empty( $truncations ) ) {

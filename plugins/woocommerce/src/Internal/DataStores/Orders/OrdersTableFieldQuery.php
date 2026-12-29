@@ -156,7 +156,6 @@ class OrdersTableFieldQuery {
 	 * Makes sure we use an AND or OR relation. Defaults to AND.
 	 *
 	 * @param string $relation An unsanitized relation prop.
-	 * @return string
 	 */
 	private function sanitize_relation( string $relation ): string {
 		if ( ! empty( $relation ) && 'OR' === strtoupper( $relation ) ) {

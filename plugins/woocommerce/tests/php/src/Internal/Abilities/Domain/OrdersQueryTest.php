@@ -448,7 +448,6 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 	 * Create a processing order with a fixed creation date.
 	 *
 	 * @param float $total Order total.
-	 * @return int
 	 */
 	private function create_dated_order( float $total ): int {
 		$order = wc_create_order();

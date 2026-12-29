@@ -14,7 +14,6 @@ trait ProductLinksTrait {
 	 *
 	 * @param \WC_Product      $item Product object.
 	 * @param \WP_REST_Request $request Request object.
-	 * @return array
 	 *
 	 * @since 10.6.0
 	 */

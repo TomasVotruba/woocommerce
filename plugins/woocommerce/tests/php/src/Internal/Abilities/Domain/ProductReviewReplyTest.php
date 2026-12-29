@@ -81,7 +81,6 @@ class ProductReviewReplyTest extends \WC_Unit_Test_Case {
 	 * Create a review.
 	 *
 	 * @param string $approved comment_approved value.
-	 * @return int
 	 */
 	private function review( string $approved = '1' ): int {
 		return self::factory()->comment->create(

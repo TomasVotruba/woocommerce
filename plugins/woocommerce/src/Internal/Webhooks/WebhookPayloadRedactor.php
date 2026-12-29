@@ -251,7 +251,6 @@ final class WebhookPayloadRedactor {
 	 *
 	 * @param string              $form   Posted form data or query string.
 	 * @param array<string, bool> $fields Field names to hide.
-	 * @return string
 	 */
 	private static function redact_form_parameters( string $form, array $fields ): string {
 		$prefix = '';
@@ -281,7 +280,6 @@ final class WebhookPayloadRedactor {
 	 *
 	 * @param string              $key    Decoded field name in lowercase.
 	 * @param array<string, bool> $fields Field names to hide.
-	 * @return bool
 	 */
 	private static function is_redacted_form_field( string $key, array $fields ): bool {
 		if ( isset( $fields[ $key ] ) ) {

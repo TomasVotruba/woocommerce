@@ -649,7 +649,6 @@ class WC_Coupon_Data_Store_CPT extends WC_Data_Store_WP implements WC_Coupon_Dat
 	 * @since 11.4.0
 	 * @param WC_Coupon $coupon  Coupon object.
 	 * @param array     $aliases User IDs and emails.
-	 * @return int
 	 */
 	public function get_usage_by_aliases( $coupon, array $aliases ): int {
 		global $wpdb;

@@ -243,8 +243,6 @@ abstract class MetaToCustomTableMigrator extends TableMigrator {
 	 * Migrate a batch of entities from the posts table to the corresponding table.
 	 *
 	 * @param array $entity_ids Ids of entities to migrate.
-	 *
-	 * @return void
 	 */
 	protected function process_migration_batch_for_ids_core( array $entity_ids ): void {
 		$data = $this->fetch_sanitized_migration_data( $entity_ids );

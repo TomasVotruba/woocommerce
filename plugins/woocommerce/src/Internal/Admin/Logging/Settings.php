@@ -96,8 +96,6 @@ class Settings {
 
 	/**
 	 * The definitions used by WC_Admin_Settings to render and save settings controls.
-	 *
-	 * @return array
 	 */
 	private function get_settings_definitions(): array {
 		$settings = array(
@@ -142,8 +140,6 @@ class Settings {
 
 	/**
 	 * The definition for the default_handler setting.
-	 *
-	 * @return array
 	 */
 	private function get_default_handler_setting_definition(): array {
 		$handler_options = array(
@@ -195,8 +191,6 @@ class Settings {
 
 	/**
 	 * The definition for the retention_period_days setting.
-	 *
-	 * @return array
 	 */
 	private function get_retention_period_days_setting_definition(): array {
 		$custom_attributes = array(
@@ -247,8 +241,6 @@ class Settings {
 
 	/**
 	 * The definition for the level_threshold setting.
-	 *
-	 * @return array
 	 */
 	private function get_level_threshold_setting_definition(): array {
 		$hardcoded = ! is_null( Constants::get_constant( 'WC_LOG_THRESHOLD' ) );
@@ -287,8 +279,6 @@ class Settings {
 
 	/**
 	 * The definitions used by WC_Admin_Settings to render settings related to filesystem log handlers.
-	 *
-	 * @return array
 	 */
 	private function get_filesystem_settings_definitions(): array {
 		$location_info = array();
@@ -343,8 +333,6 @@ class Settings {
 
 	/**
 	 * The definitions used by WC_Admin_Settings to render settings related to database log handlers.
-	 *
-	 * @return array
 	 */
 	private function get_database_settings_definitions(): array {
 		global $wpdb;
@@ -379,8 +367,6 @@ class Settings {
 	 *
 	 * @param string $view The current view within the Logs tab.
 	 *
-	 * @return void
-	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
 	public function save_settings( string $view ): void {
@@ -401,8 +387,6 @@ class Settings {
 
 	/**
 	 * Render the settings page.
-	 *
-	 * @return void
 	 */
 	public function render_form(): void {
 		$settings = $this->get_settings_definitions();
@@ -430,8 +414,6 @@ class Settings {
 
 	/**
 	 * Determine the current value of the logging_enabled setting.
-	 *
-	 * @return bool
 	 */
 	public function logging_is_enabled(): bool {
 		$key = self::PREFIX . 'logging_enabled';
@@ -448,8 +430,6 @@ class Settings {
 
 	/**
 	 * Determine the current value of the default_handler setting.
-	 *
-	 * @return string
 	 */
 	public function get_default_handler(): string {
 		$key = self::PREFIX . 'default_handler';
@@ -469,8 +449,6 @@ class Settings {
 
 	/**
 	 * Determine the current value of the retention_period_days setting.
-	 *
-	 * @return int
 	 */
 	public function get_retention_period(): int {
 		$key = self::PREFIX . 'retention_period_days';
@@ -501,8 +479,6 @@ class Settings {
 
 	/**
 	 * Determine the current value of the level_threshold setting.
-	 *
-	 * @return string
 	 */
 	public function get_level_threshold(): string {
 		$key = self::PREFIX . 'level_threshold';

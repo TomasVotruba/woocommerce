@@ -55,7 +55,6 @@ class WebflowFetcherTest extends WC_Unit_Test_Case {
 	 * Install a router that maps endpoint substrings to canned response bodies.
 	 *
 	 * @param array<string,string> $routes URL substring => response body JSON.
-	 * @return void
 	 */
 	private function install_http_router( array $routes ): void {
 		$cb = function ( $preempt, $args, $url ) use ( $routes ) {

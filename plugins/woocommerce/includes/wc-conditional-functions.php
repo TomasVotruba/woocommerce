@@ -140,7 +140,6 @@ if ( ! function_exists( 'is_checkout_pay_page' ) ) {
 	 * Is_checkout_pay - Returns true when viewing the checkout's pay page (aka pay for order page).
 	 *
 	 * @param bool $use_query_params Whether to use query parameters to determine if this is the pay for order page.
-	 * @return bool
 	 */
 	function is_checkout_pay_page( bool $use_query_params = false ): bool {
 		global $wp;
@@ -314,8 +313,6 @@ if ( ! function_exists( 'is_wc_admin_settings_page' ) ) {
 
 	/**
 	 * Is_wc_admin_settings_page - Returns true when viewing the admin settings page.
-	 *
-	 * @return bool
 	 */
 	function is_wc_admin_settings_page(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized

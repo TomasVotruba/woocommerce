@@ -346,8 +346,6 @@ class Controller extends AbstractController {
 
 	/**
 	 * Get the item schema for the controller.
-	 *
-	 * @return array
 	 */
 	public function get_item_schema(): array {
 		return $this->get_schema();

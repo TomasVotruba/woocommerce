@@ -221,7 +221,6 @@ class StockNotifications implements RegisterHooksInterface {
 	 * menu item and data stores.
 	 *
 	 * @internal
-	 * @return bool
 	 */
 	public static function is_enabled_before_init(): bool {
 		return 'yes' === get_option( self::ENABLE_OPTION_NAME, 'no' ) || self::is_alpha_enabled();
@@ -234,8 +233,6 @@ class StockNotifications implements RegisterHooksInterface {
 	 * has copied the constant into the feature option. The database version is bumped
 	 * after every 11.2.0 callback has run, so once it reaches 11.2.0 the Inventory setting
 	 * is the only switch.
-	 *
-	 * @return bool
 	 */
 	private static function is_alpha_enabled(): bool {
 		if ( ! Constants::is_true( 'WOOCOMMERCE_BIS_ALPHA_ENABLED' ) ) {

@@ -73,7 +73,6 @@ class TelemetryTests extends \WC_Unit_Test_Case {
 	 * Create a saved notification in the given status.
 	 *
 	 * @param string $status The notification status.
-	 * @return void
 	 */
 	private function create_notification( string $status ): void {
 		$notification = new Notification();

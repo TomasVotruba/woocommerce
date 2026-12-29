@@ -36,7 +36,6 @@ class WC_Cart_Default_Shipping_Method_Test extends WC_Unit_Test_Case {
 	 * Build a test shipping package with the given rate keys.
 	 *
 	 * @param array $rate_keys e.g. ['flat_rate:1', 'local_pickup:1'].
-	 * @return array
 	 */
 	private function build_package( array $rate_keys ): array {
 		$rates = array();

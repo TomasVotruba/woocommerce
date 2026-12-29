@@ -58,8 +58,6 @@ class NewOrderNotificationTrigger {
 	/**
 	 * Registers WordPress hooks for order events.
 	 *
-	 * @return void
-	 *
 	 * @since 10.7.0
 	 */
 	public function register(): void {
@@ -73,8 +71,6 @@ class NewOrderNotificationTrigger {
 	 * announced as new once they are back on.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return void
 	 */
 	public function register_while_disabled(): void {
 		add_action( 'woocommerce_order_status_changed', array( $this, 'on_order_status_changed_while_disabled' ), 10, 4 );
@@ -85,7 +81,6 @@ class NewOrderNotificationTrigger {
 	 *
 	 * @param int      $order_id The order ID.
 	 * @param WC_Order $order    The order object.
-	 * @return void
 	 *
 	 * @since 10.7.0
 	 */
@@ -107,7 +102,6 @@ class NewOrderNotificationTrigger {
 	 * @param string   $previous_status The previous order status.
 	 * @param string   $next_status     The new order status.
 	 * @param WC_Order $order           The order object.
-	 * @return void
 	 *
 	 * @since 10.7.0
 	 */
@@ -155,7 +149,6 @@ class NewOrderNotificationTrigger {
 	 * @param mixed $previous_status The previous order status.
 	 * @param mixed $next_status     The new order status.
 	 * @param mixed $order           The order object.
-	 * @return void
 	 */
 	public function on_order_status_changed_while_disabled( $order_id = null, $previous_status = null, $next_status = null, $order = null ): void {
 		// phpcs:enable Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed
@@ -178,7 +171,6 @@ class NewOrderNotificationTrigger {
 	 *
 	 * @param mixed $previous_status The previous order status.
 	 * @param mixed $next_status     The new order status.
-	 * @return bool
 	 */
 	private static function enters_notifiable_status( $previous_status, $next_status ): bool {
 		return ! in_array( $previous_status, self::NOTIFIABLE_STATUSES, true )
@@ -193,7 +185,6 @@ class NewOrderNotificationTrigger {
 	 * so on HPOS the write does not turn into a full order save.
 	 *
 	 * @param WC_Order $order The order object.
-	 * @return void
 	 */
 	private function mark_notifiable( WC_Order $order ): void {
 		try {
@@ -225,7 +216,6 @@ class NewOrderNotificationTrigger {
 	 *
 	 * @param string   $previous_status The previous order status.
 	 * @param WC_Order $order           The order object.
-	 * @return bool
 	 */
 	private function predates_push_notifications( string $previous_status, WC_Order $order ): bool {
 		$enabled_at   = wc_get_container()->get( PushNotifications::class )->get_enabled_at();
@@ -244,7 +234,6 @@ class NewOrderNotificationTrigger {
 	 *
 	 * @param string   $status The order status.
 	 * @param WC_Order $order  The order object.
-	 * @return bool
 	 */
 	private function can_be_paid_from_status( string $status, WC_Order $order ): bool {
 		/**

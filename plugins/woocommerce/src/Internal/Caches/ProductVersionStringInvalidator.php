@@ -27,8 +27,6 @@ class ProductVersionStringInvalidator {
 	 * - The REST API caching feature is enabled
 	 * - The backend caching setting is active
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -52,8 +50,6 @@ class ProductVersionStringInvalidator {
 	 * Registers ALL hooks (WordPress and WooCommerce) to ensure comprehensive coverage.
 	 * This handles both standard data stores and custom implementations, as well as
 	 * third-party plugins that may use direct SQL with manual hook firing.
-	 *
-	 * @return void
 	 */
 	private function register_hooks(): void {
 		// WordPress post hooks for products.
@@ -105,8 +101,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int $post_id The post ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -126,8 +120,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int           $post_id The post ID.
 	 * @param \WP_Post|null $post The post object, or null if not provided.
-	 *
-	 * @return void
 	 *
 	 * @since 10.5.0
 	 *
@@ -160,8 +152,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int $post_id The post ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -174,8 +164,6 @@ class ProductVersionStringInvalidator {
 	 * Handle the untrashed_post hook.
 	 *
 	 * @param int $post_id The post ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.5.0
 	 *
@@ -194,8 +182,6 @@ class ProductVersionStringInvalidator {
 	 * @param string   $new_status The new post status.
 	 * @param string   $old_status The old post status.
 	 * @param \WP_Post $post       The post object.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 *
@@ -221,8 +207,6 @@ class ProductVersionStringInvalidator {
 	 * Handle the trashed_post and untrashed_post hooks.
 	 *
 	 * @param int $post_id The post ID.
-	 *
-	 * @return void
 	 */
 	private function handle_trashed_or_untrashed_post( int $post_id ): void {
 		$post = get_post( $post_id );
@@ -248,8 +232,6 @@ class ProductVersionStringInvalidator {
 	 * @param int         $variation_id The variation ID.
 	 * @param \WC_Product $variation The variation object.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -267,8 +249,6 @@ class ProductVersionStringInvalidator {
 	 * @param int         $variation_id The variation ID.
 	 * @param \WC_Product $variation The variation object.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -285,8 +265,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int $product_id The product ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -301,8 +279,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int $product_id The product ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -315,8 +291,6 @@ class ProductVersionStringInvalidator {
 	 * Handle the woocommerce_before_delete_product hook.
 	 *
 	 * @param int $product_id The product ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.5.0
 	 *
@@ -332,8 +306,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int $product_id The product ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -347,8 +319,6 @@ class ProductVersionStringInvalidator {
 	 * Handle the woocommerce_before_delete_product_variation hook.
 	 *
 	 * @param int $variation_id The variation ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.5.0
 	 *
@@ -367,8 +337,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int $variation_id The variation ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -386,8 +354,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int $product_id The product ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -400,8 +366,6 @@ class ProductVersionStringInvalidator {
 	 * Handle the woocommerce_updated_product_price hook.
 	 *
 	 * @param int $product_id The product ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.5.0
 	 *
@@ -416,8 +380,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int $product_id The product ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -431,8 +393,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int   $id The attribute ID.
 	 * @param array $data The attribute data.
-	 *
-	 * @return void
 	 *
 	 * @since 10.5.0
 	 *
@@ -454,8 +414,6 @@ class ProductVersionStringInvalidator {
 	 * @param string $name The attribute name.
 	 * @param string $taxonomy The attribute taxonomy.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -473,8 +431,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int $variation_id The variation ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 *
 	 * @internal
@@ -489,8 +445,6 @@ class ProductVersionStringInvalidator {
 	 * @param int    $term_id The term ID.
 	 * @param int    $tt_id The term taxonomy ID.
 	 * @param string $taxonomy The taxonomy slug.
-	 *
-	 * @return void
 	 *
 	 * @since 10.5.0
 	 *
@@ -547,8 +501,6 @@ class ProductVersionStringInvalidator {
 	 * Invalidate the cached parent ID for a variation.
 	 *
 	 * @param int $variation_id The variation ID.
-	 *
-	 * @return void
 	 */
 	private function invalidate_variation_parent_cache( int $variation_id ): void {
 		wp_cache_delete( "wc_variation_parent_{$variation_id}", 'woocommerce' );
@@ -559,8 +511,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int      $variation_id The variation ID.
 	 * @param int|null $parent_id Optional parent product ID. If not provided, will be looked up.
-	 *
-	 * @return void
 	 */
 	private function invalidate_variation_and_parent( int $variation_id, ?int $parent_id = null ): void {
 		$this->invalidate( $variation_id );
@@ -584,8 +534,6 @@ class ProductVersionStringInvalidator {
 	 * the TTL can be customized via the 'woocommerce_version_string_invalidator_taxonomy_lookup_ttl' filter.
 	 *
 	 * @param int $tt_id The term taxonomy ID.
-	 *
-	 * @return void
 	 */
 	private function invalidate_products_with_term( int $tt_id ): void {
 		global $wpdb;
@@ -637,8 +585,6 @@ class ProductVersionStringInvalidator {
 	 * the TTL can be customized via the 'woocommerce_version_string_invalidator_taxonomy_lookup_ttl' filter.
 	 *
 	 * @param string $taxonomy The attribute taxonomy slug.
-	 *
-	 * @return void
 	 */
 	private function invalidate_products_with_attribute( string $taxonomy ): void {
 		global $wpdb;
@@ -688,8 +634,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * @param int $product_id The product ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 */
 	public function invalidate( int $product_id ): void {
@@ -701,8 +645,6 @@ class ProductVersionStringInvalidator {
 	 *
 	 * This should be called when products are created, deleted, or change status,
 	 * as these operations affect collection/list endpoints.
-	 *
-	 * @return void
 	 */
 	private function invalidate_products_list(): void {
 		wc_get_container()->get( VersionStringGenerator::class )->delete_version( 'list_products' );
@@ -715,8 +657,6 @@ class ProductVersionStringInvalidator {
 	 * as these operations affect the variations collection/list endpoint for the parent product.
 	 *
 	 * @param int|null $product_id The parent product ID, or null/0 to skip invalidation.
-	 *
-	 * @return void
 	 */
 	private function invalidate_variations_list( ?int $product_id ): void {
 		if ( $product_id ) {

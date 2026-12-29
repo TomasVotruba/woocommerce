@@ -25,7 +25,6 @@ trait OrderRefundAbilityTrait {
 	 * as a permission error.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	public static function can_refund_order( $input = array() ): bool {
 		return wc_rest_check_post_permissions( 'shop_order_refund', 'create' )
@@ -37,7 +36,6 @@ trait OrderRefundAbilityTrait {
 	 * lookup can name that order instead of failing as a permission error.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	public static function can_view_order_refunds( $input = array() ): bool {
 		return self::is_refund_id_with_order_access( $input, 'read' ) || self::can_view_order( $input );
@@ -48,7 +46,6 @@ trait OrderRefundAbilityTrait {
 	 *
 	 * @param mixed  $input   Ability input.
 	 * @param string $context `read` or `edit`, as for wc_rest_check_post_permissions().
-	 * @return bool
 	 */
 	private static function is_refund_id_with_order_access( $input, string $context ): bool {
 		$id = self::get_id_from_input( $input );
@@ -65,8 +62,6 @@ trait OrderRefundAbilityTrait {
 
 	/**
 	 * Get the output schema of a refund.
-	 *
-	 * @return array
 	 */
 	protected static function get_refund_output_schema(): array {
 		$schema = array(
@@ -199,7 +194,6 @@ trait OrderRefundAbilityTrait {
 	 * Refund lines store the refunded amount negated, so a credit line, refunded with a negative amount, stays negative.
 	 *
 	 * @param string|float $stored Amount as stored on the refund line.
-	 * @return string
 	 */
 	private static function format_refunded_amount( $stored ): string {
 		$amount = (float) $stored;

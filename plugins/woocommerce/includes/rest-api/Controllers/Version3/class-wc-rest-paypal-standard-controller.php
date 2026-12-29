@@ -415,7 +415,6 @@ class WC_REST_Paypal_Standard_Controller extends WC_REST_Controller {
 	 *
 	 * @param WC_Order $order              The order object.
 	 * @param string   $shipping_option_id The shipping option id.
-	 * @return void
 	 */
 	private function update_shipping_method_and_totals_for_order( $order, $shipping_option_id ): void {
 		// Remove and recreate the shipping lines for the order.

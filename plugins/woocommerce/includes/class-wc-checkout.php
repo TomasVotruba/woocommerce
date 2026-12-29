@@ -692,8 +692,6 @@ class WC_Checkout {
 
 	/**
 	 * Whether callbacks require the original item creation and removal hooks on a checkout retry.
-	 *
-	 * @return bool
 	 */
 	private function has_order_item_callbacks(): bool {
 		global $wp_filter;
@@ -742,7 +740,6 @@ class WC_Checkout {
 	 * Whether set_data_from_cart() should add items of a type, or keep the ones create_order() kept on a resumed order.
 	 *
 	 * @param string $item_type Order item type.
-	 * @return bool
 	 */
 	private function should_add_order_items( string $item_type ): bool {
 		return ! in_array( $item_type, $this->kept_order_item_types, true );
@@ -802,7 +799,6 @@ class WC_Checkout {
 	 * to it, as gateways do, doesn't count as a change.
 	 *
 	 * @param WC_Order_Item $item The order item.
-	 * @return string
 	 */
 	private function get_order_item_fingerprint( WC_Order_Item $item ): string {
 		// Include unsaved changes, so an item can be compared before and after it's saved.
@@ -816,7 +812,6 @@ class WC_Checkout {
 	 * Sorts an array's keys at every level, since saving an item can reorder nested keys such as its taxes.
 	 *
 	 * @param array $data The array to sort.
-	 * @return array
 	 */
 	private function sort_keys_recursively( array $data ): array {
 		ksort( $data );
@@ -885,7 +880,6 @@ class WC_Checkout {
 	 *
 	 * @param WC_Order_Item[]    $order_items    The order's items of one type, keyed by ID.
 	 * @param array<int, string> $snapshot_items Fingerprints of the items the cart created, keyed by ID.
-	 * @return bool
 	 */
 	private function order_items_match_snapshot( array $order_items, array $snapshot_items ): bool {
 		foreach ( $snapshot_items as $item_id => $fingerprint ) {
@@ -1485,8 +1479,6 @@ class WC_Checkout {
 	 * Without this check an order could be saved with no shipping line, for example when a store removes billing
 	 * address fields and the empty values are copied over the shipping address. Stores that turn off shipping
 	 * calculation through the woocommerce_cart_ready_to_calc_shipping filter are left alone.
-	 *
-	 * @return bool
 	 */
 	private function is_shipping_withheld_for_missing_address(): bool {
 		if ( 'yes' !== get_option( 'woocommerce_shipping_cost_requires_address' ) || WC()->cart->has_calculated_shipping() ) {

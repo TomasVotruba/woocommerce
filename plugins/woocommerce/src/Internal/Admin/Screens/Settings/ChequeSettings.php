@@ -49,8 +49,6 @@ final class ChequeSettings {
 
 	/**
 	 * Path to the built cheque field collection.
-	 *
-	 * @return string
 	 */
 	private function get_fields_directory(): string {
 		return WC_ABSPATH . 'assets/client/routes/scripts/entity-fields/cheque';

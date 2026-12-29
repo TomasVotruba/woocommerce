@@ -309,8 +309,6 @@ class WC_Gateway_Paypal extends WC_Payment_Gateway {
 	 * Onboard the merchant with the Transact platform when PayPal Standard is enabled and uses Orders v2.
 	 *
 	 * @param bool $force Whether the merchant asked for it. See TransactAccountManager::do_onboarding().
-	 *
-	 * @return void
 	 */
 	private function onboard_with_transact( bool $force ): void {
 		if ( ! is_admin() || ! current_user_can( 'manage_woocommerce' ) ) {
@@ -1063,7 +1061,6 @@ class WC_Gateway_Paypal extends WC_Payment_Gateway {
 	 * @param int|string $http_code     The HTTP status code from the PayPal API response.
 	 * @param array      $response_data The decoded response data from the PayPal API.
 	 * @param WC_Order   $order         The WooCommerce order object.
-	 * @return void
 	 */
 	public function manage_account_restriction_status( $http_code, $response_data, $order ): void {
 		/**

@@ -230,8 +230,6 @@ class WC_Meta_Box_Product_Images_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Create and track a simple product.
-	 *
-	 * @return WC_Product
 	 */
 	private function create_simple_product(): WC_Product {
 		$product             = WC_Helper_Product::create_simple_product();
@@ -242,8 +240,6 @@ class WC_Meta_Box_Product_Images_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Create and track a real image attachment.
-	 *
-	 * @return int
 	 */
 	private function create_image_attachment(): int {
 		$attachment_id          = $this->factory->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
@@ -277,7 +273,6 @@ class WC_Meta_Box_Product_Images_Test extends WC_Unit_Test_Case {
 	 * Load a product from persistent storage.
 	 *
 	 * @param int $product_id Product ID.
-	 * @return WC_Product
 	 */
 	private function get_fresh_product( int $product_id ): WC_Product {
 		$product = wc_get_product( $product_id );

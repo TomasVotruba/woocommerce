@@ -39,8 +39,6 @@ class SignupResult {
 
 	/**
 	 * Get the signup code.
-	 *
-	 * @return string
 	 */
 	public function get_code(): string {
 		return $this->code;
@@ -48,8 +46,6 @@ class SignupResult {
 
 	/**
 	 * Get the notification.
-	 *
-	 * @return Notification|null
 	 */
 	public function get_notification(): ?Notification {
 		return $this->notification;

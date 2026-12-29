@@ -86,8 +86,6 @@ trait LoggerSpyTrait {
 
 	/**
 	 * Fail when the trait's set_up() did not run, so no log was captured.
-	 *
-	 * @return void
 	 */
 	private function assert_spy_logger_installed(): void {
 		if ( null === $this->spy_logger ) {
@@ -110,7 +108,6 @@ trait LoggerSpyTrait {
 	 * @param string     $level            The log level to check (e.g., 'error', 'info', 'warning', 'debug').
 	 * @param string     $substring        The substring to search for in messages.
 	 * @param array|null $expected_context Optional expected context structure to match.
-	 * @return void
 	 */
 	protected function assertLogged( string $level, string $substring, ?array $expected_context = null ): void { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid -- PHPUnit style.
 		$logs = $this->get_logs_by_level( $level );
@@ -140,8 +137,6 @@ trait LoggerSpyTrait {
 
 	/**
 	 * Assert that no error was logged.
-	 *
-	 * @return void
 	 */
 	protected function assertNoErrorLogged(): void { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid -- PHPUnit style.
 		$errors = $this->get_logs_by_level( 'error' );

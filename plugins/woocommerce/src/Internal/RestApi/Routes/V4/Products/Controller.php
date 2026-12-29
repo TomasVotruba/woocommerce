@@ -635,7 +635,6 @@ class Controller extends WC_REST_Products_V2_Controller {
 	 * @param array  $post_statuses Product statuses included in the collection query.
 	 * @param array  $excluded_statuses Product statuses excluded from the collection query.
 	 * @param string $posts_alias Posts table alias.
-	 * @return string
 	 */
 	private function get_stock_quantity_variation_status_where( array $post_statuses, array $excluded_statuses, string $posts_alias = 'posts' ): string {
 		global $wpdb;
@@ -784,7 +783,6 @@ class Controller extends WC_REST_Products_V2_Controller {
 	 * Build the stock quantity SQL fragment for the provided lookup table alias.
 	 *
 	 * @param string $lookup_alias Product lookup table alias.
-	 * @return string
 	 */
 	private function get_stock_quantity_where_clause( string $lookup_alias ): string {
 		global $wpdb;

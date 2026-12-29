@@ -70,8 +70,6 @@ class MyAccountPromptTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Render the My Account prompt and return its HTML.
-	 *
-	 * @return string
 	 */
 	private function render_prompt(): string {
 		ob_start();

@@ -16,7 +16,6 @@ trait UsePubSub {
 	 *
 	 * @param string   $event The event name.
 	 * @param callable $callback The callback to execute when the event is published.
-	 * @return void
 	 */
 	public function subscribe( string $event, callable $callback ): void {
 		if ( ! isset( $this->subscribers[ $event ] ) ) {
@@ -31,7 +30,6 @@ trait UsePubSub {
 	 *
 	 * @param string $event The event name.
 	 * @param mixed  ...$args Arguments to pass to the callbacks.
-	 * @return void
 	 */
 	public function publish( string $event, ...$args ): void {
 		if ( ! isset( $this->subscribers[ $event ] ) ) {
@@ -48,7 +46,6 @@ trait UsePubSub {
 	 *
 	 * @param string   $event The event name.
 	 * @param callable $callback The callback to remove.
-	 * @return void
 	 */
 	public function unsubscribe( string $event, callable $callback ): void {
 		if ( ! isset( $this->subscribers[ $event ] ) ) {

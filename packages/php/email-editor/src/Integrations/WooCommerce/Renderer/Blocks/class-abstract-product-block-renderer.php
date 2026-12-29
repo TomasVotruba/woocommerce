@@ -19,7 +19,6 @@ abstract class Abstract_Product_Block_Renderer extends Abstract_Block_Renderer i
 	 * Get product from block context.
 	 *
 	 * @param array $parsed_block Parsed block.
-	 * @return \WC_Product|null
 	 */
 	protected function get_product_from_context( array $parsed_block ): ?\WC_Product {
 		$post_id = $parsed_block['context']['postId'] ?? 0;

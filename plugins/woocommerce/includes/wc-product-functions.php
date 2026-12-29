@@ -371,8 +371,6 @@ add_filter( 'post_type_link', 'wc_product_post_type_link', 10, 2 );
  * Ensure that the product_cat value determined in `wc_product_post_type_link` is the canonical value.
  *
  * If other values are used in this part of the permalink, it will be redirected.
- *
- * @return void
  */
 function wc_product_canonical_redirect(): void {
 	global $wp_rewrite;
@@ -607,7 +605,6 @@ function wc_get_formatted_variation( $variation, $flat = false, $include_names =
  *
  * @since 10.5.0
  * @param WC_Product $product Product object.
- * @return void
  */
 function wc_schedule_product_sale_events( WC_Product $product ): void {
 	$product_id = $product->get_id();
@@ -659,7 +656,6 @@ function wc_schedule_product_sale_events( WC_Product $product ): void {
  * @since 10.5.0
  * @param WC_Product $product Product object.
  * @param string     $mode    'start' or 'end'.
- * @return void
  */
 function wc_apply_sale_state_for_product( WC_Product $product, string $mode ): void {
 	$product_id = $product->get_id();
@@ -712,7 +708,6 @@ function wc_apply_sale_state_for_product( WC_Product $product, string $mode ): v
  *
  * @since 10.5.0
  * @param int $product_id Product ID.
- * @return void
  */
 function wc_handle_product_start_scheduled_sale( $product_id ): void {
 	$product = wc_get_product( $product_id );
@@ -759,7 +754,6 @@ add_action( 'wc_product_start_scheduled_sale', 'wc_handle_product_start_schedule
  *
  * @since 10.5.0
  * @param int $product_id Product ID.
- * @return void
  */
 function wc_handle_product_end_scheduled_sale( $product_id ): void {
 	$product = wc_get_product( $product_id );
@@ -795,7 +789,6 @@ add_action( 'wc_product_end_scheduled_sale', 'wc_handle_product_end_scheduled_sa
  * @since 10.5.0
  * @param int             $product_id Product ID.
  * @param WC_Product|null $product    Product object (optional).
- * @return void
  */
 function wc_maybe_schedule_product_sale_events( $product_id, $product = null ): void {
 	if ( ! $product ) {
@@ -830,7 +823,6 @@ function wc_maybe_schedule_product_sale_events( $product_id, $product = null ): 
  * @param int|int[] $meta_id    Meta ID (or array of IDs for delete).
  * @param int       $object_id  Post ID.
  * @param string    $meta_key   Meta key.
- * @return void
  */
 function wc_maybe_schedule_sale_events_on_meta_change( $meta_id, $object_id, $meta_key ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 	if ( '_sale_price_dates_from' !== $meta_key && '_sale_price_dates_to' !== $meta_key ) {

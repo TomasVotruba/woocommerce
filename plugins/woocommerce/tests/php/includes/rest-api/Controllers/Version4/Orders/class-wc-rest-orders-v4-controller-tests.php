@@ -99,7 +99,6 @@ class WC_REST_Orders_V4_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 * Helper method to create a simple order.
 	 *
 	 * @param array $order_data Optional order data.
-	 * @return WC_Order
 	 */
 	private function create_test_order( array $order_data = array() ): WC_Order {
 		$default_data = array(
@@ -1996,8 +1995,6 @@ class WC_REST_Orders_V4_Controller_Tests extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Every request key that maps to an order item type accepting meta data.
-	 *
-	 * @return array
 	 */
 	public function provide_reserved_meta_key_line_types(): array {
 		$line_item_taxes = array(

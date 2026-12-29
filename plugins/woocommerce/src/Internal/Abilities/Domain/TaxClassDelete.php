@@ -23,8 +23,6 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -33,8 +31,6 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -170,7 +166,6 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 	 * Delete the class with its rates, and fail when either is still there afterwards.
 	 *
 	 * @param \stdClass $tax_class Stored tax class.
-	 * @return null|\WP_Error
 	 */
 	private static function delete_class( \stdClass $tax_class ): ?\WP_Error {
 		// By ID, since WC_Tax compares slugs loosely and would delete the rates of the class 07 for 7.
@@ -220,8 +215,6 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Check tax settings delete access, as the REST tax classes endpoint does.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.5.0
 	 */

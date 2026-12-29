@@ -394,7 +394,6 @@ class DataRegeneratorTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param bool $regeneration_in_progress Whether to flag a regeneration as currently in progress.
 	 * @param bool $regeneration_aborted     Whether to flag the last regeneration as aborted.
-	 * @return DataRegenerator
 	 */
 	private function get_sut_for_existing_lookup_table( bool $regeneration_in_progress = false, bool $regeneration_aborted = false ): DataRegenerator {
 		// phpcs:disable Squiz.Commenting

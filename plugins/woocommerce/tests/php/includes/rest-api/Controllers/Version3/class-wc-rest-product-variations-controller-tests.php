@@ -1523,7 +1523,6 @@ class WC_REST_Product_Variations_Controller_Tests extends WC_Unit_Test_Case {
 	 * Create a variable product with one variation per given menu_order, in ascending ID order.
 	 *
 	 * @param int[] $menu_orders The menu_order of each variation.
-	 * @return WC_Product_Variable
 	 */
 	private function create_product_with_variations( array $menu_orders ): WC_Product_Variable {
 		$product = new WC_Product_Variable();
@@ -1539,8 +1538,6 @@ class WC_REST_Product_Variations_Controller_Tests extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a variable product and return its variations collection route.
-	 *
-	 * @return string
 	 */
 	private function get_customs_variations_route(): string {
 		$parent = new WC_Product_Variable();
@@ -1550,8 +1547,6 @@ class WC_REST_Product_Variations_Controller_Tests extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a variable product with one two-option variation attribute and no variations.
-	 *
-	 * @return WC_Product_Variable
 	 */
 	private function create_customs_product_with_variation_attribute(): WC_Product_Variable {
 		$attribute = new WC_Product_Attribute();

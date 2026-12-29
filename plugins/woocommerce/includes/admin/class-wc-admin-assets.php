@@ -179,8 +179,6 @@ if ( ! class_exists( 'WC_Admin_Assets', false ) ) :
 
 		/**
 		 * Get the scripts used for registration.
-		 *
-		 * @return array
 		 */
 		private function get_scripts(): array {
 			$suffix     = Constants::is_true( 'SCRIPT_DEBUG' ) ? '' : '.min';

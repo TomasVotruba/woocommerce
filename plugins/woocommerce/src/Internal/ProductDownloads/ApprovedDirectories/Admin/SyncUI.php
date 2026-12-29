@@ -46,8 +46,6 @@ class SyncUI {
 	 * Adds Approved Directory list-related entries to the tools page.
 	 *
 	 * @param array $tools Admin tool definitions.
-	 *
-	 * @return array
 	 */
 	public function add_tools( array $tools ): array {
 		$sync = wc_get_container()->get( Synchronize::class );

@@ -53,7 +53,6 @@ class Found_From_Test extends BaseTestCase {
 	 * @param string $page      Its page name.
 	 * @param string $from_page Name of the page before it.
 	 * @param string $site      Home URL the client hashes with.
-	 * @return string
 	 */
 	private function entry( string $path, string $page, string $from_page = '', string $site = '' ): string {
 		$hash = ( new \ReflectionClass( Found_From::class ) )->getMethod( 'hash' );
@@ -174,7 +173,6 @@ class Found_From_Test extends BaseTestCase {
 	 * A cart holding the given items, keyed `key1`, `key2`, ...
 	 *
 	 * @param array[] $items Cart items.
-	 * @return object
 	 */
 	private function cart_of( array $items ): object {
 		global $wc_cart_mock;
@@ -221,7 +219,6 @@ class Found_From_Test extends BaseTestCase {
 	 * An order made from the cart with the given hash; cart_of() carts hash to `cart-hash`.
 	 *
 	 * @param string $cart_hash Cart hash.
-	 * @return \WC_Order
 	 */
 	private function order_from_cart( string $cart_hash = 'cart-hash' ): \WC_Order {
 		$order = new \WC_Order();
@@ -234,7 +231,6 @@ class Found_From_Test extends BaseTestCase {
 	 *
 	 * @param int $product_id   Product id.
 	 * @param int $variation_id Variation id, or 0.
-	 * @return object
 	 */
 	private function order_line( int $product_id, int $variation_id = 0 ): object {
 		return new class( $product_id, $variation_id ) {

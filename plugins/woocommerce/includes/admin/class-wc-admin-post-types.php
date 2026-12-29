@@ -1030,7 +1030,6 @@ class WC_Admin_Post_Types {
 	 *
 	 * @param WC_Product $product Product being edited.
 	 * @param array      $request_data Bulk edit request fields.
-	 * @return void
 	 */
 	private function apply_bulk_edit_taxonomy_changes( WC_Product $product, array $request_data ): void {
 		$taxonomies = $request_data['wc_bulk_edit_taxonomies'] ?? array();

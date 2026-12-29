@@ -215,8 +215,6 @@ class Endpoint {
 	 * shortcode alone would hijack merchant-authored pages).
 	 *
 	 * @since 10.8.0
-	 *
-	 * @return WP_Post|null
 	 */
 	private function find_canonical_host_page(): ?WP_Post {
 		$page = get_page_by_path( _x( 'review-order', 'Page slug', 'woocommerce' ), OBJECT, 'page' );
@@ -431,8 +429,6 @@ class Endpoint {
 
 	/**
 	 * Determine whether WP-CLI skipped the active theme.
-	 *
-	 * @return bool
 	 */
 	private function wp_cli_skips_active_theme(): bool {
 		$get_wp_cli_config = array( 'WP_CLI', 'get_config' );
@@ -594,8 +590,6 @@ class Endpoint {
 	 *
 	 * Called by `the_content` on the page that hosts `[woocommerce_review_order]`.
 	 * Confirms the current page and order key before rendering.
-	 *
-	 * @return string
 	 */
 	public function render_shortcode(): string {
 		global $wp;
@@ -625,7 +619,6 @@ class Endpoint {
 	 * render paths go through here so they cannot show different things.
 	 *
 	 * @param WC_Order $order The order being reviewed.
-	 * @return string
 	 */
 	private function render_body( WC_Order $order ): string {
 		if ( self::viewer_is_another_customer( $order ) ) {
@@ -740,7 +733,6 @@ class Endpoint {
 	 * Build the public, tokenised URL for an order's review-order page.
 	 *
 	 * @param WC_Order $order Order to build the URL for.
-	 * @return string
 	 */
 	public static function get_url( WC_Order $order ): string {
 		$page_id   = (int) wc_get_page_id( self::PAGE_KEY );
@@ -777,8 +769,6 @@ class Endpoint {
 
 	/**
 	 * Read the order key from the request, sanitised.
-	 *
-	 * @return string
 	 */
 	private function read_order_key(): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only landing page; the order key is the auth.
@@ -791,7 +781,6 @@ class Endpoint {
 	 *
 	 * @param mixed  $order     The candidate order. Anything other than a `WC_Order` fails.
 	 * @param string $order_key The order key supplied via query arg.
-	 * @return bool
 	 */
 	private function is_authorised( $order, string $order_key ): bool {
 		if ( ! $order instanceof WC_Order ) {
@@ -836,7 +825,6 @@ class Endpoint {
 	 * @since 11.4.0
 	 *
 	 * @param WC_Order $order The order being reviewed.
-	 * @return bool
 	 */
 	public static function requires_owner_login( WC_Order $order ): bool {
 		if ( ! $order->get_customer_id() || is_user_logged_in() ) {
@@ -867,8 +855,6 @@ class Endpoint {
 	 * flow has to ask for itself.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return bool
 	 */
 	public static function requires_registered_account(): bool {
 		return ! is_user_logged_in() && (bool) get_option( 'comment_registration' );
@@ -884,7 +870,6 @@ class Endpoint {
 	 * @internal
 	 *
 	 * @param string $redirect Where WooCommerce intends to send the customer.
-	 * @return string
 	 */
 	public function maybe_return_to_review( $redirect ): string {
 		$redirect = (string) $redirect;
@@ -909,7 +894,6 @@ class Endpoint {
 	 * store only accepts reviews from registered accounts.
 	 *
 	 * @param WC_Order $order The order being reviewed.
-	 * @return bool
 	 */
 	private static function requires_login( WC_Order $order ): bool {
 		if ( is_user_logged_in() ) {
@@ -924,7 +908,6 @@ class Endpoint {
 	 * customer. Signing in again cannot help them.
 	 *
 	 * @param WC_Order $order The order being reviewed.
-	 * @return bool
 	 */
 	private static function viewer_is_another_customer( WC_Order $order ): bool {
 		$customer_id = (int) $order->get_customer_id();
@@ -936,7 +919,6 @@ class Endpoint {
 	 * The store's login page, returning here once the customer has signed in.
 	 *
 	 * @param WC_Order $order The order being reviewed.
-	 * @return string
 	 */
 	private static function login_url( WC_Order $order ): string {
 		$account_page = wc_get_page_permalink( 'myaccount', '' );

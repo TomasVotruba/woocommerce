@@ -878,8 +878,6 @@ class PaymentGatewaysSettingsControllerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider with the offline gateways that support shipping method restrictions.
-	 *
-	 * @return array
 	 */
 	public function offline_gateway_ids(): array {
 		return array(

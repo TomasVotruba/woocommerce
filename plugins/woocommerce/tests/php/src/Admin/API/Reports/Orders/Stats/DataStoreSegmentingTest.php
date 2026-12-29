@@ -419,7 +419,6 @@ class DataStoreSegmentingTest extends OrdersStatsTestCase {
 	 *
 	 * @param WC_Product $product   The product the segment belongs to.
 	 * @param array      $subtotals Non-zero subtotal values.
-	 * @return array
 	 */
 	private function build_segment( WC_Product $product, array $subtotals ): array {
 		return array(

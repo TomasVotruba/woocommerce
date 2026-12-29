@@ -113,7 +113,6 @@ if ( ! class_exists( 'WC_Settings_Page', false ) ) :
 		 *
 		 * @since 10.9.0
 		 * @deprecated 11.5.0 The Settings UI was removed, so this is no longer called. Settings pages use the classic renderer.
-		 * @return SettingsUIPageInterface|null
 		 */
 		public function get_settings_ui_page(): ?SettingsUIPageInterface {
 			wc_deprecated_function( __METHOD__, '11.5.0' );

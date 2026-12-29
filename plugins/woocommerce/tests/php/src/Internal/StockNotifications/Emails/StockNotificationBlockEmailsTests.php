@@ -151,8 +151,6 @@ class StockNotificationBlockEmailsTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a pending guest notification for a saved product named Blue Mug.
-	 *
-	 * @return Notification
 	 */
 	private function create_notification(): Notification {
 		$product = WC_Helper_Product::create_simple_product();

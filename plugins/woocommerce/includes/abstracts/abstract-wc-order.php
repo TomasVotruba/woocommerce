@@ -417,7 +417,6 @@ abstract class WC_Abstract_Order extends WC_Abstract_Legacy_Order {
 	 * Deletes items in bulk if the data store supports it, otherwise deletes them one by one.
 	 *
 	 * @param array<int> $item_ids IDs of the items to delete.
-	 * @return void
 	 */
 	private function delete_items_by_ids( array $item_ids ): void {
 		/**
@@ -444,8 +443,6 @@ abstract class WC_Abstract_Order extends WC_Abstract_Legacy_Order {
 
 	/**
 	 * Determine whether the data store supports deferred item deletion.
-	 *
-	 * @return bool
 	 */
 	private function data_store_supports_deferred_item_deletion(): bool {
 		if ( null !== $this->data_store_supports_deferred_item_deletion ) {
@@ -897,7 +894,6 @@ abstract class WC_Abstract_Order extends WC_Abstract_Legacy_Order {
 	 * @since 11.3.0
 	 *
 	 * @param string $status Status slug, with or without the `wc-` prefix.
-	 * @return bool
 	 */
 	public function is_valid_status( string $status ): bool {
 		return in_array( 'wc-' . OrderUtil::remove_status_prefix( $status ), $this->get_valid_statuses(), true );
@@ -2453,7 +2449,6 @@ abstract class WC_Abstract_Order extends WC_Abstract_Legacy_Order {
 	 * Find the unsaved coupon item for a code. A coupon line has no ID until the order is saved.
 	 *
 	 * @param string $coupon_code Coupon code.
-	 * @return WC_Order_Item_Coupon|null
 	 */
 	private function get_unsaved_coupon_item( string $coupon_code ): ?WC_Order_Item_Coupon {
 		foreach ( $this->get_items( 'coupon' ) as $coupon_item ) {
@@ -3623,7 +3618,6 @@ abstract class WC_Abstract_Order extends WC_Abstract_Legacy_Order {
 	 * Return the HTML to render the total Cost of Goods Sold for the order.
 	 *
 	 * @param array|null $wc_price_arg Arguments to be passed to wc_price, defaults to an array containing only the currency symbol.
-	 * @return string
 	 */
 	public function get_cogs_total_value_html( ?array $wc_price_arg = null ): string {
 		if ( ! $this->cogs_is_enabled( __METHOD__ ) || ! $this->has_cogs() ) {

@@ -287,8 +287,6 @@ class UnitTestCaseTearDownTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Read the static flag Analytics::maybe_reload_page() checks before it redirects and exits.
-	 *
-	 * @return bool
 	 */
 	private static function analytics_reload_flag(): bool {
 		return \Closure::bind(

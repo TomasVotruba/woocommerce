@@ -2008,7 +2008,6 @@ class OrderRefundAbilitiesTest extends WC_Unit_Test_Case {
 	 * Create a processing order of 4 units at 10 plus 10 shipping, a total of 50.
 	 *
 	 * @param string $payment_method Payment gateway ID.
-	 * @return \WC_Order
 	 */
 	private function create_order( string $payment_method = 'refunding_gateway' ): \WC_Order {
 		$order = WC_Helper_Order::create_order();
@@ -2023,7 +2022,6 @@ class OrderRefundAbilitiesTest extends WC_Unit_Test_Case {
 	 * Create a processing order with a total of 50 and no lines, for refunds of an amount only.
 	 *
 	 * @param string $payment_method Payment gateway ID.
-	 * @return \WC_Order
 	 */
 	private function create_order_without_lines( string $payment_method = 'refunding_gateway' ): \WC_Order {
 		$order = wc_create_order();
@@ -2039,7 +2037,6 @@ class OrderRefundAbilitiesTest extends WC_Unit_Test_Case {
 	 * Get the ID of the product line of an order from create_order().
 	 *
 	 * @param \WC_Order $order Order.
-	 * @return int
 	 */
 	private function get_product_line_id( \WC_Order $order ): int {
 		return array_key_first( $order->get_items() );
@@ -2051,7 +2048,6 @@ class OrderRefundAbilitiesTest extends WC_Unit_Test_Case {
 	 *
 	 * @param \WC_Order_Refund $refund Refund, loaded from the database.
 	 * @param \WC_Order        $order  Order the refund belongs to.
-	 * @return array
 	 */
 	private function describe_lines( \WC_Order_Refund $refund, \WC_Order $order ): array {
 		$order_line_ids = array_keys( $order->get_items( array( 'line_item', 'fee', 'shipping' ) ) );

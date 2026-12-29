@@ -39,7 +39,6 @@ trait NoteTraits {
 	/**
 	 * Check if the note has been previously added.
 	 *
-	 * @return bool
 	 * @throws NotesUnavailableException Throws exception when notes are unavailable.
 	 */
 	public static function note_exists(): bool {
@@ -56,7 +55,6 @@ trait NoteTraits {
 	/**
 	 * Checks if a note can and should be added.
 	 *
-	 * @return bool
 	 * @throws NotesUnavailableException Throws exception when notes are unavailable.
 	 */
 	public static function can_be_added(): bool {
@@ -83,7 +81,6 @@ trait NoteTraits {
 	/**
 	 * Add the note if it passes predefined conditions.
 	 *
-	 * @return void
 	 * @throws NotesUnavailableException Throws exception when notes are unavailable.
 	 */
 	public static function possibly_add_note(): void {
@@ -101,7 +98,6 @@ trait NoteTraits {
 	/**
 	 * Alias this method for backwards compatibility.
 	 *
-	 * @return void
 	 * @throws NotesUnavailableException Throws exception when notes are unavailable.
 	 */
 	public static function add_note(): void {
@@ -117,8 +113,6 @@ trait NoteTraits {
 
 	/**
 	 * Delete this note if it is not applicable, unless has been soft-deleted or actioned already.
-	 *
-	 * @return void
 	 */
 	public static function delete_if_not_applicable(): void {
 		if ( ! self::is_applicable() ) {
@@ -145,7 +139,6 @@ trait NoteTraits {
 	 * is a hard delete, for where it doesn't make sense to soft delete or
 	 * action the note.
 	 *
-	 * @return void
 	 * @throws NotesUnavailableException Throws exception when notes are unavailable.
 	 */
 	public static function possibly_delete_note(): void {
@@ -170,7 +163,6 @@ trait NoteTraits {
 	/**
 	 * Update the note if it passes predefined conditions.
 	 *
-	 * @return void
 	 * @throws NotesUnavailableException Throws exception when notes are unavailable.
 	 */
 	public static function possibly_update_note(): void {
@@ -217,7 +209,6 @@ trait NoteTraits {
 	/**
 	 * Get if the note has been actioned.
 	 *
-	 * @return bool
 	 * @throws NotesUnavailableException Throws exception when notes are unavailable.
 	 */
 	public static function has_note_been_actioned(): bool {

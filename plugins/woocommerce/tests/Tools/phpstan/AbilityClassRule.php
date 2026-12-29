@@ -31,8 +31,6 @@ final class AbilityClassRule implements Rule {
 
 	/**
 	 * Node type this rule checks.
-	 *
-	 * @return string
 	 */
 	public function getNodeType(): string {
 		return InClassNode::class;
@@ -43,7 +41,6 @@ final class AbilityClassRule implements Rule {
 	 *
 	 * @param Node  $node  Class node.
 	 * @param Scope $scope Scope of the class.
-	 * @return array
 	 */
 	public function processNode( Node $node, Scope $scope ): array {
 		$class  = $node->getClassReflection();

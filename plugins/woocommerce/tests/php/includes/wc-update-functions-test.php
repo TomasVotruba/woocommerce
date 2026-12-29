@@ -652,8 +652,6 @@ class WC_Update_Functions_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Run the 4.5.0 coupon code migration until it reports there is nothing left to process.
-	 *
-	 * @return void
 	 */
 	private function run_wc_update_450_sanitize_coupons_code_to_completion(): void {
 		$batches = 0;
@@ -1128,7 +1126,6 @@ class WC_Update_Functions_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $parent_thumbnail_id    Meta value for the parent's _thumbnail_id.
 	 * @param string $variation_thumbnail_id Meta value for the variation's _thumbnail_id.
-	 * @return int
 	 */
 	private function create_variation_with_thumbnails( string $parent_thumbnail_id, string $variation_thumbnail_id ): int {
 		$product      = WC_Helper_Product::create_variation_product();

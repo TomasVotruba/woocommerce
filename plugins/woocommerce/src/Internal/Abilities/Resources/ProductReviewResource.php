@@ -34,7 +34,6 @@ final class ProductReviewResource extends AbstractResource {
 	 * The ID of the comment.
 	 *
 	 * @param \WP_Comment $subject The comment.
-	 * @return int
 	 */
 	public static function get_object_id( $subject ): int {
 		return (int) $subject->comment_ID;
@@ -44,7 +43,6 @@ final class ProductReviewResource extends AbstractResource {
 	 * The comment type, such as `review`.
 	 *
 	 * @param \WP_Comment $subject The comment.
-	 * @return string
 	 */
 	public static function get_object_type( $subject ): string {
 		return $subject->comment_type;
@@ -56,7 +54,6 @@ final class ProductReviewResource extends AbstractResource {
 	 *
 	 * @param \WP_Comment $subject The comment.
 	 * @param int         $id      The comment ID.
-	 * @return void
 	 */
 	public static function clean_cache( $subject, int $id ): void {
 		$product_id = (int) $subject->comment_post_ID;

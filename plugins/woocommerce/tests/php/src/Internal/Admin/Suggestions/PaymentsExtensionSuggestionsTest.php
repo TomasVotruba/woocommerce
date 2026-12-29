@@ -182,8 +182,6 @@ class PaymentsExtensionSuggestionsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_get_country_extensions_square_offline_preferred_tags.
-	 *
-	 * @return array
 	 */
 	public function data_provider_square_offline_preferred_tags(): array {
 		return array(

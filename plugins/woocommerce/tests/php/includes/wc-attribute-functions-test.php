@@ -571,8 +571,6 @@ class WC_Attribute_Functions_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Describes the behavior of the wc_update_attribute() function.
-	 *
-	 * @return void
 	 */
 	public function test_wc_update_attribute(): void {
 		$attribute_id = wc_create_attribute(
@@ -874,7 +872,6 @@ class WC_Attribute_Functions_Test extends \WC_Unit_Test_Case {
 	 * Returns a unique attribute slug within WordPress's taxonomy byte limit.
 	 *
 	 * @param string $context Slug context.
-	 * @return string
 	 */
 	private function get_unique_attribute_slug( string $context ): string {
 		return 'runtime-' . $context . '-' . strtolower( wp_generate_password( 5, false, false ) );
@@ -910,7 +907,6 @@ class WC_Attribute_Functions_Test extends \WC_Unit_Test_Case {
 	 * Read the attribute label straight from the table, bypassing the normalizing readers.
 	 *
 	 * @param int $attribute_id Attribute ID.
-	 * @return string|null
 	 */
 	private function get_stored_attribute_label( int $attribute_id ): ?string {
 		global $wpdb;
@@ -923,7 +919,6 @@ class WC_Attribute_Functions_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param array<int|null> $attribute_ids Attribute IDs to remove.
 	 * @param string          $taxonomy      Attribute taxonomy name.
-	 * @return void
 	 */
 	private function clean_up_attribute_test_state( array $attribute_ids, string $taxonomy ): void {
 		global $wc_product_attributes;

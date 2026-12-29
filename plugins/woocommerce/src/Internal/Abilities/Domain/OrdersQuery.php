@@ -28,8 +28,6 @@ class OrdersQuery extends AbstractDomainAbility implements AbilityDefinition {
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 10.9.0
 	 */
 	public static function get_name(): string {
@@ -38,8 +36,6 @@ class OrdersQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 10.9.0
 	 */
@@ -296,7 +292,6 @@ class OrdersQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * Check order read access.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 *
 	 * @since 10.9.0
 	 */
@@ -316,7 +311,6 @@ class OrdersQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * Order type from the input, or `shop_order` when the input has no known type.
 	 *
 	 * @param array $input Ability input.
-	 * @return string
 	 */
 	private static function get_order_type_from_input( array $input ): string {
 		return $input['type'] ?? 'shop_order';
@@ -324,8 +318,6 @@ class OrdersQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability output schema.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		$schema                        = self::get_collection_output_schema( 'orders', self::get_order_output_schema() );
@@ -339,8 +331,6 @@ class OrdersQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		$schema = array(
@@ -488,7 +478,6 @@ class OrdersQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * Build a modified-date query arg from modified_after/modified_before input.
 	 *
 	 * @param array $input Ability input.
-	 * @return array|null
 	 */
 	private static function build_modified_date_query_arg( array $input ): ?array {
 		$timestamps = self::resolve_date_range_timestamps( $input, 'modified_after', 'modified_before' );
@@ -566,7 +555,6 @@ class OrdersQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * Format a timestamp for a GMT date query.
 	 *
 	 * @param int $timestamp Timestamp.
-	 * @return string
 	 */
 	private static function format_timestamp_for_date_query( int $timestamp ): string {
 		return gmdate( 'Y-m-d H:i:s', $timestamp );
@@ -578,7 +566,6 @@ class OrdersQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * stay without it, as `woocommerce_order_query_args` callbacks expect.
 	 *
 	 * @param string $status Status slug without the `wc-` prefix.
-	 * @return string
 	 */
 	private static function prepare_status_arg( string $status ): string {
 		$prefixed = 'wc-' . $status;

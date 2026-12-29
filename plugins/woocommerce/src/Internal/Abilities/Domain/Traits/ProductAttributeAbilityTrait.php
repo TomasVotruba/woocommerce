@@ -23,7 +23,6 @@ trait ProductAttributeAbilityTrait {
 	 * Check product attribute access, as the REST attribute endpoints do.
 	 *
 	 * @param string $context `read`, `create`, `edit` or `delete`.
-	 * @return bool
 	 */
 	private static function can_manage_product_attributes( string $context ): bool {
 		return (bool) wc_rest_check_manager_permissions( 'attributes', $context );
@@ -49,7 +48,6 @@ trait ProductAttributeAbilityTrait {
 	 *
 	 * @param string $slug       Slug without the pa_ prefix.
 	 * @param int    $exclude_id Attribute that may already have the slug.
-	 * @return \WP_Error|null
 	 */
 	private static function check_product_attribute_slug( string $slug, int $exclude_id ): ?\WP_Error {
 		// wc_create_attribute() stores an empty slug as a row that no attribute read returns.
@@ -105,7 +103,6 @@ trait ProductAttributeAbilityTrait {
 	 * @param int    $exclude_id   Attribute being written, which is not compared with itself.
 	 * @param bool   $name_changed Whether the write sets the name.
 	 * @param bool   $slug_changed Whether the write sets the slug.
-	 * @return \WP_Error|null
 	 */
 	private static function check_product_attribute_name( string $name, string $slug, int $exclude_id, bool $name_changed = true, bool $slug_changed = true ): ?\WP_Error {
 		$name_slug = wc_attribute_taxonomy_slug( $name );
@@ -272,8 +269,6 @@ trait ProductAttributeAbilityTrait {
 
 	/**
 	 * Get the attribute output schema.
-	 *
-	 * @return array
 	 */
 	private static function get_product_attribute_schema(): array {
 		return ExtensibleAbilitiesRuntime::add_fields_schema(

@@ -175,8 +175,6 @@ class Woocommerce_Analytics_Test extends BaseTestCase {
 
 	/**
 	 * Leftover module files.
-	 *
-	 * @return array
 	 */
 	public static function provide_leftover_module_files(): array {
 		return array(
@@ -455,8 +453,6 @@ class Woocommerce_Analytics_Test extends BaseTestCase {
 
 	/**
 	 * Event props callbacks and what cron records for them.
-	 *
-	 * @return array
 	 */
 	public static function provide_event_props_callbacks(): array {
 		return array(
@@ -515,8 +511,6 @@ class Woocommerce_Analytics_Test extends BaseTestCase {
 
 	/**
 	 * Contexts the record can run in.
-	 *
-	 * @return array
 	 */
 	public static function provide_record_contexts(): array {
 		return array(
@@ -565,8 +559,6 @@ class Woocommerce_Analytics_Test extends BaseTestCase {
 
 	/**
 	 * Ways an event props callback fails.
-	 *
-	 * @return array
 	 */
 	public static function provide_failing_event_props_callbacks(): array {
 		return array(
@@ -737,8 +729,6 @@ class Woocommerce_Analytics_Test extends BaseTestCase {
 
 	/**
 	 * WooCommerce versions around the minimum.
-	 *
-	 * @return array
 	 */
 	public static function woocommerce_versions(): array {
 		return array(

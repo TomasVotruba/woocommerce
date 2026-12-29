@@ -77,8 +77,6 @@ class WpcomNotificationDispatcher {
 	 * Returns the store's WordPress.com blog ID used for push notifications, or null when Jetpack has no ID.
 	 *
 	 * @since 11.5.0
-	 *
-	 * @return int|null
 	 */
 	public function get_site_id(): ?int {
 		$site_id = Jetpack_Connection_Manager::get_site_id( true );

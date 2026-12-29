@@ -18,8 +18,6 @@ use Automattic\WooCommerce\Blueprint\Steps\ActivateTheme;
 class ImportActivateThemeTest extends TestCase {
 	/**
 	 * Tear down the test.
-	 *
-	 * @return void
 	 */
 	protected function tearDown(): void {
 		Mockery::close();

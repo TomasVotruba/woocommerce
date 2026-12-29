@@ -119,8 +119,6 @@ class ThankyouTemplateTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a failed order for a template test.
-	 *
-	 * @return WC_Order
 	 */
 	private function create_failed_order(): WC_Order {
 		$order = new WC_Order();
@@ -133,7 +131,6 @@ class ThankyouTemplateTest extends WC_Unit_Test_Case {
 	 * Render the classic thankyou template.
 	 *
 	 * @param WC_Order $order Order to render.
-	 * @return string
 	 */
 	private function render_thankyou_template( WC_Order $order ): string {
 		return wc_get_template_html( 'checkout/thankyou.php', array( 'order' => $order ) );

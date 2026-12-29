@@ -111,8 +111,6 @@ class WC_Analytics_Tracking_Session_Cookie_Test extends BaseTestCase {
 
 	/**
 	 * Record a server-fired purchase and return the session id of its ClickHouse pixel.
-	 *
-	 * @return string|null
 	 */
 	private function record_purchase(): ?string {
 		WC_Analytics_Tracking::record_event( 'product_purchase', array( 'pi' => 1 ) );
@@ -127,8 +125,6 @@ class WC_Analytics_Tracking_Session_Cookie_Test extends BaseTestCase {
 
 	/**
 	 * The visitor's daily fallback session id, for events whose session cannot go into the cookie.
-	 *
-	 * @return string
 	 */
 	private function daily_fallback(): string {
 		$method = new \ReflectionMethod( WC_Analytics_Tracking::class, 'get_fallback_session_id' );
@@ -152,7 +148,6 @@ class WC_Analytics_Tracking_Session_Cookie_Test extends BaseTestCase {
 	 * When a session cookie written at a given time expires.
 	 *
 	 * @param int $now Unix time.
-	 * @return int
 	 */
 	private function cookie_expiry( int $now ): int {
 		$method = new \ReflectionMethod( WC_Analytics_Tracking::class, 'get_session_cookie_expiry' );

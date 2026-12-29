@@ -4927,8 +4927,6 @@ class WC_AJAX {
 
 	/**
 	 * Reimplementation of WP core's `wp_ajax_delete_meta` method to support order custom meta updates with custom tables.
-	 *
-	 * @return void
 	 */
 	private static function order_delete_meta(): void {
 		wc_get_container()->get( CustomMetaBox::class )->delete_meta_ajax();
@@ -4937,8 +4935,6 @@ class WC_AJAX {
 	/**
 	 * Hooked into `wp_ajax_woocommerce_json_search_order_metakeys` to return the list of unique meta keys for the
 	 * edit order screen custom fields metabox.
-	 *
-	 * @return void
 	 */
 	public static function json_search_order_metakeys(): void {
 		wc_get_container()->get( CustomMetaBox::class )->search_metakeys_ajax();

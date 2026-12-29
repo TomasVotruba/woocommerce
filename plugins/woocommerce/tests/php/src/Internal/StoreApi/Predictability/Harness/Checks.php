@@ -79,7 +79,6 @@ class Checks {
 	 *
 	 * @param string   $check    The check's name.
 	 * @param string[] $messages Messages.
-	 * @return string
 	 */
 	public static function report( string $check, array $messages ): string {
 		return sprintf( "The %s found %d thing(s) the model does not know.\n\n%s", $check, count( $messages ), implode( "\n\n", $messages ) );
@@ -196,7 +195,6 @@ class Checks {
 	 *
 	 * @param bool  $dispatched Whether WordPress handed it to the route's handler.
 	 * @param mixed $body       Its response body.
-	 * @return bool
 	 */
 	private function reaches_operation( bool $dispatched, $body ): bool {
 		$code = is_array( $body ) ? ( $body['code'] ?? null ) : null;
@@ -625,7 +623,6 @@ class Checks {
 	 * exist or its constructor needs the product, which WC_Product_Factory always passes.
 	 *
 	 * @param string $class_name Class.
-	 * @return string|null
 	 */
 	private function product_type( string $class_name ): ?string {
 		if ( ! class_exists( $class_name ) ) {
@@ -848,7 +845,6 @@ class Checks {
 	 * the answer unites them. The routes and kinds are those of either, and so are the values.
 	 *
 	 * @param string $hook Hook name.
-	 * @return array|null
 	 */
 	private function hook_entry( string $hook ): ?array {
 		$entry       = $this->reader->hook_entry( $this->model, $hook );
@@ -901,7 +897,6 @@ class Checks {
 	 *
 	 * @param array|null $entry   Entry, or null.
 	 * @param array      $context Context.
-	 * @return bool
 	 */
 	private function knows( ?array $entry, array $context ): bool {
 		if ( null === $entry ) {
@@ -932,7 +927,6 @@ class Checks {
 	 * A context in words, such as "cart/update-item (update)".
 	 *
 	 * @param array $context Context.
-	 * @return string
 	 */
 	private function describe_context( array $context ): string {
 		if ( null !== $context['kind'] ) {
@@ -992,7 +986,6 @@ class Checks {
 	 * @param string $hook     Hook name.
 	 * @param int    $priority Priority.
 	 * @param mixed  $callback The callback WordPress holds.
-	 * @return bool
 	 */
 	private function registered( string $hook, int $priority, $callback ): bool {
 		$name = $this->registration_name( $callback );
@@ -1052,7 +1045,6 @@ class Checks {
 	 * The registration entry's name a message proposes for a callback.
 	 *
 	 * @param mixed $callback Callback.
-	 * @return string
 	 */
 	private function registration_form( $callback ): string {
 		$name = $this->registration_name( $callback );
@@ -1070,7 +1062,6 @@ class Checks {
 	 * The identity form a message proposes for a callback.
 	 *
 	 * @param mixed $callback Callback.
-	 * @return string
 	 */
 	private function identity_form( $callback ): string {
 		if ( is_string( $callback ) ) {
@@ -1095,7 +1086,6 @@ class Checks {
 	 * A PHP array literal of strings.
 	 *
 	 * @param string[] $names Strings.
-	 * @return string
 	 */
 	private function php_list( array $names ): string {
 		return $names ? "array( '" . implode( "', '", $names ) . "' )" : 'array()';

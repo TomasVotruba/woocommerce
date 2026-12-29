@@ -52,7 +52,6 @@ class StockNotificationsRestControllerTests extends WC_REST_Unit_Test_Case {
 	 * Create and save a notification.
 	 *
 	 * @param array $props Props to set, plus optional `posted_attributes` meta.
-	 * @return Notification
 	 */
 	private function create_notification( array $props = array() ): Notification {
 		$posted_attributes = $props['posted_attributes'] ?? null;
@@ -380,8 +379,6 @@ class StockNotificationsRestControllerTests extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_get_items_orderby.
-	 *
-	 * @return array
 	 */
 	public function provide_orderby_columns(): array {
 		return array(

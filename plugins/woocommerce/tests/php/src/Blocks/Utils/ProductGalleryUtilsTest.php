@@ -318,7 +318,6 @@ class ProductGalleryUtilsTest extends \WP_UnitTestCase {
 	 *
 	 * @param string $title         Post title.
 	 * @param string $attached_file Synthetic file path.
-	 * @return int
 	 */
 	private function create_image_attachment( string $title, string $attached_file ): int {
 		$attachment_id = wp_insert_attachment(

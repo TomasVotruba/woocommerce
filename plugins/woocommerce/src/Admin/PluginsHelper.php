@@ -1049,7 +1049,6 @@ class PluginsHelper {
 	 *
 	 * @param int   $product_id Product id.
 	 * @param array $subscriptions Subscription list data.
-	 * @return bool
 	 */
 	private static function has_active_usable_product_subscription( int $product_id, array $subscriptions ): bool {
 		$auth    = \WC_Helper_Options::get( 'auth' );

@@ -22,7 +22,6 @@ class Product_Sale_Badge extends Abstract_Product_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$product = $this->get_product_from_context( $parsed_block );
@@ -58,7 +57,6 @@ class Product_Sale_Badge extends Abstract_Product_Block_Renderer {
 	 * @param string            $sale_text Sale badge text.
 	 * @param array             $attributes Block attributes.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function build_badge_html( string $sale_text, array $attributes, Rendering_Context $rendering_context ): string {
 		$align = $rendering_context->resolve_text_align( $attributes['align'] ?? null );
@@ -107,7 +105,6 @@ class Product_Sale_Badge extends Abstract_Product_Block_Renderer {
 	 * Get positioning styles based on alignment.
 	 *
 	 * @param string $align Alignment value.
-	 * @return array
 	 */
 	private function get_position_style( string $align ): array {
 		switch ( $align ) {
@@ -140,7 +137,6 @@ class Product_Sale_Badge extends Abstract_Product_Block_Renderer {
 	 * @param string            $badge_html Badge HTML.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function apply_email_wrapper( string $badge_html, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$align = $rendering_context->resolve_text_align( $parsed_block['attrs']['align'] ?? null );

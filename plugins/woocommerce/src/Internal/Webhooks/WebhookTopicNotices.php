@@ -125,7 +125,6 @@ class WebhookTopicNotices implements RegisterHooksInterface {
 	 * Check for blocked topics with a prefix that older versions accepted.
 	 *
 	 * @param string $topic Stored topic.
-	 * @return bool
 	 */
 	private function is_newly_blocked_topic( string $topic ): bool {
 		return ( 0 === strpos( $topic, 'action.woocommerce_' ) || 0 === strpos( $topic, 'action.wc_' ) ) && ! wc_is_webhook_valid_topic( $topic );
@@ -206,7 +205,6 @@ class WebhookTopicNotices implements RegisterHooksInterface {
 	 *
 	 * @param int    $webhook_id The webhook ID.
 	 * @param string $name       The webhook name.
-	 * @return string
 	 */
 	private function get_webhook_label( int $webhook_id, string $name ): string {
 		/* translators: 1: webhook name, 2: webhook ID. */
@@ -215,8 +213,6 @@ class WebhookTopicNotices implements RegisterHooksInterface {
 
 	/**
 	 * Get a link to the webhooks settings screen.
-	 *
-	 * @return string
 	 */
 	private function get_webhooks_settings_link(): string {
 		return sprintf(

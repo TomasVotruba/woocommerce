@@ -13,8 +13,6 @@ class WC_Recurring_Actions_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up the test environment.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();

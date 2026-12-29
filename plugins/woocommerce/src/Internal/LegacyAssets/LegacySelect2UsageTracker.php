@@ -50,8 +50,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 * Handle the admin_print_footer_scripts hook.
 	 *
 	 * @internal
-	 *
-	 * @return void
 	 */
 	public function handle_admin_print_footer_scripts(): void {
 		$this->track_usage( self::CONTEXT_ADMIN );
@@ -61,8 +59,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 * Handle the wp_print_footer_scripts hook.
 	 *
 	 * @internal
-	 *
-	 * @return void
 	 */
 	public function handle_wp_print_footer_scripts(): void {
 		if ( ! $this->is_frontend_tracking_available() ) {
@@ -76,7 +72,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 * Build and record legacy Select2 usage events for the current request.
 	 *
 	 * @param string $context The request context.
-	 * @return void
 	 */
 	private function track_usage( string $context ): void {
 		if ( ! $this->is_legacy_select2_printed() ) {
@@ -182,7 +177,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 *
 	 * @param string                $event_name Event name.
 	 * @param array<string, string> $properties Event properties.
-	 * @return void
 	 *
 	 * @since 11.0.0
 	 */
@@ -199,7 +193,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 *
 	 * @param string                $event_name Event name.
 	 * @param array<string, string> $properties Event properties.
-	 * @return void
 	 *
 	 * @since 11.0.0
 	 */
@@ -214,8 +207,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	/**
 	 * Whether the WooCommerce Analytics storefront tracker is initialized.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.0.0
 	 */
 	protected function is_frontend_tracking_available(): bool {
@@ -228,7 +219,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 * Whether this usage event was already checked recently.
 	 *
 	 * @param array<string, string> $event Usage event.
-	 * @return bool
 	 */
 	private function was_recently_checked( array $event ): bool {
 		return false !== get_transient( $this->get_transient_key( $event ) );
@@ -238,7 +228,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 * Mark this usage event as recently checked.
 	 *
 	 * @param array<string, string> $event Usage event.
-	 * @return void
 	 */
 	private function mark_recently_checked( array $event ): void {
 		set_transient( $this->get_transient_key( $event ), 'yes', WEEK_IN_SECONDS );
@@ -246,8 +235,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 
 	/**
 	 * Check whether a legacy Select2 handle has been printed.
-	 *
-	 * @return bool
 	 */
 	private function is_legacy_select2_printed(): bool {
 		foreach ( self::LEGACY_HANDLES as $handle ) {
@@ -263,7 +250,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 * Get the transient key for a usage event.
 	 *
 	 * @param array<string, string> $event Usage event.
-	 * @return string
 	 */
 	private function get_transient_key( array $event ): string {
 		ksort( $event );
@@ -304,7 +290,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 *
 	 * @param string|false      $source       Script source.
 	 * @param string|false|null $plugins_path Plugins directory URL path.
-	 * @return string
 	 */
 	private static function get_plugin_relative_source( $source, $plugins_path ): string {
 		if ( ! is_string( $source ) || '' === $source || ! is_string( $plugins_path ) || '' === $plugins_path ) {
@@ -324,7 +309,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 *
 	 * @param WP_Scripts $wp_scripts WordPress scripts registry.
 	 * @param string     $handle     Script handle.
-	 * @return string
 	 */
 	private static function get_legacy_handle_source( WP_Scripts $wp_scripts, string $handle ): string {
 		$source_handle     = 'select2' === $handle ? 'wc-select2' : $handle;
@@ -339,8 +323,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 
 	/**
 	 * Get the current admin screen ID.
-	 *
-	 * @return string
 	 */
 	private function get_current_screen_id(): string {
 		if ( ! function_exists( 'get_current_screen' ) ) {
@@ -355,7 +337,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 	 * Get the current page type.
 	 *
 	 * @param string $context The request context.
-	 * @return string
 	 */
 	private function get_current_page_type( string $context ): string {
 		if ( self::CONTEXT_ADMIN === $context ) {
@@ -371,8 +352,6 @@ class LegacySelect2UsageTracker implements RegisterHooksInterface {
 
 	/**
 	 * Get the current frontend page type.
-	 *
-	 * @return string
 	 */
 	private function get_current_frontend_page_type(): string {
 		if ( is_cart() ) {

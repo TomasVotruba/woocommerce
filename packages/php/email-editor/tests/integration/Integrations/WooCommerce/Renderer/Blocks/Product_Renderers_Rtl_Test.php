@@ -212,7 +212,6 @@ class Product_Renderers_Rtl_Test extends \Email_Editor_Integration_Test_Case {
 	 * Get parsed product block.
 	 *
 	 * @param string $block_name Block name.
-	 * @return array
 	 * @throws \RuntimeException When the product fixture is unavailable.
 	 */
 	private function get_product_block( string $block_name ): array {

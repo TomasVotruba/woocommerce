@@ -142,8 +142,6 @@ class Initializer_Test extends \Email_Editor_Integration_Test_Case {
 
 	/**
 	 * Get the email theme settings that the editor gets, with the core integration initialized.
-	 *
-	 * @return array
 	 */
 	private function get_adjusted_theme_settings(): array {
 		$this->initializer->initialize();

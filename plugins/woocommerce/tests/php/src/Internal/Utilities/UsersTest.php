@@ -139,8 +139,6 @@ class UsersTest extends WC_Unit_Test_Case {
 	 * of the only areas where we require this.
 	 *
 	 * @param string $path Subsite blog path.
-	 *
-	 * @return int
 	 */
 	private function make_network_site( string $path ): int {
 		$blog_id = $this->factory->blog->create(

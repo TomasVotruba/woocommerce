@@ -243,8 +243,6 @@ class DataStoreFilterQueriesTest extends OrdersStatsTestCase {
 	 * In filter args, products are given as 'product_1' ... 'product_3' or
 	 * 'add_on_product', and coupons as 'small_coupon' / 'large_coupon'; these placeholders are
 	 * resolved to the fixture IDs by resolve_filter_args().
-	 *
-	 * @return array
 	 */
 	public function filter_scenarios(): array {
 		return array(
@@ -609,8 +607,6 @@ class DataStoreFilterQueriesTest extends OrdersStatsTestCase {
 
 	/**
 	 * Query args shared by every scenario: the fixture hour with hourly intervals.
-	 *
-	 * @return array
 	 */
 	private function base_query_args(): array {
 		return array(
@@ -624,7 +620,6 @@ class DataStoreFilterQueriesTest extends OrdersStatsTestCase {
 	 * Replace status/product/coupon placeholders in filter args with fixture values.
 	 *
 	 * @param array $filter_args Filter args with placeholder values.
-	 * @return array
 	 */
 	private function resolve_filter_args( array $filter_args ): array {
 		$map = array(
@@ -657,7 +652,6 @@ class DataStoreFilterQueriesTest extends OrdersStatsTestCase {
 	 * Sum of the matched orders' product revenue (before coupon deduction).
 	 *
 	 * @param array $mix_counts Matched-order counts per product mix: ( p1, p2, p3, p1+p4, p2+p4, p3+p4 ).
-	 * @return float
 	 */
 	private function net_revenue_for_mix_counts( array $mix_counts ): float {
 		$prices        = self::$primary_product_prices;
@@ -683,7 +677,6 @@ class DataStoreFilterQueriesTest extends OrdersStatsTestCase {
 	 * @param array $mix_counts     Matched-order counts per product mix: ( p1, p2, p3, p1+p4, p2+p4, p3+p4 ).
 	 * @param array $coupon_counts  Matched-order counts using the small and large coupon, respectively.
 	 * @param int   $products_count Expected count of distinct products in the matched orders.
-	 * @return array
 	 */
 	private function build_expected_stats( array $mix_counts, array $coupon_counts, int $products_count ): array {
 		$orders_count       = array_sum( $mix_counts );

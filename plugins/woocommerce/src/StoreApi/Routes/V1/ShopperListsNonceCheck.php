@@ -49,7 +49,6 @@ trait ShopperListsNonceCheck {
 	 *
 	 * @param \WP_REST_Request $request Request object.
 	 * @phpstan-param \WP_REST_Request<array<string, mixed>> $request
-	 * @return bool
 	 */
 	private function is_write_request( \WP_REST_Request $request ): bool {
 		return in_array( $request->get_method(), array( 'POST', 'PUT', 'PATCH', 'DELETE' ), true );
@@ -100,7 +99,6 @@ trait ShopperListsNonceCheck {
 	 * Attach a fresh `wc_store_api` nonce to the response.
 	 *
 	 * @param \WP_REST_Response $response Response object.
-	 * @return \WP_REST_Response
 	 */
 	private function add_nonce_response_headers( \WP_REST_Response $response ): \WP_REST_Response {
 		$response->header( 'Nonce', wp_create_nonce( self::$store_api_nonce_action ) );

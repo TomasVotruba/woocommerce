@@ -20,8 +20,6 @@ class StockNotificationTrigger {
 	/**
 	 * Registers WordPress hooks for stock events.
 	 *
-	 * @return void
-	 *
 	 * @since 10.9.0
 	 */
 	public function register(): void {
@@ -38,7 +36,6 @@ class StockNotificationTrigger {
 	 * read a stale value if cache invalidation hasn't fully propagated.
 	 *
 	 * @param WC_Product $product The product whose stock is low.
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -55,7 +52,6 @@ class StockNotificationTrigger {
 	 * Handles the woocommerce_no_stock hook.
 	 *
 	 * @param WC_Product $product The product that is out of stock.
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -68,7 +64,6 @@ class StockNotificationTrigger {
 	 *
 	 * @param array $args Backorder event data.
 	 * @phpstan-param array{product: WC_Product, order_id: int, quantity: int|float} $args
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -88,7 +83,6 @@ class StockNotificationTrigger {
 	 * @param int      $product_id                The product ID.
 	 * @param string   $event_type                The stock event type.
 	 * @param int|null $stock_quantity_at_trigger Stock quantity at the moment WC fired the event, or null when not applicable.
-	 * @return void
 	 */
 	private function add_notification( int $product_id, string $event_type, ?int $stock_quantity_at_trigger = null ): void {
 		if ( $product_id <= 0 ) {

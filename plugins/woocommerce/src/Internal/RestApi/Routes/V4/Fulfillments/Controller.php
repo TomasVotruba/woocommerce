@@ -161,7 +161,6 @@ class Controller extends AbstractController {
 	 * Get a list of fulfillments for a specific order.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
-	 * @return WP_REST_Response
 	 */
 	public function get_fulfillments( WP_REST_Request $request ): WP_REST_Response {
 		$order_id = (int) $request->get_param( 'order_id' );
@@ -192,7 +191,6 @@ class Controller extends AbstractController {
 	 * Create a fulfillment for a specific order.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
-	 * @return WP_REST_Response
 	 */
 	public function create_fulfillment( WP_REST_Request $request ): WP_REST_Response {
 		$params    = $request->get_json_params();
@@ -223,7 +221,6 @@ class Controller extends AbstractController {
 	 * Get a specific fulfillment for a specific order.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
-	 * @return WP_REST_Response
 	 */
 	public function get_fulfillment( WP_REST_Request $request ): WP_REST_Response {
 		// Use the fulfillment ID from the matched route.
@@ -257,7 +254,6 @@ class Controller extends AbstractController {
 	 * Update a specific fulfillment for a specific order.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
-	 * @return WP_REST_Response
 	 */
 	public function update_fulfillment( WP_REST_Request $request ): WP_REST_Response {
 		// Use the fulfillment ID from the matched route.
@@ -291,7 +287,6 @@ class Controller extends AbstractController {
 	 * Delete a specific fulfillment for a specific order.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
-	 * @return WP_REST_Response
 	 */
 	public function delete_fulfillment( WP_REST_Request $request ): WP_REST_Response {
 		// Use the fulfillment ID from the matched route.
@@ -478,7 +473,6 @@ class Controller extends AbstractController {
 	 *
 	 * @since 10.5.0
 	 * @param WP_REST_Request $request Full details about the request.
-	 * @return WP_REST_Response
 	 */
 	public function get_providers( WP_REST_Request $request ): WP_REST_Response {
 		$providers = array();

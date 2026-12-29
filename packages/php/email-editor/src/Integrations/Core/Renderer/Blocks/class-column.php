@@ -34,7 +34,6 @@ class Column extends Abstract_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		return str_replace(
@@ -124,7 +123,6 @@ class Column extends Abstract_Block_Renderer {
 	 * Returns a table cell width attribute value.
 	 *
 	 * @param string $width Column width.
-	 * @return string
 	 */
 	private function get_width_attribute_value( $width ): string {
 		$parsed_width = Styles_Helper::parse_value( $width );

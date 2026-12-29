@@ -198,7 +198,6 @@ class Send_Preview_Email_Test extends \Email_Editor_Integration_Test_Case {
 			 * Override personalization using the original public signature.
 			 *
 			 * @param string $content HTML content.
-			 * @return string
 			 */
 			public function set_personalize_content( string $content ): string {
 				return 'Overridden: ' . $content;

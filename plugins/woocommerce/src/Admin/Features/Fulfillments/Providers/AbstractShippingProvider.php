@@ -10,22 +10,16 @@ namespace Automattic\WooCommerce\Admin\Features\Fulfillments\Providers;
 abstract class AbstractShippingProvider {
 	/**
 	 * Get the key of the shipping provider.
-	 *
-	 * @return string
 	 */
 	abstract public function get_key(): string;
 
 	/**
 	 * Get the name of the shipping provider.
-	 *
-	 * @return string
 	 */
 	abstract public function get_name(): string;
 
 	/**
 	 * Get the path of the icon of the shipping provider.
-	 *
-	 * @return string
 	 */
 	abstract public function get_icon(): string;
 

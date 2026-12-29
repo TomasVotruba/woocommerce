@@ -33,8 +33,6 @@ class WC_Orders_Tracking_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Set up test
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -64,8 +62,6 @@ class WC_Orders_Tracking_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Teardown test
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		update_option( 'woocommerce_allow_tracking', 'no' );

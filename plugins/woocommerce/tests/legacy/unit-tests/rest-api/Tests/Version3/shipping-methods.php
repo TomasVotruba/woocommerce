@@ -47,8 +47,6 @@ class Shipping_Methods extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Core shipping methods and optional instance costs.
-	 *
-	 * @return array
 	 */
 	public function core_shipping_method_provider(): array {
 		return array(

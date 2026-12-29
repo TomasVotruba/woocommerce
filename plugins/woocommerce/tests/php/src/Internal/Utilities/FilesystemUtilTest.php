@@ -29,8 +29,6 @@ class FilesystemUtilTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up before running any tests.
-	 *
-	 * @return void
 	 */
 	public static function setUpBeforeClass(): void {
 		parent::setUpBeforeClass();
@@ -43,8 +41,6 @@ class FilesystemUtilTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Tear down between each test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		foreach ( $this->temp_files as $temp_file ) {
@@ -72,8 +68,6 @@ class FilesystemUtilTest extends WC_Unit_Test_Case {
 	 * Clear FilesystemUtil's memoized direct filesystem so each test starts
 	 * from a cold cache. Without this, a warm cache makes the FS_METHOD-bypass
 	 * test pass trivially from cache instead of exercising construction.
-	 *
-	 * @return void
 	 */
 	private function reset_direct_filesystem_cache(): void {
 		$property = new \ReflectionProperty( FilesystemUtil::class, 'cached_direct_filesystem' );
@@ -653,7 +647,6 @@ class FilesystemUtilTest extends WC_Unit_Test_Case {
 	 * Removes a test directory and its contents if it exists.
 	 *
 	 * @param string $dir The directory to delete.
-	 * @return void
 	 */
 	private function delete_test_dir( string $dir ): void {
 		if ( ! is_dir( $dir ) ) {

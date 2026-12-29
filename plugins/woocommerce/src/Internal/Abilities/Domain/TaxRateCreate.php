@@ -24,8 +24,6 @@ class TaxRateCreate extends AbstractDomainAbility implements AbilityDefinition {
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
@@ -34,8 +32,6 @@ class TaxRateCreate extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -126,8 +122,6 @@ class TaxRateCreate extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Check tax settings create access, as the REST taxes endpoint does.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.4.0
 	 */

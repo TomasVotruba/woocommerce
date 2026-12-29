@@ -59,8 +59,6 @@ class OrderCreate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_registration_args(): array {
@@ -91,8 +89,6 @@ class OrderCreate extends ActionableAbility {
 
 	/**
 	 * Check that the user may create orders.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.4.0
 	 */
@@ -324,8 +320,6 @@ class OrderCreate extends ActionableAbility {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(

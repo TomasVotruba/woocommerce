@@ -12,8 +12,6 @@ use Mockery;
 class OrgPluginResourceStorageTest extends TestCase {
 	/**
 	 * Tear down the test.
-	 *
-	 * @return void
 	 */
 	protected function tearDown(): void {
 		Mockery::close();

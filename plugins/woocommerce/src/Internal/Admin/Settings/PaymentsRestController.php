@@ -40,8 +40,6 @@ class PaymentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the WooCommerce REST API namespace for the class.
-	 *
-	 * @return string
 	 */
 	protected function get_rest_api_namespace(): string {
 		return 'wc-admin-settings-payments';
@@ -433,8 +431,6 @@ class PaymentsRestController extends RestApiControllerBase {
 	 * Sanitize the providers ordering argument.
 	 *
 	 * @param array $value Value of the argument.
-	 *
-	 * @return array
 	 */
 	private function sanitize_providers_order_arg( array $value ): array {
 		// Sanitize the ordering object to ensure that the order values are integers and the provider IDs are safe strings.

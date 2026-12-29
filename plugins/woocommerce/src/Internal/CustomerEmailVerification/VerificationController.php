@@ -159,7 +159,6 @@ class VerificationController {
 	 * refused. The key is checked first, so nobody without it can reach the password check.
 	 *
 	 * @param array{user_id: int, key: string} $link Confirmation link.
-	 * @return void
 	 */
 	private function handle_link( array $link ): void {
 		$current_user_id = get_current_user_id();
@@ -200,7 +199,6 @@ class VerificationController {
 	 *
 	 * @param array{user_id: int, key: string} $link Confirmation link.
 	 * @param \WP_User                         $user The link's account.
-	 * @return void
 	 */
 	private function handle_confirm_form( array $link, \WP_User $user ): void {
 		$nonce = isset( $_POST['woocommerce-confirm-email-nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['woocommerce-confirm-email-nonce'] ) ) : '';
@@ -262,7 +260,6 @@ class VerificationController {
 	 *
 	 * @param \WP_User $user     The link's account.
 	 * @param string   $password Password as entered.
-	 * @return bool
 	 */
 	private function check_credentials( \WP_User $user, string $password ): bool {
 		if ( '' === $password ) {
@@ -342,8 +339,6 @@ class VerificationController {
 	 * existence before the customer proves they control the email address.
 	 *
 	 * @since 11.0.0
-	 *
-	 * @return bool
 	 */
 	public function should_show_prompt(): bool {
 		$user_id = get_current_user_id();

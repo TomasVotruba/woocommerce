@@ -197,7 +197,6 @@ class WC_Meta_Box_Product_Data_Test extends WC_Unit_Test_Case {
 	 * Render the classic product data panel for a product.
 	 *
 	 * @param WC_Product $product Product to render.
-	 * @return string
 	 */
 	private function render_product_data_panel( WC_Product $product ): string {
 		$post = get_post( $product->get_id() );

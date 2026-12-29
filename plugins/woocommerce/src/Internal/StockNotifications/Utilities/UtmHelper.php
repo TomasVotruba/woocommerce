@@ -29,7 +29,6 @@ class UtmHelper {
 	 *
 	 * @param string $url    The URL to annotate.
 	 * @param string $medium The UTM medium (defaults to `email`).
-	 * @return string
 	 */
 	public static function add_email_utm_params( string $url, string $medium = self::UTM_MEDIUM_EMAIL ): string {
 		if ( empty( $url ) ) {

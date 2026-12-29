@@ -285,8 +285,6 @@ class WC_Product_Download implements ArrayAccess {
 	 * @throws Exception
 	 *
 	 * @param string $download_file
-	 *
-	 * @return void
 	 */
 	private function raise_invalid_file_exception( string $download_file ): void {
 		throw new Exception(
@@ -443,8 +441,6 @@ class WC_Product_Download implements ArrayAccess {
 
 	/**
 	 * Get status of the download.
-	 *
-	 * @return bool
 	 */
 	public function get_enabled(): bool {
 		return $this->data['enabled'];

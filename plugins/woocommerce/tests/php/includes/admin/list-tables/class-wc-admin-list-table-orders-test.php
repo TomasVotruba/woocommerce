@@ -276,7 +276,6 @@ class WC_Admin_List_Table_Orders_Test extends WC_Unit_Test_Case {
 	 * Creates a paid order with date_paid set from a local-time string.
 	 *
 	 * @param string $local_datetime Local date/time string, e.g. '2023-07-20 21:00:00'.
-	 * @return WC_Order
 	 */
 	private function create_order_paid_at( string $local_datetime ): WC_Order {
 		$order = WC_Helper_Order::create_order();

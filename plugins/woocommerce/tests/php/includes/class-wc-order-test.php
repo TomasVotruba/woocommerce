@@ -141,7 +141,6 @@ class WC_Order_Test extends WC_Unit_Test_Case {
 	 * Read the payment mode from the backup copy of an order: the posts copy when HPOS is authoritative, the HPOS copy otherwise.
 	 *
 	 * @param int $order_id Order ID.
-	 * @return string
 	 */
 	private function get_synced_payment_mode( int $order_id ): string {
 		global $wpdb;
@@ -285,7 +284,6 @@ class WC_Order_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param int $unlinked_count             Number of line items with no linked product.
 	 * @param int $virtual_downloadable_count Number of line items linked to a virtual, downloadable product.
-	 * @return WC_Order
 	 */
 	private function create_order_with_lines( int $unlinked_count, int $virtual_downloadable_count ): WC_Order {
 		$order = wc_create_order();
@@ -313,8 +311,6 @@ class WC_Order_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a virtual, downloadable simple product.
-	 *
-	 * @return WC_Product_Simple
 	 */
 	private function create_virtual_downloadable_product(): WC_Product_Simple {
 		$product = WC_Helper_Product::create_simple_product();

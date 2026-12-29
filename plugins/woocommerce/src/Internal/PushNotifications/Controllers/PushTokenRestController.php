@@ -56,8 +56,6 @@ class PushTokenRestController extends RestApiControllerBase {
 	 * in the same module would overwrite them.
 	 *
 	 * @since 10.6.0
-	 *
-	 * @return string
 	 */
 	protected function get_rest_api_namespace(): string {
 		return 'wc-push-notifications-push-tokens';
@@ -76,8 +74,6 @@ class PushTokenRestController extends RestApiControllerBase {
 	 * route adds to it.
 	 *
 	 * @since 10.6.0
-	 *
-	 * @return void
 	 */
 	public function register_routes(): void {
 		register_rest_route(
@@ -412,8 +408,6 @@ class PushTokenRestController extends RestApiControllerBase {
 	 * that OPTIONS reports per endpoint.
 	 *
 	 * @since 10.6.0
-	 *
-	 * @return array
 	 */
 	public function get_schema(): array {
 		return array_merge(
@@ -515,7 +509,6 @@ class PushTokenRestController extends RestApiControllerBase {
 	 * @since 10.6.0
 	 *
 	 * @param string $context The context to return args for.
-	 * @return array
 	 */
 	private function get_args( ?string $context = null ): array {
 		$args = array(

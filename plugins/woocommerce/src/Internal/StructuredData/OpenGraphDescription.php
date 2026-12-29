@@ -25,7 +25,6 @@ class OpenGraphDescription {
 	 * @since 11.4.0
 	 *
 	 * @param mixed $description Source text.
-	 * @return string
 	 */
 	public function clean( $description ): string {
 		if ( ! is_string( $description ) ) {

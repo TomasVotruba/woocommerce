@@ -130,8 +130,6 @@ class ActionSchedulerUtilTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_probes_each_feature_of_a_loaded_copy.
-	 *
-	 * @return array
 	 */
 	public function provider_loaded_copies(): array {
 		return array(
@@ -617,8 +615,6 @@ class ActionSchedulerUtilTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_is_ready_follows_the_request_phase.
-	 *
-	 * @return array
 	 */
 	public function provider_request_phases(): array {
 		$before_init     = array(
@@ -876,8 +872,6 @@ class ActionSchedulerUtilTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_fallback_is_equivalent_to_the_preferred_function.
-	 *
-	 * @return array
 	 */
 	public function provider_fallback_equivalence(): array {
 		return array(
@@ -1004,8 +998,6 @@ class ActionSchedulerUtilTest extends WC_Unit_Test_Case {
 	 * A stand-in for the reflection of the loaded `as_schedule_single_action()`.
 	 *
 	 * @param int $count The number of parameters to report.
-	 *
-	 * @return object
 	 */
 	private function reflection_with_parameters( int $count ): object {
 		return new class( $count ) {
@@ -1027,8 +1019,6 @@ class ActionSchedulerUtilTest extends WC_Unit_Test_Case {
 
 			/**
 			 * Mirror of ReflectionFunction::getNumberOfParameters().
-			 *
-			 * @return int
 			 */
 			public function getNumberOfParameters(): int { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid
 				return $this->count;

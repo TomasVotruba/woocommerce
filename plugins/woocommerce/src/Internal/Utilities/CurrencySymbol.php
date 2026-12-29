@@ -19,8 +19,6 @@ class CurrencySymbol {
 	 * Get the store currency symbol with HTML entities decoded.
 	 *
 	 * ENT_HTML5 matches how browsers parse the entity in HTML output, as in PriceSeparators.
-	 *
-	 * @return string
 	 */
 	public static function get_symbol(): string {
 		return html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5 );
@@ -32,8 +30,6 @@ class CurrencySymbol {
 	 * Only visible whitespace between the symbol and the amount in the price format counts as a space,
 	 * so markup is ignored and entities such as `&nbsp;` are decoded first.
 	 * Falls back to the option when the format is missing either placeholder.
-	 *
-	 * @return string
 	 */
 	public static function get_position(): string {
 		$format     = (string) get_woocommerce_price_format();

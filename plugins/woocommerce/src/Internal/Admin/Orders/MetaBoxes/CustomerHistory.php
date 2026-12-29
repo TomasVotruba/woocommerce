@@ -29,8 +29,6 @@ class CustomerHistory {
 	 * Output the customer history template for the order.
 	 *
 	 * @param WC_Order $order The order object.
-	 *
-	 * @return void
 	 */
 	public function output( WC_Order $order ): void {
 		// No history when adding a new order.

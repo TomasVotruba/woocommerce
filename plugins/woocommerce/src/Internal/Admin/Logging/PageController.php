@@ -44,8 +44,6 @@ class PageController {
 	 *
 	 * @param FileController $file_controller Instance of FileController.
 	 * @param Settings       $settings        Instance of Settings.
-	 *
-	 * @return void
 	 */
 	final public function init(
 		FileController $file_controller,
@@ -59,8 +57,6 @@ class PageController {
 
 	/**
 	 * Add callbacks to hooks.
-	 *
-	 * @return void
 	 */
 	private function init_hooks(): void {
 		add_action( 'load-woocommerce_page_wc-status', array( $this, 'maybe_do_logs_tab_action' ), 2 );
@@ -72,8 +68,6 @@ class PageController {
 
 	/**
 	 * Determine if the current tab on the Status page is Logs, and if so, fire an action.
-	 *
-	 * @return void
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
@@ -126,8 +120,6 @@ class PageController {
 
 	/**
 	 * Get the canonical URL for the Logs tab of the Status admin page.
-	 *
-	 * @return string
 	 */
 	public function get_logs_tab_url(): string {
 		return add_query_arg(
@@ -141,8 +133,6 @@ class PageController {
 
 	/**
 	 * Render the "Logs" tab, depending on the current default log handler.
-	 *
-	 * @return void
 	 */
 	public function render(): void {
 		$handler = $this->settings->get_default_handler();
@@ -182,8 +172,6 @@ class PageController {
 
 	/**
 	 * Render navigation to switch between logs browsing and settings.
-	 *
-	 * @return void
 	 */
 	private function render_section_nav(): void {
 		$params       = $this->get_query_params( array( 'view' ) );
@@ -220,8 +208,6 @@ class PageController {
 
 	/**
 	 * Render the views for the FileV2 log handler.
-	 *
-	 * @return void
 	 */
 	private function render_filev2(): void {
 		$params = $this->get_query_params( array( 'view' ) );
@@ -242,8 +228,6 @@ class PageController {
 
 	/**
 	 * Render the file list view.
-	 *
-	 * @return void
 	 */
 	private function render_list_files_view(): void {
 		$params     = $this->get_query_params( array( 'order', 'orderby', 'source', 'view' ) );
@@ -278,8 +262,6 @@ class PageController {
 
 	/**
 	 * Render the single file view.
-	 *
-	 * @return void
 	 */
 	private function render_single_file_view(): void {
 		$params = $this->get_query_params( array( 'file_id', 'view' ) );
@@ -417,8 +399,6 @@ class PageController {
 
 	/**
 	 * Render the search results view.
-	 *
-	 * @return void
 	 */
 	private function render_search_results_view(): void {
 		$params     = $this->get_query_params( array( 'view' ) );
@@ -455,8 +435,6 @@ class PageController {
 	 * Get and validate URL query params for FileV2 views.
 	 *
 	 * @param array $param_keys Optional. The names of the params you want to get.
-	 *
-	 * @return array
 	 */
 	public function get_query_params( array $param_keys = array() ): array {
 		$defaults = $this->get_query_param_defaults();
@@ -543,8 +521,6 @@ class PageController {
 	 *
 	 * @param string $view The current view within the Logs tab.
 	 *
-	 * @return void
-	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
 	public function setup_screen_options( string $view ): void {
@@ -580,8 +556,6 @@ class PageController {
 	 * Process bulk actions initiated from the log file list table.
 	 *
 	 * @param string $view The current view within the Logs tab.
-	 *
-	 * @return void
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
@@ -683,8 +657,6 @@ class PageController {
 	 *
 	 * @param string $line        The unformatted log file line.
 	 * @param int    $line_number The line number.
-	 *
-	 * @return string
 	 */
 	private function format_line( string $line, int $line_number ): string {
 		$classes = array( 'line' );
@@ -765,8 +737,6 @@ class PageController {
 
 	/**
 	 * Render a form for searching within log files.
-	 *
-	 * @return void
 	 */
 	private function render_search_field(): void {
 		$params     = $this->get_query_params( array( 'date_end', 'date_filter', 'date_start', 'search', 'source' ) );

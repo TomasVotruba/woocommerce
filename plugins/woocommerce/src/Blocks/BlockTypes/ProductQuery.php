@@ -178,7 +178,6 @@ class ProductQuery extends AbstractBlock {
 	 *
 	 * @param string $block_content Rendered block HTML.
 	 * @param array  $block         Parsed block data.
-	 * @return string
 	 */
 	public function add_iapi_context( string $block_content, array $block ): string {
 		$namespace = $block['attrs']['__woocommerceNamespace'] ?? '';
@@ -227,7 +226,6 @@ class ProductQuery extends AbstractBlock {
 	 * @internal
 	 *
 	 * @param string $class_attribute The element class attribute.
-	 * @return int|null
 	 */
 	private function get_product_id_from_class_attribute( $class_attribute ): ?int {
 		if ( '' === $class_attribute ) {

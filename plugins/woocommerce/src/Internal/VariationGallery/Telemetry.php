@@ -36,7 +36,6 @@ class Telemetry implements RegisterHooksInterface {
 	 * Append the variation gallery snapshot fields to WC_Tracker's payload.
 	 *
 	 * @param array $data The aggregated tracker data.
-	 * @return array
 	 */
 	public function add_snapshot_to_tracker_data( array $data ): array {
 		$data['variation_gallery'] = self::collect_snapshot();
@@ -120,7 +119,6 @@ class Telemetry implements RegisterHooksInterface {
 	 *
 	 * @param string               $event_name One of the `EVENT_*` class constants.
 	 * @param array<string, mixed> $properties Event properties to attach.
-	 * @return void
 	 */
 	public static function record_event( string $event_name, array $properties = array() ): void {
 		if ( ! function_exists( 'wc_admin_record_tracks_event' ) ) {
@@ -132,8 +130,6 @@ class Telemetry implements RegisterHooksInterface {
 	/**
 	 * Whether the legacy Additional Variation Images extension is currently
 	 * active.
-	 *
-	 * @return bool
 	 */
 	private static function is_legacy_plugin_active(): bool {
 		if ( ! function_exists( 'is_plugin_active' ) ) {

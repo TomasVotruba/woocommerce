@@ -67,8 +67,6 @@ class TourInAppMarketplace extends Task {
 
 	/**
 	 * Check if should record event when task is viewed
-	 *
-	 * @return bool
 	 */
 	public function get_record_view_event(): bool {
 		return true;

@@ -28,8 +28,6 @@ class OrdersVersionStringInvalidator {
 	 * - The REST API caching feature is enabled
 	 * - The backend caching setting is active
 	 *
-	 * @return void
-	 *
 	 * @since 10.6.0
 	 *
 	 * @internal
@@ -53,8 +51,6 @@ class OrdersVersionStringInvalidator {
 	 * Only WooCommerce hooks are registered (not WordPress post hooks) since these always fire
 	 * when an order is created/updated/deleted via the WooCommerce APIs, regardless of HPOS
 	 * being active or not.
-	 *
-	 * @return void
 	 */
 	private function register_hooks(): void {
 		// Hook to capture customer ID before save for change detection.
@@ -84,8 +80,6 @@ class OrdersVersionStringInvalidator {
 	 *
 	 * @param \WC_Order $order The order being saved.
 	 *
-	 * @return void
-	 *
 	 * @since 10.6.0
 	 *
 	 * @internal
@@ -107,8 +101,6 @@ class OrdersVersionStringInvalidator {
 	 * @param int       $order_id The order ID.
 	 * @param \WC_Order $order    The order object.
 	 *
-	 * @return void
-	 *
 	 * @since 10.6.0
 	 *
 	 * @internal
@@ -123,8 +115,6 @@ class OrdersVersionStringInvalidator {
 	 *
 	 * @param int       $order_id The order ID.
 	 * @param \WC_Order $order    The order object.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 *
@@ -166,8 +156,6 @@ class OrdersVersionStringInvalidator {
 	 * @param int       $order_id The order ID.
 	 * @param \WC_Order $order    The order object.
 	 *
-	 * @return void
-	 *
 	 * @since 10.6.0
 	 *
 	 * @internal
@@ -181,8 +169,6 @@ class OrdersVersionStringInvalidator {
 	 * Handle the woocommerce_trash_order hook.
 	 *
 	 * @param int $order_id The order ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 *
@@ -198,8 +184,6 @@ class OrdersVersionStringInvalidator {
 	 *
 	 * @param int    $order_id        The order ID.
 	 * @param string $previous_status The previous order status before trashing.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 *
@@ -221,8 +205,6 @@ class OrdersVersionStringInvalidator {
 	 * @param string    $to_status   The new status.
 	 * @param \WC_Order $order       The order object.
 	 *
-	 * @return void
-	 *
 	 * @since 10.6.0
 	 *
 	 * @internal
@@ -237,8 +219,6 @@ class OrdersVersionStringInvalidator {
 	 *
 	 * @param int $order_id  The parent order ID.
 	 * @param int $refund_id The refund ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 *
@@ -259,8 +239,6 @@ class OrdersVersionStringInvalidator {
 	 *
 	 * @param int $refund_id The refund ID.
 	 * @param int $order_id  The parent order ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 *
@@ -283,8 +261,6 @@ class OrdersVersionStringInvalidator {
 	 *
 	 * @param int $order_id The order ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.6.0
 	 */
 	public function invalidate( int $order_id ): void {
@@ -295,8 +271,6 @@ class OrdersVersionStringInvalidator {
 	 * Invalidate a refund version string.
 	 *
 	 * @param int $refund_id The refund ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 */
@@ -309,8 +283,6 @@ class OrdersVersionStringInvalidator {
 	 *
 	 * This should be called when orders are created, deleted, change status,
 	 * or change customer, as these operations affect collection/list endpoints.
-	 *
-	 * @return void
 	 */
 	private function invalidate_orders_list(): void {
 		wc_get_container()->get( VersionStringGenerator::class )->delete_version( 'list_orders' );
@@ -321,8 +293,6 @@ class OrdersVersionStringInvalidator {
 	 *
 	 * This should be called when refunds are created or deleted,
 	 * as these operations affect the /refunds collection endpoint.
-	 *
-	 * @return void
 	 */
 	private function invalidate_refunds_list(): void {
 		wc_get_container()->get( VersionStringGenerator::class )->delete_version( 'list_refunds' );
@@ -335,8 +305,6 @@ class OrdersVersionStringInvalidator {
 	 * as these operations affect the /orders/{id}/refunds collection endpoint.
 	 *
 	 * @param int $order_id The parent order ID.
-	 *
-	 * @return void
 	 */
 	private function invalidate_order_refunds_list( int $order_id ): void {
 		if ( $order_id > 0 ) {

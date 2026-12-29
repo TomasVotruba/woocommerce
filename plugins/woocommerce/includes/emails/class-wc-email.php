@@ -951,7 +951,6 @@ class WC_Email extends WC_Settings_API {
 	 *
 	 * @param string $text          Plain text.
 	 * @param int    $default_width Line width in bytes.
-	 * @return string
 	 */
 	private function wrap_plain_text( string $text, int $default_width ): string {
 		/**
@@ -984,7 +983,6 @@ class WC_Email extends WC_Settings_API {
 	 * If an extension removed the catch-all, changed its replacement or set the rules to a string, the rules run as they are.
 	 *
 	 * @param string $text Plain template output without tags.
-	 * @return string
 	 */
 	private function apply_plain_text_rules( string $text ): string {
 		if ( ! is_array( $this->plain_search ) || ! is_array( $this->plain_replace ) ) {
@@ -1116,8 +1114,6 @@ class WC_Email extends WC_Settings_API {
 	 * Returns CSS styles that should be included with all HTML e-mails, regardless of theme specific customizations.
 	 *
 	 * @since 9.1.0
-	 *
-	 * @return string
 	 */
 	protected function get_must_use_css_styles(): string {
 		$css = <<<'EOF'
@@ -1957,8 +1953,6 @@ class WC_Email extends WC_Settings_API {
 	/**
 	 * Gerenerates the HTML content for the email from a block based email.
 	 * and if so, it renders the block email content.
-	 *
-	 * @return string|null
 	 */
 	private function get_block_email_html_content(): ?string {
 		if ( ! $this->block_email_editor_enabled ) {

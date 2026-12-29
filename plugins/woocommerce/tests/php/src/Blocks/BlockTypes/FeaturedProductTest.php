@@ -130,7 +130,6 @@ class FeaturedProductTest extends WC_Unit_Test_Case {
 	 * Render a Featured Product block with the given attributes.
 	 *
 	 * @param array $attributes Block attributes.
-	 * @return string
 	 */
 	private function render_featured_product( array $attributes ): string {
 		return do_blocks(

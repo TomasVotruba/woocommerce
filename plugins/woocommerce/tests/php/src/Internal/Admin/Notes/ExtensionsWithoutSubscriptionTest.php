@@ -320,7 +320,6 @@ class ExtensionsWithoutSubscriptionTest extends WC_Unit_Test_Case {
 	 * Makes the given Woo extensions installed and active on a store that isn't connected to WooCommerce.com.
 	 *
 	 * @param string[] $names Extension names.
-	 * @return void
 	 */
 	private function mock_active_woo_plugins( array $names ): void {
 		$plugins = array();
@@ -340,8 +339,6 @@ class ExtensionsWithoutSubscriptionTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Connects the store to WooCommerce.com with credentials WC_Helper_API can sign requests with.
-	 *
-	 * @return void
 	 */
 	private function connect_store(): void {
 		WC_Helper_Options::update(
@@ -386,8 +383,6 @@ class ExtensionsWithoutSubscriptionTest extends WC_Unit_Test_Case {
 	 *
 	 * The PageController singleton caches the page it first resolved for the whole process, so
 	 * whichever test resolved it first would otherwise decide the answer for every later test.
-	 *
-	 * @return void
 	 */
 	private function reset_current_page(): void {
 		$current_page = new \ReflectionProperty( PageController::class, 'current_page' );
@@ -397,8 +392,6 @@ class ExtensionsWithoutSubscriptionTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Loads the saved note.
-	 *
-	 * @return Note
 	 */
 	private function get_saved_note(): Note {
 		$note = Notes::get_note_by_name( ExtensionsWithoutSubscription::NOTE_NAME );

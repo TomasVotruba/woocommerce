@@ -254,8 +254,6 @@ class ProductSaleBadge extends \WP_UnitTestCase {
 
 	/**
 	 * Percentage rounding and unchanged amount-mode cases.
-	 *
-	 * @return array
 	 */
 	public function provider_percentage_badge_rounding(): array {
 		return array(
@@ -325,8 +323,6 @@ class ProductSaleBadge extends \WP_UnitTestCase {
 
 	/**
 	 * Uniform percentages, uniform amounts, and undiscounted variations.
-	 *
-	 * @return array
 	 */
 	public function provider_uniform_variation_discounts(): array {
 		return array(

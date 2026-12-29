@@ -39,8 +39,6 @@ class EmailLogger implements RegisterHooksInterface {
 
 	/**
 	 * Register hooks.
-	 *
-	 * @return void
 	 */
 	public function register(): void {
 		add_action( 'wp_mail_failed', array( $this, 'capture_mail_error' ), 10, 1 );
@@ -60,7 +58,6 @@ class EmailLogger implements RegisterHooksInterface {
 	 * plugins also call wp_mail().
 	 *
 	 * @param WP_Error $error The error returned by wp_mail.
-	 * @return void
 	 */
 	public function capture_mail_error( WP_Error $error ): void {
 		$this->last_mail_error = $error->get_error_message();
@@ -72,7 +69,6 @@ class EmailLogger implements RegisterHooksInterface {
 	 * @param bool     $success  Whether the email was sent successfully.
 	 * @param string   $email_id The email type ID (e.g. `customer_processing_order`).
 	 * @param WC_Email $email    The WC_Email instance.
-	 * @return void
 	 */
 	public function handle_woocommerce_email_sent( $success, string $email_id, WC_Email $email ): void {
 		/**
@@ -147,7 +143,6 @@ class EmailLogger implements RegisterHooksInterface {
 	 * @param WC_Email    $email        The WC_Email instance.
 	 * @param bool        $success      Whether the email was sent successfully.
 	 * @param string|null $error_reason The error message from wp_mail_failed, or null.
-	 * @return void
 	 */
 	private function maybe_add_order_note( $wc_object, string $email_id, WC_Email $email, bool $success, ?string $error_reason ): void {
 		if ( ! $wc_object instanceof WC_Order || ! $wc_object->get_object_read() ) {
@@ -203,7 +198,6 @@ class EmailLogger implements RegisterHooksInterface {
 	 *
 	 * @param string   $email_id The email type ID (e.g. `customer_processing_order`).
 	 * @param WC_Email $email    The WC_Email instance.
-	 * @return void
 	 */
 	public function handle_woocommerce_email_disabled( string $email_id, WC_Email $email ): void {
 		$this->log_non_send_outcome( $email_id, $email, 'disabled' );
@@ -215,7 +209,6 @@ class EmailLogger implements RegisterHooksInterface {
 	 * @param string   $reason   Short identifier for why the email was skipped (e.g. 'no_recipient').
 	 * @param string   $email_id The email type ID (e.g. `new_order`).
 	 * @param WC_Email $email    The WC_Email instance.
-	 * @return void
 	 */
 	public function handle_woocommerce_email_skipped( string $reason, string $email_id, WC_Email $email ): void {
 		$this->log_non_send_outcome( $email_id, $email, 'skipped', $reason );
@@ -233,7 +226,6 @@ class EmailLogger implements RegisterHooksInterface {
 	 * @param WC_Email    $email    The WC_Email instance.
 	 * @param string      $status   The outcome status: 'disabled' or 'skipped'.
 	 * @param string|null $reason   Optional reason identifier (only set for 'skipped' status).
-	 * @return void
 	 */
 	private function log_non_send_outcome( string $email_id, WC_Email $email, string $status, ?string $reason = null ): void {
 		/**

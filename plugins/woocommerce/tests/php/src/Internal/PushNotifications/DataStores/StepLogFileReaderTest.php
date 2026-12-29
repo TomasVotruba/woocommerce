@@ -169,8 +169,6 @@ class StepLogFileReaderTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Lines and their parsed form.
-	 *
-	 * @return array
 	 */
 	public function provider_lines(): array {
 		return array(
@@ -218,7 +216,6 @@ class StepLogFileReaderTest extends WC_Unit_Test_Case {
 	 * @param string $source  The log source.
 	 * @param string $step    The step.
 	 * @param string $outcome The outcome.
-	 * @return array
 	 */
 	private function context( string $source, string $step, string $outcome ): array {
 		return array(

@@ -51,7 +51,6 @@ class ProductTermDelete extends ActionableAbility {
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.5.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -87,8 +86,6 @@ class ProductTermDelete extends ActionableAbility {
 
 	/**
 	 * A delete writes no extension fields.
-	 *
-	 * @return bool
 	 */
 	protected function writes_extension_fields(): bool {
 		return false;
@@ -99,7 +96,6 @@ class ProductTermDelete extends ActionableAbility {
 	 *
 	 * @since 11.5.0
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	public static function can_delete_term( $input = array() ): bool {
 		return self::can_manage_product_terms( $input['taxonomy'], 'delete', $input['id'] );
@@ -215,8 +211,6 @@ class ProductTermDelete extends ActionableAbility {
 
 	/**
 	 * Get the input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(

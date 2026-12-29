@@ -190,8 +190,6 @@ class WeightPlaceholderTest extends WC_Unit_Test_Case {
 	 * Placeholder replacement cases.
 	 *
 	 * Format: [ formula, weight, expected formula ].
-	 *
-	 * @return array
 	 */
 	public function provider_placeholder_replacement(): array {
 		return array(
@@ -243,7 +241,6 @@ class WeightPlaceholderTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $weight   Product weight.
 	 * @param int    $quantity Item quantity.
-	 * @return array
 	 */
 	private function single_item( string $weight, int $quantity ): array {
 		return array(

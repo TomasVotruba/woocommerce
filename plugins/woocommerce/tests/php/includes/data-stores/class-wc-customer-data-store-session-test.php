@@ -346,8 +346,6 @@ class WC_Customer_Data_Store_Session_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Get a customer with the default location.
-	 *
-	 * @return WC_Customer
 	 */
 	private function get_default_customer(): WC_Customer {
 		$location = wc_get_customer_default_location();

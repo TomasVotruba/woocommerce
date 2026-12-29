@@ -167,8 +167,6 @@ class WC_Product_Mpn_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Provide search parameters and expected fixture keys.
-	 *
-	 * @return array
 	 */
 	public static function mpn_search_provider(): array {
 		return array(
@@ -282,7 +280,6 @@ class WC_Product_Mpn_Test extends WC_Unit_Test_Case {
 	 * Read the lookup copy independently of the product getter.
 	 *
 	 * @param int $product_id Product ID.
-	 * @return string|null
 	 */
 	private function get_lookup_mpn( int $product_id ): ?string {
 		global $wpdb;
@@ -327,7 +324,6 @@ class WC_Product_Mpn_Test extends WC_Unit_Test_Case {
 	 * Create a product with only the fixtures needed by MPN tests.
 	 *
 	 * @param string $type Product type.
-	 * @return WC_Product
 	 */
 	private function create_product( string $type ): WC_Product {
 		$class   = WC_Product_Factory::get_product_classname( 0, $type );
@@ -344,8 +340,6 @@ class WC_Product_Mpn_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Register product routes and authenticate the test administrator.
-	 *
-	 * @return WP_REST_Server
 	 */
 	private function create_product_rest_server(): WP_REST_Server {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );

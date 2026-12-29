@@ -1973,7 +1973,6 @@ function wc_get_product_gallery_html( $product, $image_ids = null ) {
  * @internal
  *
  * @param WC_Product $product Product to render.
- * @return string
  */
 function wc_render_product_image_template_for( WC_Product $product ): string {
 	$had_previous_product = array_key_exists( 'product', $GLOBALS );

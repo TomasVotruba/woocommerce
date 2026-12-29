@@ -29,8 +29,6 @@ class FulfillmentsDataStore extends \WC_Data_Store_WP implements \WC_Object_Data
 	 *
 	 * @param Fulfillment $data The fulfillment object to create.
 	 *
-	 * @return void
-	 *
 	 * @throws \Exception If the fulfillment data is invalid.
 	 * @throws \Exception If the fulfillment can't be created.
 	 */
@@ -132,8 +130,6 @@ class FulfillmentsDataStore extends \WC_Data_Store_WP implements \WC_Object_Data
 	 *
 	 * @param Fulfillment $data The fulfillment object to read.
 	 *
-	 * @return void
-	 *
 	 * @throws \Exception If the fulfillment data can't be read or the database query fails.
 	 */
 	public function read( &$data ): void {
@@ -167,8 +163,6 @@ class FulfillmentsDataStore extends \WC_Data_Store_WP implements \WC_Object_Data
 	 * Method to update an existing fulfillment in the database.
 	 *
 	 * @param Fulfillment $data The fulfillment object to update.
-	 *
-	 * @return void
 	 *
 	 * @throws \Exception If the fulfillment can't be updated.
 	 */
@@ -287,8 +281,6 @@ class FulfillmentsDataStore extends \WC_Data_Store_WP implements \WC_Object_Data
 	 * @param Fulfillment $data The fulfillment object to delete.
 	 * @param array       $args Optional arguments to pass to the delete method.
 	 *
-	 * @return void
-	 *
 	 * @throws \Exception If the fulfillment can't be deleted.
 	 */
 	public function delete( &$data, $args = array() ): void {
@@ -349,7 +341,6 @@ class FulfillmentsDataStore extends \WC_Data_Store_WP implements \WC_Object_Data
 	 * Method to read the metadata for a fulfillment.
 	 *
 	 * @param Fulfillment $data The fulfillment object to read.
-	 * @return array
 	 *
 	 * @throws \Exception If the fulfillment is not saved or the database query fails.
 	 */
@@ -386,8 +377,6 @@ class FulfillmentsDataStore extends \WC_Data_Store_WP implements \WC_Object_Data
 	 *
 	 * @param Fulfillment  $data The fulfillment object to delete.
 	 * @param WC_Meta_Data $meta Meta object (containing at least ->id).
-	 *
-	 * @return void
 	 *
 	 * @throws \Exception If the fulfillment or meta is not saved.
 	 */
@@ -636,8 +625,6 @@ class FulfillmentsDataStore extends \WC_Data_Store_WP implements \WC_Object_Data
 	 * Throw if the last read query failed, as $wpdb returns an empty result in that case.
 	 * Keep the exception message generic for REST responses and chain the database error for logging.
 	 *
-	 * @return void
-	 *
 	 * @throws \RuntimeException If the last database query failed.
 	 */
 	private function throw_on_read_error(): void {
@@ -665,8 +652,6 @@ class FulfillmentsDataStore extends \WC_Data_Store_WP implements \WC_Object_Data
 	 * Method to validate the items in a fulfillment.
 	 *
 	 * @param Fulfillment $data The fulfillment object to validate.
-	 *
-	 * @return void
 	 *
 	 * @throws \Exception If the fulfillment data is invalid.
 	 */

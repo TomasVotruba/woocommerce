@@ -707,8 +707,6 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Record the columns that the lookup table job is called with.
-	 *
-	 * @return \ArrayObject
 	 */
 	private function record_column_runs(): \ArrayObject {
 		as_unschedule_all_actions( self::RUNNABLE_HOOK );
@@ -729,7 +727,6 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @param string   $hook      Hook of the action.
 	 * @param array    $args      Arguments of the action.
 	 * @param int|null $timestamp When it is due. Defaults to in an hour.
-	 * @return int
 	 */
 	private function schedule( string $hook, array $args = array(), ?int $timestamp = null ): int {
 		return as_schedule_single_action( $timestamp ?? time() + HOUR_IN_SECONDS, $hook, $args, self::GROUP );
@@ -740,7 +737,6 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $hook Hook of the action.
 	 * @param array  $args Arguments of the action.
-	 * @return int
 	 */
 	private function schedule_failed( string $hook, array $args ): int {
 		$id = $this->schedule( $hook, $args );
@@ -754,7 +750,6 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 	 * Input of a call the merchant agreed to.
 	 *
 	 * @param int $id Action ID.
-	 * @return array
 	 */
 	private function confirmed( int $id ): array {
 		return array(

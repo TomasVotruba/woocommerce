@@ -97,7 +97,6 @@ class EmailManagerTests extends \WC_Unit_Test_Case {
 	 *
 	 * @param bool|null $short_circuit Null means "keep going", non-null short-circuits.
 	 * @param array     $atts          Mail arguments.
-	 * @return bool
 	 */
 	public function capture_pre_wp_mail( $short_circuit, $atts ): bool {
 		unset( $short_circuit );
@@ -475,8 +474,6 @@ class EmailManagerTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Build a persisted notification for an in-stock simple product.
-	 *
-	 * @return Notification
 	 */
 	private function build_notification(): Notification {
 		$product = WC_Helper_Product::create_simple_product();

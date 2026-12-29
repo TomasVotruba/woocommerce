@@ -828,8 +828,6 @@ class MiniCart extends AbstractBlock {
 	 *
 	 * Goes through LegacyProxy so tests can mock the result: once WOOCOMMERCE_CART or WOOCOMMERCE_CHECKOUT
 	 * is defined, is_cart() or is_checkout() returns true for the rest of the request.
-	 *
-	 * @return bool
 	 */
 	private function is_cart_or_checkout_page(): bool {
 		$legacy_proxy = wc_get_container()->get( LegacyProxy::class );

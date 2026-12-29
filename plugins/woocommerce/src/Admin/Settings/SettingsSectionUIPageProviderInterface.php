@@ -25,7 +25,6 @@ interface SettingsSectionUIPageProviderInterface {
 	 * @since 11.0.0
 	 *
 	 * @param \WC_Settings_Page $parent_page Parent settings page.
-	 * @return SettingsUIPageInterface|null
 	 */
 	public function get_settings_ui_page( \WC_Settings_Page $parent_page ): ?SettingsUIPageInterface;
 }

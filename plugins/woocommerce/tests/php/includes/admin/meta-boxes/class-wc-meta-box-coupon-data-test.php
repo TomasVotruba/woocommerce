@@ -148,7 +148,6 @@ class WC_Meta_Box_Coupon_Data_Test extends WC_Unit_Test_Case {
 	 * Create a coupon post for metabox save tests.
 	 *
 	 * @param string $coupon_code Coupon code.
-	 * @return int
 	 */
 	private function create_coupon_post( string $coupon_code ): int {
 		return $this->factory()->post->create(
@@ -164,7 +163,6 @@ class WC_Meta_Box_Coupon_Data_Test extends WC_Unit_Test_Case {
 	 * Get a coupon post for metabox save tests.
 	 *
 	 * @param int $post_id Coupon post ID.
-	 * @return WP_Post
 	 */
 	private function get_coupon_post( int $post_id ): WP_Post {
 		$post = get_post( $post_id );

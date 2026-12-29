@@ -485,8 +485,6 @@ class WC_Download_Handler_Tests extends \WC_Unit_Test_Case {
 		$filename = new class() {
 			/**
 			 * Render the filename.
-			 *
-			 * @return string
 			 */
 			public function __toString(): string {
 				return 'Seasons-Catalog';
@@ -1159,7 +1157,6 @@ class WC_Download_Handler_Tests extends \WC_Unit_Test_Case {
 	 * relocates for the test suite.
 	 *
 	 * @param string $file File name.
-	 * @return string
 	 */
 	private function woocommerce_upload_path( string $file ): string {
 		return version_compare( $GLOBALS['wp_version'], '7.2-alpha', '>=' )
@@ -1172,7 +1169,6 @@ class WC_Download_Handler_Tests extends \WC_Unit_Test_Case {
 	 * the test suite.
 	 *
 	 * @param string $file File name.
-	 * @return string
 	 */
 	private function woocommerce_upload_url( string $file ): string {
 		return version_compare( $GLOBALS['wp_version'], '7.2-alpha', '>=' )

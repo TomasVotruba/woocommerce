@@ -23,7 +23,6 @@ class Quote extends Abstract_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$dom_helper = new Dom_Document_Helper( $block_content );
@@ -162,7 +161,6 @@ class Quote extends Abstract_Block_Renderer {
 	 *
 	 * @param array  $block_attributes Block attributes.
 	 * @param string $original_classname Original quote classes.
-	 * @return string|null
 	 */
 	private function get_authored_alignment( array $block_attributes, string $original_classname ): ?string {
 		foreach ( array( 'textAlign', 'align' ) as $attribute_name ) {
@@ -190,7 +188,6 @@ class Quote extends Abstract_Block_Renderer {
 	 * Check whether quote border was explicitly authored.
 	 *
 	 * @param array $block_attributes Block attributes.
-	 * @return bool
 	 */
 	private function has_authored_border( array $block_attributes ): bool {
 		return ! empty( $block_attributes['style']['border'] ) || ! empty( $block_attributes['borderColor'] );

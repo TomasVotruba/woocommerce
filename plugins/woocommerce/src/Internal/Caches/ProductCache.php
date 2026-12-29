@@ -17,8 +17,6 @@ class ProductCache extends ObjectCache {
 	 * Get the cache key and prefix to use for Products.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return string
 	 */
 	public function get_object_type(): string {
 		return 'product_objects';

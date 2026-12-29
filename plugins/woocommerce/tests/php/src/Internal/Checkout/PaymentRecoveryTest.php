@@ -260,7 +260,6 @@ class PaymentRecoveryTest extends WC_Unit_Test_Case {
 	 * Fills the cart with one product and saves an order in the given status that the cart produced.
 	 *
 	 * @param string $status Status to save the order in.
-	 * @return WC_Order
 	 */
 	private function order_for_the_current_cart( string $status ): WC_Order {
 		WC()->cart->add_to_cart( WC_Helper_Product::create_simple_product()->get_id() );

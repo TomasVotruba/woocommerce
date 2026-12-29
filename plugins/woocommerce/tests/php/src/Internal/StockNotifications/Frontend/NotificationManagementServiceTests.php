@@ -358,8 +358,6 @@ class NotificationManagementServiceTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Build a pending notification for a fresh simple product.
-	 *
-	 * @return Notification
 	 */
 	private function build_pending_notification(): Notification {
 		$product = WC_Helper_Product::create_simple_product();

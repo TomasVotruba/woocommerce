@@ -62,7 +62,6 @@ class WC_Analytics_Tracking_Session_Fallback_Test extends BaseTestCase {
 	 * Read or replace the pixels queued for shutdown delivery.
 	 *
 	 * @param array|null $queue Queue to set; null to only read it.
-	 * @return array
 	 */
 	private function set_pixel_batch_queue( ?array $queue = null ): array {
 		$property = new \ReflectionProperty( WC_Analytics_Tracking::class, 'pixel_batch_queue' );
@@ -87,7 +86,6 @@ class WC_Analytics_Tracking_Session_Fallback_Test extends BaseTestCase {
 	 *
 	 * @param string   $visitor_id Visitor id.
 	 * @param int|null $now        Unix time.
-	 * @return string
 	 */
 	private function fallback( string $visitor_id, ?int $now = null ): string {
 		$method = new \ReflectionMethod( WC_Analytics_Tracking::class, 'get_fallback_session_id' );

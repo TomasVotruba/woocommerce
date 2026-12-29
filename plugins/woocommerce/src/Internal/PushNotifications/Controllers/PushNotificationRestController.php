@@ -59,8 +59,6 @@ class PushNotificationRestController {
 	/**
 	 * Registers the REST API route on the rest_api_init hook.
 	 *
-	 * @return void
-	 *
 	 * @since 10.7.0
 	 */
 	public function register(): void {
@@ -69,8 +67,6 @@ class PushNotificationRestController {
 
 	/**
 	 * Registers the send route.
-	 *
-	 * @return void
 	 *
 	 * @since 10.7.0
 	 */
@@ -235,7 +231,6 @@ class PushNotificationRestController {
 	 * @param WP_REST_Request $request The request object.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
 	 * @param string          $reason  One of the AuthorizationFailureReason constants.
-	 * @return void
 	 */
 	private function log_authorization_failure( WP_REST_Request $request, string $reason ): void {
 		$body = json_decode( $request->get_body(), true );

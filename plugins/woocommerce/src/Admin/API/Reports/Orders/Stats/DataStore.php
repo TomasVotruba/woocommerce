@@ -804,7 +804,6 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 * Whether the order's row includes the fulfillment_status column.
 	 *
 	 * @param WC_Order|WC_Order_Refund $order Order or refund.
-	 * @return bool
 	 *
 	 * @phpstan-assert-if-true =WC_Order $order
 	 */
@@ -976,8 +975,6 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 * Check if the wc_order_stats table has the payment_method column.
 	 *
 	 * An order synced after an update and before dbDelta adds the column would otherwise lose its whole row.
-	 *
-	 * @return bool
 	 */
 	private static function has_payment_method_column(): bool {
 		global $wpdb;

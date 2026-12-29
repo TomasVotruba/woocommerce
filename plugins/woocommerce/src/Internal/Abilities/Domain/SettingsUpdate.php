@@ -38,7 +38,6 @@ class SettingsUpdate extends AbstractDomainAbility implements AbilityDefinition 
 	 * Get the ability name.
 	 *
 	 * @since 11.4.0
-	 * @return string
 	 */
 	public static function get_name(): string {
 		return 'woocommerce/settings-update';
@@ -48,7 +47,6 @@ class SettingsUpdate extends AbstractDomainAbility implements AbilityDefinition 
 	 * Register the settings update.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -79,7 +77,6 @@ class SettingsUpdate extends AbstractDomainAbility implements AbilityDefinition 
 	 * Same capability as the REST settings update endpoints.
 	 *
 	 * @since 11.4.0
-	 * @return bool
 	 */
 	public static function can_edit_settings(): bool {
 		return (bool) wc_rest_check_manager_permissions( 'settings', 'edit' );
@@ -252,7 +249,6 @@ class SettingsUpdate extends AbstractDomainAbility implements AbilityDefinition 
 	 * Writable only when readable, opted in with `abilities.write` set to boolean true, and backed by a stored option.
 	 *
 	 * @param array $setting Field from SettingsQuery::get_group_fields().
-	 * @return bool
 	 */
 	private static function is_writable( array $setting ): bool {
 		return SettingsQuery::is_readable( $setting )
@@ -435,7 +431,6 @@ class SettingsUpdate extends AbstractDomainAbility implements AbilityDefinition 
 	 *
 	 * @param array $setting Writable field.
 	 * @param mixed $value   Validated value.
-	 * @return void
 	 */
 	private static function save( array $setting, $value ): void {
 		$key = $setting['option_key'];
@@ -489,7 +484,6 @@ class SettingsUpdate extends AbstractDomainAbility implements AbilityDefinition 
 	 *
 	 * @param string[]    $ids    Setting IDs with invalid values.
 	 * @param string|null $format Translated message with one %s for the IDs; defaults to the invalid values message.
-	 * @return \WP_Error
 	 */
 	private static function invalid_value_error( array $ids, ?string $format = null ): \WP_Error {
 		/* translators: %s: comma-separated setting IDs. */
@@ -506,8 +500,6 @@ class SettingsUpdate extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Changes are limited to one group and twenty settings per call. Each item sends `value` or `values`, never both.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		$branches = SettingsQuery::get_value_schema()['anyOf'];
@@ -550,8 +542,6 @@ class SettingsUpdate extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * `previous` and `value` are omitted when the stored value has a shape the settings read would not return.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		return array(

@@ -37,8 +37,6 @@ class SettingsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up to do before running any of these tests.
-	 *
-	 * @return void
 	 */
 	public static function setUpBeforeClass(): void {
 		parent::setUpBeforeClass();
@@ -47,8 +45,6 @@ class SettingsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up before each test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -59,8 +55,6 @@ class SettingsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Tear down after each test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		self::delete_all_log_files();
@@ -69,8 +63,6 @@ class SettingsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Delete all existing log files.
-	 *
-	 * @return void
 	 */
 	private static function delete_all_log_files(): void {
 		$upload_dir    = wp_upload_dir( null, false );

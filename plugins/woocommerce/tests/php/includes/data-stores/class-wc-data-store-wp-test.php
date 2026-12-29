@@ -129,8 +129,6 @@ final class WC_Data_Store_WP_Test extends WC_Unit_Test_Case {
 	 *
 	 * The bounds are half-open, so a day is matched in full and exactly once. For a range the
 	 * upper bound is the midnight *after* the final day, so that the whole final day is covered.
-	 *
-	 * @return array
 	 */
 	public function day_precision_meta_boundary_provider(): array {
 		return array(
@@ -322,8 +320,6 @@ final class WC_Data_Store_WP_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Days whose local length is not 24 hours.
-	 *
-	 * @return array
 	 */
 	public function dst_transition_provider(): array {
 		return array(

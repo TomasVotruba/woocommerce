@@ -110,7 +110,6 @@ class WC_Helper_API_Backoff {
 	 * Transient key for a request type's backoff window.
 	 *
 	 * @param string $request_type The Helper API request type (e.g. 'update-check').
-	 * @return string
 	 */
 	private static function get_transient_key( string $request_type ): string {
 		return self::TRANSIENT_PREFIX . $request_type;
@@ -118,8 +117,6 @@ class WC_Helper_API_Backoff {
 
 	/**
 	 * Whether the current request is a manual Marketplace refresh.
-	 *
-	 * @return bool
 	 */
 	public static function is_refresh_request(): bool {
 		$request_uri = wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -158,7 +155,6 @@ class WC_Helper_API_Backoff {
 	 *
 	 * @param string $request_type The Helper API request type (e.g. 'update-check').
 	 * @param array  $response     The rate-limited (HTTP 429) response from the Helper API call.
-	 * @return void
 	 */
 	public static function record_from_response( string $request_type, array $response ): void {
 		$bounds = self::get_bounds( $request_type );
@@ -184,7 +180,6 @@ class WC_Helper_API_Backoff {
 	 *
 	 * @param string $request_type The Helper API request type (e.g. 'update-check').
 	 * @param int    $seconds      Length of the window, in seconds.
-	 * @return void
 	 */
 	public static function record( string $request_type, int $seconds ): void {
 		if ( $seconds <= 0 ) {
@@ -238,7 +233,6 @@ class WC_Helper_API_Backoff {
 	 * Clear any recorded backoff for a request type.
 	 *
 	 * @param string $request_type The Helper API request type (e.g. 'update-check').
-	 * @return void
 	 */
 	public static function clear( string $request_type ): void {
 		delete_transient( self::get_transient_key( $request_type ) );
@@ -250,8 +244,6 @@ class WC_Helper_API_Backoff {
 	 * Called when the user clicks the Marketplace "Refresh" button so a manual
 	 * refresh always resets rate-limit backoffs and forces fresh Helper API
 	 * calls.
-	 *
-	 * @return void
 	 */
 	public static function clear_all(): void {
 		foreach ( array_keys( self::get_all_bounds() ) as $request_type ) {

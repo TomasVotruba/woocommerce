@@ -581,7 +581,6 @@ class WC_Admin_Post_Types_Test extends WC_Unit_Test_Case {
 	 * Create a supported product type.
 	 *
 	 * @param string $product_type Product type.
-	 * @return WC_Product
 	 */
 	private function create_product( string $product_type ): WC_Product {
 		return ProductType::EXTERNAL === $product_type ? WC_Helper_Product::create_external_product() : WC_Helper_Product::create_simple_product();

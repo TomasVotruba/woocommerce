@@ -103,7 +103,6 @@ class OrdersTableDataStoreRestOrdersControllerTests extends \WC_REST_Orders_Cont
 	 * Enables or disables the custom orders table across WP temporarily.
 	 *
 	 * @param boolean $enabled TRUE to enable COT or FALSE to disable.
-	 * @return void
 	 */
 	private function toggle_cot_feature_and_usage( bool $enabled ): void {
 		$features_controller = wc_get_container()->get( Featurescontroller::class );

@@ -227,8 +227,6 @@ class EmailApiController {
 
 	/**
 	 * Get the schema for the WooCommerce email post data.
-	 *
-	 * @return array
 	 */
 	public function get_email_data_schema(): array {
 		return Builder::object(
@@ -394,8 +392,6 @@ class EmailApiController {
 
 	/**
 	 * Get the schema for the default content endpoint response.
-	 *
-	 * @return array
 	 */
 	public function get_default_content_schema(): array {
 		return array(
@@ -448,8 +444,6 @@ class EmailApiController {
 
 	/**
 	 * Get the schema for the reset endpoint response.
-	 *
-	 * @return array
 	 */
 	public function get_reset_schema(): array {
 		return array(
@@ -552,8 +546,6 @@ class EmailApiController {
 
 	/**
 	 * Get the schema for the change-summary endpoint response.
-	 *
-	 * @return array
 	 */
 	public function get_change_summary_schema(): array {
 		return array(
@@ -710,8 +702,6 @@ class EmailApiController {
 
 	/**
 	 * Get the schema for the apply endpoint response.
-	 *
-	 * @return array
 	 */
 	public function get_apply_schema(): array {
 		return array(
@@ -756,8 +746,6 @@ class EmailApiController {
 
 	/**
 	 * Get the schema for the undo endpoint response.
-	 *
-	 * @return array
 	 */
 	public function get_undo_schema(): array {
 		return array(

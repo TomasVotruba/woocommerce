@@ -88,7 +88,6 @@ class WC_REST_Customers_V4_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 * Helper method to create a test customer.
 	 *
 	 * @param array $customer_data Optional customer data.
-	 * @return WC_Customer
 	 */
 	private function create_test_customer( array $customer_data = array() ): WC_Customer {
 		$default_data = array(
@@ -151,7 +150,6 @@ class WC_REST_Customers_V4_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 * non-zero values. The status has to be a paid one for total_spent to count it.
 	 *
 	 * @param int $customer_id Customer ID.
-	 * @return WC_Order
 	 */
 	private function create_paid_order_for_customer( int $customer_id ): WC_Order {
 		$order = WC_Helper_Order::create_order( $customer_id );

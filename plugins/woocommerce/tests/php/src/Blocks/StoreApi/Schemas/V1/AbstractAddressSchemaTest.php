@@ -78,7 +78,6 @@ class AbstractAddressSchemaTest extends WC_Unit_Test_Case {
 	 * Build a minimal valid address with the given overrides.
 	 *
 	 * @param array $overrides Fields to override on the base address.
-	 * @return array
 	 */
 	private function make_address( array $overrides = array() ): array {
 		return array_merge(
@@ -494,8 +493,6 @@ class AbstractAddressSchemaTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Countries with a required state list, an optional one, a hidden state field, and a free-text state.
-	 *
-	 * @return array
 	 */
 	public function provide_states_across_country_types(): array {
 		return array(

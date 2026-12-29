@@ -46,8 +46,6 @@ class OrderUpdate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_registration_args(): array {
@@ -248,7 +246,6 @@ class OrderUpdate extends ActionableAbility {
 	 *
 	 * @param \WC_Order $order Order.
 	 * @param array     $input Ability input.
-	 * @return null|\WP_Error
 	 */
 	private function change_lines( \WC_Order $order, array $input ): ?\WP_Error {
 		$refused = new \WP_Error();
@@ -312,7 +309,6 @@ class OrderUpdate extends ActionableAbility {
 	 * Whether the input adds, removes or changes a line. An entry with only the `extensions` of a stored line does not.
 	 *
 	 * @param array $input Ability input.
-	 * @return bool
 	 */
 	private static function sends_line_changes( array $input ): bool {
 		if ( ! empty( $input['remove_items'] ) ) {
@@ -334,7 +330,6 @@ class OrderUpdate extends ActionableAbility {
 	 * @param \WC_Order $order Order.
 	 * @param array     $line  Product line input.
 	 * @param string    $label Name of the line in the input, such as `line_items[0]`.
-	 * @return null|\WP_Error
 	 */
 	private function change_product_line( \WC_Order $order, array $line, string $label ): ?\WP_Error {
 		$item = $order->get_item( $line['id'], false );
@@ -400,8 +395,6 @@ class OrderUpdate extends ActionableAbility {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(

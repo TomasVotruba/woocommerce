@@ -689,7 +689,6 @@ class Renderer_Test extends \Email_Editor_Integration_Test_Case {
 	 *
 	 * @param string $html HTML content.
 	 * @param array  $query Query to find the tag.
-	 * @return string|null
 	 */
 	private function getStylesValueForTag( string $html, array $query ): ?string {
 		$html = new \WP_HTML_Tag_Processor( $html );

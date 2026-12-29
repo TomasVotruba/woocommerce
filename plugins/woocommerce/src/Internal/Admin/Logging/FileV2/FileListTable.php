@@ -53,8 +53,6 @@ class FileListTable extends WP_List_Table {
 
 	/**
 	 * Render message when there are no items.
-	 *
-	 * @return void
 	 */
 	public function no_items(): void {
 		esc_html_e( 'No log files found.', 'woocommerce' );
@@ -62,8 +60,6 @@ class FileListTable extends WP_List_Table {
 
 	/**
 	 * Retrieves the list of bulk actions available for this table.
-	 *
-	 * @return array
 	 */
 	protected function get_bulk_actions(): array {
 		return array(
@@ -74,8 +70,6 @@ class FileListTable extends WP_List_Table {
 
 	/**
 	 * Get the existing log sources for the filter dropdown.
-	 *
-	 * @return array
 	 */
 	protected function get_sources_list(): array {
 		$sources = $this->file_controller->get_file_sources();
@@ -92,8 +86,6 @@ class FileListTable extends WP_List_Table {
 	 * Displays extra controls between bulk actions and pagination.
 	 *
 	 * @param string $which The location of the tablenav being rendered. 'top' or 'bottom'.
-	 *
-	 * @return void
 	 */
 	protected function extra_tablenav( $which ): void {
 		$all_sources = $this->get_sources_list();
@@ -131,8 +123,6 @@ class FileListTable extends WP_List_Table {
 
 	/**
 	 * Set up the column header info.
-	 *
-	 * @return void
 	 */
 	public function prepare_column_headers(): void {
 		$this->_column_headers = array(
@@ -145,8 +135,6 @@ class FileListTable extends WP_List_Table {
 
 	/**
 	 * Prepares the list of items for displaying.
-	 *
-	 * @return void
 	 */
 	public function prepare_items(): void {
 		$per_page = $this->get_items_per_page(
@@ -189,8 +177,6 @@ class FileListTable extends WP_List_Table {
 
 	/**
 	 * Gets a list of columns.
-	 *
-	 * @return array
 	 */
 	public function get_columns(): array {
 		$columns = array(
@@ -206,8 +192,6 @@ class FileListTable extends WP_List_Table {
 
 	/**
 	 * Gets a list of sortable columns.
-	 *
-	 * @return array
 	 */
 	protected function get_sortable_columns(): array {
 		$sortable = array(
@@ -224,8 +208,6 @@ class FileListTable extends WP_List_Table {
 	 * Render the checkbox column.
 	 *
 	 * @param File $item The current log file being rendered.
-	 *
-	 * @return string
 	 */
 	public function column_cb( $item ): string {
 		ob_start();
@@ -256,8 +238,6 @@ class FileListTable extends WP_List_Table {
 	 * Render the source column.
 	 *
 	 * @param File $item The current log file being rendered.
-	 *
-	 * @return string
 	 */
 	public function column_source( $item ): string {
 		$log_file        = $item->get_file_id();
@@ -288,8 +268,6 @@ class FileListTable extends WP_List_Table {
 	 * Render the created column.
 	 *
 	 * @param File $item The current log file being rendered.
-	 *
-	 * @return string
 	 */
 	public function column_created( $item ): string {
 		$timestamp = $item->get_created_timestamp();
@@ -301,8 +279,6 @@ class FileListTable extends WP_List_Table {
 	 * Render the modified column.
 	 *
 	 * @param File $item The current log file being rendered.
-	 *
-	 * @return string
 	 */
 	public function column_modified( $item ): string {
 		$timestamp = $item->get_modified_timestamp();
@@ -314,8 +290,6 @@ class FileListTable extends WP_List_Table {
 	 * Render the size column.
 	 *
 	 * @param File $item The current log file being rendered.
-	 *
-	 * @return string
 	 */
 	public function column_size( $item ): string {
 		$size = $item->get_file_size();
@@ -325,8 +299,6 @@ class FileListTable extends WP_List_Table {
 
 	/**
 	 * Helper to get the default value for the per_page arg.
-	 *
-	 * @return int
 	 */
 	public function get_per_page_default(): int {
 		return $this->file_controller::DEFAULTS_GET_FILES['per_page'];

@@ -39,7 +39,6 @@ class ProductGalleryLargeImageTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $image_html Product Image HTML.
 	 * @param array  $media      Video media data.
-	 * @return string
 	 */
 	private function replace_product_image_with_video( string $image_html, array $media ): string {
 		$reflection = new \ReflectionClass( ProductGalleryLargeImage::class );

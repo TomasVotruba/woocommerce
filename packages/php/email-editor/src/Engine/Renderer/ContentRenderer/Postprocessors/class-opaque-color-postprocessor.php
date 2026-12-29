@@ -66,7 +66,6 @@ class Opaque_Color_Postprocessor implements Postprocessor {
 	 * Postprocess the HTML.
 	 *
 	 * @param string $html HTML to postprocess.
-	 * @return string
 	 */
 	public function postprocess( string $html ): string {
 		if ( ! preg_match( self::COLOR_PATTERN, $html ) ) {

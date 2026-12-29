@@ -100,8 +100,6 @@ trait OrderAttributionMeta {
 
 	/**
 	 * Set the meta prefix for our fields.
-	 *
-	 * @return void
 	 */
 	private function set_field_prefix(): void {
 		/**
@@ -129,8 +127,6 @@ trait OrderAttributionMeta {
 	 * Sets the origin value based on the source type.
 	 *
 	 * @param WC_Meta_Data[] $meta The meta data.
-	 *
-	 * @return array
 	 */
 	private function filter_meta_data( array $meta ): array {
 		$return = array();
@@ -181,8 +177,6 @@ trait OrderAttributionMeta {
 	 * Remove the meta prefix from the field name.
 	 *
 	 * @param string $name The prefixed fieldname .
-	 *
-	 * @return string
 	 */
 	private function unprefix_meta_field_name( string $name ): string {
 		return str_replace( "_{$this->field_prefix}", '', $name );
@@ -221,8 +215,6 @@ trait OrderAttributionMeta {
 	 * Used for the classic forms.
 	 *
 	 * @param array $raw_values The raw values from the POST form.
-	 *
-	 * @return array
 	 */
 	private function get_unprefixed_field_values( array $raw_values = array() ): array {
 		$values = array();
@@ -239,8 +231,6 @@ trait OrderAttributionMeta {
 	 * Map submitted values to meta values.
 	 *
 	 * @param array $raw_values The raw (unprefixed) values from the submitted data.
-	 *
-	 * @return array
 	 */
 	private function get_source_values( array $raw_values = array() ): array {
 		$values = array();
@@ -271,8 +261,6 @@ trait OrderAttributionMeta {
 	 * @param string $source_type The source type.
 	 * @param string $source      The source.
 	 * @param bool   $translated  Whether the label should be translated.
-	 *
-	 * @return string
 	 */
 	private function get_origin_label( string $source_type, string $source, bool $translated = true ): string {
 		// Set up the label based on the source type.
@@ -388,8 +376,6 @@ trait OrderAttributionMeta {
 	 * Get the description for the order attribution field.
 	 *
 	 * @param string $field_name The field name.
-	 *
-	 * @return string
 	 */
 	private function get_field_description( string $field_name ): string {
 		/* translators: %s is the field name */

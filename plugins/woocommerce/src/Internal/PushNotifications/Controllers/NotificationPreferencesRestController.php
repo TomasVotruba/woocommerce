@@ -69,8 +69,6 @@ class NotificationPreferencesRestController extends RestApiControllerBase {
 	 * (e.g. `PushTokenRestController`) would overwrite them.
 	 *
 	 * @since 10.8.0
-	 *
-	 * @return string
 	 */
 	protected function get_rest_api_namespace(): string {
 		return 'wc-push-notifications-preferences';
@@ -80,8 +78,6 @@ class NotificationPreferencesRestController extends RestApiControllerBase {
 	 * Register the REST API endpoints handled by this controller.
 	 *
 	 * @since 10.8.0
-	 *
-	 * @return void
 	 */
 	public function register_routes(): void {
 		register_rest_route(

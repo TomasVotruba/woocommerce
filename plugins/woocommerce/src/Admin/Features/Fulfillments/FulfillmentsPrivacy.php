@@ -42,8 +42,6 @@ class FulfillmentsPrivacy {
 	 *
 	 * Reads the marker option rather than probing with SHOW TABLES, which carries no table
 	 * name for a db-routing drop-in to route on and so can be answered by the wrong dataset.
-	 *
-	 * @return bool
 	 */
 	private function tables_exist(): bool {
 		return (bool) get_option( 'woocommerce_fulfillments_db_tables_created', false );
@@ -61,7 +59,6 @@ class FulfillmentsPrivacy {
 	 *
 	 * @param mixed $personal_data Name/value rows the core exporter built for the order.
 	 * @param mixed $order         The order being exported.
-	 * @return array
 	 */
 	public function export_order_fulfillment_data( $personal_data, $order ): array {
 		$personal_data = is_array( $personal_data ) ? $personal_data : array();

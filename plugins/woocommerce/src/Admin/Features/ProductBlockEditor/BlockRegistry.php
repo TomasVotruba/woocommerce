@@ -57,8 +57,6 @@ class BlockRegistry {
 
 	/**
 	 * Get the singleton instance.
-	 *
-	 * @return BlockRegistry
 	 */
 	public static function get_instance(): BlockRegistry {
 		$instance = self::$instance;
@@ -93,8 +91,6 @@ class BlockRegistry {
 	 * Check if a block is registered.
 	 *
 	 * @param string $block_name Block name.
-	 *
-	 * @return bool
 	 */
 	public function is_registered( $block_name ): bool {
 		unset( $block_name );

@@ -21,8 +21,6 @@ final class SplObjectStorageMethodRuleTest extends RuleTestCase {
 
 	/**
 	 * Rule under test.
-	 *
-	 * @return Rule
 	 */
 	protected function getRule(): Rule {
 		return new SplObjectStorageMethodRule();

@@ -180,7 +180,6 @@ class ProductAttributeTemplate extends AbstractTemplateWithFallback {
 	 *
 	 * @param \WP_Block_Template $template Attribute template.
 	 * @param \WP_Block_Template $catalog  Product Catalog template.
-	 * @return \WP_Block_Template
 	 */
 	private function copy_catalog_into( \WP_Block_Template $template, \WP_Block_Template $catalog ): \WP_Block_Template {
 		$catalog_vars      = get_object_vars( $catalog );
@@ -201,8 +200,6 @@ class ProductAttributeTemplate extends AbstractTemplateWithFallback {
 
 	/**
 	 * Whether the theme or a saved Site Editor template provides Products by Attribute.
-	 *
-	 * @return bool
 	 */
 	private function has_dedicated_template(): bool {
 		return BlockTemplateUtils::theme_has_template( self::SLUG ) || (bool) BlockTemplateUtils::get_block_templates_from_db( array( self::SLUG ) );
@@ -210,8 +207,6 @@ class ProductAttributeTemplate extends AbstractTemplateWithFallback {
 
 	/**
 	 * Load the Product Catalog template the storefront would render.
-	 *
-	 * @return \WP_Block_Template|null
 	 */
 	private function get_catalog_template(): ?\WP_Block_Template {
 		$templates = get_block_templates(

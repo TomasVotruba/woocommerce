@@ -41,8 +41,6 @@ class OrderUpdateStatus extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 10.9.0
 	 */
 	public static function get_registration_args(): array {
@@ -171,7 +169,6 @@ class OrderUpdateStatus extends ActionableAbility {
 	 * Get the status change note from the input.
 	 *
 	 * @param array $input Ability input.
-	 * @return string
 	 */
 	private static function get_note( array $input ): string {
 		return isset( $input['note'] ) ? wp_kses_post( $input['note'] ) : '';
@@ -179,8 +176,6 @@ class OrderUpdateStatus extends ActionableAbility {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(

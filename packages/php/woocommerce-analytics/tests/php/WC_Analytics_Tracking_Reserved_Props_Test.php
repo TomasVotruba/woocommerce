@@ -254,8 +254,6 @@ class WC_Analytics_Tracking_Reserved_Props_Test extends BaseTestCase {
 	/**
 	 * Read the queued pixel URLs. record_event() queues rather than sends when
 	 * the Requests library supports request_multiple(), which it does here.
-	 *
-	 * @return array
 	 */
 	private function get_pixel_batch_queue(): array {
 		$reflection = new \ReflectionClass( WC_Analytics_Tracking::class );
@@ -294,8 +292,6 @@ class WC_Analytics_Tracking_Reserved_Props_Test extends BaseTestCase {
 
 	/**
 	 * Parse the query string of the single queued pixel into an array.
-	 *
-	 * @return array
 	 */
 	private function get_queued_pixel_props(): array {
 		$queue = $this->get_pixel_batch_queue();

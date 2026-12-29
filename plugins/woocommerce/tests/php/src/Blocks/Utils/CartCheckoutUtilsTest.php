@@ -137,8 +137,6 @@ class CartCheckoutUtilsTest extends WP_UnitTestCase {
 
 	/**
 	 * Data provider for has_block_variation test cases
-	 *
-	 * @return array
 	 */
 	public function hasBlockVariationDataProvider(): array {
 		return array(

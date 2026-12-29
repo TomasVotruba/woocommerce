@@ -33,8 +33,6 @@ class OrderControllerTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Set up before test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -802,7 +800,6 @@ class OrderControllerTests extends \WC_Unit_Test_Case {
 	 * Gateway instances and the session choice are restored afterwards; the base class does not reset them.
 	 *
 	 * @param string|null $chosen_payment_method What the shopper chose, or null for nothing.
-	 * @return \WC_Order
 	 */
 	private function sync_order_from_cart_with_cod_enabled( ?string $chosen_payment_method ): \WC_Order {
 		$gateways_before         = WC()->payment_gateways()->payment_gateways;
@@ -834,7 +831,6 @@ class OrderControllerTests extends \WC_Unit_Test_Case {
 	 *
 	 * @param string[]             $method_ids       Method ids of the shipping lines on the order.
 	 * @param array<string,string> $shipping_address Shipping address fields to override on the order.
-	 * @return \WC_Order
 	 */
 	private function create_order_for_us_only_store( array $method_ids, array $shipping_address = array() ): \WC_Order {
 		update_option( 'woocommerce_ship_to_countries', 'specific' );
@@ -1019,8 +1015,6 @@ class OrderControllerTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Get the registered order-lock shutdown callback.
-	 *
-	 * @return \Closure|null
 	 */
 	private function get_order_lock_shutdown_callback(): ?\Closure {
 		$property = new \ReflectionProperty( OrderController::class, 'unlock_orders_on_shutdown' );
@@ -1066,7 +1060,6 @@ class OrderControllerTests extends \WC_Unit_Test_Case {
 	 * @param int    $customer_id   Customer ID, 0 for a guest.
 	 * @param string $billing_email Billing email.
 	 * @param string $code          Coupon code.
-	 * @return \WC_Order
 	 */
 	private function create_order_with_coupon( int $customer_id, string $billing_email, string $code ): \WC_Order {
 		$order = WC_Helper_Order::create_order( $customer_id );
@@ -1083,7 +1076,6 @@ class OrderControllerTests extends \WC_Unit_Test_Case {
 	 * Run payment validation and return the coupon error message, or null when the coupon was kept.
 	 *
 	 * @param \WC_Order $order Order to validate.
-	 * @return string|null
 	 */
 	private function get_coupon_error( \WC_Order $order ): ?string {
 		try {

@@ -34,7 +34,6 @@ class CycleStateService {
 	 * Parse the cycle state for a product.
 	 *
 	 * @param int $product_id The product ID.
-	 * @return array
 	 * @throws \Exception If the cycle state is invalid.
 	 */
 	public function get_or_initialize_cycle_state( int $product_id ): array {
@@ -71,7 +70,6 @@ class CycleStateService {
 	 * Get the raw cycle state.
 	 *
 	 * @param int $product_id The product ID.
-	 * @return array
 	 */
 	private function get_raw_cycle_state( int $product_id ): array {
 		$cycle_state = get_option( $this->get_option_name( $product_id ), false );
@@ -87,7 +85,6 @@ class CycleStateService {
 	 *
 	 * @param int|string $product_id The product ID.
 	 * @param array      $cycle_state The cycle state.
-	 * @return void
 	 */
 	public function complete_cycle( int $product_id, array $cycle_state ): void {
 
@@ -135,7 +132,6 @@ class CycleStateService {
 	 * Get the option name.
 	 *
 	 * @param int $product_id The product ID.
-	 * @return string
 	 */
 	private function get_option_name( int $product_id ): string {
 		if ( $product_id <= 0 ) {

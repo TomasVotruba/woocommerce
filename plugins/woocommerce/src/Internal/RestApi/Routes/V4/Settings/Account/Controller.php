@@ -331,8 +331,6 @@ class Controller extends AbstractController {
 
 	/**
 	 * Get the schema for the current resource.
-	 *
-	 * @return array
 	 */
 	public function get_schema(): array {
 		return $this->schema->get_item_schema();
@@ -340,8 +338,6 @@ class Controller extends AbstractController {
 
 	/**
 	 * Get the item schema for the controller.
-	 *
-	 * @return array
 	 */
 	public function get_item_schema(): array {
 		return $this->get_schema();
@@ -352,7 +348,6 @@ class Controller extends AbstractController {
 	 *
 	 * @param mixed           $item Settings data.
 	 * @param WP_REST_Request $request Request object.
-	 * @return array
 	 */
 	protected function get_item_response( $item, WP_REST_Request $request ): array {
 		return $this->schema->get_item_response( $item, $request );

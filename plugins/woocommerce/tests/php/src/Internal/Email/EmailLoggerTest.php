@@ -264,7 +264,6 @@ class EmailLoggerTest extends WC_Unit_Test_Case {
 			 * get_id with a required parameter, which the logger guard should refuse to call.
 			 *
 			 * @param int $context Required parameter.
-			 * @return int
 			 */
 			public function get_id( int $context ): int {
 				return $context;
@@ -293,7 +292,6 @@ class EmailLoggerTest extends WC_Unit_Test_Case {
 			/**
 			 * get_id that always throws to simulate a misbehaving extension object.
 			 *
-			 * @return never
 			 * @throws \RuntimeException Always.
 			 */
 			public function get_id(): never {
@@ -880,7 +878,6 @@ class EmailLoggerTest extends WC_Unit_Test_Case {
 	 * @param string $email_id  Email type ID.
 	 * @param string $recipient Recipient email address.
 	 * @param mixed  $wc_object Related WooCommerce object or false.
-	 * @return \WC_Email
 	 */
 	private function create_mock_email( string $email_id, string $recipient, $wc_object = false ): \WC_Email {
 		$email         = $this->getMockBuilder( \WC_Email::class )

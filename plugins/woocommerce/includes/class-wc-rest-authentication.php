@@ -38,7 +38,6 @@ class WC_REST_Authentication {
 	 * Provides access to the global WC_REST_Authentication instance.
 	 *
 	 * @internal
-	 * @return self
 	 */
 	public static function instance(): self {
 		static $instance;
@@ -103,7 +102,6 @@ class WC_REST_Authentication {
 	 * 'wc/' is WooCommerce; 'wc-' lets third party plugins use our authentication methods.
 	 *
 	 * @param string $route Route without the REST prefix or surrounding slashes.
-	 * @return bool
 	 */
 	private function is_wc_namespace( string $route ): bool {
 		return str_starts_with( $route, 'wc/' ) || str_starts_with( $route, 'wc-' );
@@ -117,7 +115,6 @@ class WC_REST_Authentication {
 	 * @since 11.3.1
 	 *
 	 * @param string $route Route without the REST prefix.
-	 * @return bool
 	 */
 	private function is_store_api_route( string $route ): bool {
 		$route = strtolower( trim( urldecode( $route ), '/' ) );
@@ -129,8 +126,6 @@ class WC_REST_Authentication {
 	 * The route WordPress resolved for this request, trimmed of surrounding slashes.
 	 *
 	 * Null when WordPress has not parsed the request yet, which is not the same as an empty route.
-	 *
-	 * @return string|null
 	 */
 	private function resolved_route(): ?string {
 		global $wp;

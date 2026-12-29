@@ -1261,7 +1261,6 @@ class PaymentsProviders {
 	 * @since 11.1.0
 	 *
 	 * @internal
-	 * @return void
 	 */
 	public function clear_cache(): void {
 		$this->payment_gateways_cache             = array();
@@ -1279,7 +1278,6 @@ class PaymentsProviders {
 	 * @deprecated 11.1.0 Use clear_cache() instead.
 	 *
 	 * @internal
-	 * @return void
 	 */
 	public function reset_memo(): void {
 		wc_deprecated_function( __METHOD__, '11.1.0', 'clear_cache' );

@@ -73,8 +73,6 @@ class ShopBaseTaxEstimateNotice {
 
 	/**
 	 * Whether the estimate should appear at all.
-	 *
-	 * @return bool
 	 */
 	private function is_shown(): bool {
 		if ( ! wc_tax_enabled() ) {
@@ -164,7 +162,6 @@ class ShopBaseTaxEstimateNotice {
 	 * Summarize the estimated rate for each tax class at the store address.
 	 *
 	 * @param array $base_args Store address parts keyed country/state/postcode/city.
-	 * @return string
 	 */
 	private function rate_summary( array $base_args ): string {
 		$classes = array( '' => __( 'Standard rate', 'woocommerce' ) );
@@ -202,7 +199,6 @@ class ShopBaseTaxEstimateNotice {
 	 * @param string $state          Store base state.
 	 * @param bool   $has_address    Whether the store has a postcode or city.
 	 * @param bool   $tax_based_on   Whether tax is calculated on the shop base address.
-	 * @return string
 	 */
 	private function warning( array $standard_rates, string $country, string $state, bool $has_address, bool $tax_based_on ): string {
 		if ( ! empty( $standard_rates ) ) {
@@ -238,7 +234,6 @@ class ShopBaseTaxEstimateNotice {
 	 *
 	 * @param string $country Store base country.
 	 * @param string $state   Store base state.
-	 * @return bool
 	 */
 	private function has_scoped_standard_rates( string $country, string $state ): bool {
 		if ( '' === $country ) {
@@ -278,7 +273,6 @@ class ShopBaseTaxEstimateNotice {
 	 * Wrap the estimate text in a targetable span.
 	 *
 	 * @param string $html Estimate HTML.
-	 * @return string
 	 */
 	private function wrap( string $html ): string {
 		return '' === $html ? '' : '<span class="wc-tax-base-location-estimate">' . $html . '</span>';
@@ -286,8 +280,6 @@ class ShopBaseTaxEstimateNotice {
 
 	/**
 	 * Link to the General settings screen.
-	 *
-	 * @return string
 	 */
 	private function general_link(): string {
 		return '<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=general' ) ) . '">' . esc_html__( 'Settings → General', 'woocommerce' ) . '</a>';
@@ -295,8 +287,6 @@ class ShopBaseTaxEstimateNotice {
 
 	/**
 	 * Link to the standard tax rates screen.
-	 *
-	 * @return string
 	 */
 	private function standard_rates_link(): string {
 		return '<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=tax&section=standard' ) ) . '">' . esc_html__( 'View standard rates', 'woocommerce' ) . '</a>';

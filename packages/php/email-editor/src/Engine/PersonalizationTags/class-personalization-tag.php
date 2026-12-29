@@ -143,7 +143,6 @@ class Personalization_Tag {
 	 * Prevents deserialization of this class to avoid callback replacement attacks.
 	 *
 	 * @param array $data The serialized data.
-	 * @return void
 	 * @throws \Exception Always throws an exception to prevent deserialization.
 	 */
 	public function __unserialize( array $data ): void {
@@ -152,8 +151,6 @@ class Personalization_Tag {
 
 	/**
 	 * Returns the name of the personalization tag.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string {
 		return $this->name;
@@ -161,8 +158,6 @@ class Personalization_Tag {
 
 	/**
 	 * Returns the token of the personalization tag.
-	 *
-	 * @return string
 	 */
 	public function get_token(): string {
 		return $this->token;
@@ -170,8 +165,6 @@ class Personalization_Tag {
 
 	/**
 	 * Returns the category of the personalization tag.
-	 *
-	 * @return string
 	 */
 	public function get_category(): string {
 		return $this->category;
@@ -179,8 +172,6 @@ class Personalization_Tag {
 
 	/**
 	 * Returns the attributes of the personalization tag.
-	 *
-	 * @return array
 	 */
 	public function get_attributes(): array {
 		return $this->attributes;
@@ -188,8 +179,6 @@ class Personalization_Tag {
 
 	/**
 	 * Returns the token to insert via UI in the editor.
-	 *
-	 * @return string
 	 */
 	public function get_value_to_insert(): string {
 		return $this->value_to_insert;
@@ -206,8 +195,6 @@ class Personalization_Tag {
 
 	/**
 	 * Returns the type of value the callback returns — one of the VALUE_TYPE_* constants.
-	 *
-	 * @return string
 	 */
 	public function get_value_type(): string {
 		return $this->value_type;
@@ -215,8 +202,6 @@ class Personalization_Tag {
 
 	/**
 	 * Returns the callback function of the personalization tag.
-	 *
-	 * @return callable
 	 */
 	public function get_callback(): callable {
 		return $this->callback;

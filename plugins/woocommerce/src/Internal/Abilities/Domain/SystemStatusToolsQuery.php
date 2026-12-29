@@ -20,8 +20,6 @@ class SystemStatusToolsQuery extends AbstractDomainAbility implements AbilityDef
 	/**
 	 * Ability ID, stable once released.
 	 *
-	 * @return string
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
@@ -30,8 +28,6 @@ class SystemStatusToolsQuery extends AbstractDomainAbility implements AbilityDef
 
 	/**
 	 * Read-only, shop-manager-level registration.
-	 *
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -94,7 +90,6 @@ class SystemStatusToolsQuery extends AbstractDomainAbility implements AbilityDef
 	 * The tools in the order of the Tools screen.
 	 *
 	 * @param array $input Ability input.
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -126,8 +121,6 @@ class SystemStatusToolsQuery extends AbstractDomainAbility implements AbilityDef
 	/**
 	 * Same check as listing the tools through the REST API.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.4.0
 	 */
 	public static function can_query_tools(): bool {
@@ -136,8 +129,6 @@ class SystemStatusToolsQuery extends AbstractDomainAbility implements AbilityDef
 
 	/**
 	 * Closed item shape; an extension tool's callback and other keys stay out.
-	 *
-	 * @return array
 	 */
 	private static function get_tool_output_schema(): array {
 		return array(

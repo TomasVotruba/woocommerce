@@ -24,8 +24,6 @@ use WC_Order_Query;
 class CollectionQuery extends AbstractCollectionQuery {
 	/**
 	 * Get query schema.
-	 *
-	 * @return array
 	 */
 	public function get_query_schema(): array {
 		return array(
@@ -99,7 +97,6 @@ class CollectionQuery extends AbstractCollectionQuery {
 	 * Prepares query args.
 	 *
 	 * @param WP_REST_Request $request The request object.
-	 * @return array
 	 */
 	public function get_query_args( WP_REST_Request $request ): array {
 		$args = array(
@@ -149,7 +146,6 @@ class CollectionQuery extends AbstractCollectionQuery {
 	 *
 	 * @param array           $query_args The query arguments from prepare_query().
 	 * @param WP_REST_Request $request The request object.
-	 * @return array
 	 */
 	public function get_query_results( array $query_args, WP_REST_Request $request ): array {
 		$query   = new WC_Order_Query(

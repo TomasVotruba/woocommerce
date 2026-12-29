@@ -176,8 +176,6 @@ class FulfillmentsCsvImporterController {
 
 	/**
 	 * Orders list URL that opens the wizard.
-	 *
-	 * @return string
 	 */
 	private function get_importer_url(): string {
 		$orders_list = OrderUtil::custom_orders_table_usage_is_enabled() ? 'admin.php?page=wc-orders' : 'edit.php?post_type=shop_order';
@@ -190,8 +188,6 @@ class FulfillmentsCsvImporterController {
 	 *
 	 * WordPress strips the argument from the address bar before the script runs, so the script
 	 * gets the answer through its settings.
-	 *
-	 * @return bool
 	 */
 	private function is_auto_open_requested(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only opens the wizard; nothing is changed.
@@ -202,8 +198,6 @@ class FulfillmentsCsvImporterController {
 
 	/**
 	 * Whether the current screen is the orders list and the user can run the import.
-	 *
-	 * @return bool
 	 */
 	private function is_orders_list(): bool {
 		return current_user_can( 'manage_woocommerce' ) && OrderUtil::is_order_list_table_screen();

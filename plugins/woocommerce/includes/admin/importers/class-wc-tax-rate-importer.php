@@ -145,7 +145,6 @@ class WC_Tax_Rate_Importer extends WP_Importer {
 	 * Convert ISO-8859-1 data to UTF-8 without the mbstring extension.
 	 *
 	 * @param string $data ISO-8859-1 data.
-	 * @return string
 	 */
 	private static function latin1_to_utf8( string $data ): string {
 		return (string) preg_replace_callback(

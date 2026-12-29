@@ -216,7 +216,6 @@ class WC_REST_Setting_Options_V2_Controller extends WC_REST_Controller {
 	 * Primes options cache to reduce the number of SQLs towards options table.
 	 *
 	 * @param mixed[] $settings The settings to prefetch options for.
-	 * @return void
 	 */
 	protected function prime_options_cache_for_settings( array $settings ): void {
 		$prefetch = array();

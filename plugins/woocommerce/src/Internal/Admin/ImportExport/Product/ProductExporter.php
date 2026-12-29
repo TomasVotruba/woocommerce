@@ -201,8 +201,6 @@ final class ProductExporter {
 	 * Build and configure a `CsvExporter`, applying only the non-empty options.
 	 *
 	 * @param array $options Options: columns, types, category, ids, meta, limit.
-	 *
-	 * @return CsvExporter
 	 */
 	private function build_exporter( array $options ): CsvExporter {
 		$exporter = new CsvExporter();

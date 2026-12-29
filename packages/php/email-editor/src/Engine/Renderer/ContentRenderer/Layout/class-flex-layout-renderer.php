@@ -20,7 +20,6 @@ class Flex_Layout_Renderer {
 	 *
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	public function render_inner_blocks_in_layout( array $parsed_block, Rendering_Context $rendering_context ): string {
 		$theme_styles    = $rendering_context->get_theme_styles();
@@ -54,7 +53,6 @@ class Flex_Layout_Renderer {
 	 * @param string            $justify Resolved horizontal alignment (left/center/right).
 	 * @param string            $flex_gap Gap between items (e.g. "16px").
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function render_single_row_layout( array $inner_blocks, string $styles, string $justify, string $flex_gap, Rendering_Context $rendering_context ): string {
 		// MS Outlook doesn't support style attribute in divs so we conditionally wrap the buttons in a table and repeat styles.
@@ -97,7 +95,6 @@ class Flex_Layout_Renderer {
 	 * @param string            $justify Resolved horizontal alignment (left/center/right).
 	 * @param string            $flex_gap Gap between items (e.g. "16px").
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function render_wrapping_layout( array $inner_blocks, string $styles, string $justify, string $flex_gap, Rendering_Context $rendering_context ): string {
 		// Outlook ignores style on divs, so repeat the wrapper styles on a conditional table cell.
@@ -211,7 +208,6 @@ class Flex_Layout_Renderer {
 	 * @param float $block_width Block width in pixels.
 	 * @param float $flex_gap Flex gap in pixels.
 	 * @param float $block_width_percent Block width in percent.
-	 * @return int
 	 */
 	private function get_width_without_gap( float $block_width, float $flex_gap, float $block_width_percent ): int {
 		$width_gap_reduction = $flex_gap * ( ( 100 - $block_width_percent ) / 100 );

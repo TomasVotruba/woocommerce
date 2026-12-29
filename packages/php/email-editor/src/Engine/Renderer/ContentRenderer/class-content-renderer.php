@@ -207,7 +207,6 @@ class Content_Renderer {
 	 * Set a rendering context resolved by the full email renderer.
 	 *
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return void
 	 */
 	public function set_rendering_context( Rendering_Context $rendering_context ): void {
 		$this->rendering_context = $rendering_context;
@@ -215,8 +214,6 @@ class Content_Renderer {
 
 	/**
 	 * Get the current rendering context without creating a fallback context.
-	 *
-	 * @return Rendering_Context|null
 	 */
 	public function get_current_rendering_context(): ?Rendering_Context {
 		return $this->rendering_context;
@@ -226,7 +223,6 @@ class Content_Renderer {
 	 * Restore a previously active rendering context.
 	 *
 	 * @param Rendering_Context|null $rendering_context Rendering context.
-	 * @return void
 	 */
 	public function restore_rendering_context( ?Rendering_Context $rendering_context ): void {
 		$this->rendering_context = $rendering_context;
@@ -331,7 +327,6 @@ class Content_Renderer {
 	 * padding to their children so user blocks get individual padding.
 	 *
 	 * @param array $parsed_blocks Parsed blocks.
-	 * @return array
 	 */
 	public function preprocess_parsed_blocks( array $parsed_blocks ): array {
 		$styles = $this->theme_controller->get_styles();
@@ -450,7 +445,6 @@ class Content_Renderer {
 	 *
 	 * @param string $block_content Block content.
 	 * @param array  $parsed_block Parsed block.
-	 * @return string
 	 */
 	public function render_block( string $block_content, array $parsed_block ): string {
 		$context = $this->get_rendering_context();
@@ -636,8 +630,6 @@ class Content_Renderer {
 
 	/**
 	 * Get the current rendering context, lazily creating one for direct render_block() usage.
-	 *
-	 * @return Rendering_Context
 	 */
 	private function get_rendering_context(): Rendering_Context {
 		if ( null === $this->rendering_context ) {
@@ -652,7 +644,6 @@ class Content_Renderer {
 	 * @param string|null            $language Optional email language.
 	 * @param WP_Post|null           $post Optional email post.
 	 * @param WP_Block_Template|null $template Optional block template.
-	 * @return Rendering_Context
 	 */
 	public function create_rendering_context( ?string $language = null, ?WP_Post $post = null, ?WP_Block_Template $template = null ): Rendering_Context {
 		/**

@@ -474,8 +474,6 @@ class AbilitiesTracking {
 
 	/**
 	 * Whether this process can outlive many requests' worth of calls, such as an MCP STDIO server run with WP-CLI.
-	 *
-	 * @return bool
 	 */
 	protected function is_long_running_process(): bool {
 		return defined( 'WP_CLI' ) && WP_CLI;
@@ -726,7 +724,6 @@ class AbilitiesTracking {
 	 * different events.
 	 *
 	 * @param string $ability_name Ability name.
-	 * @return string
 	 */
 	private static function get_event_ability_name( string $ability_name ): string {
 		return implode( '__', explode( '/', strtolower( $ability_name ), 2 ) );
@@ -734,8 +731,6 @@ class AbilitiesTracking {
 
 	/**
 	 * Identify how the ability was invoked.
-	 *
-	 * @return string
 	 */
 	private function get_channel(): string {
 		if ( $this->is_mcp_request() ) {
@@ -761,8 +756,6 @@ class AbilitiesTracking {
 	 *
 	 * MCP Streamable HTTP clients send MCP-Protocol-Version on every request after initialization (2025-06-18 and
 	 * later) and Mcp-Session-Id when the server assigned a session, whichever server implementation handles them.
-	 *
-	 * @return bool
 	 */
 	private function is_mcp_request(): bool {
 		if ( null === $this->is_mcp_request ) {
@@ -774,8 +767,6 @@ class AbilitiesTracking {
 	/**
 	 * Whether the outermost REST request is a JSON-RPC `tools/call`, as every MCP tool call over HTTP is, including from
 	 * 2025-03-26 clients that send no MCP headers. Batches (2025-03-26) are checked message by message.
-	 *
-	 * @return bool
 	 */
 	private function is_json_rpc_tool_call(): bool {
 		$request = $this->rest_requests[0] ?? null;
@@ -795,8 +786,6 @@ class AbilitiesTracking {
 	 * Get the namespace of the outermost REST route being dispatched, such as `wp_abilities` or `mcp`.
 	 *
 	 * Only the namespace is used: the rest of the route can hold IDs.
-	 *
-	 * @return string
 	 */
 	private function get_rest_namespace(): string {
 		if ( ! $this->rest_requests ) {
@@ -813,7 +802,6 @@ class AbilitiesTracking {
 	 * code was built from input, so other codes, and codes over 64 characters, are recorded as `other`.
 	 *
 	 * @param WP_Error $error The error.
-	 * @return string
 	 */
 	private static function get_error_code( WP_Error $error ): string {
 		$code = (string) $error->get_error_code();
@@ -866,8 +854,6 @@ class AbilitiesTracking {
 	 *
 	 * Jetpack is only asked when the request carries its signature arguments, so its REST authentication isn't
 	 * initialized here on other requests.
-	 *
-	 * @return bool
 	 */
 	private static function is_jetpack_signed_request(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only checks for the presence of Jetpack's signature arguments.
@@ -884,8 +870,6 @@ class AbilitiesTracking {
 	 * Whether an Automattician made the call: signed in on WordPress.com, or through the Automattic proxy.
 	 *
 	 * Only detectable on WordPress.com and Atomic; always false elsewhere.
-	 *
-	 * @return bool
 	 */
 	private static function is_a11n(): bool {
 		if ( function_exists( 'is_automattician' ) && is_automattician() ) {
@@ -908,8 +892,6 @@ class AbilitiesTracking {
 	 *
 	 * Unlike WC_Site_Tracking::is_tracking_enabled() alone, this requires the stored opt-in: that method also treats a
 	 * posted `wc_tracker_checkbox=yes` (the onboarding opt-in) as consent, and any visitor can post to the REST API.
-	 *
-	 * @return bool
 	 */
 	private static function is_tracking_allowed(): bool {
 		try {
@@ -924,7 +906,6 @@ class AbilitiesTracking {
 	 * Whether an ability uses WooCommerce's namespace or was registered through its loader.
 	 *
 	 * @param mixed $ability_name The ability name.
-	 * @return bool
 	 */
 	private static function is_tracked_ability( $ability_name ): bool {
 		if ( ! is_string( $ability_name ) ) {
@@ -942,8 +923,6 @@ class AbilitiesTracking {
 	 * Get the MCP client, as one of the known clients, `other` or `none`.
 	 *
 	 * The client supplies its own name, so only known clients are recorded by name.
-	 *
-	 * @return string
 	 */
 	private function get_external_client(): string {
 		try {
@@ -956,8 +935,6 @@ class AbilitiesTracking {
 
 	/**
 	 * Resolve and cache the MCP client.
-	 *
-	 * @return string
 	 */
 	private function resolve_external_client(): string {
 		if ( null === $this->external_client ) {
@@ -980,8 +957,6 @@ class AbilitiesTracking {
 
 	/**
 	 * Get the MCP client name from the request metadata, which MCP 2026-07-28 sends with every request.
-	 *
-	 * @return string|null
 	 */
 	private function get_mcp_client_name_from_request(): ?string {
 		$request = $this->rest_requests[0] ?? null;
@@ -992,8 +967,6 @@ class AbilitiesTracking {
 
 	/**
 	 * Get the MCP client name from the MCP Adapter session (MCP 2025-11-25 and earlier).
-	 *
-	 * @return string|null
 	 */
 	private static function get_mcp_client_name_from_session(): ?string {
 		$session_manager = array( 'WP\MCP\Transport\Infrastructure\SessionManager', 'get_session' );

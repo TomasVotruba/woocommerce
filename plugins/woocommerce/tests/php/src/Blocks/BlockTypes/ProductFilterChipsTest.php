@@ -137,7 +137,6 @@ class ProductFilterChipsTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $markup     Rendered markup.
 	 * @param string $class_name Class name to find.
-	 * @return string
 	 */
 	private function get_style( string $markup, string $class_name ): string {
 		$processor = new \WP_HTML_Tag_Processor( $markup );

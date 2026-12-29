@@ -83,7 +83,6 @@ class WC_Meta_Box_Order_Notes {
 	 * @since 11.3.0
 	 * @param int $order_id Order ID.
 	 * @param int $page     Requested page.
-	 * @return array
 	 */
 	public static function get_page( int $order_id, int $page = 1 ): array {
 		$total = 0;

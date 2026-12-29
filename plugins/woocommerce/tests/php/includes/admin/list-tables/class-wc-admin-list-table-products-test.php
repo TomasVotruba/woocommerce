@@ -1252,7 +1252,6 @@ class WC_Admin_List_Table_Products_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string|array $stock_status Value of the stock_status request parameter.
 	 * @param array|null   $clauses      Clause array to filter; defaults to an empty join and where.
-	 * @return array
 	 */
 	private function filter_clauses_for_stock_status( $stock_status, ?array $clauses = null ): array {
 		$clauses = $clauses ?? array(

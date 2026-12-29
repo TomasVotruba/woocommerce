@@ -332,7 +332,6 @@ class WC_Helper_Subscriptions_API_Test extends \WC_Unit_Test_Case {
 	 * Dispatch a review-url request through the REST server.
 	 *
 	 * @param string $product_key Product key to send.
-	 * @return WP_REST_Response
 	 */
 	private function request_review_url( string $product_key = 'review-key' ): WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', '/wc/v3/marketplace/subscriptions/review-url' );

@@ -67,7 +67,6 @@ class PickupLocationTest extends WC_Unit_Test_Case {
 	 * @param bool   $enabled Whether the location is switched on.
 	 * @param array  $address Address, defaulting to a complete one.
 	 * @param string $details Pickup details.
-	 * @return array
 	 */
 	private function location( string $name, bool $enabled = true, array $address = array(), string $details = '' ): array {
 		return array(
@@ -116,8 +115,6 @@ class PickupLocationTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Ask the method for the one option a single-location store should offer.
-	 *
-	 * @return \WC_Shipping_Rate
 	 */
 	private function single_offered_rate(): \WC_Shipping_Rate {
 		$rates = $this->offered_rates();
@@ -296,8 +293,6 @@ class PickupLocationTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Address shapes, and whether they give the shopper somewhere to go.
-	 *
-	 * @return array
 	 */
 	public function provider_address_shapes(): array {
 		$us = array(

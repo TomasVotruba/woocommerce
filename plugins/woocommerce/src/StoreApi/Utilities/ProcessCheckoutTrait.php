@@ -648,7 +648,6 @@ trait ProcessCheckoutTrait {
 	 *
 	 * @param \WC_Customer     $customer Customer object.
 	 * @param \WP_REST_Request $request  Full details about the request.
-	 * @return array
 	 *
 	 * @phpstan-param \WP_REST_Request<array<string, mixed>> $request
 	 */

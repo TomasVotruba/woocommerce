@@ -277,7 +277,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $id       Invariant ID.
 	 * @param array  $scenario Scenario.
-	 * @return bool
 	 */
 	private function is_enforced( string $id, array $scenario ): bool {
 		if ( in_array( $id, self::ENFORCED, true ) ) {
@@ -298,7 +297,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * Whether a scenario lists its coupons in the order the cart applies them: fixed product, then percent, then fixed cart.
 	 *
 	 * @param array $scenario Scenario.
-	 * @return bool
 	 */
 	private function has_coupons_in_cart_order( array $scenario ): bool {
 		$ranks = array_map(
@@ -314,8 +312,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Seeds to run.
-	 *
-	 * @return array
 	 */
 	public function seed_provider(): array {
 		$single = getenv( 'WC_TAX_INVARIANTS_SEED' );
@@ -823,7 +819,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * @param array  $scenario Scenario.
 	 * @param array  $input    The scenario's line.
 	 * @param string $country  Customer country at this step.
-	 * @return bool
 	 */
 	private function pays_entered_price( array $scenario, array $input, string $country ): bool {
 		if ( $scenario['coupons'] ) {
@@ -843,7 +838,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * @param array  $scenario Scenario.
 	 * @param array  $input    The scenario's line.
 	 * @param string $country  Customer country at this step.
-	 * @return bool
 	 */
 	private function is_half_up_case( array $scenario, array $input, string $country ): bool {
 		return $scenario['prices_include_tax'] && ! $scenario['round_at_subtotal'] && ! $scenario['coupons'] && ! $scenario['exempt']
@@ -1120,7 +1114,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * Make a unit price in minor units: small, typical (a round amount, or ending in 99, 95, 49 or 50) or any amount.
 	 *
 	 * @param int $decimals Price decimals.
-	 * @return int
 	 */
 	private function make_price( int $decimals ): int {
 		$unit = 10 ** $decimals;
@@ -1437,7 +1430,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param WC_Order $order      Order.
 	 * @param array    $quantities New quantities keyed by item ID.
-	 * @return array
 	 */
 	private function get_posted_items( WC_Order $order, array $quantities ): array {
 		$rate_ids  = array_map( fn( $tax ) => $tax->get_rate_id(), array_values( $order->get_taxes() ) );
@@ -1623,7 +1615,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * Get the scenario's value for each input dimension, for the report.
 	 *
 	 * @param array $scenario Scenario.
-	 * @return array
 	 */
 	private function get_dimensions( array $scenario ): array {
 		$kinds = array_unique( array_column( $scenario['lines'], 'tax' ) );
@@ -1648,7 +1639,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * Describe a scenario on one line.
 	 *
 	 * @param array $scenario Scenario.
-	 * @return string
 	 */
 	private function describe( array $scenario ): string {
 		$suffixes = array(
@@ -1680,7 +1670,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * Describe a snapshot's totals on one line.
 	 *
 	 * @param array $totals Totals.
-	 * @return string
 	 */
 	private function describe_totals( array $totals ): string {
 		return sprintf(
@@ -1721,7 +1710,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * Round an amount half up to the price decimals and return it in minor units, as the REST API shows it.
 	 *
 	 * @param mixed $amount Amount.
-	 * @return int
 	 */
 	private function to_minor( $amount ): int {
 		$decimals = wc_get_price_decimals();
@@ -1734,7 +1722,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param int      $minor    Amount in minor units.
 	 * @param int|null $decimals Decimals, or null for the store's price decimals.
-	 * @return string
 	 */
 	private function format_minor( int $minor, ?int $decimals = null ): string {
 		$decimals = $decimals ?? wc_get_price_decimals();
@@ -1746,7 +1733,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * Whether an amount has no more decimals than the price decimals.
 	 *
 	 * @param mixed $amount Amount.
-	 * @return bool
 	 */
 	private function is_whole( $amount ): bool {
 		$scaled = (float) $amount * ( 10 ** wc_get_price_decimals() );
@@ -1758,7 +1744,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * Format an amount as stored, without rounding.
 	 *
 	 * @param mixed $amount Amount.
-	 * @return string
 	 */
 	private function raw( $amount ): string {
 		return wc_format_decimal( $amount );
@@ -1768,7 +1753,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * Format amounts keyed by tax rate ID, without rounding.
 	 *
 	 * @param array $amounts Amounts.
-	 * @return string
 	 */
 	private function raw_list( array $amounts ): string {
 		return implode( ' + ', array_map( array( $this, 'raw' ), $amounts ) );
@@ -1779,7 +1763,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param int $min Lowest value.
 	 * @param int $max Highest value.
-	 * @return int
 	 */
 	private function rand_int( int $min, int $max ): int {
 		$this->rng = ( $this->rng * 48271 ) % 2147483647;
@@ -1791,7 +1774,6 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * Whether a random event with this chance happens.
 	 *
 	 * @param int $percent Chance in percent.
-	 * @return bool
 	 */
 	private function chance( int $percent ): bool {
 		return $this->rand_int( 1, 100 ) <= $percent;

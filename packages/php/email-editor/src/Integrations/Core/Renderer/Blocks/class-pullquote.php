@@ -24,7 +24,6 @@ class Pullquote extends Abstract_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$dom_helper = new Dom_Document_Helper( $block_content );
@@ -90,7 +89,6 @@ class Pullquote extends Abstract_Block_Renderer {
 	 *
 	 * @param array    $block_attributes Block attributes.
 	 * @param string[] $figure_classes Classes of the block's figure.
-	 * @return array
 	 */
 	private function migrate_legacy_colors( array $block_attributes, array $figure_classes ): array {
 		$is_solid_color = in_array( 'is-style-solid-color', $figure_classes, true );
@@ -124,7 +122,6 @@ class Pullquote extends Abstract_Block_Renderer {
 	 * @param array             $block_attributes Block attributes.
 	 * @param string[]          $figure_classes Classes of the block's figure.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function get_text_align( array $block_attributes, array $figure_classes, Rendering_Context $rendering_context ): string {
 		$text_align = $rendering_context->sanitize_text_align( $block_attributes['style']['typography']['textAlign'] ?? null )
@@ -150,7 +147,6 @@ class Pullquote extends Abstract_Block_Renderer {
 	 *
 	 * @param string $content Inner HTML of the blockquote.
 	 * @param string $gap Block gap.
-	 * @return string
 	 */
 	private function remove_text_margins( string $content, string $gap ): string {
 		$processor = new \WP_HTML_Tag_Processor( $content );

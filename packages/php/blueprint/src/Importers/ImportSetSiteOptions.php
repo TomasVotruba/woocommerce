@@ -122,8 +122,6 @@ class ImportSetSiteOptions implements StepProcessor {
 	 * comparison matches the case-insensitive collation the database uses.
 	 *
 	 * @param string $key The option key to normalise.
-	 *
-	 * @return string
 	 */
 	private static function normalize_option_name( $key ): string {
 		return strtolower( trim( (string) $key ) );
@@ -182,8 +180,6 @@ class ImportSetSiteOptions implements StepProcessor {
 
 	/**
 	 * Get the step class.
-	 *
-	 * @return string
 	 */
 	public function get_step_class(): string {
 		return SetSiteOptions::class;

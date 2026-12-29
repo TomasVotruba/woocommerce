@@ -35,8 +35,6 @@ class CustomProduct extends \WC_Product_Simple {
 
 	/**
 	 * Creates a published product of this type.
-	 *
-	 * @return \WC_Product
 	 */
 	public static function create(): \WC_Product {
 		$product = new self();

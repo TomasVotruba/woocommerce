@@ -60,7 +60,6 @@ class AnalyticsTest extends WC_Unit_Test_Case {
 	 * Create a $50 order, refund it with the given amounts, and import it into the order stats.
 	 *
 	 * @param float[] $refund_amounts Refund amounts, in the order they are created.
-	 * @return WC_Order
 	 */
 	private function create_refunded_order( array $refund_amounts ): WC_Order {
 		$order = WC_Helper_Order::create_order();
@@ -111,7 +110,6 @@ class AnalyticsTest extends WC_Unit_Test_Case {
 	 * Sum of the refund stats rows of an order.
 	 *
 	 * @param WC_Order $order Order.
-	 * @return float
 	 */
 	private function get_refunds_total( WC_Order $order ): float {
 		global $wpdb;
@@ -127,8 +125,6 @@ class AnalyticsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Highest order ID in the order stats table.
-	 *
-	 * @return int
 	 */
 	private function get_max_order_stats_id(): int {
 		global $wpdb;
@@ -203,8 +199,6 @@ class AnalyticsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get the tool registration, or null when the tool is not registered.
-	 *
-	 * @return array|null
 	 */
 	private function get_tool(): ?array {
 		$tools = $this->sut->register_refund_double_count_tool( array() );
@@ -652,8 +646,6 @@ class AnalyticsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Tool states for test_tool_reflects_run_state.
-	 *
-	 * @return array
 	 */
 	public function provide_tool_states(): array {
 		return array(

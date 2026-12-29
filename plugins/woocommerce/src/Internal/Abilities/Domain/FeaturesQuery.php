@@ -22,8 +22,6 @@ class FeaturesQuery extends AbstractDomainAbility implements AbilityDefinition {
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -32,8 +30,6 @@ class FeaturesQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -97,7 +93,6 @@ class FeaturesQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * List the features.
 	 *
 	 * @param array $input Ability input.
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -120,8 +115,6 @@ class FeaturesQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Check the same permission as reading settings through the REST API.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.5.0
 	 */

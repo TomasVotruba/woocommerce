@@ -280,7 +280,6 @@ final class DeferredEmailQueue {
 	 * Remove known sensitive fields before persisting email arguments.
 	 *
 	 * @param array $args Arguments at the current array depth.
-	 * @return array
 	 */
 	private function sanitize_args_for_queue( array $args ): array {
 		foreach ( self::SENSITIVE_ARG_KEYS as $key ) {
@@ -294,7 +293,6 @@ final class DeferredEmailQueue {
 	 * Restore queued arguments after Action Scheduler storage.
 	 *
 	 * @param array $args The arguments for the email callback.
-	 * @return array|null
 	 */
 	private function restore_args_from_queue( array $args ): ?array {
 		try {

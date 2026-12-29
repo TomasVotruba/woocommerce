@@ -130,7 +130,6 @@ class ShopperLists extends ControllerTestCase {
 	 * @param string      $route  Route path.
 	 * @param array       $params Body params.
 	 * @param string|null $nonce  Nonce override.
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch( string $method, string $route, array $params = array(), ?string $nonce = null ): \WP_REST_Response {
 		$request = new \WP_REST_Request( $method, $route );
@@ -152,8 +151,6 @@ class ShopperLists extends ControllerTestCase {
 
 	/**
 	 * Helper: add the test product to the cart and return its cart_item_key.
-	 *
-	 * @return string
 	 */
 	private function add_product_to_cart(): string {
 		$key = wc()->cart->add_to_cart( $this->product->get_id(), 1 );

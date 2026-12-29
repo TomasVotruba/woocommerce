@@ -51,8 +51,6 @@ class VersionStringGeneratorTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get the cache group from the SUT using reflection.
-	 *
-	 * @return string
 	 */
 	private function get_cache_group(): string {
 		$reflection = new \ReflectionClass( $this->sut );
@@ -64,7 +62,6 @@ class VersionStringGeneratorTest extends WC_Unit_Test_Case {
 	 * Get the cache key the SUT uses for an ID.
 	 *
 	 * @param string $id The ID to get the cache key for.
-	 * @return string
 	 */
 	private function get_version_cache_key( string $id ): string {
 		return 'wc_version_string_' . md5( $id );
@@ -90,8 +87,6 @@ class VersionStringGeneratorTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Restore the real object cache, if a mock was installed in its place.
-	 *
-	 * @return void
 	 */
 	private function restore_object_cache(): void {
 		global $wp_object_cache;

@@ -39,8 +39,6 @@ class ClassicVariationGalleryAdmin implements RegisterHooksInterface {
 
 	/**
 	 * Enqueue admin assets for the classic variation gallery editor.
-	 *
-	 * @return void
 	 */
 	public function enqueue_assets(): void {
 		if ( ! $this->is_product_edit_screen() ) {
@@ -101,7 +99,6 @@ class ClassicVariationGalleryAdmin implements RegisterHooksInterface {
 	 * @param int     $loop           Variation row index.
 	 * @param array   $variation_data Variation data.
 	 * @param WP_Post $variation      Variation post object.
-	 * @return void
 	 */
 	public function render_variation_gallery_field( int $loop, array $variation_data, WP_Post $variation ): void {
 		$variation_object = wc_get_product( $variation->ID );
@@ -184,7 +181,6 @@ class ClassicVariationGalleryAdmin implements RegisterHooksInterface {
 	 *
 	 * @param WC_Product_Variation $variation Variation being saved.
 	 * @param int                  $index     Variation row index.
-	 * @return void
 	 * @throws \Throwable When setting the variation image or gallery fails.
 	 */
 	public function persist_variation_gallery_field( WC_Product_Variation $variation, int $index ): void {
@@ -254,7 +250,6 @@ class ClassicVariationGalleryAdmin implements RegisterHooksInterface {
 	 * Render the hero image.
 	 *
 	 * @param int $image_id Attachment ID.
-	 * @return void
 	 */
 	private function render_hero_image( int $image_id ): void {
 		$html = wp_get_attachment_image(
@@ -289,7 +284,6 @@ class ClassicVariationGalleryAdmin implements RegisterHooksInterface {
 	 *
 	 * @param int  $image_id  Attachment ID.
 	 * @param bool $is_active Whether this thumbnail is the active/primary one.
-	 * @return void
 	 */
 	private function render_thumbnail( int $image_id, bool $is_active ): void {
 		$thumbnail = wp_get_attachment_image( $image_id, 'thumbnail' );
@@ -342,7 +336,6 @@ class ClassicVariationGalleryAdmin implements RegisterHooksInterface {
 	 * Get the image count label shown beside the field title.
 	 *
 	 * @param int $count Number of images.
-	 * @return string
 	 */
 	private function get_count_text( int $count ): string {
 		if ( 0 === $count ) {
@@ -358,8 +351,6 @@ class ClassicVariationGalleryAdmin implements RegisterHooksInterface {
 
 	/**
 	 * Determine if the current screen is the classic product editor.
-	 *
-	 * @return bool
 	 */
 	private function is_product_edit_screen(): bool {
 		if ( ! function_exists( 'get_current_screen' ) ) {

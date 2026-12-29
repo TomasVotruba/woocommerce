@@ -212,8 +212,6 @@ class FeaturePlugin {
 	 * Check whether Analytics should be initialized during plugin bootstrap.
 	 *
 	 * Feature definitions contain translated presentation strings and are not safe to build before init.
-	 *
-	 * @return bool
 	 */
 	private function is_analytics_enabled_during_bootstrap(): bool {
 		// Keep this fallback aligned with `enabled_by_default` for Analytics in FeaturesController.

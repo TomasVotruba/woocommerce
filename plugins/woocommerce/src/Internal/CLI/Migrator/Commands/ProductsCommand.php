@@ -115,8 +115,6 @@ final class ProductsCommand {
 	 *
 	 * @param array $args       The positional arguments.
 	 * @param array $assoc_args The associative arguments.
-	 *
-	 * @return void
 	 */
 	public function __invoke( array $args, array $assoc_args ): void {
 		// Resolve and validate the platform.

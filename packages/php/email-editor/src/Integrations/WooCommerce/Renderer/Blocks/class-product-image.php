@@ -23,7 +23,6 @@ class Product_Image extends Abstract_Product_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$product = $this->get_product_from_context( $parsed_block );
@@ -98,7 +97,6 @@ class Product_Image extends Abstract_Product_Block_Renderer {
 	 * @param array             $badge_block Badge block data.
 	 * @param \WC_Product       $product Product object.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function render_overlay_badge( array $badge_block, \WC_Product $product, Rendering_Context $rendering_context ): string {
 		if ( ! $product->is_on_sale() ) {
@@ -161,7 +159,6 @@ class Product_Image extends Abstract_Product_Block_Renderer {
 	 * @param string           $badge_alignment Badge alignment.
 	 * @param \WC_Product|null $product Product object for link.
 	 * @param bool             $show_product_link Whether to show product link.
-	 * @return string
 	 */
 	private function create_overlay_structure(
 		string $image_html,
@@ -259,7 +256,6 @@ class Product_Image extends Abstract_Product_Block_Renderer {
 	 *
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return array
 	 */
 	private function add_image_size_when_missing( array $parsed_block, Rendering_Context $rendering_context ): array {
 		if ( isset( $parsed_block['attrs']['width'] ) ) {
@@ -291,7 +287,6 @@ class Product_Image extends Abstract_Product_Block_Renderer {
 	 * Parse block attributes with defaults.
 	 *
 	 * @param array $attributes Block attributes.
-	 * @return array
 	 */
 	private function parse_attributes( array $attributes ): array {
 		return wp_parse_args(
@@ -311,7 +306,6 @@ class Product_Image extends Abstract_Product_Block_Renderer {
 	 *
 	 * @param \WC_Product $product Product object.
 	 * @param array       $attributes Parsed attributes.
-	 * @return array|null
 	 */
 	private function get_product_image_data( \WC_Product $product, array $attributes ): ?array {
 		$image_size = 'single' === $attributes['imageSizing'] ? 'woocommerce_single' : 'woocommerce_thumbnail';
@@ -349,7 +343,6 @@ class Product_Image extends Abstract_Product_Block_Renderer {
 	 * @param array             $image_data Image data.
 	 * @param array             $attributes Block attributes.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function build_image_html( array $image_data, array $attributes, Rendering_Context $rendering_context ): string {
 		$style_parts = array(
@@ -406,7 +399,6 @@ class Product_Image extends Abstract_Product_Block_Renderer {
 	 *
 	 * @param string      $image_html Image HTML.
 	 * @param \WC_Product $product Product object.
-	 * @return string
 	 */
 	private function wrap_with_link( string $image_html, \WC_Product $product ): string {
 		$product_url = $product->get_permalink();
@@ -425,7 +417,6 @@ class Product_Image extends Abstract_Product_Block_Renderer {
 	 * @param string            $image_html Image HTML.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function apply_email_wrapper( string $image_html, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$width         = $parsed_block['attrs']['width'] ?? '';

@@ -80,7 +80,6 @@ class USPSShippingProvider extends AbstractShippingProvider {
 	 *
 	 * @param string $shipping_from Origin country code.
 	 * @param string $shipping_to Destination country code.
-	 * @return bool
 	 */
 	public function can_ship_from_to( string $shipping_from, string $shipping_to ): bool {
 		return in_array( $shipping_from, $this->get_shipping_from_countries(), true )

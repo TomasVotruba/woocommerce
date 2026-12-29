@@ -382,7 +382,6 @@ class WC_Emails_Tests extends \WC_Unit_Test_Case {
 	 * Build an unsaved fulfillment covering every item of the order.
 	 *
 	 * @param WC_Order $order The order to fulfill.
-	 * @return Fulfillment
 	 */
 	private function create_fulfillment_covering_order( WC_Order $order ): Fulfillment {
 		$items = array();
@@ -405,7 +404,6 @@ class WC_Emails_Tests extends \WC_Unit_Test_Case {
 	 * @param WC_Order    $order The order the details are about.
 	 * @param Fulfillment $fulfillment The fulfillment the details are about.
 	 * @param bool        $plain_text Whether to render the plain text format instead of the HTML one.
-	 * @return string
 	 */
 	private function render_fulfillment_details( WC_Order $order, Fulfillment $fulfillment, bool $plain_text ): string {
 		$bootstrap = \WC_Unit_Tests_Bootstrap::instance();

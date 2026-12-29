@@ -20,7 +20,6 @@ class WC_Admin_Tests_NewSalesRecord_Note extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();

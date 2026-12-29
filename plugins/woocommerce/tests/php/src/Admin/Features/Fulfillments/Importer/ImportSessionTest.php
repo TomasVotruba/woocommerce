@@ -48,7 +48,6 @@ class ImportSessionTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param int    $user_id User ID.
 	 * @param string $file    Staged file path to store.
-	 * @return ImportSession
 	 */
 	private function make_session( int $user_id, string $file = '/tmp/sample.csv' ): ImportSession {
 		return ImportSession::create(

@@ -195,7 +195,6 @@ final class SessionHandler extends WC_Session {
 	 * The cookie session handler reads sessions through the object cache, so drop its copy after a write.
 	 *
 	 * @param string $customer_id Customer session ID.
-	 * @return void
 	 */
 	private function clear_cookie_session_cache( $customer_id ): void {
 		wp_cache_delete( \WC_Cache_Helper::get_cache_prefix( WC_SESSION_CACHE_GROUP ) . $customer_id, WC_SESSION_CACHE_GROUP );

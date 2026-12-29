@@ -108,7 +108,6 @@ class Authentication {
 	 *
 	 * @since 10.6.0
 	 * @param string $handler Session handler class name.
-	 * @return string
 	 */
 	public function maybe_use_store_api_session_handler( $handler ): string {
 		if ( ! WC()->is_store_api_request() && ! $this->has_store_api_route_as_get_parameter() ) {
@@ -185,7 +184,6 @@ class Authentication {
 	 * Checks if the request has a store API route as a GET `rest_route` parameter.
 	 *
 	 * @since 10.6.0
-	 * @return bool
 	 */
 	protected function has_store_api_route_as_get_parameter(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Store API
@@ -347,8 +345,6 @@ class Authentication {
 	 * Generates the request grouping identifier for the rate limiting.
 	 *
 	 * @param bool $proxy_support Rate Limiting proxy support.
-	 *
-	 * @return string
 	 */
 	protected static function get_rate_limiting_id( bool $proxy_support ): string {
 

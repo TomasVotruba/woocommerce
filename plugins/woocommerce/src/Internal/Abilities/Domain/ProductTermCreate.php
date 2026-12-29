@@ -30,7 +30,6 @@ class ProductTermCreate extends ActionableAbility {
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -60,7 +59,6 @@ class ProductTermCreate extends ActionableAbility {
 	 *
 	 * @since 11.4.0
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	public static function can_create_term( $input = array() ): bool {
 		return self::can_manage_product_terms( $input['taxonomy'], 'create' );
@@ -116,8 +114,6 @@ class ProductTermCreate extends ActionableAbility {
 
 	/**
 	 * Get the input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		$properties                        = self::get_term_write_properties();

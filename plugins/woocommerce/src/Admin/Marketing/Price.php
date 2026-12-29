@@ -38,8 +38,6 @@ class Price {
 
 	/**
 	 * Get value of the price.
-	 *
-	 * @return string
 	 */
 	public function get_value(): string {
 		return $this->value;
@@ -47,8 +45,6 @@ class Price {
 
 	/**
 	 * Get the currency of the price.
-	 *
-	 * @return string
 	 */
 	public function get_currency(): string {
 		return $this->currency;

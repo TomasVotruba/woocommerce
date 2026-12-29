@@ -485,7 +485,6 @@ class EmailPreview {
 	 * Apply a contextual status to the dummy order based on the previewed email type.
 	 *
 	 * @param WC_Order $order Dummy order instance.
-	 * @return WC_Order
 	 */
 	private function apply_dummy_order_status( WC_Order $order ): WC_Order {
 		$email_type_status_map = array(

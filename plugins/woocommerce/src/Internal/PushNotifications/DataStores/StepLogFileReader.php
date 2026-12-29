@@ -141,7 +141,6 @@ class StepLogFileReader {
 	 *
 	 * @param array $rows  The rows held so far.
 	 * @param int   $limit The fewest rows to keep.
-	 * @return array
 	 */
 	private static function keep_newest( array $rows, int $limit ): array {
 		if ( PHP_INT_MAX === $limit || count( $rows ) <= $limit ) {
@@ -181,7 +180,6 @@ class StepLogFileReader {
 	 * @param string   $source   The log source.
 	 * @param int|null $rotation The rotation suffix, or null for the current file.
 	 * @param int      $day      A timestamp within the UTC day.
-	 * @return string
 	 */
 	private static function build_filename( string $source, ?int $rotation, int $day ): string {
 		$file_id = File::generate_file_id( $source, $rotation, $day );

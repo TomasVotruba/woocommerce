@@ -234,7 +234,6 @@ class FeaturePluginTest extends WC_Unit_Test_Case {
 	 * Disable Analytics in the legacy feature list.
 	 *
 	 * @param array $features Feature slugs.
-	 * @return array
 	 */
 	public function disable_analytics_feature( array $features ): array {
 		return array_values( array_diff( $features, array( 'analytics' ) ) );

@@ -27,8 +27,6 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up test case.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -45,8 +43,6 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Tear down test case.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		update_option( 'woocommerce_price_decimal_sep', '.' );
@@ -363,8 +359,6 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 	 * evaluator. Substitution and clamping are covered exhaustively in WeightPlaceholderTest.
 	 *
 	 * Format: [ expression, weight, expected result ]. Quantity is always 2 and cost is always 100.
-	 *
-	 * @return array
 	 */
 	public function provider_weight_substitution(): array {
 		return array(
@@ -558,8 +552,6 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 	 * Plain thousand-separated costs across locales.
 	 *
 	 * Format: [ raw value, decimal separator, thousand separator, sanitized value, evaluated amount ].
-	 *
-	 * @return array
 	 */
 	public function provider_thousand_separated_costs(): array {
 		return array(

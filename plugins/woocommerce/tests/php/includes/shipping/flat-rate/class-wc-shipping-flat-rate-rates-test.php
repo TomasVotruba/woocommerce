@@ -100,7 +100,6 @@ class WC_Shipping_Flat_Rate_Rates_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param array $items         Each entry is array( product, quantity, line_total ).
 	 * @param float $contents_cost Package contents cost, which feeds the [cost] placeholder.
-	 * @return array
 	 */
 	private function package_of( array $items, float $contents_cost ): array {
 		$contents = array();
@@ -128,7 +127,6 @@ class WC_Shipping_Flat_Rate_Rates_Test extends WC_Unit_Test_Case {
 	 * Run the configured method against a package and return the rate it emitted.
 	 *
 	 * @param array $package Package to rate.
-	 * @return WC_Shipping_Rate
 	 */
 	private function rate_for( array $package ): WC_Shipping_Rate {
 		$this->assertCount( 1, $this->rates_for( $package ), 'The method should offer the shopper a rate.' );
@@ -140,7 +138,6 @@ class WC_Shipping_Flat_Rate_Rates_Test extends WC_Unit_Test_Case {
 	 * The rates the method offers for a package, however many that is.
 	 *
 	 * @param array $package Package to calculate against.
-	 * @return array
 	 */
 	private function rates_for( array $package ): array {
 		$this->sut->calculate_shipping( $package );
@@ -154,7 +151,6 @@ class WC_Shipping_Flat_Rate_Rates_Test extends WC_Unit_Test_Case {
 	 * @param string $shipping_class Shipping class slug, or an empty string for none.
 	 * @param float  $weight         Product weight, or zero for none.
 	 * @param bool   $virtual        Whether the product is virtual, so nothing is shipped for it.
-	 * @return WC_Product_Simple
 	 */
 	private function shippable_product( string $shipping_class = '', float $weight = 0, bool $virtual = false ): WC_Product_Simple {
 		$product = new WC_Product_Simple();

@@ -69,8 +69,6 @@ class WC_Analytics_Tracking_Test extends BaseTestCase {
 	/**
 	 * Read the current `pixel_batch_queue` static via reflection. Used to
 	 * verify whether a pixel was queued for shutdown delivery.
-	 *
-	 * @return array
 	 */
 	private function get_pixel_batch_queue(): array {
 		$reflection = new \ReflectionClass( WC_Analytics_Tracking::class );
@@ -251,8 +249,6 @@ class WC_Analytics_Tracking_Test extends BaseTestCase {
 
 	/**
 	 * The query of the queued Tracks pixel, or null when none was queued.
-	 *
-	 * @return array|null
 	 */
 	private function queued_tracks_pixel(): ?array {
 		foreach ( $this->get_pixel_batch_queue() as $url ) {

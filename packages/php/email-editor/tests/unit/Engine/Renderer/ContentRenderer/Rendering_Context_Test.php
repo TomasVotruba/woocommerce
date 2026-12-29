@@ -14,8 +14,6 @@ namespace Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer;
 class Rendering_Context_Test extends \Email_Editor_Unit_Test {
 	/**
 	 * Create a theme JSON mock.
-	 *
-	 * @return \WP_Theme_JSON
 	 */
 	private function create_theme_json(): \WP_Theme_JSON {
 		$theme_json = $this->createMock( \WP_Theme_JSON::class );

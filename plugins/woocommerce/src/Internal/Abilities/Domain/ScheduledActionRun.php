@@ -47,8 +47,6 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	/**
 	 * Ability ID, stable once released.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -57,8 +55,6 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 
 	/**
 	 * Write registration; each call can run the job again.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -163,7 +159,6 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	 *
 	 * @param \ActionScheduler_Action $action Action to check.
 	 * @param string                  $status Status of the action.
-	 * @return bool
 	 *
 	 * @since 11.5.0
 	 */
@@ -176,7 +171,6 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	 * Whether the job is safe to repeat, whatever its status.
 	 *
 	 * @param \ActionScheduler_Action $action Action to check.
-	 * @return bool
 	 */
 	private static function is_runnable_job( \ActionScheduler_Action $action ): bool {
 		$hook = $action->get_hook();
@@ -236,7 +230,6 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	 * Refuse the order batch while another import is active: the job would skip itself and still complete.
 	 *
 	 * @param \ActionScheduler_Action $action Action to run.
-	 * @return \WP_Error|null
 	 */
 	private static function get_import_active_error( \ActionScheduler_Action $action ): ?\WP_Error {
 		if ( self::ORDER_BATCH_HOOK !== $action->get_hook() || ! ( OrdersScheduler::is_importing() || OrdersScheduler::has_active_one_off_batch() ) ) {
@@ -255,7 +248,6 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	 * store would read columns that are not filled yet.
 	 *
 	 * @param \ActionScheduler_Action $action Action to run.
-	 * @return \WP_Error|null
 	 */
 	private static function get_lookup_update_active_error( \ActionScheduler_Action $action ): ?\WP_Error {
 		$args = $action->get_args();
@@ -337,7 +329,6 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	 * Whether the action waits for a time that has not come yet.
 	 *
 	 * @param array{id: int, status: string, action: \ActionScheduler_Action} $loaded Loaded action.
-	 * @return bool
 	 */
 	private static function is_scheduled_for_later( array $loaded ): bool {
 		$date = self::get_scheduled_date( $loaded['action'] );
@@ -350,7 +341,6 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	 *
 	 * @param \ActionScheduler_Action                                              $action Action the call names.
 	 * @param array{id: int, status: string, action: \ActionScheduler_Action}|null $to_run Pending action that would run, or null to queue a new copy.
-	 * @return string
 	 */
 	private static function get_effect( \ActionScheduler_Action $action, ?array $to_run ): string {
 		if ( ! in_array( $action->get_hook(), self::RUNNABLE_HOOKS, true ) ) {

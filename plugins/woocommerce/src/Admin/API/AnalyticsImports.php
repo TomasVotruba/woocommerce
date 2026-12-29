@@ -36,8 +36,6 @@ class AnalyticsImports extends \WC_REST_Data_Controller {
 
 	/**
 	 * Register routes.
-	 *
-	 * @return void
 	 */
 	public function register_routes(): void {
 		register_rest_route(

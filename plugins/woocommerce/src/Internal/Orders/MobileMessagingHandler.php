@@ -21,8 +21,6 @@ class MobileMessagingHandler {
 	 * @param ?int     $blog_id  of blog to make a deep link for (will be null if Jetpack is not enabled).
 	 * @param DateTime $now      current DateTime.
 	 * @param string   $domain URL of the current site.
-	 *
-	 * @return ?string
 	 */
 	public static function prepare_mobile_message(
 		WC_Order $order,
@@ -52,8 +50,6 @@ class MobileMessagingHandler {
 
 	/**
 	 * Returns the closest date of last usage of any mobile app platform.
-	 *
-	 * @return ?DateTime
 	 */
 	private static function get_closer_mobile_usage_date(): ?DateTime {
 		$mobile_usage = WC_Tracker::get_woocommerce_mobile_usage();
@@ -187,8 +183,6 @@ class MobileMessagingHandler {
 	 * @param string   $campaign name of the deep link campaign.
 	 * @param int|null $blog_id blog id of the current site.
 	 * @param string   $domain URL of the current site.
-	 *
-	 * @return array
 	 */
 	private static function prepare_utm_parameters(
 		string $campaign,

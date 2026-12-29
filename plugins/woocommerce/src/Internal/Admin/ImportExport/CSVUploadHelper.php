@@ -14,8 +14,6 @@ class CSVUploadHelper {
 
 	/**
 	 * Name (inside the uploads folder) to use for the CSV import directory.
-	 *
-	 * @return string
 	 */
 	protected function get_import_subdir_name(): string {
 		return 'wc-imports';
@@ -26,7 +24,6 @@ class CSVUploadHelper {
 	 * It will attempt to create the directory if it doesn't exist.
 	 *
 	 * @param bool $create TRUE to attempt to create the directory. FALSE otherwise.
-	 * @return string
 	 * @throws \Exception In case the upload directory doesn't exits or can't be created.
 	 */
 	public function get_import_dir( bool $create = true ): string {
@@ -146,7 +143,6 @@ class CSVUploadHelper {
 	 * Hooked onto 'upload_dir' to override the default upload directory for a CSV upload.
 	 *
 	 * @param array $uploads WP upload dir details.
-	 * @return array
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
@@ -165,7 +161,6 @@ class CSVUploadHelper {
 	 *
 	 * @param string $filename File name.
 	 * @param string $ext      File extension.
-	 * @return string
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */

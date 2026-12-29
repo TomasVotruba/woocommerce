@@ -71,8 +71,6 @@ class OrderLogsDeletionProcessor implements BatchProcessorInterface {
 
 	/**
 	 * Get the name of the processor.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string {
 		return 'Order logs deletion process';
@@ -80,8 +78,6 @@ class OrderLogsDeletionProcessor implements BatchProcessorInterface {
 
 	/**
 	 * Get a description of the processor.
-	 *
-	 * @return string
 	 */
 	public function get_description(): string {
 		return 'Deletes debug logs of completed orders.';
@@ -89,8 +85,6 @@ class OrderLogsDeletionProcessor implements BatchProcessorInterface {
 
 	/**
 	 * Get the default batch size for this processor.
-	 *
-	 * @return int
 	 */
 	public function get_default_batch_size(): int {
 		return self::DEFAULT_BATCH_SIZE;
@@ -98,8 +92,6 @@ class OrderLogsDeletionProcessor implements BatchProcessorInterface {
 
 	/**
 	 * Get the total count of entries pending processing.
-	 *
-	 * @return int
 	 */
 	public function get_total_pending_count(): int {
 		if ( $this->hpos_in_use ) {
@@ -114,8 +106,6 @@ class OrderLogsDeletionProcessor implements BatchProcessorInterface {
 
 	/**
 	 * Get the total count of entries pending processing, HPOS version.
-	 *
-	 * @return int
 	 */
 	private function get_total_pending_count_hpos(): int {
 		global $wpdb;
@@ -132,8 +122,6 @@ class OrderLogsDeletionProcessor implements BatchProcessorInterface {
 
 	/**
 	 * Get the total count of entries pending processing, CPT datastore version.
-	 *
-	 * @return int
 	 */
 	private function get_total_pending_count_cpt(): int {
 		global $wpdb;
@@ -156,7 +144,6 @@ class OrderLogsDeletionProcessor implements BatchProcessorInterface {
 	 * An item will be an associative array of 'order_id' and 'meta_value'.
 	 *
 	 * @param int $size Maximum size of the batch to return.
-	 * @return array
 	 */
 	public function get_next_batch_to_process( int $size ): array {
 		if ( $this->hpos_in_use ) {
@@ -173,7 +160,6 @@ class OrderLogsDeletionProcessor implements BatchProcessorInterface {
 	 * Get the next batch of items to process, HPOS version.
 	 *
 	 * @param int $size Maximum size of the batch to return.
-	 * @return array
 	 */
 	private function get_next_batch_to_process_hpos( int $size ): array {
 		global $wpdb;
@@ -196,7 +182,6 @@ class OrderLogsDeletionProcessor implements BatchProcessorInterface {
 	 * Get the next batch of items to process, CPT datastore version.
 	 *
 	 * @param int $size Maximum size of the batch to return.
-	 * @return array
 	 */
 	private function get_next_batch_to_process_cpt( int $size ): array {
 		global $wpdb;

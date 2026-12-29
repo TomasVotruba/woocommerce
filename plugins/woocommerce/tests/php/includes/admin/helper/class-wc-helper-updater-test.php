@@ -130,8 +130,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Supplies installed and remote translation revision dates.
-	 *
-	 * @return array
 	 */
 	public function translation_revision_dates(): array {
 		return array(
@@ -1812,7 +1810,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 	 * A subscription record as the WooCommerce.com API returns it.
 	 *
 	 * @param array $overrides Fields to override on the default record.
-	 * @return array
 	 */
 	private function subscription( array $overrides = array() ): array {
 		return array_merge(
@@ -1835,7 +1832,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 	 * Stand in a subscriptions payload, which WC_Helper reads from its transient.
 	 *
 	 * @param array $subscriptions Subscription records.
-	 * @return void
 	 */
 	private function set_subscriptions( array $subscriptions ): void {
 		WC_Helper_Options::update( 'auth', array( 'site_id' => 45 ) );
@@ -2024,7 +2020,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $plugin_file Path to the plugin file relative to the plugins directory.
 	 * @param array  $plugin_data An array of plugin metadata.
-	 * @return string
 	 */
 	private function render_subscription_notice( string $plugin_file, array $plugin_data ): string {
 		ob_start();
@@ -2035,8 +2030,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Plugin metadata for the WooCommerce.com hosted plugin used by these tests.
-	 *
-	 * @return array
 	 */
 	private function woo_plugin_data(): array {
 		return array(
@@ -2051,8 +2044,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 	 *
 	 * get_plugins() returns whatever is in the 'plugins' cache group, which lets these tests
 	 * stand in a plugin list without touching the filesystem.
-	 *
-	 * @return void
 	 */
 	private function prepare_plugins_screen(): void {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -2091,7 +2082,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $plugin_file Path to the plugin file relative to the plugins directory.
 	 * @param array  $plugin_data An array of plugin metadata.
-	 * @return string
 	 */
 	private function render_connect_notice( string $plugin_file, array $plugin_data ): string {
 		ob_start();
@@ -2102,8 +2092,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Clean up the plugins screen state set up by prepare_plugins_screen().
-	 *
-	 * @return void
 	 */
 	private function cleanup_plugins_screen(): void {
 		WC_Helper_Options::update( 'auth', array() );
@@ -2179,8 +2167,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 	 * Values the update-check response could report for autoupdate, and whether each forces an update.
 	 *
 	 * Shapes are what survives a JSON round trip, since the response is decoded as an array.
-	 *
-	 * @return array
 	 */
 	public function autoupdate_flag_values(): array {
 		return array(
@@ -2403,8 +2389,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Values the update-check response could report for requires, and what the update item should carry.
-	 *
-	 * @return array
 	 */
 	public function requires_values(): array {
 		return array(
@@ -2479,8 +2463,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Auto-update decisions for a plugin update offer, and what the filters should leave.
-	 *
-	 * @return array
 	 */
 	public function auto_update_offers(): array {
 		return array(
@@ -2591,8 +2573,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Update downloads for a plugin offer, and whether the download should be stopped.
-	 *
-	 * @return array
 	 */
 	public function pre_download_offers(): array {
 		return array(
@@ -2734,8 +2714,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * WooCommerce versions a store could run, the requirement an update reports, and what's unmet.
-	 *
-	 * @return array
 	 */
 	public function wc_requirement_cases(): array {
 		return array(
@@ -2845,8 +2823,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Auto-update decisions for a plugin update offer that has a WooCommerce requirement, and what the filters should leave.
-	 *
-	 * @return array
 	 */
 	public function auto_update_offers_with_wc_requirement(): array {
 		return array(
@@ -2948,8 +2924,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Update downloads for a plugin offer with a WooCommerce requirement, and whether the download should be stopped.
-	 *
-	 * @return array
 	 */
 	public function pre_download_offers_with_wc_requirement(): array {
 		return array(
@@ -3471,7 +3445,6 @@ class WC_Helper_Updater_Test extends WC_Unit_Test_Case {
 	 * Stand in a subscriptions payload for a store connected to WooCommerce.com.
 	 *
 	 * @param array $subscriptions Subscription records.
-	 * @return void
 	 */
 	private function set_connected_subscriptions( array $subscriptions ): void {
 		$this->set_subscriptions( $subscriptions );

@@ -61,7 +61,6 @@ class PersonalizationTagManager {
 	 * Initialize the personalization tag manager.
 	 *
 	 * @internal
-	 * @return void
 	 */
 	final public function init(): void {
 		add_filter( 'woocommerce_email_editor_register_personalization_tags', array( $this, 'register_personalization_tags' ) );

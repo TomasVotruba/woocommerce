@@ -347,8 +347,6 @@ class ArchiveProductTemplatesCompatibilityTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Requests matching both catalog/search and taxonomy handlers.
-	 *
-	 * @return array
 	 */
 	public function overlapping_requests_provider(): array {
 		return array(

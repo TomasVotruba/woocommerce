@@ -60,8 +60,6 @@ namespace Automattic\WooCommerce\Tests\Internal\Admin\Orders {
 
 		/**
 		 * Set up before each test.
-		 *
-		 * @return void
 		 */
 		public function setUp(): void {
 			parent::setUp();

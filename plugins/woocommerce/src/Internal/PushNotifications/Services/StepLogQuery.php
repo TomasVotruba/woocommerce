@@ -290,7 +290,6 @@ class StepLogQuery {
 	 * @param int    $token_id The token to keep.
 	 * @param string $step     The step to report for that token.
 	 * @param string $outcome  The outcome to report for that token.
-	 * @return array
 	 */
 	private static function strip_unrelated_tokens( array $row, int $token_id, string $step, string $outcome ): array {
 		$context = $row['context'] ?? array();
@@ -312,8 +311,6 @@ class StepLogQuery {
 	 * step lines are written and kept, the store's token count, and the caps a
 	 * line's token lists are cut to, so a reader can tell a short list from a
 	 * truncated one.
-	 *
-	 * @return array
 	 *
 	 * @since 11.3.0
 	 */
@@ -395,7 +392,6 @@ class StepLogQuery {
 	 * A step this does not name sorts to the end of its second.
 	 *
 	 * @param array $row The row.
-	 * @return int
 	 */
 	private static function get_order_within_a_second( array $row ): int {
 		return self::STEP_ORDER[ $row['context']['step'] ?? '' ] ?? 0;
@@ -520,7 +516,6 @@ class StepLogQuery {
 	 * Shapes one row for the REST response.
 	 *
 	 * @param array $row The row as a reader produced it.
-	 * @return array
 	 */
 	private static function format_row( array $row ): array {
 		$formatted = array(

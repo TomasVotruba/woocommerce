@@ -569,7 +569,6 @@ class WC_Session_Handler extends WC_Session {
 	 * so custom handlers continue using their own storage implementation.
 	 *
 	 * @since 11.3.0
-	 * @return array
 	 */
 	public function get_session_data_from_storage(): array {
 		$previous_bypass_state      = $this->bypass_session_cache;

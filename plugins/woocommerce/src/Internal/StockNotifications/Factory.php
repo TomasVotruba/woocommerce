@@ -39,8 +39,6 @@ class Factory {
 
 	/**
 	 * Create a dummy notification for preview/testing purposes.
-	 *
-	 * @return Notification
 	 */
 	public static function create_dummy_notification(): Notification {
 		$notification = new Notification();

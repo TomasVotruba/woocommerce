@@ -190,8 +190,6 @@ class OrderController {
 	 * Get the shopper-facing message used when another request holds an order lock.
 	 *
 	 * @since 11.3.0
-	 *
-	 * @return string
 	 */
 	public static function get_order_lock_error_message(): string {
 		return __( 'Your order is still being processed by another request. Please try again.', 'woocommerce' );
@@ -452,7 +450,6 @@ class OrderController {
 	 * shipping line means the order still has a destination and its shipping address must be kept.
 	 *
 	 * @param \WC_Order $order Order to check.
-	 * @return bool
 	 */
 	private static function ships_items_without_methods( \WC_Order $order ): bool {
 		if ( wc_shipping_enabled() && 0 < wc_get_shipping_method_count( true ) ) {
@@ -474,7 +471,6 @@ class OrderController {
 	 * Gets the unfiltered billing address fields that can be copied to shipping.
 	 *
 	 * @param \WC_Order $order Order to read.
-	 * @return array
 	 */
 	private static function get_billing_address_for_shipping( \WC_Order $order ): array {
 		return [
@@ -498,7 +494,6 @@ class OrderController {
 	 * WC_Abstract_Order::get_tax_location() uses the same fallback.
 	 *
 	 * @param \WC_Order $order Order to read.
-	 * @return array
 	 */
 	private static function get_shipping_location( \WC_Order $order ): array {
 		return $order->get_address( $order->get_shipping_country() ? 'shipping' : 'billing' );
@@ -574,7 +569,6 @@ class OrderController {
 	 *
 	 * @param array $old_location Location before the change.
 	 * @param array $new_location Location after the change.
-	 * @return bool
 	 */
 	public static function locations_differ( array $old_location, array $new_location ): bool {
 		foreach ( self::LOCATION_FIELDS as $field ) {
@@ -591,7 +585,6 @@ class OrderController {
 	 *
 	 * @param string $field    Field name.
 	 * @param array  $location Location the field belongs to.
-	 * @return string
 	 */
 	private static function normalize_location_field( string $field, array $location ): string {
 		$value = (string) ( $location[ $field ] ?? '' );

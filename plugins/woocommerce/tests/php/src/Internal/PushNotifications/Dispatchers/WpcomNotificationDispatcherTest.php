@@ -72,8 +72,6 @@ class WpcomNotificationDispatcherTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Returns fake Jetpack options with a site ID.
-	 *
-	 * @return array
 	 */
 	public function filter_jetpack_options(): array {
 		return array( 'id' => 12345 );
@@ -81,8 +79,6 @@ class WpcomNotificationDispatcherTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Returns fake Jetpack private options with a blog token.
-	 *
-	 * @return array
 	 */
 	public function filter_jetpack_private_options(): array {
 		return array( 'blog_token' => 'test.blogtokenvalue' );
@@ -239,8 +235,6 @@ class WpcomNotificationDispatcherTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Returns fake Jetpack options without a site ID.
-	 *
-	 * @return array
 	 */
 	public function filter_jetpack_options_empty(): array {
 		return array();
@@ -419,7 +413,6 @@ class WpcomNotificationDispatcherTest extends WC_Unit_Test_Case {
 	 * @param int    $status_code HTTP status code.
 	 * @param array  $headers     Response headers.
 	 * @param string $body        Response body.
-	 * @return array
 	 */
 	private function make_response( int $status_code, array $headers = array(), string $body = '' ): array {
 		return array(
@@ -436,7 +429,6 @@ class WpcomNotificationDispatcherTest extends WC_Unit_Test_Case {
 	 * Creates a mock Notification instance for testing.
 	 *
 	 * @param array|null $payload The payload to return from to_payload().
-	 * @return NewOrderNotification
 	 */
 	private function create_notification( ?array $payload = array( 'test' => true ) ): NewOrderNotification {
 		$mock = $this->getMockBuilder( NewOrderNotification::class )

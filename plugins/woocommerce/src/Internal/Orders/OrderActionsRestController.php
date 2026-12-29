@@ -46,8 +46,6 @@ class OrderActionsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the WooCommerce REST API namespace for the class.
-	 *
-	 * @return string
 	 */
 	protected function get_rest_api_namespace(): string {
 		return 'order-actions';
@@ -214,8 +212,6 @@ class OrderActionsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for the email_templates action.
-	 *
-	 * @return array
 	 */
 	public function get_schema_for_email_templates(): array {
 		$schema = array(
@@ -247,8 +243,6 @@ class OrderActionsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the schema for all order actions that don't have a separate schema.
-	 *
-	 * @return array
 	 */
 	public function get_schema_for_order_actions(): array {
 		$schema = array(
@@ -386,8 +380,6 @@ class OrderActionsRestController extends RestApiControllerBase {
 	 *
 	 * @param WC_Order   $order               The order.
 	 * @param WC_Email[] $available_templates  Already-filtered available templates.
-	 *
-	 * @return WC_Email|null
 	 */
 	private function select_default_template( WC_Order $order, array $available_templates ): ?WC_Email {
 		if ( empty( $available_templates ) ) {
@@ -459,8 +451,6 @@ class OrderActionsRestController extends RestApiControllerBase {
 	 * Callback to run for GET wc/v3/orders/(?P<id>[\d]+)/actions/email_templates.
 	 *
 	 * @param WP_REST_Request $request The incoming HTTP REST request.
-	 *
-	 * @return array
 	 */
 	protected function get_email_templates( WP_REST_Request $request ): array {
 		$order = wc_get_order( $request->get_param( 'id' ) );
@@ -750,8 +740,6 @@ class OrderActionsRestController extends RestApiControllerBase {
 	 * Based on heuristics in the `wc_create_refund()` function.
 	 *
 	 * @param WC_Order $order An order object.
-	 *
-	 * @return bool
 	 */
 	private function order_is_partially_refunded( WC_Order $order ): bool {
 		$remaining_amount = $order->get_remaining_refund_amount();

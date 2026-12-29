@@ -25,7 +25,6 @@ class Generate_Pattern_Translations {
 	 * @since 11.3.0
 	 *
 	 * @param string $plugin_directory The plugin directory containing patterns.
-	 * @return string
 	 * @throws \RuntimeException When no pattern files are found.
 	 */
 	public function generate( string $plugin_directory ): string {

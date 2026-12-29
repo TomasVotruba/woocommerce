@@ -106,8 +106,6 @@ trait OrderAbilityTrait {
 
 	/**
 	 * Get an order note output schema.
-	 *
-	 * @return array
 	 */
 	protected static function get_order_note_output_schema(): array {
 		return array(
@@ -122,8 +120,6 @@ trait OrderAbilityTrait {
 
 	/**
 	 * Get the schema for a single order in a response.
-	 *
-	 * @return array
 	 */
 	protected static function get_order_output_schema(): array {
 		$schema = array(
@@ -307,7 +303,6 @@ trait OrderAbilityTrait {
 	 *
 	 * @param array         $properties Properties of one line.
 	 * @param string[]|null $item_types Order item types of the line, such as `fee`, to list the extension fields that apply to them. Null lists none.
-	 * @return array
 	 */
 	private static function get_order_lines_schema( array $properties, ?array $item_types = null ): array {
 		$schema = array(
@@ -325,7 +320,6 @@ trait OrderAbilityTrait {
 	 * Field filter for add_fields_schema() that keeps the order item fields that apply to one of the item types.
 	 *
 	 * @param string[] $item_types Order item types, such as `line_item` or `fee`.
-	 * @return callable
 	 */
 	private static function order_item_field_filter( array $item_types ): callable {
 		return static function ( array $args ) use ( $item_types ): bool {
@@ -393,7 +387,6 @@ trait OrderAbilityTrait {
 	 * Check order edit access for an ability input payload.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 *
 	 * @since 10.9.0
 	 */
@@ -407,7 +400,6 @@ trait OrderAbilityTrait {
 	 * Check order read access for an ability input payload.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 *
 	 * @since 11.3.0
 	 */
@@ -421,7 +413,6 @@ trait OrderAbilityTrait {
 	 * Check order delete access for an ability input payload.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 *
 	 * @since 11.4.0
 	 */
@@ -440,7 +431,6 @@ trait OrderAbilityTrait {
 	 *
 	 * @param int    $order_id Order ID.
 	 * @param string $context  Permission context, such as `read` or `edit`.
-	 * @return bool
 	 */
 	protected static function check_order_permission( int $order_id, string $context ): bool {
 		$class_names = \WC_Order_Factory::get_class_names_for_order_ids( array( $order_id ) );
@@ -633,7 +623,6 @@ trait OrderAbilityTrait {
 	 * Format a product line of an order, before extension fields are added.
 	 *
 	 * @param \WC_Order_Item_Product $item Product line.
-	 * @return array
 	 */
 	private static function format_line_item_for_response( \WC_Order_Item_Product $item ): array {
 		$quantity = $item->get_quantity();

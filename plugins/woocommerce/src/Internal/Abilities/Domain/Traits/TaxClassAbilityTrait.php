@@ -32,7 +32,6 @@ trait TaxClassAbilityTrait {
 	 * Get a stored tax class by its exact slug. WC_Tax::get_tax_class_by() compares loosely and would take the class 07 for 7.
 	 *
 	 * @param string $slug Tax class slug.
-	 * @return \stdClass|null
 	 */
 	private static function get_stored_class( string $slug ): ?\stdClass {
 		return array_column( \WC_Tax::get_tax_rate_classes(), null, 'slug' )[ $slug ] ?? null;
@@ -53,8 +52,6 @@ trait TaxClassAbilityTrait {
 
 	/**
 	 * Get the schema of a tax class in a response.
-	 *
-	 * @return array
 	 */
 	private static function get_class_output_schema(): array {
 		return array(

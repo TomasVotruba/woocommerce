@@ -40,7 +40,6 @@ class Checkout extends \WC_Unit_Test_Case {
 	/**
 	 * Set up the test. Creates a AssetDataRegistryMock.
 	 *
-	 * @return void
 	 * @throws \Exception If the API class is not registered with container.
 	 */
 	public function setUp(): void {
@@ -58,8 +57,6 @@ class Checkout extends \WC_Unit_Test_Case {
 
 	/**
 	 * Tear down after test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		parent::tearDown();

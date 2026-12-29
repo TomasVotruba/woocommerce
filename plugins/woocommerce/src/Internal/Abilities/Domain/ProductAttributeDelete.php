@@ -68,7 +68,6 @@ class ProductAttributeDelete extends ActionableAbility {
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.5.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -120,7 +119,6 @@ class ProductAttributeDelete extends ActionableAbility {
 	 * Check product attribute delete access.
 	 *
 	 * @since 11.5.0
-	 * @return bool
 	 */
 	public static function can_delete_attribute(): bool {
 		return self::can_manage_product_attributes( 'delete' );
@@ -137,8 +135,6 @@ class ProductAttributeDelete extends ActionableAbility {
 
 	/**
 	 * A delete writes no extension fields.
-	 *
-	 * @return bool
 	 */
 	protected function writes_extension_fields(): bool {
 		return false;
@@ -279,8 +275,6 @@ class ProductAttributeDelete extends ActionableAbility {
 
 	/**
 	 * Get the schema of the usage counts.
-	 *
-	 * @return array
 	 */
 	private static function get_usage_schema(): array {
 		return array(

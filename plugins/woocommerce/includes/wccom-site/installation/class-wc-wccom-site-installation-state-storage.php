@@ -16,7 +16,6 @@ class WC_WCCOM_Site_Installation_State_Storage {
 	 * Get state from storage.
 	 *
 	 * @param int $product_id The product ID.
-	 * @return WC_WCCOM_Site_Installation_State|null
 	 */
 	public static function get_state( $product_id ) : ?WC_WCCOM_Site_Installation_State {
 		$storage_key = self::get_storage_key( $product_id );
@@ -50,7 +49,6 @@ class WC_WCCOM_Site_Installation_State_Storage {
 	 * Save state to storage.
 	 *
 	 * @param WC_WCCOM_Site_Installation_State $state The state to save.
-	 * @return bool
 	 */
 	public static function save_state( WC_WCCOM_Site_Installation_State $state ) : bool {
 		$storage_key = self::get_storage_key( $state->get_product_id() );
@@ -79,7 +77,6 @@ class WC_WCCOM_Site_Installation_State_Storage {
 	 * Delete state from storage.
 	 *
 	 * @param WC_WCCOM_Site_Installation_State $state The state to delete.
-	 * @return bool
 	 */
 	public static function delete_state( WC_WCCOM_Site_Installation_State $state ) : bool {
 		$storage_key = self::get_storage_key( $state->get_product_id() );
@@ -91,7 +88,6 @@ class WC_WCCOM_Site_Installation_State_Storage {
 	 * Get the storage key for a product ID.
 	 *
 	 * @param int $product_id The product ID.
-	 * @return string
 	 */
 	protected static function get_storage_key( $product_id ) : string {
 		return sprintf( 'wccom-product-installation-state-%d', $product_id );

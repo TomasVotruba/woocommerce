@@ -123,7 +123,6 @@ class Capabilities {
 	 * explicit `woocommerce_pos_*` cap like anyone else.
 	 *
 	 * @param int $user_id Target user.
-	 * @return bool
 	 *
 	 * @since 11.0.0
 	 */

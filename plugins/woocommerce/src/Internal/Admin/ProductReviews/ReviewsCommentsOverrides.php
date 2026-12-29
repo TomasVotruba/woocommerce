@@ -21,7 +21,6 @@ class ReviewsCommentsOverrides {
 	 * Excludes product reviews from showing in the comments page.
 	 *
 	 * @param array|mixed $args {@see WP_Comment_Query} query args.
-	 * @return array
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */

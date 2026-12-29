@@ -211,8 +211,6 @@ final class MappingResolver {
 	 * @since 11.5.0
 	 *
 	 * @param string $target The mapping target to check.
-	 *
-	 * @return bool
 	 */
 	public function is_valid_target( string $target ): bool {
 		if ( isset( $this->get_valid_targets()[ $target ] ) ) {
@@ -302,8 +300,6 @@ final class MappingResolver {
 	 * internal once a saved product is read, so those count too. The match ignores case.
 	 *
 	 * @param string $key Meta key.
-	 *
-	 * @return bool
 	 */
 	private function is_internal_meta_key( string $key ): bool {
 		if ( null === $this->internal_meta_keys ) {

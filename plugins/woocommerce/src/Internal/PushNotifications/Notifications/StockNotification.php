@@ -130,8 +130,6 @@ class StockNotification extends Notification {
 	/**
 	 * Returns the stock event type.
 	 *
-	 * @return string
-	 *
 	 * @since 10.9.0
 	 */
 	public function get_event_type(): string {
@@ -194,8 +192,6 @@ class StockNotification extends Notification {
 	 * Returns the WPCOM-ready payload for this notification.
 	 *
 	 * Returns null if the product no longer exists.
-	 *
-	 * @return array|null
 	 *
 	 * @since 10.9.0
 	 */
@@ -310,7 +306,6 @@ class StockNotification extends Notification {
 	 * claimed, sent and triggered markers.
 	 *
 	 * @param string $key The unscoped meta key.
-	 * @return string
 	 *
 	 * @since 11.2.0
 	 */

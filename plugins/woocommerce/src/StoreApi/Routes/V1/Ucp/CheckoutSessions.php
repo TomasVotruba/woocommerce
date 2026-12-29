@@ -164,8 +164,6 @@ class CheckoutSessions extends AbstractCheckoutRoute {
 	 * @param array<string, mixed> $state Checkout state.
 	 *
 	 * @phpstan-param \WP_REST_Request<array<string, mixed>> $request
-	 *
-	 * @return \WP_REST_Response
 	 */
 	private function existing_checkout_response( \WP_REST_Request $request, string $checkout_id, array $state ): \WP_REST_Response {
 		$response = $this->checkout_response( $checkout_id, $state );

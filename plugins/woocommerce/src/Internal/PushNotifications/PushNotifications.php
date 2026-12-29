@@ -64,8 +64,6 @@ class PushNotifications {
 	/**
 	 * Registers initialisation tasks to the `init` hook.
 	 *
-	 * @return void
-	 *
 	 * @since 10.4.0
 	 */
 	public function register(): void {
@@ -74,8 +72,6 @@ class PushNotifications {
 
 	/**
 	 * Loads the push notifications class.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 */
@@ -135,7 +131,6 @@ class PushNotifications {
 	 * Registers the push token custom post type.
 	 *
 	 * @since 10.5.0
-	 * @return void
 	 */
 	public function register_post_types(): void {
 		register_post_type(
@@ -166,8 +161,6 @@ class PushNotifications {
 	 * The module runs on the remote proxy driver, so it is enabled exactly when
 	 * that driver can send (feature not disabled and Jetpack connected). Memoize
 	 * the value so we only check once per request.
-	 *
-	 * @return bool
 	 *
 	 * @since 10.4.0
 	 */
@@ -200,8 +193,6 @@ class PushNotifications {
 	 *
 	 * Autoloaded because the order trigger reads it whenever an order moves
 	 * into a notifiable status.
-	 *
-	 * @return void
 	 */
 	private function record_enabled_at(): void {
 		if ( false === get_option( self::ENABLED_AT_OPTION ) ) {

@@ -29,8 +29,6 @@ class ExperimentalShippingRecommendationTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Set things up before each test case.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -41,8 +39,6 @@ class ExperimentalShippingRecommendationTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Clean up after each test case.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		parent::tearDown();

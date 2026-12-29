@@ -14,8 +14,6 @@ namespace Automattic\WooCommerce\Blueprint\ResourceStorages;
 interface ResourceStorage {
 	/**
 	 * Return supported resource type.
-	 *
-	 * @return string
 	 */
 	public function get_supported_resource(): string;
 

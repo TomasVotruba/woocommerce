@@ -40,8 +40,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Set up the test environment.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -69,8 +67,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Tear down the test environment.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		delete_option( 'woocommerce_paypal_client_id_live' );
@@ -87,8 +83,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_options returns correct structure with common options and specific options.
-	 *
-	 * @return void
 	 */
 	public function test_get_options_returns_correct_structure(): void {
 		// Mock get_client_id and get_page_type to return test values.
@@ -116,8 +110,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_common_options returns correct default values.
-	 *
-	 * @return void
 	 */
 	public function test_get_common_options_returns_correct_defaults(): void {
 		// Mock get_client_id to return a test client ID.
@@ -145,7 +137,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param bool   $is_cart Whether the current page is a cart page.
 	 * @param string $expected_page_type The expected page type.
-	 * @return void
 	 *
 	 * @dataProvider provider_page_type_scenarios
 	 */
@@ -164,8 +155,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for page type test scenarios.
-	 *
-	 * @return array
 	 */
 	public function provider_page_type_scenarios(): array {
 		return array(
@@ -182,8 +171,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_client_id returns null when Orders v2 is not enabled.
-	 *
-	 * @return void
 	 */
 	public function test_get_client_id_returns_null_when_orders_v2_disabled(): void {
 		$this->mock_gateway->method( 'should_use_orders_v2' )->willReturn( false );
@@ -195,8 +182,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_client_id returns cached value when available.
-	 *
-	 * @return void
 	 */
 	public function test_get_client_id_returns_cached_value(): void {
 		$this->mock_gateway->testmode = false;
@@ -211,8 +196,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_client_id uses sandbox option when testmode is enabled.
-	 *
-	 * @return void
 	 */
 	public function test_get_client_id_uses_sandbox_option_in_testmode(): void {
 		$this->mock_gateway->testmode = true;
@@ -227,8 +210,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_client_id fetches from API when not cached.
-	 *
-	 * @return void
 	 */
 	public function test_get_client_id_fetches_from_api_when_not_cached(): void {
 		$mock_request = $this->createMock( \WC_Gateway_Paypal_Request::class );
@@ -249,8 +230,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_client_id returns null when API fails.
-	 *
-	 * @return void
 	 */
 	public function test_get_client_id_returns_null_when_api_fails(): void {
 		$mock_request = $this->createMock( \WC_Gateway_Paypal_Request::class );
@@ -279,7 +258,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 	 * @param bool   $is_cart Whether the current page is cart.
 	 * @param string $post_type The post type.
 	 * @param bool   $expected_contains Whether the expected contains.
-	 * @return void
 	 */
 	public function test_get_current_page_for_app_switch(
 		string $page_type,
@@ -339,8 +317,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for app switch URL test scenarios.
-	 *
-	 * @return array
 	 */
 	public function provider_app_switch_url_scenarios(): array {
 		return array(
@@ -370,8 +346,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_current_page_for_app_switch returns empty string for other pages.
-	 *
-	 * @return void
 	 */
 	public function test_get_current_page_for_app_switch_returns_empty_for_other_pages(): void {
 		// Create a test post.
@@ -415,7 +389,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 	 * @param string $buttons_option    The buttons option value ('yes' or 'no').
 	 * @param bool   $expected_result   The expected result from is_enabled().
 	 * @param string $description       Description of the test scenario.
-	 * @return void
 	 */
 	public function test_is_enabled_returns_correct_value(
 		bool $orders_v2_enabled,
@@ -438,8 +411,6 @@ class ButtonsTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for is_enabled test scenarios.
-	 *
-	 * @return array
 	 */
 	public function provider_is_enabled_scenarios(): array {
 		return array(

@@ -23,8 +23,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 
 	/**
 	 * Register hooks.
-	 *
-	 * @return void
 	 */
 	public function register(): void {
 		if ( ! is_admin() ) {
@@ -102,7 +100,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 * @internal
 	 *
 	 * @param string $taxonomy Taxonomy slug.
-	 * @return void
 	 */
 	public function add_product_attribute_term_fields( $taxonomy ): void {
 		if ( ! VisualAttributeTermMeta::is_visual_attribute_taxonomy( $taxonomy ) ) {
@@ -118,7 +115,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 * @internal
 	 *
 	 * @param \WP_Term $term Current term.
-	 * @return void
 	 */
 	public function edit_product_attribute_term_fields( $term ): void {
 		if ( ! VisualAttributeTermMeta::is_visual_attribute_taxonomy( $term->taxonomy ) ) {
@@ -132,8 +128,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 * Render visual fields for the add attribute term modal.
 	 *
 	 * @internal
-	 *
-	 * @return void
 	 */
 	public static function render_add_attribute_term_modal_fields(): void {
 		self::render_div_visual_attribute_fields( 'wc-modal-add-attribute-term-' );
@@ -143,7 +137,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 * Render visual attribute fields for add forms.
 	 *
 	 * @param string $field_id_prefix Field ID prefix.
-	 * @return void
 	 */
 	private static function render_div_visual_attribute_fields( string $field_id_prefix ): void {
 		?>
@@ -164,7 +157,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 * Render visual attribute fields for edit forms.
 	 *
 	 * @param \WP_Term $term Current term.
-	 * @return void
 	 */
 	private static function render_table_visual_attribute_fields( \WP_Term $term ): void {
 		$color_value  = get_term_meta( $term->term_id, 'color', true );
@@ -199,7 +191,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 *
 	 * @param string $field_id_prefix Field ID prefix.
 	 * @param string $selected_type Selected visual type.
-	 * @return void
 	 */
 	private static function render_visual_type_inputs( string $field_id_prefix, string $selected_type ): void {
 		$color_id = $field_id_prefix . 'visual-type-color';
@@ -235,7 +226,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 *
 	 * @param string $field_id_prefix Field ID prefix.
 	 * @param string $color_value Color value.
-	 * @return void
 	 */
 	private static function render_color_input( string $field_id_prefix, string $color_value ): void {
 		?>
@@ -249,7 +239,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 *
 	 * @param string $field_id_prefix Field ID prefix.
 	 * @param string $color_value Color value.
-	 * @return void
 	 */
 	private static function render_color_input_control( string $field_id_prefix, string $color_value ): void {
 		?>
@@ -262,7 +251,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 *
 	 * @param string $field_id_prefix Field ID prefix.
 	 * @param int    $image_value Image attachment ID.
-	 * @return void
 	 */
 	private static function render_image_input( string $field_id_prefix, int $image_value ): void {
 		?>
@@ -276,7 +264,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 *
 	 * @param string $field_id_prefix Field ID prefix.
 	 * @param int    $image_value Image attachment ID.
-	 * @return void
 	 */
 	private static function render_image_input_control( string $field_id_prefix, int $image_value ): void {
 		?>
@@ -288,7 +275,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 * Get color input ID.
 	 *
 	 * @param string $field_id_prefix Field ID prefix.
-	 * @return string
 	 */
 	private static function get_color_input_id( string $field_id_prefix ): string {
 		return $field_id_prefix . 'color';
@@ -298,7 +284,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 * Get image input ID.
 	 *
 	 * @param string $field_id_prefix Field ID prefix.
-	 * @return string
 	 */
 	private static function get_image_input_id( string $field_id_prefix ): string {
 		return $field_id_prefix . 'image';
@@ -308,8 +293,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 * Enqueue the visual attribute script.
 	 *
 	 * @internal
-	 *
-	 * @return void
 	 */
 	public function enqueue_visual_attribute_script(): void {
 		$screen = get_current_screen();
@@ -343,7 +326,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 * @param mixed  $term_id Term ID being saved.
 	 * @param mixed  $tt_id Term taxonomy ID.
 	 * @param string $taxonomy Taxonomy slug.
-	 * @return void
 	 */
 	public function save_product_attribute_term_fields( $term_id, $tt_id = '', $taxonomy = '' ): void {
 		if ( $this->is_ajax_add_attribute_request() ) {
@@ -360,7 +342,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 *
 	 * @param array  $columns  Existing columns.
 	 * @param string $taxonomy Taxonomy slug.
-	 * @return array
 	 */
 	public function add_term_visual_column( $columns, $taxonomy ): array {
 		if ( ! VisualAttributeTermMeta::is_visual_attribute_taxonomy( $taxonomy ) ) {
@@ -422,8 +403,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 
 	/**
 	 * Check whether the current request is the add attribute AJAX action.
-	 *
-	 * @return bool
 	 */
 	private function is_ajax_add_attribute_request(): bool {
 		$action = isset( $_REQUEST['action'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -433,8 +412,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 
 	/**
 	 * Get current taxonomy from request.
-	 *
-	 * @return string
 	 */
 	private function get_current_taxonomy(): string {
 		return isset( $_GET['taxonomy'] ) ? sanitize_text_field( wp_unslash( $_GET['taxonomy'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -492,7 +469,6 @@ class VisualAttributeTermAdmin implements RegisterHooksInterface {
 	 * @internal
 	 *
 	 * @param int $attribute_id Attribute ID.
-	 * @return void
 	 */
 	public static function seed_visual_attribute_terms( int $attribute_id ): void {
 		if ( 0 >= $attribute_id ) {

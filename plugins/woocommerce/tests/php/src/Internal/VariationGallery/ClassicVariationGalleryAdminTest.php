@@ -187,7 +187,6 @@ class ClassicVariationGalleryAdminTest extends \WC_Unit_Test_Case {
 	 * Render the gallery field for a variation.
 	 *
 	 * @param WC_Product_Variation $variation Variation object.
-	 * @return string
 	 */
 	private function render_variation_gallery_field( WC_Product_Variation $variation ): string {
 		ob_start();
@@ -198,8 +197,6 @@ class ClassicVariationGalleryAdminTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a variation that inherits its parent's image.
-	 *
-	 * @return WC_Product_Variation
 	 */
 	private function create_variation_inheriting_parent_image(): WC_Product_Variation {
 		$variation = $this->create_variation();
@@ -213,8 +210,6 @@ class ClassicVariationGalleryAdminTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a variation for testing.
-	 *
-	 * @return WC_Product_Variation
 	 */
 	private function create_variation(): WC_Product_Variation {
 		$product = WC_Helper_Product::create_variation_product();
@@ -224,7 +219,6 @@ class ClassicVariationGalleryAdminTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * @param string $title Attachment title.
-	 * @return int
 	 */
 	private function create_attachment( string $title ): int {
 		$attachment_id = wp_insert_attachment(

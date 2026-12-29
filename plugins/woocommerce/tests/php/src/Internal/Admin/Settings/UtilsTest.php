@@ -34,8 +34,6 @@ class UtilsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for the test_order_map_apply_mappings test.
-	 *
-	 * @return array
 	 */
 	public function data_provider_order_map_apply_mappings(): array {
 		return array(
@@ -945,8 +943,6 @@ class UtilsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for the test_order_map_move_at_order test.
-	 *
-	 * @return array
 	 */
 	public function data_provider_order_map_move_at_order(): array {
 		return array(
@@ -1139,8 +1135,6 @@ class UtilsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for the test_order_map_place_at_order test.
-	 *
-	 * @return array
 	 */
 	public function data_provider_order_map_place_at_order(): array {
 		return array(
@@ -1377,8 +1371,6 @@ class UtilsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for the test_order_map_normalize test.
-	 *
-	 * @return array
 	 */
 	public function data_provider_order_map_normalize(): array {
 		return array(
@@ -1562,8 +1554,6 @@ class UtilsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for the test_normalize_plugin_slug test.
-	 *
-	 * @return array
 	 */
 	public function data_provider_normalize_plugin_slug(): array {
 		return array(
@@ -1629,8 +1619,6 @@ class UtilsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for the test_truncate_with_words test.
-	 *
-	 * @return array
 	 */
 	public function data_provider_truncate_with_words(): array {
 		return array(
@@ -1682,8 +1670,6 @@ class UtilsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for the truncate_with_words_append test.
-	 *
-	 * @return array
 	 */
 	public function data_provider_truncate_with_words_append(): array {
 		return array(

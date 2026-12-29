@@ -21,8 +21,6 @@ use WP_REST_Request;
 abstract class AbstractLineItemSchema extends AbstractSchema {
 	/**
 	 * Get the meta data schema shared by all line item schemas.
-	 *
-	 * @return array
 	 */
 	protected function get_meta_data_schema(): array {
 		return array(
@@ -88,8 +86,6 @@ abstract class AbstractLineItemSchema extends AbstractSchema {
 
 	/**
 	 * Get the taxes schema shared by line item schemas.
-	 *
-	 * @return array
 	 */
 	protected function get_taxes_schema(): array {
 		return array(

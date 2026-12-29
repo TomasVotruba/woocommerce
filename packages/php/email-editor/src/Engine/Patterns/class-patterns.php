@@ -14,8 +14,6 @@ namespace Automattic\WooCommerce\EmailEditor\Engine\Patterns;
 class Patterns {
 	/**
 	 * Initialize block patterns.
-	 *
-	 * @return void
 	 */
 	public function initialize(): void {
 		$this->register_block_pattern_categories();
@@ -23,8 +21,6 @@ class Patterns {
 
 	/**
 	 * Register block pattern category.
-	 *
-	 * @return void
 	 */
 	private function register_block_pattern_categories(): void {
 		$categories = array(

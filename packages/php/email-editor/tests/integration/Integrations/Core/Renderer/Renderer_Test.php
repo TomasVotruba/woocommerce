@@ -492,7 +492,6 @@ class Renderer_Test extends \Email_Editor_Integration_Test_Case {
 	 * @param string $html HTML content.
 	 * @param string $block_class Block class.
 	 * @param string $tag Tag name.
-	 * @return string
 	 */
 	private function extractBlockHtml( string $html, string $block_class, string $tag ): string {
 		$doc = new \DOMDocument();

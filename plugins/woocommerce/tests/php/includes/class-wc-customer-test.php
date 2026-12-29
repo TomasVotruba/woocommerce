@@ -182,8 +182,6 @@ class WC_Customer_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Get a customer whose US shipping address has everything but a postcode.
-	 *
-	 * @return WC_Customer
 	 */
 	private function get_customer_without_shipping_postcode(): WC_Customer {
 		$customer = new WC_Customer();

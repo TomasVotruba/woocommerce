@@ -350,8 +350,6 @@ $on_duplicate_clause
 
 	/**
 	 * Create a fulltext index on order address table.
-	 *
-	 * @return void
 	 */
 	public function create_fts_index_order_address_table(): void {
 		global $wpdb;
@@ -364,8 +362,6 @@ $on_duplicate_clause
 	 * Helper method to drop the fulltext index on order address table.
 	 *
 	 * @since 9.4.0
-	 *
-	 * @return void
 	 */
 	public function drop_fts_index_order_address_table(): void {
 		global $wpdb;
@@ -404,8 +400,6 @@ $on_duplicate_clause
 
 	/**
 	 * Check if fulltext index with key `order_addresses_fts` on order address table exists.
-	 *
-	 * @return bool
 	 */
 	public function fts_index_on_order_address_table_exists(): bool {
 		global $wpdb;
@@ -416,8 +410,6 @@ $on_duplicate_clause
 
 	/**
 	 * Create a fulltext index on order item table.
-	 *
-	 * @return void
 	 */
 	public function create_fts_index_order_item_table(): void {
 		global $wpdb;
@@ -428,8 +420,6 @@ $on_duplicate_clause
 
 	/**
 	 * Check if fulltext index with key `order_item_fts` on order item table exists.
-	 *
-	 * @return bool
 	 */
 	public function fts_index_on_order_item_table_exists(): bool {
 		global $wpdb;
@@ -446,7 +436,6 @@ $on_duplicate_clause
 	 * @since 11.3.0
 	 *
 	 * @param string[] $prefixes Transient name prefixes, without the "_transient_" part. Empty prefixes are ignored.
-	 * @return void
 	 */
 	public function delete_transients_by_prefix( array $prefixes ): void {
 		global $wpdb;

@@ -545,7 +545,6 @@ final class Cycle {
 	 * so storage hydration keeps an unregistered stored value.
 	 *
 	 * @param mixed $status Raw status value (a CycleStatus, null, or a status string).
-	 * @return CycleStatus
 	 * @throws InvalidInputException If a status string is not a well-formed status slug.
 	 */
 	private static function coerce_status( $status ): CycleStatus {

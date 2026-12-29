@@ -96,8 +96,6 @@ class AsyncGenerator {
 	 * Register hooks for the async generator.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return void
 	 */
 	public function register_hooks(): void {
 		add_action( self::FEED_GENERATION_ACTION, array( $this, 'feed_generation_action' ) );
@@ -166,7 +164,6 @@ class AsyncGenerator {
 	 * Schedules (and immediately dispatches) an async action to process a feed generation chunk.
 	 *
 	 * @param string $option_key The option key for the feed generation status.
-	 * @return void
 	 */
 	private function schedule_generation_action( string $option_key ): void {
 		// Deliberately not enqueued as "unique": Action Scheduler's uniqueness check matches on hook +
@@ -331,8 +328,6 @@ class AsyncGenerator {
 	 *
 	 * These only affect the current process and never lower an already higher limit. They cannot
 	 * override a hard host/server request timeout or Action Scheduler's failure period.
-	 *
-	 * @return void
 	 */
 	private function raise_resource_limits(): void {
 		wp_raise_memory_limit( 'admin' );
@@ -428,7 +423,6 @@ class AsyncGenerator {
 	 *
 	 * @param array  $status     The invalidated status being discarded.
 	 * @param string $option_key The option key for the feed generation status.
-	 * @return void
 	 */
 	private function reduce_chunk_size_if_stuck( array $status, string $option_key ): void {
 		if ( self::STATE_IN_PROGRESS === ( $status['state'] ?? '' ) ) {
@@ -511,7 +505,6 @@ class AsyncGenerator {
 	 * Applies the dynamic field arguments to the product mapper.
 	 *
 	 * @param array $args The feed generation arguments.
-	 * @return void
 	 */
 	private function apply_mapper_args( array $args ): void {
 		if ( isset( $args['_product_fields'] ) && is_string( $args['_product_fields'] ) && '' !== $args['_product_fields'] ) {
@@ -528,7 +521,6 @@ class AsyncGenerator {
 	 * Completed feeds expose a full path; in-progress chunked feeds only track a file name.
 	 *
 	 * @param array $status The feed generation status.
-	 * @return void
 	 */
 	private function discard_feed( array $status ): void {
 		// A completed feed exposes a full path; an in-progress chunked feed only tracks a file name.

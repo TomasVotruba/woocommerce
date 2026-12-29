@@ -113,8 +113,6 @@ class LogHandlerFileV2 extends WC_Log_Handler {
 
 	/**
 	 * Figures out a source string to use for a log entry based on where the log method was called from.
-	 *
-	 * @return string
 	 */
 	protected function determine_source(): string {
 		$source_roots = array(

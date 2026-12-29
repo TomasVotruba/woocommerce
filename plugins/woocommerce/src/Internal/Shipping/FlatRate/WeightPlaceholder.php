@@ -27,7 +27,6 @@ class WeightPlaceholder {
 	 * Get the total weight of the shippable items in a package, in the store's weight unit.
 	 *
 	 * @param array $package Package of items from the cart.
-	 * @return float
 	 *
 	 * @since 11.3.0
 	 */
@@ -44,7 +43,6 @@ class WeightPlaceholder {
 	 * cost formula sees, hook `woocommerce_evaluate_shipping_cost_args` and change its `weight` argument.
 	 *
 	 * @param array $items Cart items, in the shape of a package's `contents`.
-	 * @return float
 	 *
 	 * @since 11.3.0
 	 */
@@ -73,7 +71,6 @@ class WeightPlaceholder {
 	 * @since 11.3.0
 	 *
 	 * @param string $sum Cost formula.
-	 * @return void
 	 * @throws \InvalidArgumentException If a weight limit or range is invalid.
 	 */
 	public function validate( string $sum ): void {
@@ -113,7 +110,6 @@ class WeightPlaceholder {
 	 *
 	 * @param string $sum    Cost formula.
 	 * @param mixed  $weight Package weight. Anything non-numeric counts as zero.
-	 * @return string
 	 *
 	 * @since 11.3.0
 	 */
@@ -136,7 +132,6 @@ class WeightPlaceholder {
 	 * way wc_get_weight() clamps them.
 	 *
 	 * @param mixed $weight Weight to coerce.
-	 * @return float
 	 */
 	private function normalize( $weight ): float {
 		return is_numeric( $weight ) ? max( 0.0, (float) $weight ) : 0.0;
@@ -148,7 +143,6 @@ class WeightPlaceholder {
 	 *
 	 * @param float        $weight Weight, in the store's weight unit.
 	 * @param array|string $atts   Placeholder attributes, as returned by shortcode_parse_atts().
-	 * @return string
 	 */
 	private function clamp( float $weight, $atts ): string {
 		// shortcode_parse_atts() returns the raw string when there are no attributes to parse.

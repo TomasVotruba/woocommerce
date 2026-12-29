@@ -137,7 +137,6 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 * summing it in would report a part that is short with nothing saying so.
 	 *
 	 * @param string $column Column holding the part, `order_taxable_amount` or `shipping_taxable_amount`.
-	 * @return string
 	 */
 	private static function taxable_amount_part_column( string $column ): string {
 		return "CASE WHEN MAX( {$column} IS NULL ) = 1 THEN NULL ELSE SUM({$column}) END as {$column}";
@@ -203,7 +202,6 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 * `WC_Tax::format_tax_rate_country()` only uppercases it.
 	 *
 	 * @param string $code Country code.
-	 * @return string
 	 */
 	private static function normalize_country_code( string $code ): string {
 		return strtoupper( trim( $code ) );
@@ -217,7 +215,6 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 * never wrote.
 	 *
 	 * @param string $code State code.
-	 * @return string
 	 */
 	private static function normalize_state_code( string $code ): string {
 		return strtoupper( sanitize_key( $code ) );
@@ -344,7 +341,6 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 * Check if the wc_order_tax_lookup table has a column.
 	 *
 	 * @param string $column Column name.
-	 * @return bool
 	 */
 	private static function lookup_has_column( string $column ): bool {
 		$blog_id = get_current_blog_id();
@@ -632,8 +628,6 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 * @since 11.2.0
-	 *
-	 * @return bool
 	 */
 	public static function lookup_is_keyed_by_order_item(): bool {
 		global $wpdb;
@@ -671,8 +665,6 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 * @since 11.2.0
-	 *
-	 * @return string
 	 */
 	public static function get_legacy_row_condition(): string {
 		$table_name = self::get_db_table_name();

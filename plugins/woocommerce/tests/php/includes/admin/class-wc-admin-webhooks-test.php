@@ -308,7 +308,6 @@ class WC_Admin_Webhooks_Test extends WC_Unit_Test_Case {
 	 * Run a callback that redirects and return the location it redirected to.
 	 *
 	 * @param callable $callback Callback expected to redirect.
-	 * @return string
 	 */
 	private function capture_redirect( callable $callback ): string {
 		$redirect = '';
@@ -337,7 +336,6 @@ class WC_Admin_Webhooks_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $status           Initial status.
 	 * @param bool   $pending_delivery Whether the webhook still needs its first ping.
-	 * @return WC_Webhook
 	 */
 	private function create_webhook( string $status, bool $pending_delivery = false ): WC_Webhook {
 		$webhook = new WC_Webhook();

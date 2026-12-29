@@ -33,8 +33,6 @@ class ExtensionsQuery extends AbstractDomainAbility implements AbilityDefinition
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -43,8 +41,6 @@ class ExtensionsQuery extends AbstractDomainAbility implements AbilityDefinition
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -131,8 +127,6 @@ class ExtensionsQuery extends AbstractDomainAbility implements AbilityDefinition
 
 	/**
 	 * Only users who can open WooCommerce > Extensions, as for its featured products REST route.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.5.0
 	 */
@@ -296,8 +290,6 @@ class ExtensionsQuery extends AbstractDomainAbility implements AbilityDefinition
 
 	/**
 	 * Report the rate limit with the wait the backoff observes.
-	 *
-	 * @return \WP_Error
 	 */
 	private static function rate_limited_error(): \WP_Error {
 		$retry_after = \WC_Helper_API_Backoff::get_retry_after( \WC_Helper_API_Backoff::REQUEST_TYPE_MARKETPLACE_SEARCH );
@@ -345,7 +337,6 @@ class ExtensionsQuery extends AbstractDomainAbility implements AbilityDefinition
 	 * Map WooCommerce.com products to the output schema, with their state on this store.
 	 *
 	 * @param array $products Products as WooCommerce.com returns them.
-	 * @return array
 	 */
 	private static function prepare_extensions( array $products ): array {
 		$extensions  = array();
@@ -425,7 +416,6 @@ class ExtensionsQuery extends AbstractDomainAbility implements AbilityDefinition
 	 *
 	 * @param int    $id   WooCommerce.com product ID.
 	 * @param string $name Product name, searched for so the product is among the results.
-	 * @return string
 	 */
 	private static function get_install_url( int $id, string $name ): string {
 		return add_query_arg(
@@ -489,7 +479,6 @@ class ExtensionsQuery extends AbstractDomainAbility implements AbilityDefinition
 	 * Decode the HTML that WooCommerce.com puts in titles and excerpts.
 	 *
 	 * @param mixed $value Value from WooCommerce.com.
-	 * @return string
 	 */
 	private static function plain_text( $value ): string {
 		return is_string( $value ) ? trim( html_entity_decode( wp_strip_all_tags( $value ), ENT_QUOTES, 'UTF-8' ) ) : '';
@@ -499,7 +488,6 @@ class ExtensionsQuery extends AbstractDomainAbility implements AbilityDefinition
 	 * Remove the `utm_*` parameters WooCommerce.com adds to product links.
 	 *
 	 * @param string $url Product link.
-	 * @return string
 	 */
 	private static function strip_tracking( string $url ): string {
 		$query = wp_parse_url( $url, PHP_URL_QUERY );
@@ -519,8 +507,6 @@ class ExtensionsQuery extends AbstractDomainAbility implements AbilityDefinition
 
 	/**
 	 * Get the schema of one Marketplace product.
-	 *
-	 * @return array
 	 */
 	private static function get_extension_output_schema(): array {
 		return array(

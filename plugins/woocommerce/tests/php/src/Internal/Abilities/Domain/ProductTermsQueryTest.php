@@ -641,7 +641,6 @@ class ProductTermsQueryTest extends \WC_Unit_Test_Case {
 	 * Product categories the ability returns for a search.
 	 *
 	 * @param string $search Search input.
-	 * @return array
 	 */
 	private function search_categories( string $search ): array {
 		$ability = new \WP_Ability( ProductTermsQuery::get_name(), ProductTermsQuery::get_registration_args() );

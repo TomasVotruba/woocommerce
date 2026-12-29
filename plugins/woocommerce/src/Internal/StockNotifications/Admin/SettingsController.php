@@ -98,8 +98,6 @@ class SettingsController {
 	 *
 	 * Static because the Inventory section lists them whether or not the feature is enabled,
 	 * while this controller only loads with the feature.
-	 *
-	 * @return array
 	 */
 	public static function get_inventory_settings(): array {
 		/**

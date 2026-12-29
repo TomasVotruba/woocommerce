@@ -49,7 +49,6 @@ class ShippingUtil {
 	 *
 	 * @param int|string $package_key Package key, as used in `chosen_shipping_methods`.
 	 * @param mixed      $rate_id     Rate id to check. Only strings can match.
-	 * @return bool
 	 */
 	public static function is_shipping_rate_listed( $package_key, $rate_id ): bool {
 		if ( ! is_string( $rate_id ) || ( ! is_int( $package_key ) && ! is_string( $package_key ) ) || ! is_callable( array( WC()->session, 'get' ) ) ) {

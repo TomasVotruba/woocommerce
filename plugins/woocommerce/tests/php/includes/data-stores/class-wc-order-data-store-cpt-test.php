@@ -48,8 +48,6 @@ class WC_Order_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Store the COT state before the test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -58,8 +56,6 @@ class WC_Order_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Restore the COT state after the test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		$this->disable_cogs_feature();
@@ -308,8 +304,6 @@ class WC_Order_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 	/**
 	 * Test the untrashing an order works as expected when done in an agnostic way (ie, not depending directly on
 	 * functions such as `wp_untrash_post()`.
-	 *
-	 * @return void
 	 */
 	public function test_untrash(): void {
 		$order           = WC_Helper_Order::create_order();
@@ -428,8 +422,6 @@ class WC_Order_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 	/**
 	 * No-op listener used as a stable, uniquely-identified probe by
 	 * {@see test_untrash_preserves_email_hook_callback_order()}.
-	 *
-	 * @return void
 	 */
 	public static function untrash_email_hook_order_probe(): void {}
 
@@ -628,7 +620,6 @@ class WC_Order_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 	 * Count the metadata rows stored for an order item.
 	 *
 	 * @param int $item_id Order item ID.
-	 * @return int
 	 */
 	private function get_item_meta_count( int $item_id ): int {
 		global $wpdb;
@@ -2229,8 +2220,6 @@ class WC_Order_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_malformed_query_arg_returns_no_orders.
-	 *
-	 * @return array
 	 */
 	public function malformed_query_arg_provider(): array {
 		return array(
@@ -2292,7 +2281,6 @@ class WC_Order_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 	 * Create a cancelled order marked as having its coupon usage counted.
 	 *
 	 * @param WC_Order_Data_Store_CPT $data_store Data store to mark the order with.
-	 * @return WC_Order
 	 */
 	private function create_cancelled_order_with_counted_coupon_usage( WC_Order_Data_Store_CPT $data_store ): WC_Order {
 		$order = WC_Helper_Order::create_order();

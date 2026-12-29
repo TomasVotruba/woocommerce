@@ -12,8 +12,6 @@ class OrderCache extends ObjectCache {
 
 	/**
 	 * Get the cache key and prefix to use for Orders.
-	 *
-	 * @return string
 	 */
 	public function get_object_type(): string {
 		if ( 'yes' === get_option( CustomOrdersTableController::HPOS_DATASTORE_CACHING_ENABLED_OPTION ) ) {

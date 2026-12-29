@@ -53,8 +53,6 @@ class CatalogSearch extends AbstractCatalogRoute {
 
 	/**
 	 * The UCP capability this route serves.
-	 *
-	 * @return string
 	 */
 	protected function get_capability(): string {
 		return Utils::CAPABILITY_CATALOG_SEARCH;
@@ -66,8 +64,6 @@ class CatalogSearch extends AbstractCatalogRoute {
 	 * Bounds the UCP contract names its own error codes for (query length, price
 	 * range) stay in the handler, so the response carries those codes rather than
 	 * `rest_invalid_param`.
-	 *
-	 * @return array
 	 */
 	protected function get_request_args(): array {
 		return array_merge(
@@ -212,7 +208,6 @@ class CatalogSearch extends AbstractCatalogRoute {
 	 * @param array|null $category_slugs Resolved category slugs, or null when none were requested.
 	 * @param int        $limit Page size.
 	 * @param int        $offset Offset of the first result.
-	 * @return array
 	 */
 	private function store_api_params( string $query, array $filters, ?array $category_slugs, int $limit, int $offset ): array {
 		$params = array(
@@ -251,7 +246,6 @@ class CatalogSearch extends AbstractCatalogRoute {
 	 * on an unauthenticated endpoint.
 	 *
 	 * @param array $references Category term ids or slugs.
-	 * @return array
 	 */
 	private function resolve_category_slugs( array $references ): array {
 		$slugs = array();
@@ -315,7 +309,6 @@ class CatalogSearch extends AbstractCatalogRoute {
 	 * Encode a pagination offset into an opaque cursor string.
 	 *
 	 * @param int $offset Numeric offset.
-	 * @return string
 	 */
 	private function encode_cursor( int $offset ): string {
 		return base64_encode( 'offset:' . $offset ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
@@ -325,7 +318,6 @@ class CatalogSearch extends AbstractCatalogRoute {
 	 * Decode a cursor string back into a numeric offset.
 	 *
 	 * @param string $cursor Opaque cursor string.
-	 * @return int
 	 */
 	private function decode_cursor( string $cursor ): int {
 		if ( '' === $cursor ) {

@@ -74,7 +74,6 @@ class ProductCountCacheService {
 	 * Primes the product count cache for a given post type when it is cold.
 	 *
 	 * @param string $product_type The product post type.
-	 * @return void
 	 */
 	public function prime_cache_if_cold( string $product_type = 'product' ): void {
 		// Cache warm-up is only effective when an object cache plugin is active, and the cache entry is missing.
@@ -89,8 +88,6 @@ class ProductCountCacheService {
 	 *
 	 * @internal
 	 * @since 11.2.0
-	 *
-	 * @return void
 	 */
 	public function flush_cache(): void {
 		$this->product_count_cache->flush( 'product' );
@@ -98,8 +95,6 @@ class ProductCountCacheService {
 
 	/**
 	 * Register background caching for each product type.
-	 *
-	 * @return void
 	 */
 	public function schedule_background_actions(): void {
 		$frequency = HOUR_IN_SECONDS * 12;
@@ -109,8 +104,6 @@ class ProductCountCacheService {
 
 	/**
 	 * Unschedules background actions.
-	 *
-	 * @return void
 	 */
 	public function unschedule_background_actions(): void {
 		WC()->queue()->cancel_all( self::BACKGROUND_EVENT_HOOK );
@@ -123,7 +116,6 @@ class ProductCountCacheService {
 	 *
 	 * @param int        $product_id Product ID.
 	 * @param WC_Product $product    The product.
-	 * @return void
 	 */
 	public function update_on_new_product( int $product_id, WC_Product $product ): void {
 		// This was implemented to address a potential concurrency issue, but upon review, it was determined to be a false positive.
@@ -137,8 +129,6 @@ class ProductCountCacheService {
 	 * @param string       $new_status The new post status.
 	 * @param string       $old_status The previous post status.
 	 * @param null|WP_Post $post       The post object (may be null during autosaves/revisions).
-	 *
-	 * @return void
 	 */
 	public function update_on_product_status_changed_skip_autosave( string $new_status, string $old_status, $post ): void {
 		if ( $post instanceof WP_Post ) {
@@ -152,8 +142,6 @@ class ProductCountCacheService {
 	 * @param string  $new_status The new post status.
 	 * @param string  $old_status The previous post status.
 	 * @param WP_Post $post       The post object.
-	 *
-	 * @return void
 	 */
 	public function update_on_product_status_changed( string $new_status, string $old_status, WP_Post $post ): void {
 		if ( 'product' !== $post->post_type ) {
@@ -199,8 +187,6 @@ class ProductCountCacheService {
 	 *
 	 * @param int     $post_id Post ID.
 	 * @param WP_Post $post    The post object.
-	 *
-	 * @return void
 	 */
 	public function update_on_product_deleted( int $post_id, WP_Post $post ): void {
 		if ( 'product' === $post->post_type ) {
@@ -220,8 +206,6 @@ class ProductCountCacheService {
 	 * Reverses an errant decrement recorded in initial_product_statuses for a given product, if any.
 	 *
 	 * @param int $product_id Product ID.
-	 *
-	 * @return void
 	 */
 	private function maybe_restore_initial_status_count( int $product_id ): void {
 		if ( isset( $this->initial_product_statuses[ $product_id ] ) ) {

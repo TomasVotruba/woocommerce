@@ -23,8 +23,6 @@ class SystemStatusGet extends AbstractDomainAbility implements AbilityDefinition
 	/**
 	 * Ability ID, stable once released.
 	 *
-	 * @return string
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
@@ -33,8 +31,6 @@ class SystemStatusGet extends AbstractDomainAbility implements AbilityDefinition
 
 	/**
 	 * Read-only, shop-manager-level registration.
-	 *
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -72,8 +68,6 @@ class SystemStatusGet extends AbstractDomainAbility implements AbilityDefinition
 	/**
 	 * Plugin lists come from the status controller's hourly transients.
 	 *
-	 * @return array
-	 *
 	 * @since 11.4.0
 	 */
 	public static function execute(): array {
@@ -105,8 +99,6 @@ class SystemStatusGet extends AbstractDomainAbility implements AbilityDefinition
 
 	/**
 	 * Same check as the system status REST endpoint.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.4.0
 	 */
@@ -162,7 +154,6 @@ class SystemStatusGet extends AbstractDomainAbility implements AbilityDefinition
 	 * Plugin headers can carry HTML, links included, either literal or entity-encoded.
 	 *
 	 * @param mixed $value Header value.
-	 * @return string
 	 */
 	private static function to_text( $value ): string {
 		return wp_strip_all_tags( html_entity_decode( (string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
@@ -229,8 +220,6 @@ class SystemStatusGet extends AbstractDomainAbility implements AbilityDefinition
 
 	/**
 	 * Request-independent: WordPress turns display_errors off for JSON requests, so the configured value is read instead.
-	 *
-	 * @return bool
 	 */
 	private static function shows_errors_to_visitors(): bool {
 		$debug_display = defined( 'WP_DEBUG_DISPLAY' ) ? constant( 'WP_DEBUG_DISPLAY' ) : null;
@@ -274,7 +263,6 @@ class SystemStatusGet extends AbstractDomainAbility implements AbilityDefinition
 	 * An object, so an empty list still encodes as a JSON object.
 	 *
 	 * @param \WC_REST_System_Status_Controller $controller Status controller.
-	 * @return object
 	 */
 	private static function get_post_type_counts( \WC_REST_System_Status_Controller $controller ): object {
 		$counts = array();
@@ -286,8 +274,6 @@ class SystemStatusGet extends AbstractDomainAbility implements AbilityDefinition
 
 	/**
 	 * Closed at every level, so no report field can reach the output unlisted.
-	 *
-	 * @return array
 	 */
 	private static function get_status_schema(): array {
 		$string = array( 'type' => 'string' );

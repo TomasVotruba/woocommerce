@@ -32,7 +32,6 @@ final class PlaywrightRunner {
 	 * Run Playwright with a soft timeout that leaves time for QIT to collect and report results.
 	 *
 	 * @param array<string> $arguments The project, then additional Playwright arguments.
-	 * @return int
 	 * @throws \InvalidArgumentException When the project is not a QIT project.
 	 */
 	public static function run( array $arguments ): int {
@@ -83,7 +82,6 @@ final class PlaywrightRunner {
 	 * @param int $exit_code       Exit code of the `timeout` command.
 	 * @param int $elapsed_seconds Seconds the command ran.
 	 * @param int $timeout_seconds Seconds before the soft timeout stops Playwright.
-	 * @return bool
 	 */
 	public static function is_timeout( int $exit_code, int $elapsed_seconds, int $timeout_seconds ): bool {
 		return self::TIMEOUT_EXIT_CODE === $exit_code
@@ -147,7 +145,6 @@ final class PlaywrightRunner {
 	 * @param array<string> $arguments       Additional Playwright arguments.
 	 * @param int           $timeout_seconds Seconds before the soft timeout stops Playwright.
 	 * @param string        $timeout_binary  Path to the `timeout` binary.
-	 * @return string
 	 * @throws \InvalidArgumentException When the timeout is not positive.
 	 */
 	public static function build_command( array $arguments, int $timeout_seconds, string $timeout_binary = '/usr/bin/timeout' ): string {
@@ -170,7 +167,6 @@ final class PlaywrightRunner {
 	 * Build the Playwright command line.
 	 *
 	 * @param array<string> $arguments Additional Playwright arguments.
-	 * @return string
 	 */
 	public static function build_playwright_command( array $arguments ): string {
 		$command = array(
@@ -191,7 +187,6 @@ final class PlaywrightRunner {
 	 *
 	 * @param string $ctrf_path       Path to the CTRF report.
 	 * @param int    $timeout_seconds Seconds the suite ran before the timeout.
-	 * @return void
 	 * @throws \RuntimeException When the report cannot be written.
 	 */
 	public static function mark_timeout( string $ctrf_path, int $timeout_seconds ): void {
@@ -257,7 +252,6 @@ final class PlaywrightRunner {
 	/**
 	 * Read the suite timeout from QIT_E2E_TEST_TIMEOUT_SECONDS.
 	 *
-	 * @return int
 	 * @throws \InvalidArgumentException When the value is not a positive integer, or would end at or after the manifests' run timeout.
 	 */
 	public static function get_timeout_seconds(): int {

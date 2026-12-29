@@ -22,8 +22,6 @@ class PaymentGatewaysQuery extends AbstractDomainAbility implements AbilityDefin
 	/**
 	 * Ability ID, stable once released.
 	 *
-	 * @return string
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
@@ -32,8 +30,6 @@ class PaymentGatewaysQuery extends AbstractDomainAbility implements AbilityDefin
 
 	/**
 	 * Read-only, shop-manager-level registration.
-	 *
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -109,8 +105,6 @@ class PaymentGatewaysQuery extends AbstractDomainAbility implements AbilityDefin
 	/**
 	 * Same check as the payment gateways REST endpoint.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.4.0
 	 */
 	public static function can_query_payment_gateways(): bool {
@@ -119,8 +113,6 @@ class PaymentGatewaysQuery extends AbstractDomainAbility implements AbilityDefin
 
 	/**
 	 * Optional gateway filters; no paging, since stores have a handful of gateways.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		return array(
@@ -149,8 +141,6 @@ class PaymentGatewaysQuery extends AbstractDomainAbility implements AbilityDefin
 
 	/**
 	 * Closed item shape, so no settings field can be added to the output.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		$schema                        = self::get_collection_output_schema( 'gateways', self::get_payment_gateway_item_schema() );

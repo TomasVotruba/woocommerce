@@ -394,7 +394,6 @@ class HposOrderExportHandler {
 	 *
 	 * @param WC_Order  $order The order.
 	 * @param \stdClass $stored The stored total, currency and billing email.
-	 * @return array
 	 */
 	private static function get_core_meta( WC_Order $order, \stdClass $stored ): array {
 		$data            = $order->get_base_data();
@@ -492,7 +491,6 @@ class HposOrderExportHandler {
 	 * Escape XML text, including CDATA delimiters and invalid code points.
 	 *
 	 * @param string $text The text.
-	 * @return string
 	 */
 	private static function escape_xml_text( string $text ): string {
 		return str_replace( "\r", '&#13;', htmlspecialchars( $text, ENT_XML1 | ENT_NOQUOTES | ENT_SUBSTITUTE | ENT_DISALLOWED, 'UTF-8' ) );

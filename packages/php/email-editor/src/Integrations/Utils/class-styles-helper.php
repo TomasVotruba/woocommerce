@@ -30,7 +30,6 @@ class Styles_Helper {
 	 * Parse number value from a string.
 	 *
 	 * @param string|float|int $value String with value and unit or integer value.
-	 * @return float
 	 */
 	public static function parse_value( $value ): float {
 		// Handle numeric values.
@@ -52,7 +51,6 @@ class Styles_Helper {
 	 * Parse styles string to array.
 	 *
 	 * @param string $styles Styles string.
-	 * @return array
 	 */
 	public static function parse_styles_to_array( string $styles ): array {
 		$styles = explode( ';', $styles );
@@ -75,7 +73,6 @@ class Styles_Helper {
 	 * that names a CSS color -- classic themes register those, and the email cannot see their color.
 	 *
 	 * @param string $value Value of a color block attribute.
-	 * @return bool
 	 */
 	public static function is_color_literal( string $value ): bool {
 		$value = strtolower( trim( $value ) );
@@ -97,7 +94,6 @@ class Styles_Helper {
 	 * such as color-mix(), light-dark() or var(), is not: clients drop the whole declaration.
 	 *
 	 * @param mixed $color CSS color value. Untyped, because theme data arrives through filters.
-	 * @return bool
 	 */
 	public static function is_email_safe_color( $color ): bool {
 		if ( ! is_string( $color ) ) {
@@ -499,7 +495,6 @@ class Styles_Helper {
 	 *
 	 * @param float $width Width of the box in pixels.
 	 * @param float $box_width Its horizontal padding and border in pixels.
-	 * @return float
 	 */
 	public static function get_width_inside_box( float $width, float $box_width ): float {
 		$inner_width = $width - $box_width;
@@ -569,7 +564,6 @@ class Styles_Helper {
 	 * @param array             $block_attrs Block attributes.
 	 * @param float             $email_width Block's email width in pixels.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return float
 	 */
 	public static function get_horizontal_box_width( array $block_attrs, float $email_width, Rendering_Context $rendering_context ): float {
 		$padding = $block_attrs['style']['spacing']['padding'] ?? array();

@@ -126,7 +126,6 @@ final class TermCountTest extends WC_Unit_Test_Case {
 	 * Counts WooCommerce product term recounts performed by an operation.
 	 *
 	 * @param callable(): void $operation Operation to run.
-	 * @return int
 	 */
 	private function count_recount_attempts( callable $operation ): int {
 		$recount_attempts = 0;

@@ -19,8 +19,6 @@ class WC_Term_Functions_Tests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Setup before each test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -69,8 +67,6 @@ class WC_Term_Functions_Tests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Teardown after each test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		foreach ( $this->terms as $term ) {
@@ -358,8 +354,6 @@ class WC_Term_Functions_Tests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Both forms WordPress accepts for a term meta filter.
-	 *
-	 * @return array
 	 */
 	public function provider_term_meta_filter_args(): array {
 		return array(
@@ -485,8 +479,6 @@ class WC_Term_Functions_Tests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Query arguments whose results must not change when the query object runs again.
-	 *
-	 * @return array
 	 */
 	public function provider_repeat_run_args(): array {
 		return array(

@@ -414,8 +414,6 @@ class WC_Tests_Webhook_Functions extends WC_Unit_Test_Case {
 				ReflectionFunction::class => fn() => new class() {
 					/**
 					 * Mirror of ReflectionFunction::getNumberOfParameters().
-					 *
-					 * @return int
 					 */
 					public function getNumberOfParameters(): int { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid
 						return 4;

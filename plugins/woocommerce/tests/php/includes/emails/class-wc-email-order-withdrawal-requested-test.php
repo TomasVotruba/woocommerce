@@ -27,7 +27,6 @@ class WC_Email_Order_Withdrawal_Requested_Test extends \WC_Unit_Test_Case {
 	 * @param string $first_name Submitter first name.
 	 * @param string $last_name  Submitter last name.
 	 * @param string $email      Submitter email.
-	 * @return WC_Email_Order_Withdrawal_Requested
 	 */
 	private function make_email( string $first_name, string $last_name, string $email ): WC_Email_Order_Withdrawal_Requested {
 		$wc_email                  = new WC_Email_Order_Withdrawal_Requested();

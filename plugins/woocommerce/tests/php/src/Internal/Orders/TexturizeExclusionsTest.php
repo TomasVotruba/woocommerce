@@ -461,8 +461,6 @@ class TexturizeExclusionsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Resend a pending verification as the signed-in customer and return the queued success notice.
-	 *
-	 * @return string
 	 */
 	private function resend_as_customer(): string {
 		$this->enable_stock_notifications_feature();
@@ -520,8 +518,6 @@ class TexturizeExclusionsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Resend a pending verification as a guest and return the queued success notice.
-	 *
-	 * @return string
 	 */
 	private function resend_as_guest(): string {
 		wp_set_current_user( 0 );
@@ -687,7 +683,6 @@ class TexturizeExclusionsTest extends WC_Unit_Test_Case {
 	 * Texturize HTML and return its decoded text.
 	 *
 	 * @param string $html HTML to texturize.
-	 * @return string
 	 */
 	private function texturize_to_text( string $html ): string {
 		return html_entity_decode( wp_strip_all_tags( wptexturize( $html ) ), ENT_QUOTES | ENT_HTML5 );

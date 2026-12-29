@@ -184,7 +184,6 @@ class StockReportColumns {
 	 * Whether the stock report query is sorted by active sign-ups.
 	 *
 	 * @param mixed $wp_query The stock report query.
-	 * @return bool
 	 */
 	private function is_sorted_by_signups( $wp_query ): bool {
 		return $wp_query instanceof \WP_Query && 'active_signups' === $wp_query->get( 'orderby' );
@@ -192,8 +191,6 @@ class StockReportColumns {
 
 	/**
 	 * Join the active sign-up count per product, for sorting.
-	 *
-	 * @return string
 	 */
 	private function get_counts_join(): string {
 		global $wpdb;

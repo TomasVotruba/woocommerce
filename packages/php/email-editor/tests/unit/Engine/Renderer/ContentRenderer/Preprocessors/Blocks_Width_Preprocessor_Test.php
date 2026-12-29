@@ -832,7 +832,6 @@ class Blocks_Width_Preprocessor_Test extends \Email_Editor_Unit_Test {
 	 * Build a columns block with one paragraph per column.
 	 *
 	 * @param array<string|null> $widths Saved width per column; null leaves the width unset.
-	 * @return array
 	 */
 	private function get_columns_blocks( array $widths ): array {
 		$columns = array();

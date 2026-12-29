@@ -36,7 +36,6 @@ class WC_Validation {
 	 * @since 11.0.0
 	 *
 	 * @param  string $phone Phone number to check.
-	 * @return bool
 	 */
 	public static function is_phone_format( $phone ): bool {
 		return '' === trim( preg_replace( '/[\s\#0-9_\-\+\/\(\)\.]/', '', (string) $phone ) );

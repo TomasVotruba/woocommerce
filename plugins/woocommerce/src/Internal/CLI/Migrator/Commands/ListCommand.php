@@ -39,8 +39,6 @@ class ListCommand {
 	 *
 	 * @param array $args       The positional arguments (unused).
 	 * @param array $assoc_args The associative arguments (unused).
-	 *
-	 * @return void
 	 */
 	public function __invoke( array $args, array $assoc_args ): void {
 		// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed

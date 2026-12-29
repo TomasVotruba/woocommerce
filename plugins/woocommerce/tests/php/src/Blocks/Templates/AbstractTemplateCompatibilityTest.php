@@ -109,8 +109,6 @@ class AbstractTemplateCompatibilityTest extends WP_UnitTestCase {
 
 	/**
 	 * Applies the compatibility layer filter the same way render callbacks do.
-	 *
-	 * @return bool
 	 */
 	private function is_compatibility_layer_disabled(): bool {
 		/**
@@ -126,7 +124,6 @@ class AbstractTemplateCompatibilityTest extends WP_UnitTestCase {
 	 * Creates a test double with a fixed legacy-template detection result.
 	 *
 	 * @param bool $has_legacy_template_block Legacy template detection result to return.
-	 * @return AbstractTemplateCompatibility
 	 */
 	private function create_sut( bool $has_legacy_template_block ): AbstractTemplateCompatibility {
 		return new class( $has_legacy_template_block ) extends AbstractTemplateCompatibility {

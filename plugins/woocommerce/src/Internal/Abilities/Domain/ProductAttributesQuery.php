@@ -25,7 +25,6 @@ class ProductAttributesQuery extends AbstractDomainAbility implements AbilityDef
 	 * Get the ability name.
 	 *
 	 * @since 11.4.0
-	 * @return string
 	 */
 	public static function get_name(): string {
 		return 'woocommerce/product-attributes-query';
@@ -35,7 +34,6 @@ class ProductAttributesQuery extends AbstractDomainAbility implements AbilityDef
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		$output_schema                        = self::get_collection_output_schema( 'attributes', self::get_product_attribute_schema() );
@@ -71,7 +69,6 @@ class ProductAttributesQuery extends AbstractDomainAbility implements AbilityDef
 	 * Check product attribute read access.
 	 *
 	 * @since 11.4.0
-	 * @return bool
 	 */
 	public static function can_query_attributes(): bool {
 		return self::can_manage_product_attributes( 'read' );
@@ -139,8 +136,6 @@ class ProductAttributesQuery extends AbstractDomainAbility implements AbilityDef
 
 	/**
 	 * Get the input schema.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		return array(

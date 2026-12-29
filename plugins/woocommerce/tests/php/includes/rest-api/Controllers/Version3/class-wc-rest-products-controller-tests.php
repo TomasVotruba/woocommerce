@@ -230,7 +230,6 @@ class WC_REST_Products_Controller_Tests extends WC_Unit_Test_Case {
 	 * @param array<string,mixed> $query_params Query parameters for the collection request.
 	 * @param int[]               $expected_ids Product IDs in the expected response order.
 	 * @param string              $description  Assertion context.
-	 * @return WP_REST_Response
 	 */
 	private function assert_product_collection( array $query_params, array $expected_ids, string $description ): WP_REST_Response {
 		$request = new WP_REST_Request( 'GET', '/wc/v3/products' );

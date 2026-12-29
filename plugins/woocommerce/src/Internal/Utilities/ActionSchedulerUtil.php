@@ -98,8 +98,6 @@ final class ActionSchedulerUtil {
 	 * actually initialized.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return bool
 	 */
 	public static function is_loaded(): bool {
 		return self::function_exists( 'as_schedule_single_action' );
@@ -220,8 +218,6 @@ final class ActionSchedulerUtil {
 	 * Does the loaded copy lack a feature core relies on? Also true if no copy is loaded.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return bool
 	 */
 	public static function is_risky(): bool {
 		foreach ( self::PROBED_FEATURES as $feature ) {
@@ -259,8 +255,6 @@ final class ActionSchedulerUtil {
 	 * Can the loaded copy accept scheduling calls right now?
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return bool
 	 */
 	public static function is_ready(): bool {
 		if ( ! self::is_loaded() ) {
@@ -284,8 +278,6 @@ final class ActionSchedulerUtil {
 	 * @since 11.4.0
 	 *
 	 * @param callable $callback The callback to run. It receives no arguments.
-	 *
-	 * @return void
 	 */
 	public static function when_ready( callable $callback ): void {
 		if ( self::is_ready() ) {
@@ -457,8 +449,6 @@ final class ActionSchedulerUtil {
 	 * @internal For tests that simulate different loaded copies within one request.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return void
 	 */
 	public static function reset_cache(): void {
 		self::$supports                   = array();
@@ -520,8 +510,6 @@ final class ActionSchedulerUtil {
 	 *
 	 * @param string $hook     The hook of the action.
 	 * @param int    $priority The priority that was requested.
-	 *
-	 * @return void
 	 */
 	private static function log_dropped_priority( string $hook, int $priority ): void {
 		if ( isset( self::$logged_priority_drops[ $hook ] ) ) {
@@ -544,8 +532,6 @@ final class ActionSchedulerUtil {
 	 * Probe one feature on the loaded copy.
 	 *
 	 * @param string $feature An ActionSchedulerFeature value.
-	 *
-	 * @return bool
 	 */
 	private static function probe( string $feature ): bool {
 		switch ( $feature ) {
@@ -567,8 +553,6 @@ final class ActionSchedulerUtil {
 
 	/**
 	 * How many parameters the loaded `as_schedule_single_action()` declares: 4 before 3.5.0, 5 from 3.5.0, 6 from 3.6.0.
-	 *
-	 * @return int
 	 */
 	private static function count_scheduling_parameters(): int {
 		if ( null === self::$scheduling_parameter_count ) {
@@ -583,8 +567,6 @@ final class ActionSchedulerUtil {
 	 *
 	 * A copy older than 2.1.0 defines the `wc_*()` functions instead of the `as_*()` ones; it still
 	 * has a version and a path worth reporting.
-	 *
-	 * @return bool
 	 */
 	private static function has_initialized_copy(): bool {
 		return self::function_exists( 'as_schedule_single_action' ) || self::function_exists( 'wc_schedule_single_action' );
@@ -592,8 +574,6 @@ final class ActionSchedulerUtil {
 
 	/**
 	 * The version registry, when its class is loaded and `plugins_loaded` has run, so that it is complete.
-	 *
-	 * @return \ActionScheduler_Versions|null
 	 */
 	private static function get_version_registry(): ?\ActionScheduler_Versions {
 		if ( ! self::did_action( 'plugins_loaded' ) || ! self::proxy()->call_function( 'class_exists', 'ActionScheduler_Versions' ) ) {
@@ -685,8 +665,6 @@ final class ActionSchedulerUtil {
 	 * active plugin and mu-plugin.
 	 *
 	 * @param string $path A normalized path with a trailing slash.
-	 *
-	 * @return string
 	 */
 	private static function map_real_path( string $path ): string {
 		$plugin_paths = self::proxy()->get_global( 'wp_plugin_paths' );
@@ -707,8 +685,6 @@ final class ActionSchedulerUtil {
 
 	/**
 	 * The priority `init` is currently running at, or 0 when it is not running.
-	 *
-	 * @return int
 	 */
 	private static function current_init_priority(): int {
 		$wp_filter = self::proxy()->get_global( 'wp_filter' );
@@ -723,8 +699,6 @@ final class ActionSchedulerUtil {
 	 *
 	 * @param string $path      A normalized path with a trailing slash.
 	 * @param string $directory The directory, in any form.
-	 *
-	 * @return string|null
 	 */
 	private static function relative_to( string $path, string $directory ): ?string {
 		$directory = trailingslashit( wp_normalize_path( $directory ) );
@@ -738,8 +712,6 @@ final class ActionSchedulerUtil {
 	 * @param string $type     The source type.
 	 * @param string $name     The display name.
 	 * @param string $basename The plugin basename, mu-plugin directory or theme slug.
-	 *
-	 * @return array
 	 */
 	private static function source( string $type, string $name, string $basename ): array {
 		return array(
@@ -753,8 +725,6 @@ final class ActionSchedulerUtil {
 	 * Has an action fired, asked through the proxy so tests can simulate request phases?
 	 *
 	 * @param string $hook The action hook.
-	 *
-	 * @return bool
 	 */
 	private static function did_action( string $hook ): bool {
 		return (bool) self::proxy()->call_function( 'did_action', $hook );
@@ -764,8 +734,6 @@ final class ActionSchedulerUtil {
 	 * Does a function exist, asked through the proxy so tests can simulate an older copy?
 	 *
 	 * @param string $function_name The function name.
-	 *
-	 * @return bool
 	 */
 	private static function function_exists( string $function_name ): bool {
 		return (bool) self::proxy()->call_function( 'function_exists', $function_name );
@@ -773,8 +741,6 @@ final class ActionSchedulerUtil {
 
 	/**
 	 * The legacy proxy every probe and Action Scheduler call goes through.
-	 *
-	 * @return LegacyProxy
 	 */
 	private static function proxy(): LegacyProxy {
 		return wc_get_container()->get( LegacyProxy::class );

@@ -162,7 +162,6 @@ class EditLockTest extends \WC_Unit_Test_Case {
 	 * @param \WC_Order $order   Order object.
 	 * @param int       $timestamp Timestamp for the lock.
 	 * @param int       $user_id   User owning the lock.
-	 * @return void
 	 */
 	private function simulate_lock_with_time( \WC_Order $order, int $timestamp, int $user_id ): void {
 		$this->order->update_meta_data( EditLock::META_KEY_NAME, $timestamp . ':' . $user_id );

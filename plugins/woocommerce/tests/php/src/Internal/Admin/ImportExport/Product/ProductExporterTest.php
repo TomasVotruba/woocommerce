@@ -365,8 +365,6 @@ class ProductExporterTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Reserve a writable temporary file path and mark it for clean up.
-	 *
-	 * @return string
 	 */
 	private function new_temp_path(): string {
 		$path                    = wp_tempnam( 'wc-product-exporter-test' );

@@ -157,7 +157,6 @@ class FeaturedItemSupportsTest extends WC_Unit_Test_Case {
 	 * Create the selected entity without an image.
 	 *
 	 * @param string $kind Featured item kind.
-	 * @return array
 	 */
 	private function get_item_attributes( string $kind ): array {
 		$id = 'category' === $kind
@@ -176,7 +175,6 @@ class FeaturedItemSupportsTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $kind Featured item kind.
 	 * @param array  $attributes Block attributes.
-	 * @return string
 	 */
 	private function render_item( string $kind, array $attributes ): string {
 		return do_blocks( '<!-- wp:woocommerce/featured-' . $kind . ' ' . wp_json_encode( $attributes ) . ' --><!-- wp:paragraph --><p>Saved content</p><!-- /wp:paragraph --><!-- /wp:woocommerce/featured-' . $kind . ' -->' );

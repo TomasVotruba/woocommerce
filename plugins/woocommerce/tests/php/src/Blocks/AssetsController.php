@@ -28,8 +28,6 @@ class AssetsController extends \WP_UnitTestCase {
 
 	/**
 	 * Sets up a new TestedAssetsController so it can be tested.
-	 *
-	 * @return void
 	 */
 	protected function setUp(): void {
 		parent::setUp();
@@ -66,8 +64,6 @@ class AssetsController extends \WP_UnitTestCase {
 
 	/**
 	 * Clean up mock dependencies and the cart after each test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		parent::tearDown();

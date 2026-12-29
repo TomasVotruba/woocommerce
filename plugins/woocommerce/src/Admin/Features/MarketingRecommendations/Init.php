@@ -102,8 +102,6 @@ class Init extends RemoteSpecsEngine {
 
 	/**
 	 * Load recommended plugins from WooCommerce.com
-	 *
-	 * @return array
 	 */
 	public static function get_recommended_plugins(): array {
 		$specs   = self::get_specs();
@@ -134,8 +132,6 @@ class Init extends RemoteSpecsEngine {
 
 	/**
 	 * Return only the recommended marketing channels from WooCommerce.com.
-	 *
-	 * @return array
 	 */
 	public static function get_recommended_marketing_channels(): array {
 		return array_filter(
@@ -148,8 +144,6 @@ class Init extends RemoteSpecsEngine {
 
 	/**
 	 * Return all recommended marketing extensions EXCEPT the marketing channels from WooCommerce.com.
-	 *
-	 * @return array
 	 */
 	public static function get_recommended_marketing_extensions_excluding_channels(): array {
 		return array_filter(
@@ -164,7 +158,6 @@ class Init extends RemoteSpecsEngine {
 	 * Load misc recommendations from WooCommerce.com
 	 *
 	 * @since 9.5.0
-	 * @return array
 	 */
 	public static function get_misc_recommendations(): array {
 		$specs   = self::get_misc_recommendations_specs();
@@ -196,8 +189,6 @@ class Init extends RemoteSpecsEngine {
 	 * Returns whether a plugin is a marketing extension.
 	 *
 	 * @param array $plugin_data The plugin properties returned by the API.
-	 *
-	 * @return bool
 	 */
 	protected static function is_marketing_plugin( array $plugin_data ): bool {
 		$categories = $plugin_data['categories'] ?? array();
@@ -209,8 +200,6 @@ class Init extends RemoteSpecsEngine {
 	 * Returns whether a plugin is a marketing channel.
 	 *
 	 * @param array $plugin_data The plugin properties returned by the API.
-	 *
-	 * @return bool
 	 */
 	protected static function is_marketing_channel_plugin( array $plugin_data ): bool {
 		if ( ! self::is_marketing_plugin( $plugin_data ) ) {

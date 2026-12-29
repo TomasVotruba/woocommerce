@@ -16,8 +16,6 @@ class DefaultShippingPartnersTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Set things up before each test case.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -163,8 +161,6 @@ class DefaultShippingPartnersTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Returns the WooCommerce Shipping raw spec array, failing the test if not found.
-	 *
-	 * @return array
 	 */
 	private function get_wcshipping_spec(): array {
 		$specs = DefaultShippingPartners::get_all();

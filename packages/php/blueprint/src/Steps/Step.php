@@ -21,8 +21,6 @@ abstract class Step {
 
 	/**
 	 * Get the step name.
-	 *
-	 * @return string
 	 */
 	abstract public static function get_step_name(): string;
 
@@ -30,8 +28,6 @@ abstract class Step {
 	 * Get the schema for this step.
 	 *
 	 * @param int $version The schema version.
-	 *
-	 * @return array
 	 */
 	abstract public static function get_schema( int $version = 1 ): array;
 

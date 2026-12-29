@@ -66,8 +66,6 @@ class Event_Props_Types_Test extends BaseTestCase {
 
 	/**
 	 * Price values and the pp prop they should produce; null means no pp prop.
-	 *
-	 * @return array
 	 */
 	public static function price_provider(): array {
 		return array(

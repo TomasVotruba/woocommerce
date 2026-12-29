@@ -600,7 +600,6 @@ class WC_Meta_Box_Order_Data_Test extends WC_Unit_Test_Case {
 	 * @param string    $created_via         Order creation source.
 	 * @param string    $shipping_method_id  Shipping method ID.
 	 * @param bool|null $product_is_virtual  Whether the ordered product is virtual. Defaults to the inverse of $add_shipping_method.
-	 * @return WC_Order
 	 */
 	private function create_order_with_shipping_data(
 		bool $add_shipping_method,
@@ -669,7 +668,6 @@ class WC_Meta_Box_Order_Data_Test extends WC_Unit_Test_Case {
 	 * Render the read-only shipping address summary.
 	 *
 	 * @param WC_Order $order Order to render.
-	 * @return string
 	 */
 	private function render_shipping_address_summary( WC_Order $order ): string {
 		$GLOBALS['theorder'] = null;

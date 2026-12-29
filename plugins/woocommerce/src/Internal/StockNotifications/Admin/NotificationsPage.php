@@ -85,8 +85,6 @@ class NotificationsPage {
 
 	/**
 	 * Display admin notices.
-	 *
-	 * @return void
 	 */
 	public function output_admin_notice(): void {
 		if ( ! function_exists( 'wp_admin_notice' ) ) {

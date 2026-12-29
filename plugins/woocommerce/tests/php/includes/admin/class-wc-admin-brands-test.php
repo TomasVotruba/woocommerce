@@ -25,8 +25,6 @@ class WC_Admin_Brands_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Restore the product_brand taxonomy after tests that unregister it.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		if ( self::$unregistered_brand_taxonomy ) {

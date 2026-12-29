@@ -727,8 +727,6 @@ class WC_Abstract_Order_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for refund coupon tests.
-	 *
-	 * @return array
 	 */
 	public function provide_refund_parent_customer_ids(): array {
 		return array(
@@ -741,7 +739,6 @@ class WC_Abstract_Order_Test extends WC_Unit_Test_Case {
 	 * Create a refund for one line item of a new order.
 	 *
 	 * @param int $customer_id Customer ID of the parent order.
-	 * @return WC_Order_Refund
 	 */
 	private function create_line_item_refund( int $customer_id ): WC_Order_Refund {
 		$order = WC_Helper_Order::create_order( $customer_id );
@@ -833,7 +830,6 @@ class WC_Abstract_Order_Test extends WC_Unit_Test_Case {
 	 * Create and save a CustomerlessTestOrder with one line item.
 	 *
 	 * @param string|null $billing_email When set, the order type also has get_billing_email() returning this.
-	 * @return CustomerlessTestOrder
 	 */
 	private function create_custom_order( ?string $billing_email = null ): CustomerlessTestOrder {
 		// A custom order type registers its own data store, as WC_Order's store expects WC_Order methods.
@@ -1224,7 +1220,6 @@ class WC_Abstract_Order_Test extends WC_Unit_Test_Case {
 	 * which would hide a second release.
 	 *
 	 * @param string[] $codes Coupon codes to create and apply.
-	 * @return WC_Order
 	 */
 	private function create_pending_order_with_counted_coupons( array $codes ): WC_Order {
 		$order = WC_Helper_Order::create_order();
@@ -1988,8 +1983,6 @@ class WC_Abstract_Order_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Get an order object with a fixed total COGS value.
-	 *
-	 * @return WC_Order
 	 */
 	private function get_order_with_fixed_cogs_total_value(): WC_Order {
 		// phpcs:disable Squiz.Commenting
@@ -2218,7 +2211,6 @@ class WC_Abstract_Order_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $type Order item type.
 	 * @param string $name Item name (the code for coupons).
-	 * @return WC_Order_Item
 	 */
 	private function create_unsaved_order_item( string $type, string $name = 'Unsaved item' ): WC_Order_Item {
 		$classes = array(
@@ -2476,7 +2468,6 @@ class WC_Abstract_Order_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param WC_Product $product Product object.
 	 * @param string     $name    Item name.
-	 * @return WC_Order_Item_Product
 	 */
 	private function create_deferred_deletion_test_item( WC_Product $product, string $name ): WC_Order_Item_Product {
 		$item = new WC_Order_Item_Product();

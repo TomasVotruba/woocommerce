@@ -31,8 +31,6 @@ class UPSShippingProvider extends AbstractShippingProvider {
 
 	/**
 	 * Get the key of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_key(): string {
 		return 'ups';
@@ -40,8 +38,6 @@ class UPSShippingProvider extends AbstractShippingProvider {
 
 	/**
 	 * Get the name of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string {
 		return 'UPS';
@@ -49,8 +45,6 @@ class UPSShippingProvider extends AbstractShippingProvider {
 
 	/**
 	 * Get the path of the icon of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_icon(): string {
 		return esc_url( WC()->plugin_url() ) . '/assets/images/shipping_providers/ups.png';

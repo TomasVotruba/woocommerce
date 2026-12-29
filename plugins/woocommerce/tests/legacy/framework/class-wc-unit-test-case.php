@@ -276,8 +276,6 @@ class WC_Unit_Test_Case extends WP_HTTP_TestCase {
 	 * The test bootstrap leaves them off. This adds the email dispatch hooks and makes the next use of the mailer
 	 * build a fresh one, so its listeners exist. The hook restore after the test removes the hooks, and the previous
 	 * mailer is put back.
-	 *
-	 * @return void
 	 */
 	protected function enable_transactional_emails(): void {
 		$this->rebuild_mailer();
@@ -289,8 +287,6 @@ class WC_Unit_Test_Case extends WP_HTTP_TestCase {
 	 *
 	 * The emails the mailer loads depend on the features enabled when it is built, and the shared one is otherwise
 	 * built in whichever earlier test needed it first. The previous mailer is put back after the test.
-	 *
-	 * @return void
 	 */
 	protected function rebuild_mailer(): void {
 		$instance = new ReflectionProperty( WC_Emails::class, 'instance' );
@@ -303,8 +299,6 @@ class WC_Unit_Test_Case extends WP_HTTP_TestCase {
 
 	/**
 	 * Put back the mailer that was in place before rebuild_mailer(), if the test rebuilt it.
-	 *
-	 * @return void
 	 */
 	private function restore_mailer(): void {
 		if ( false === $this->mailer_before_rebuild ) {
@@ -561,7 +555,6 @@ class WC_Unit_Test_Case extends WP_HTTP_TestCase {
 	 *
 	 * @param callable[] $route_registration_callbacks Callbacks that register routes on rest_api_init.
 	 * @param bool       $register_default_filters     Whether to register WordPress default REST filters.
-	 * @return WP_REST_Server
 	 */
 	protected function create_rest_server_with_routes( array $route_registration_callbacks, bool $register_default_filters = false ): WP_REST_Server {
 		global $wp_rest_server;

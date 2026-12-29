@@ -508,7 +508,6 @@ class WC_Helper_Updater {
 	 *
 	 * @since 11.4.0
 	 * @param object $item The update offer.
-	 * @return bool
 	 */
 	private static function is_woo_update_offer( $item ): bool {
 		if ( isset( $item->plugin ) && is_string( $item->plugin ) ) {
@@ -551,7 +550,6 @@ class WC_Helper_Updater {
 	 * @since 11.4.0
 	 * @param string $requires The minimum WordPress version the update needs.
 	 * @param bool   $as_html  Whether to return HTML with a link, or plain text.
-	 * @return string
 	 */
 	private static function get_wp_requirement_notice( string $requires, bool $as_html = true ): string {
 		$notice = sprintf(
@@ -604,7 +602,6 @@ class WC_Helper_Updater {
 	 * @since 11.5.0
 	 * @param string $requires The minimum WooCommerce version the update needs.
 	 * @param bool   $as_html  Whether to return HTML with a link, or plain text.
-	 * @return string
 	 */
 	private static function get_wc_requirement_notice( string $requires, bool $as_html = true ): string {
 		$version = (string) WC()->version;
@@ -664,8 +661,6 @@ class WC_Helper_Updater {
 	 * @since 11.2.0
 	 *
 	 * @param string $notice The notice text, which may contain a single link.
-	 *
-	 * @return void
 	 */
 	private static function print_update_row_message( string $notice ): void {
 		if ( '' === $notice ) {
@@ -681,8 +676,6 @@ class WC_Helper_Updater {
 	 * @since 11.2.0
 	 *
 	 * @param string $notice The notice HTML.
-	 *
-	 * @return string
 	 */
 	private static function kses_notice( string $notice ): string {
 		return wp_kses(
@@ -702,8 +695,6 @@ class WC_Helper_Updater {
 	 * @since 11.2.0
 	 *
 	 * @param string $campaign_prefix Prefix for the link's utm_campaign value.
-	 *
-	 * @return string
 	 */
 	private static function get_connect_notice( string $campaign_prefix ): string {
 		$connect_page_url = add_query_arg(
@@ -735,8 +726,6 @@ class WC_Helper_Updater {
 	 *
 	 * @param string $plugin_file Path to the plugin file relative to the plugins directory.
 	 * @param array  $plugin_data An array of plugin metadata.
-	 *
-	 * @return int
 	 */
 	private static function get_product_id_for_plugin_row_notice( $plugin_file, $plugin_data ): int {
 		global $wp_list_table;
@@ -781,8 +770,6 @@ class WC_Helper_Updater {
 	 * @param string $plugin_file Path to the plugin file relative to the plugins directory.
 	 * @param string $row_type    Value for the data-plugin-row-type attribute.
 	 * @param string $notice      The notice text, which may contain a single link.
-	 *
-	 * @return void
 	 */
 	private static function print_plugin_row_notice( $plugin_file, $row_type, $notice ): void {
 		global $wp_list_table;
@@ -809,8 +796,6 @@ class WC_Helper_Updater {
 	 *
 	 * @param string $plugin_file Path to the plugin file relative to the plugins directory.
 	 * @param array  $plugin_data An array of plugin metadata.
-	 *
-	 * @return void
 	 */
 	public static function display_connect_notice_for_woo_plugins( $plugin_file, $plugin_data ): void {
 		if ( 0 === self::get_product_id_for_plugin_row_notice( $plugin_file, $plugin_data ) ) {
@@ -831,8 +816,6 @@ class WC_Helper_Updater {
 	 *
 	 * @param string $plugin_file Path to the plugin file relative to the plugins directory.
 	 * @param array  $plugin_data An array of plugin metadata.
-	 *
-	 * @return void
 	 */
 	public static function display_subscription_notice_for_woo_plugins( $plugin_file, $plugin_data ): void {
 		$product_id = self::get_product_id_for_plugin_row_notice( $plugin_file, $plugin_data );
@@ -859,8 +842,6 @@ class WC_Helper_Updater {
 	 * @param int    $product_id       WooCommerce.com product ID.
 	 * @param string $product_page_url WooCommerce.com product page URL, or an empty string.
 	 * @param string $campaign_prefix  Prefix for the link's utm_campaign value.
-	 *
-	 * @return string
 	 */
 	private static function get_subscription_notice( int $product_id, string $product_page_url, string $campaign_prefix ): string {
 		// While the last subscriptions fetch is still failing, the list is stale or empty, so a
@@ -887,8 +868,6 @@ class WC_Helper_Updater {
 	 * @since 11.2.0
 	 *
 	 * @param int $product_id WooCommerce.com product ID.
-	 *
-	 * @return array
 	 */
 	private static function get_subscriptions_for_product( int $product_id ): array {
 		return wp_list_filter( WC_Helper::get_subscriptions(), array( 'product_id' => $product_id ) );
@@ -962,8 +941,6 @@ class WC_Helper_Updater {
 	 * @since 11.2.0
 	 *
 	 * @param mixed $response Update response from the update_plugins transient.
-	 *
-	 * @return string
 	 */
 	private static function get_product_page_url_from_update_response( $response ): string {
 		return is_object( $response ) && ! empty( $response->url ) ? (string) $response->url : '';
@@ -980,8 +957,6 @@ class WC_Helper_Updater {
 	 * @param int    $product_id       WooCommerce.com product ID.
 	 * @param string $product_page_url WooCommerce.com product page URL, or an empty string.
 	 * @param string $campaign_prefix  Prefix for the link's utm_campaign value.
-	 *
-	 * @return string
 	 */
 	private static function get_purchase_notice( int $product_id, string $product_page_url, string $campaign_prefix ): string {
 		$purchase_link = '' !== $product_page_url
@@ -1017,8 +992,6 @@ class WC_Helper_Updater {
 	 *
 	 * @param array  $subscriptions   Every subscription the account holds for the product.
 	 * @param string $campaign_prefix Prefix for the link's utm_campaign value.
-	 *
-	 * @return string
 	 */
 	private static function get_renewal_notice( array $subscriptions, string $campaign_prefix ): string {
 		list( $expired_subscription, $expiring_subscription ) = self::get_renewable_subscriptions( $subscriptions );
@@ -1071,8 +1044,6 @@ class WC_Helper_Updater {
 	 * @since 11.2.0
 	 *
 	 * @param mixed $response Update response from the update_plugins transient.
-	 *
-	 * @return int
 	 */
 	private static function get_product_id_from_update_response( $response ): int {
 		if ( ! is_object( $response ) || ! isset( $response->id ) || ! is_string( $response->id ) ) {
@@ -1100,8 +1071,6 @@ class WC_Helper_Updater {
 	 *
 	 * @param array  $subscription Subscription record from the WooCommerce.com API.
 	 * @param string $campaign     utm_campaign value for the link.
-	 *
-	 * @return string
 	 */
 	private static function get_renew_link( array $subscription, string $campaign ): string {
 		$product_id  = $subscription['product_id'];
@@ -1511,7 +1480,6 @@ class WC_Helper_Updater {
 	 * links that have just expired.
 	 *
 	 * @param array $data The cached update data.
-	 * @return bool
 	 */
 	private static function is_fresh_update_data( array $data ): bool {
 		return isset( $data['updated'] ) && is_numeric( $data['updated'] ) && (int) $data['updated'] > time() - 11 * HOUR_IN_SECONDS;
@@ -1552,7 +1520,6 @@ class WC_Helper_Updater {
 	 *
 	 * @param array|WP_Error $request       The update-check response.
 	 * @param int            $response_code The HTTP status code, 0 when there is none.
-	 * @return bool
 	 */
 	private static function is_temporary_failure( $request, int $response_code ): bool {
 		if ( is_wp_error( $request ) ) {

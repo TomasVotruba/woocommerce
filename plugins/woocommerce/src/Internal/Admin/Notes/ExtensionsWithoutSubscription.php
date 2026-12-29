@@ -136,8 +136,6 @@ class ExtensionsWithoutSubscription {
 	 *
 	 * A dismissed or actioned note is hidden anyway, and keeping it means it stays that way if the
 	 * extensions come back, for example after deactivating every plugin to find a conflict.
-	 *
-	 * @return void
 	 */
 	private static function delete_note_unless_dismissed_or_actioned(): void {
 		$note = Notes::get_note_by_name( self::NOTE_NAME );
@@ -157,8 +155,6 @@ class ExtensionsWithoutSubscription {
 	 *
 	 * The note follows the installed extensions through refresh_note(), so it's always
 	 * applicable once added.
-	 *
-	 * @return bool
 	 */
 	public static function is_applicable(): bool {
 		return true;
@@ -169,8 +165,6 @@ class ExtensionsWithoutSubscription {
 	 *
 	 * The fetch blocks the page, so only a connected store without a cached list fetches: once a day,
 	 * or right after it connects.
-	 *
-	 * @return bool
 	 */
 	private static function may_fetch(): bool {
 		if ( ! class_exists( 'WC_Helper' ) ) {
@@ -201,7 +195,6 @@ class ExtensionsWithoutSubscription {
 	 * Active WooCommerce.com extensions without a subscription, or null when that can't be known.
 	 *
 	 * @param bool $fetch Whether the subscription list may be fetched from WooCommerce.com when it isn't cached.
-	 * @return array|null
 	 */
 	private static function get_plugins( bool $fetch = true ): ?array {
 		if ( ! class_exists( 'WC_Helper_Updater' ) ) {

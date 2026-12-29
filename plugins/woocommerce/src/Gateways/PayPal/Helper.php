@@ -31,8 +31,6 @@ class Helper {
 
 	/**
 	 * Check if the PayPal gateway is enabled.
-	 *
-	 * @return bool
 	 */
 	public static function is_paypal_gateway_available(): bool {
 		$settings    = get_option( 'woocommerce_paypal_settings', array() );
@@ -43,8 +41,6 @@ class Helper {
 
 	/**
 	 * Check if the merchant is eligible for migration from WPS to PPCP.
-	 *
-	 * @return bool
 	 */
 	public static function is_orders_v2_migration_eligible(): bool {
 		$settings = get_option( 'woocommerce_paypal_settings', array() );
@@ -63,7 +59,6 @@ class Helper {
 	 * Get the WC order from the PayPal custom ID.
 	 *
 	 * @param string $custom_id The custom ID string from the PayPal order.
-	 * @return WC_Order|null
 	 */
 	public static function get_wc_order_from_paypal_custom_id( string $custom_id ): ?WC_Order {
 		if ( '' === $custom_id ) {
@@ -168,7 +163,6 @@ class Helper {
 	 *
 	 * @param WC_Order|null $order The order object.
 	 * @param array         $paypal_order_details The PayPal order details.
-	 * @return void
 	 */
 	public static function update_addresses_in_order( ?WC_Order $order, array $paypal_order_details ): void {
 		if ( empty( $order ) || empty( $paypal_order_details ) ) {
@@ -240,7 +234,6 @@ class Helper {
 	 * Mark a captured order paid after its approved address is saved.
 	 *
 	 * @param WC_Order $order The order object.
-	 * @return void
 	 */
 	private static function complete_order_after_address_confirmation( WC_Order $order ): void {
 		if ( 'yes' === $order->get_meta( PayPalConstants::PAYPAL_ORDER_META_CAPTURE_AWAITING_ADDRESS, true )

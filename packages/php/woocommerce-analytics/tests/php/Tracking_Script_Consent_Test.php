@@ -94,8 +94,6 @@ class Tracking_Script_Consent_Test extends BaseTestCase {
 
 	/**
 	 * Print the enqueued scripts and return the markup.
-	 *
-	 * @return string
 	 */
 	private function print_scripts(): string {
 		ob_start();

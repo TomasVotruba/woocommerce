@@ -65,7 +65,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		if ( '' === trim( $block_content ) ) {
@@ -108,7 +107,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * the repeater. Returns null when no such list is present.
 	 *
 	 * @param Dom_Document_Helper $dom Parsed block content.
-	 * @return \DOMElement|null
 	 */
 	private function find_post_template_list( Dom_Document_Helper $dom ): ?\DOMElement {
 		foreach ( $dom->find_elements( 'ul' ) as $list_element ) {
@@ -217,7 +215,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
 	 * @param array             $variables_map Theme CSS variables, from {@see Preset_Variable_Resolver::get_variables_map()}.
-	 * @return string
 	 */
 	private function get_block_gap( array $parsed_block, Rendering_Context $rendering_context, array $variables_map ): string {
 		$block_gap = $parsed_block['attrs']['style']['spacing']['blockGap'] ?? null;
@@ -240,7 +237,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 *
 	 * @param string $value CSS value.
 	 * @param array  $variables_map Theme CSS variables, from {@see Preset_Variable_Resolver::get_variables_map()}.
-	 * @return string
 	 */
 	private function resolve_preset( string $value, array $variables_map ): string {
 		$value = trim( $value );
@@ -302,7 +298,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * @param string $item_html Inner HTML of a single list item.
 	 * @param int    $max_width Widest an image may be, in px.
 	 * @param array  $variables_map Theme CSS variables, for padding set with a spacing preset.
-	 * @return string
 	 */
 	private function prepare_list_item( string $item_html, int $max_width, array $variables_map ): string {
 		$html = new \WP_HTML_Tag_Processor( $item_html );
@@ -356,7 +351,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * @param \WP_HTML_Tag_Processor $html Processor positioned on a `<td>` opener.
 	 * @param int                    $parent_width Content width of the enclosing cell, in px.
 	 * @param array                  $variables_map Theme CSS variables, for padding set with a spacing preset.
-	 * @return int
 	 */
 	private function get_cell_content_width( \WP_HTML_Tag_Processor $html, int $parent_width, array $variables_map ): int {
 		$raw_width = $html->get_attribute( 'width' );
@@ -382,7 +376,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * @param string $style Inline style attribute value.
 	 * @param array  $variables_map Theme CSS variables, from {@see Preset_Variable_Resolver::get_variables_map()}.
 	 * @param int    $containing_width Width a percentage padding resolves against, in px.
-	 * @return int
 	 */
 	private function get_side_padding( string $style, array $variables_map, int $containing_width ): int {
 		$padding = array(
@@ -420,7 +413,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * renderer reads them.
 	 *
 	 * @param array $block_attributes Block attributes.
-	 * @return int
 	 */
 	private function get_side_border_width( array $block_attributes ): int {
 		$border = $block_attributes['style']['border'] ?? array();
@@ -503,7 +495,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * @param \DOMElement         $list_element The post-template list element.
 	 * @param string              $table_style Extra CSS for the container table.
 	 * @param string              $cell_style CSS for the container table's cell.
-	 * @return string
 	 */
 	private function render_container_table( string $content, Dom_Document_Helper $dom, \DOMElement $list_element, string $table_style = '', string $cell_style = '' ): string {
 		$original_class = $dom->get_attribute_value( $list_element, 'class' );
@@ -672,7 +663,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * Count the media elements (images and embeds) contained within an element.
 	 *
 	 * @param \DOMElement $element The element to inspect.
-	 * @return int
 	 */
 	private function count_media_descendants( \DOMElement $element ): int {
 		$count = $element->getElementsByTagName( 'img' )->length;
@@ -687,7 +677,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * but structural wrapper shells remain (so image-only cards stay a clean grid).
 	 *
 	 * @param Dom_Document_Helper $item_dom The item DOM after image removal.
-	 * @return string
 	 */
 	private function extract_remaining_content( Dom_Document_Helper $item_dom ): string {
 		$this->strip_unsafe_markup( $item_dom );
@@ -746,7 +735,6 @@ class Post_Template extends Abstract_Block_Renderer {
 	 * Return the href of the nearest ancestor `<a>` of the given image, or an empty string.
 	 *
 	 * @param \DOMElement $img_element The image element.
-	 * @return string
 	 */
 	private function find_link_href( \DOMElement $img_element ): string {
 		$parent = $img_element->parentNode; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase

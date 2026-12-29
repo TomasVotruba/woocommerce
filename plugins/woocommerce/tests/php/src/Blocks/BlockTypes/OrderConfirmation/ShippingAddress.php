@@ -64,7 +64,6 @@ final class ShippingAddress extends \WP_UnitTestCase {
 	 * Create an order placed via the Store API, with a shipping address and a value persisted for the shipping group of the test field.
 	 *
 	 * @param string $value Field value.
-	 * @return \WC_Order
 	 */
 	private function create_order_with_field_value( string $value ): \WC_Order {
 		$order = \WC_Helper_Order::create_order();
@@ -86,7 +85,6 @@ final class ShippingAddress extends \WP_UnitTestCase {
 	 * Render the shipping address block content for the given order with full view permissions.
 	 *
 	 * @param \WC_Order $order Order object.
-	 * @return string
 	 */
 	private function render( \WC_Order $order ): string {
 		$proxy = new class() extends ShippingAddressBlock {

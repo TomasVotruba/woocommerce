@@ -109,8 +109,6 @@ class Consent_Manager_Test extends BaseTestCase {
 
 	/**
 	 * Read the pixels queued for shutdown delivery.
-	 *
-	 * @return array
 	 */
 	private function get_pixel_batch_queue(): array {
 		$property = ( new \ReflectionClass( WC_Analytics_Tracking::class ) )->getProperty( 'pixel_batch_queue' );

@@ -309,8 +309,6 @@ class McpEndpointRemovalTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get the output of the admin notices callback.
-	 *
-	 * @return string
 	 */
 	private function get_admin_notices_output(): string {
 		ob_start();

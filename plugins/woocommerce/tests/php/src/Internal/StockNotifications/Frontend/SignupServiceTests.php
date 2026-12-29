@@ -455,8 +455,6 @@ class SignupServiceTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create an out-of-stock simple product for signup.
-	 *
-	 * @return \WC_Product_Simple
 	 */
 	private function create_out_of_stock_product(): \WC_Product_Simple {
 		$product = WC_Helper_Product::create_simple_product();
@@ -776,8 +774,6 @@ class SignupServiceTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a variable product with one fixed and one "any" attribute, and an out-of-stock variation for it.
-	 *
-	 * @return WC_Product_Variation
 	 */
 	private function create_out_of_stock_variation_with_fixed_and_any_attributes(): WC_Product_Variation {
 		$color = new WC_Product_Attribute();
@@ -820,7 +816,6 @@ class SignupServiceTests extends \WC_Unit_Test_Case {
 	 * @param int    $product_id The product ID.
 	 * @param string $email The user email.
 	 * @param array  $posted_attributes The posted attributes to store.
-	 * @return Notification
 	 */
 	private function create_active_notification_with_attributes( int $product_id, string $email, array $posted_attributes ): Notification {
 		$notification = new Notification();
@@ -837,7 +832,6 @@ class SignupServiceTests extends \WC_Unit_Test_Case {
 	 * Create a variable product with a custom "any" attribute, and one out-of-stock variation for it.
 	 *
 	 * @param array $extra_options Additional values to declare for the attribute.
-	 * @return WC_Product_Variation
 	 */
 	private function create_out_of_stock_variation_with_any_attribute( array $extra_options = array() ): WC_Product_Variation {
 		$attribute = new WC_Product_Attribute();

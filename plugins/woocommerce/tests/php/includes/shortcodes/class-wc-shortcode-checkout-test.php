@@ -125,7 +125,6 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $created_via    Value for the order's `created_via` prop.
 	 * @param string $payment_method Gateway ID to assign.
-	 * @return WC_Order
 	 */
 	private function create_pending_order( string $created_via, string $payment_method ): WC_Order {
 		$order = WC_Helper_Order::create_order( 0 );
@@ -138,8 +137,6 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a guest order with the checkout-draft status, which block checkout uses before an order is placed.
-	 *
-	 * @return WC_Order
 	 */
 	private function create_checkout_draft_order(): WC_Order {
 		$order = WC_Helper_Order::create_order( 0 );

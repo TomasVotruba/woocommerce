@@ -281,7 +281,6 @@ class OrderDeleteTest extends WC_Unit_Test_Case {
 	 * Execute the ability and check it succeeded.
 	 *
 	 * @param array $input Ability input.
-	 * @return array
 	 */
 	private function execute( array $input ): array {
 		$result = wp_get_ability( 'woocommerce/order-delete' )->execute( $input );

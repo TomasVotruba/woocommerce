@@ -119,8 +119,6 @@ class WC_Product_Usage_Notice {
 	 *
 	 * @param int $user_id    User ID.
 	 * @param int $product_id Product ID.
-	 *
-	 * @return bool
 	 */
 	private static function is_remind_later_clicked_recently( int $user_id, int $product_id ): bool {
 		$last_remind_later_ts = absint(
@@ -146,8 +144,6 @@ class WC_Product_Usage_Notice {
 	 *
 	 * @param int $user_id    User ID.
 	 * @param int $product_id Product ID.
-	 *
-	 * @return bool
 	 */
 	private static function has_reached_max_dismissals( int $user_id, int $product_id ): bool {
 		$dismiss_count = absint(
@@ -167,8 +163,6 @@ class WC_Product_Usage_Notice {
 	 * Check whether the user dismissed any product usage notices recently.
 	 *
 	 * @param int $user_id User ID.
-	 *
-	 * @return bool
 	 */
 	private static function is_any_notices_dismissed_recently( int $user_id ): bool {
 		$global_last_dismissed_ts = absint(
@@ -194,8 +188,6 @@ class WC_Product_Usage_Notice {
 	 *
 	 * @param int $user_id    User ID.
 	 * @param int $product_id Product ID.
-	 *
-	 * @return bool
 	 */
 	private static function is_product_notice_dismissed_recently( int $user_id, int $product_id ): bool {
 		$last_dismissed_ts = absint(
@@ -221,8 +213,6 @@ class WC_Product_Usage_Notice {
 	 *
 	 * @param int $user_id    User ID.
 	 * @param int $product_id Product ID.
-	 *
-	 * @return bool
 	 */
 	private static function is_notice_throttled( int $user_id, int $product_id ): bool {
 		return self::is_remind_later_clicked_recently( $user_id, $product_id ) ||

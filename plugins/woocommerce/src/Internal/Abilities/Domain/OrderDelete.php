@@ -87,8 +87,6 @@ class OrderDelete extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_registration_args(): array {
@@ -128,8 +126,6 @@ class OrderDelete extends ActionableAbility {
 
 	/**
 	 * A delete writes no extension fields.
-	 *
-	 * @return bool
 	 */
 	protected function writes_extension_fields(): bool {
 		return false;
@@ -312,7 +308,6 @@ class OrderDelete extends ActionableAbility {
 	 * Items load on first use, and the after-save callbacks read the copy after the item rows are gone.
 	 *
 	 * @param \WC_Abstract_Order $order Order about to be deleted.
-	 * @return \WC_Abstract_Order
 	 */
 	private static function copy_with_items( \WC_Abstract_Order $order ): \WC_Abstract_Order {
 		$id   = $order->get_id();
@@ -410,8 +405,6 @@ class OrderDelete extends ActionableAbility {
 
 	/**
 	 * Get the input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(
@@ -437,8 +430,6 @@ class OrderDelete extends ActionableAbility {
 
 	/**
 	 * Get the output schema.
-	 *
-	 * @return array
 	 */
 	private static function build_output_schema(): array {
 		return array(

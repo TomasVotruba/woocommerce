@@ -84,16 +84,12 @@ class Template {
 	}
 	/**
 	 * Get the plugin uri.
-	 *
-	 * @return string
 	 */
 	public function get_pluginuri(): string {
 		return $this->plugin_uri;
 	}
 	/**
 	 * Get the template slug.
-	 *
-	 * @return string
 	 */
 	public function get_slug(): string {
 		return $this->slug;
@@ -101,32 +97,24 @@ class Template {
 
 	/**
 	 * Get the template name composed from the plugin_uri and the slug.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string {
 		return $this->name;
 	}
 	/**
 	 * Get the template title.
-	 *
-	 * @return string
 	 */
 	public function get_title(): string {
 		return $this->title;
 	}
 	/**
 	 * Get the template description.
-	 *
-	 * @return string
 	 */
 	public function get_description(): string {
 		return $this->description;
 	}
 	/**
 	 * Get the template content.
-	 *
-	 * @return string
 	 */
 	public function get_content(): string {
 		return $this->content;

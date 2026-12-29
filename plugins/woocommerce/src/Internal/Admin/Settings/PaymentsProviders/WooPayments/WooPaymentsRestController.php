@@ -51,8 +51,6 @@ class WooPaymentsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the WooCommerce REST API namespace for the class.
-	 *
-	 * @return string
 	 */
 	protected function get_rest_api_namespace(): string {
 		return 'wc-admin-settings-payments-woopayments';

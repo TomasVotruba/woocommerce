@@ -41,8 +41,6 @@ class AbilityTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Build a test ability with a boolean, an integer, a list of unique integers and a nested boolean field.
-	 *
-	 * @return Ability
 	 */
 	private function get_ability(): Ability {
 		$this->received = array();

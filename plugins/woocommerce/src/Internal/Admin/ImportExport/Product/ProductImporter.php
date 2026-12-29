@@ -282,8 +282,6 @@ final class ProductImporter {
 
 	/**
 	 * Get the exception that stops a run which lost the import lock to another import.
-	 *
-	 * @return ImportLockedException
 	 */
 	private function get_lock_lost_exception(): ImportLockedException {
 		return new ImportLockedException( esc_html( 'Another product import took over the import lock, so this import stopped.' ) );

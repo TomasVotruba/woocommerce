@@ -52,8 +52,6 @@ class OrderLogsCleanupHelper {
 	 * @internal
 	 *
 	 * @param DataSynchronizer $data_synchronizer The instance of DataSynchronizer to use.
-	 *
-	 * @return void
 	 */
 	final public function init( DataSynchronizer $data_synchronizer ): void {
 		$this->data_synchronizer = $data_synchronizer;
@@ -64,8 +62,6 @@ class OrderLogsCleanupHelper {
 	/**
 	 * Get the maximum age for debug logs before cleanup, in seconds.
 	 * Returns 0 if cleanup is disabled via filter.
-	 *
-	 * @return int
 	 */
 	private function get_max_age_in_seconds(): int {
 		/**
@@ -184,8 +180,6 @@ class OrderLogsCleanupHelper {
 	 * @since 10.7.0
 	 *
 	 * @param array $items Associative array of order ID => log source name.
-	 *
-	 * @return void
 	 */
 	public function clear_logs_and_delete_meta( array $items ): void {
 		$this->clear_logs_and_delete_meta_entries( $items );

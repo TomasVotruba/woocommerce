@@ -193,7 +193,6 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 	 * Resolve the product tab variation without the per-request cache.
 	 *
 	 * @param int|null $now Unix timestamp, defaults to a time while the test runs.
-	 * @return string
 	 */
 	private function resolve_product_tab_variation( ?int $now = null ): string {
 		$method = new ReflectionMethod( WC_Marketplace_Suggestions::class, 'resolve_product_tab_variation' );
@@ -442,7 +441,6 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $slug    Suggestion slug.
 	 * @param string $product Plugin slug.
-	 * @return array
 	 */
 	private function item( string $slug, string $product ): array {
 		return array(

@@ -126,8 +126,6 @@ class OrderRefundCreate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_registration_args(): array {
@@ -326,7 +324,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * @param float       $amount     Amount.
 	 * @param array       $line_items The line_items argument of wc_create_refund().
 	 * @param string|null $reason     Reason.
-	 * @return \WC_Order_Refund
 	 */
 	private static function build_preview( \WC_Order $order, float $amount, array $line_items, ?string $reason ): \WC_Order_Refund {
 		$refund = new \WC_Order_Refund();
@@ -376,7 +373,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * The reason of the refund, or null when none was sent.
 	 *
 	 * @param array $input Ability input.
-	 * @return string|null
 	 */
 	private static function get_reason( array $input ): ?string {
 		return isset( $input['reason'] ) ? sanitize_textarea_field( $input['reason'] ) : null;
@@ -623,7 +619,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 *
 	 * @param int   $refund_id ID of the paid refund.
 	 * @param mixed $result    Result of wc_create_refund().
-	 * @return \WP_Error
 	 */
 	private static function unconfirmed_refund_error( int $refund_id, $result ): \WP_Error {
 		return new \WP_Error(
@@ -647,7 +642,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * @param int   $refund_id Refund ID.
 	 * @param mixed $result    Result of wc_create_refund().
 	 * @param bool  $paid      Whether the gateway refunded the payment.
-	 * @return \WP_Error
 	 */
 	private static function kept_refund_error( int $refund_id, $result, bool $paid ): \WP_Error {
 		/* translators: 1: refund ID, 2: error message. */
@@ -672,7 +666,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * Add to a refusal that an extension may already have refunded the payment.
 	 *
 	 * @param string $reason Why the refund was refused.
-	 * @return string
 	 */
 	private static function warn_about_payment( string $reason ): string {
 		/* translators: %s: error message. */
@@ -690,7 +683,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * @param bool           $paid           Whether the gateway refunded the payment.
 	 * @param bool           $refund_payment Whether the call asked the gateway to refund the payment.
 	 * @param int            $listeners      Number of extension callbacks on woocommerce_create_refund, any of which may have refunded the payment.
-	 * @return \WP_Error
 	 */
 	private static function create_error( $result, int $order_id, ?\WP_Error $lock_error, bool $saved, bool $paid, bool $refund_payment, int $listeners ): \WP_Error {
 		$reason = is_wp_error( $result ) ? $result->get_error_message() : __( 'The refund could not be created.', 'woocommerce' );
@@ -744,7 +736,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * @param \WC_Order $order    Order.
 	 * @param array     $input    Ability input.
 	 * @param int       $decimals Price decimals.
-	 * @return string
 	 */
 	private static function fingerprint( \WC_Order $order, array $input, int $decimals ): string {
 		$lines = array();
@@ -780,7 +771,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * @param string             $fingerprint   Fingerprint of the call.
 	 * @param int                $allowed_id    Refund ID from allow_duplicate_of, or 0.
 	 * @param bool               $allowed_found Set to true when the refund that allow_duplicate_of names matched.
-	 * @return \WC_Order_Refund|null
 	 */
 	private static function find_duplicate( array $recent, string $meta_key, string $fingerprint, int $allowed_id, bool &$allowed_found ): ?\WC_Order_Refund {
 		foreach ( $recent as $refund ) {
@@ -805,7 +795,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 *
 	 * @param \WC_Order_Refund|null $first  Duplicate by the input fingerprint.
 	 * @param \WC_Order_Refund|null $second Duplicate by the resolved fingerprint.
-	 * @return \WC_Order_Refund|null
 	 */
 	private static function blocking_refund( ?\WC_Order_Refund $first, ?\WC_Order_Refund $second ): ?\WC_Order_Refund {
 		if ( null === $first || null === $second ) {
@@ -826,7 +815,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * @param int       $allowed_id           Refund ID from allow_duplicate_of.
 	 * @param string    $fingerprint          Fingerprint of the call.
 	 * @param string    $resolved_fingerprint Fingerprint of the amount and lines the call resolved to.
-	 * @return bool
 	 */
 	private static function repeats_older_refund( \WC_Order $order, int $allowed_id, string $fingerprint, string $resolved_fingerprint ): bool {
 		$refund = wc_get_order( $allowed_id );
@@ -874,7 +862,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * as paid. A failed call deletes its refund, so only a refund whose paid flag failed to save matches.
 	 *
 	 * @param \WC_Order_Refund $refund Refund.
-	 * @return bool
 	 */
 	private static function is_unsettled( \WC_Order_Refund $refund ): bool {
 		return 'yes' === $refund->get_meta( self::PAYMENT_REQUESTED_META_KEY, true, 'edit' ) && ! $refund->get_refunded_payment( 'edit' );
@@ -884,7 +871,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * The refusal of a refund that repeats a recent one, with that refund, so a client that retried learns it was made.
 	 *
 	 * @param \WC_Order_Refund $refund Refund that the call repeats.
-	 * @return \WP_Error
 	 */
 	private static function duplicate_error( \WC_Order_Refund $refund ): \WP_Error {
 		$created   = $refund->get_date_created();
@@ -967,8 +953,6 @@ class OrderRefundCreate extends ActionableAbility {
 
 	/**
 	 * The error when the order lock cannot be taken or checked. The refund is declined before the gateway runs.
-	 *
-	 * @return \WP_Error
 	 */
 	private static function lock_failed_error(): \WP_Error {
 		return new \WP_Error(
@@ -980,8 +964,6 @@ class OrderRefundCreate extends ActionableAbility {
 
 	/**
 	 * The error when another call took over the order lock as stale while this call was refunding.
-	 *
-	 * @return \WP_Error
 	 */
 	private static function lock_lost_error(): \WP_Error {
 		return new \WP_Error(
@@ -1009,7 +991,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * Whether the payment gateway of the order can send the money back.
 	 *
 	 * @param \WC_Order $order Order.
-	 * @return bool
 	 */
 	private static function gateway_can_refund( \WC_Order $order ): bool {
 		$gateway = wc_get_payment_gateway_by_order( $order );
@@ -1022,7 +1003,6 @@ class OrderRefundCreate extends ActionableAbility {
 	 * ENGINE_ERROR_CODES becomes `invalid_request`, with the engine code in the data, so the ability codes stay fixed.
 	 *
 	 * @param \WP_Error $error Error of DataUtils::prepare_refund_creation_or_error().
-	 * @return \WP_Error
 	 */
 	private static function refund_error( \WP_Error $error ): \WP_Error {
 		$code = (string) $error->get_error_code();
@@ -1041,8 +1021,6 @@ class OrderRefundCreate extends ActionableAbility {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(
@@ -1108,8 +1086,6 @@ class OrderRefundCreate extends ActionableAbility {
 
 	/**
 	 * Get the ability output schema.
-	 *
-	 * @return array
 	 */
 	private static function build_output_schema(): array {
 		return array(

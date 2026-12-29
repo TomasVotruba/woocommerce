@@ -195,7 +195,6 @@ final class IdempotencyClaim {
 	 * Whether a response may be stored for replay.
 	 *
 	 * @param \WP_REST_Response $response Response to inspect.
-	 * @return bool
 	 */
 	private static function is_replayable( \WP_REST_Response $response ): bool {
 		$status = $response->get_status();
@@ -213,7 +212,6 @@ final class IdempotencyClaim {
 	 * Replay a stored response.
 	 *
 	 * @param array<string, mixed> $existing Stored record.
-	 * @return \WP_REST_Response
 	 */
 	private static function replay( array $existing ): \WP_REST_Response {
 		$response = new \WP_REST_Response(
@@ -253,7 +251,6 @@ final class IdempotencyClaim {
 	 * Refuse a key another request is still working on.
 	 *
 	 * @param string $capability UCP capability the route serves.
-	 * @return \WP_REST_Response
 	 */
 	private static function in_flight( string $capability ): \WP_REST_Response {
 		return Utils::error_response(
@@ -269,7 +266,6 @@ final class IdempotencyClaim {
 	 * Refuse a write whose key could not be recorded, rather than run it undeduplicated.
 	 *
 	 * @param string $capability UCP capability the route serves.
-	 * @return \WP_REST_Response
 	 */
 	private static function store_unavailable( string $capability ): \WP_REST_Response {
 		$response = Utils::error_response(

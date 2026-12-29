@@ -58,7 +58,6 @@ final class WalkerProgress {
 	 * @since 10.5.0
 	 *
 	 * @param \stdClass $result The result object from wc_get_products() with total and max_num_pages properties.
-	 * @return self
 	 */
 	public static function from_wc_get_products_result( \stdClass $result ): self {
 		$progress = new self();

@@ -569,8 +569,6 @@ class ProductVersionStringInvalidatorTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Helper to check if CPT data store is in use.
-	 *
-	 * @return bool
 	 */
 	private function is_cpt_data_store(): bool {
 		$data_store = \WC_Data_Store::load( 'product' );

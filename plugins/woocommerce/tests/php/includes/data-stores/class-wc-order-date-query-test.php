@@ -72,8 +72,6 @@ class WC_Order_Date_Query_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Day-precision `date_paid` queries and whether an order paid at {@see self::PAID_AT} should match.
-	 *
-	 * @return array
 	 */
 	public function date_paid_query_provider(): array {
 		return array(

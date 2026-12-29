@@ -72,7 +72,6 @@ class DynamicDecorator {
 	 *
 	 * @param string         $property_name The name of the property to replace in the decorated object.
 	 * @param mixed|callable $replacement Either a value, or a callback accepting one argument (the decorator instance itself).
-	 * @return void
 	 */
 	public function register_property_get_replacement( string $property_name, $replacement ): void {
 		$this->property_get_replacements[ $property_name ] = $replacement;

@@ -62,8 +62,6 @@ final class SettingsScreen {
 	 * Gutenberg 24.3 provide.
 	 *
 	 * @since 11.3.0
-	 *
-	 * @return bool
 	 */
 	public function is_available(): bool {
 		return Features::is_enabled( AdminScreens::FEATURE_FLAG ) && function_exists( 'wp_register_entity_field_collection' );
@@ -160,8 +158,6 @@ final class SettingsScreen {
 
 	/**
 	 * Whether the current admin request is for the screen.
-	 *
-	 * @return bool
 	 */
 	private function is_current_page(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only compares the page slug.

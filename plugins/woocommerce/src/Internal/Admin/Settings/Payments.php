@@ -419,7 +419,6 @@ class Payments {
 	 * @since 11.1.0
 	 *
 	 * @internal
-	 * @return void
 	 */
 	public function clear_cache(): void {
 		wp_cache_delete( self::PROVIDERS_REQUEST_CACHE_KEY, self::PROVIDERS_REQUEST_CACHE_GROUP );

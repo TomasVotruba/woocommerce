@@ -451,7 +451,6 @@ class RequestHarness {
 	 * The static property a singleton class keeps its instance in.
 	 *
 	 * @param string $singleton Class.
-	 * @return \ReflectionProperty
 	 */
 	private function singleton_instance( string $singleton ): \ReflectionProperty {
 		$instance = new \ReflectionProperty( $singleton, '_instance' );
@@ -594,7 +593,6 @@ class RequestHarness {
 	 * The file that defines a callback, or '' when it has none.
 	 *
 	 * @param mixed $callback Callback.
-	 * @return string
 	 */
 	private function definition_file( $callback ): string {
 		try {

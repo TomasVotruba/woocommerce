@@ -49,7 +49,6 @@ class Typography_Preprocessor implements Preprocessor {
 	 * @param array                                                                                                               $parsed_blocks Parsed blocks of the email.
 	 * @param array{contentSize: string}                                                                                          $layout Layout of the email.
 	 * @param array{spacing: array{padding: array{bottom: string, left?: string, right?: string, top: string}, blockGap: string}} $styles Styles of the email.
-	 * @return array
 	 */
 	public function preprocess( array $parsed_blocks, array $layout, array $styles ): array {
 		foreach ( $parsed_blocks as $key => $block ) {
@@ -68,7 +67,6 @@ class Typography_Preprocessor implements Preprocessor {
 	 *
 	 * @param array $children List of children blocks.
 	 * @param array $parent_block  Parent block.
-	 * @return array
 	 */
 	private function copy_typography_from_parent( array $children, array $parent_block ): array {
 		foreach ( $children as $key => $child ) {
@@ -85,7 +83,6 @@ class Typography_Preprocessor implements Preprocessor {
 	 * Preprocess parent block
 	 *
 	 * @param array $block Block to preprocess.
-	 * @return array
 	 */
 	private function preprocess_parent( array $block ): array {
 		// Build styles that should be copied to children.
@@ -126,7 +123,6 @@ class Typography_Preprocessor implements Preprocessor {
 	 * Filter styles to only include typography styles
 	 *
 	 * @param array $styles List of styles.
-	 * @return array
 	 */
 	private function filterStyles( array $styles ): array {
 		return array_intersect_key( $styles, array_flip( self::TYPOGRAPHY_STYLES ) );
@@ -136,7 +132,6 @@ class Typography_Preprocessor implements Preprocessor {
 	 * Set default values from theme
 	 *
 	 * @param array $block Block to set defaults for.
-	 * @return array
 	 */
 	private function set_defaults_from_theme( array $block ): array {
 		$theme_data = $this->settings_controller->get_theme()->get_data();

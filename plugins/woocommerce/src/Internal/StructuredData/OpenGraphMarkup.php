@@ -29,7 +29,6 @@ class OpenGraphMarkup {
 	 * @param string                       $html         Template output.
 	 * @param array<array<string, string>> $candidates   Validated metadata.
 	 * @param string|null                  $default_card Twitter card before filtering.
-	 * @return string
 	 */
 	public function merge( string $html, array $candidates, ?string $default_card ): string {
 		if ( ! $candidates ) {
@@ -160,7 +159,6 @@ class OpenGraphMarkup {
 	 *
 	 * @param string|string[] $matcher  Pattern or property names.
 	 * @param string          $property Metadata property.
-	 * @return bool
 	 */
 	private static function matches_property( $matcher, string $property ): bool {
 		return is_array( $matcher ) ? in_array( $property, $matcher, true ) : 1 === preg_match( $matcher, $property );
@@ -171,7 +169,6 @@ class OpenGraphMarkup {
 	 *
 	 * @param string                       $html Template output.
 	 * @param array<array<string, string>> $tags Metadata to insert.
-	 * @return string
 	 */
 	private static function insert_tags( string $html, array $tags ): string {
 		// Match core's insertion pattern until the HTML API provides a public insertion method.
@@ -299,7 +296,6 @@ class OpenGraphMarkup {
 	 * Escape metadata for output in the head.
 	 *
 	 * @param array<array<string, string>> $tags Metadata to render.
-	 * @return string
 	 */
 	private static function render_tags( array $tags ): string {
 		$markup = '';

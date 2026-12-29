@@ -69,8 +69,6 @@ class WC_Woo_Helper_Connection {
 
 	/**
 	 * Check if the site has and linked host-plan orders.
-	 *
-	 * @return bool
 	 */
 	public static function has_host_plan_orders(): bool {
 		$subscriptions = WC_Helper::get_subscriptions();

@@ -34,8 +34,6 @@ final class LayoutTemplateRegistry {
 
 	/**
 	 * Get the singleton instance.
-	 *
-	 * @return LayoutTemplateRegistry
 	 */
 	public static function get_instance(): LayoutTemplateRegistry {
 		$instance = self::$instance;
@@ -63,7 +61,6 @@ final class LayoutTemplateRegistry {
 	 * Check if a layout template is registered.
 	 *
 	 * @param string $layout_template_id Layout template ID.
-	 * @return bool
 	 */
 	public function is_registered( $layout_template_id ): bool {
 		unset( $layout_template_id );
@@ -91,7 +88,6 @@ final class LayoutTemplateRegistry {
 	 * Instantiate the matching layout templates and return them.
 	 *
 	 * @param array $query_params Query params.
-	 * @return array
 	 */
 	public function instantiate_layout_templates( array $query_params = array() ): array {
 		unset( $query_params );

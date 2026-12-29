@@ -55,8 +55,6 @@ class UI {
 	 * Injects our new settings section (when approved directory rules are disabled, it will not show).
 	 *
 	 * @param array $sections Other admin settings sections.
-	 *
-	 * @return array
 	 */
 	public function add_section( array $sections ): array {
 		$sections['download_urls'] = __( 'Approved download directories', 'woocommerce' );
@@ -103,8 +101,6 @@ class UI {
 
 	/**
 	 * Indicates if we are currently on the download URLs admin screen.
-	 *
-	 * @return bool
 	 */
 	private function is_download_urls_screen(): bool {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended

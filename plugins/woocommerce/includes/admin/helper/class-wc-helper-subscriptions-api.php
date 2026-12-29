@@ -323,8 +323,6 @@ class WC_Helper_Subscriptions_API {
 	 * Turn auto-updates on or off for a subscription's installed plugin or theme.
 	 *
 	 * @param WP_REST_Request<array<string, mixed>> $request Request object.
-	 *
-	 * @return void
 	 */
 	public static function set_auto_update( $request ): void {
 		if ( ! current_user_can( 'update_plugins' ) && ! current_user_can( 'update_themes' ) ) {

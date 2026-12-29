@@ -68,7 +68,6 @@ final class NumberUtil {
 	 * @param int   $decimals Decimals to round to.
 	 * @param int   $mode     Rounding mode for the final step, such as PHP_ROUND_HALF_UP.
 	 * @phpstan-param 1|2|3|4 $mode
-	 * @return float
 	 */
 	public static function round_amount( $val, int $decimals, int $mode = PHP_ROUND_HALF_UP ): float {
 		$val       = is_numeric( is_string( $val ) ? trim( $val ) : $val ) ? (float) $val : 0.0;
@@ -86,7 +85,6 @@ final class NumberUtil {
 	 * Floor a number using the built-in `floor` function.
 	 *
 	 * @param mixed $val The value to floor.
-	 * @return float
 	 */
 	public static function floor( $val ): float {
 		return floor( self::normalize( $val ) );
@@ -96,7 +94,6 @@ final class NumberUtil {
 	 * Ceil a number using the built-in `ceil` function.
 	 *
 	 * @param mixed $val The value to ceil.
-	 * @return float
 	 */
 	public static function ceil( $val ): float {
 		return ceil( self::normalize( $val ) );
@@ -112,8 +109,6 @@ final class NumberUtil {
 	 * Note that, unlike the built-in array_sum, this one will always return a float, never an int.
 	 *
 	 * @param array $arr The array of values to sum.
-	 *
-	 * @return float
 	 */
 	public static function array_sum( array $arr ): float {
 		$sanitized_array = array_map( 'floatval', $arr );

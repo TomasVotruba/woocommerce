@@ -126,8 +126,6 @@ class WC_Lazy_REST_Server extends WP_Test_Spy_REST_Server {
 	 *
 	 * A pristine server only holds the two endpoints WP_REST_Server registers
 	 * in its constructor: `/` and `/batch/v1`.
-	 *
-	 * @return bool
 	 */
 	private function has_registered_routes(): bool {
 		return count( $this->endpoints ) > 2;
@@ -137,7 +135,6 @@ class WC_Lazy_REST_Server extends WP_Test_Spy_REST_Server {
 	 * Check whether a request can already be served without global initialization.
 	 *
 	 * @param string $request_route REST request route.
-	 * @return bool
 	 */
 	private function has_route( string $request_route ): bool {
 		if ( '/' === $request_route || '/batch/v1' === $request_route ) {
@@ -157,7 +154,6 @@ class WC_Lazy_REST_Server extends WP_Test_Spy_REST_Server {
 	 * Get a stable namespace key from a REST route.
 	 *
 	 * @param string $route REST route.
-	 * @return string
 	 */
 	private function get_route_namespace( string $route ): string {
 		$segments = explode( '/', trim( $route, '/' ) );

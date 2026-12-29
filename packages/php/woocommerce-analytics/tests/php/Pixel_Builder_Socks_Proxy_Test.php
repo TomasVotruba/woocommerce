@@ -28,8 +28,6 @@ class Pixel_Builder_Socks_Proxy_Test extends BaseTestCase {
 
 	/**
 	 * Data provider for SOCKS proxy hosts.
-	 *
-	 * @return array
 	 */
 	public static function socks_proxy_hosts_provider(): array {
 		return array(
@@ -54,8 +52,6 @@ class Pixel_Builder_Socks_Proxy_Test extends BaseTestCase {
 
 	/**
 	 * Data provider for non-SOCKS proxy hosts.
-	 *
-	 * @return array
 	 */
 	public static function non_socks_proxy_hosts_provider(): array {
 		return array(

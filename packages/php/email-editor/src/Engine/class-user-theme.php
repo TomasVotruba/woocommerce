@@ -39,7 +39,6 @@ class User_Theme {
 	 * Getter for user theme.
 	 *
 	 * @throws \Exception If the user theme post cannot be created.
-	 * @return WP_Theme_JSON
 	 */
 	public function get_theme(): WP_Theme_JSON {
 		$post       = $this->get_user_theme_post();
@@ -55,7 +54,6 @@ class User_Theme {
 	 * If the post does not exist, it will be created.
 	 *
 	 * @throws \Exception If the user theme post cannot be created.
-	 * @return WP_Post
 	 */
 	public function get_user_theme_post(): WP_Post {
 		$this->ensure_theme_post();

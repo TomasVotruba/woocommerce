@@ -83,8 +83,6 @@ class CurrencySymbolTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider of filtered price formats and their expected symbol positions.
-	 *
-	 * @return array
 	 */
 	public function filtered_price_format_data(): array {
 		return array(

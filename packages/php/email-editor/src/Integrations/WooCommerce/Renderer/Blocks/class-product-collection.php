@@ -29,7 +29,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		// Create a query for the Product Collection block.
@@ -67,7 +66,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 * @param string            $collection_type Collection type identifier.
 	 * @param int               $columns Number of columns for the grid layout.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function render_product_template( array $inner_block, \WP_Query $query, string $collection_type, int $columns, Rendering_Context $rendering_context ): string {
 		if ( ! $query->have_posts() ) {
@@ -100,7 +98,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 * @param string            $collection_type Collection type identifier.
 	 * @param int               $columns Number of columns for the grid layout.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function render_product_grid( array $products, array $inner_block, string $collection_type, int $columns, Rendering_Context $rendering_context ): string {
 		// Limit columns to max 2 for email compatibility.
@@ -148,7 +145,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 * @param string            $collection_type Collection type identifier.
 	 * @param Rendering_Context $rendering_context Rendering context.
 	 * @param string            $block_gap Block gap value from theme styles.
-	 * @return string
 	 */
 	private function render_two_column_grid( array $products, array $inner_block, string $collection_type, Rendering_Context $rendering_context, string $block_gap = '16px' ): string {
 		$content = '';
@@ -209,7 +205,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 * @param array            $template_block Inner block data.
 	 * @param string           $collection_type Collection type identifier.
 	 * @param int|null         $cell_width Optional cell width for multi-column layouts.
-	 * @return string
 	 */
 	private function render_product_content( ?\WC_Product $product, array $template_block, string $collection_type, ?int $cell_width = null ): string {
 		$content = '';
@@ -278,7 +273,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 *
 	 * @param array             $parsed_block Parsed block data.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return WP_Query
 	 */
 	private function prepare_and_execute_query( array $parsed_block, Rendering_Context $rendering_context ): WP_Query {
 		$collection  = $parsed_block['attrs']['collection'] ?? '';
@@ -410,7 +404,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 *
 	 * @param array|null $current_ids Current post__in list, or null when there is none.
 	 * @param array      $allowed_ids IDs the query may return.
-	 * @return array
 	 */
 	private function restrict_post_ids( ?array $current_ids, array $allowed_ids ): array {
 		return $this->match_ids_or_nothing( null === $current_ids ? $allowed_ids : array_intersect( $current_ids, $allowed_ids ) );
@@ -420,7 +413,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 * Turn a list of IDs into a post__in value.
 	 *
 	 * @param array $ids Product IDs.
-	 * @return array
 	 */
 	private function match_ids_or_nothing( array $ids ): array {
 		// An empty post__in means "no restriction" to WP_Query, so use 0 to match no product.
@@ -431,7 +423,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 * Check if all stock statuses are selected (meaning no filtering needed).
 	 *
 	 * @param array $stock_status Stock status values from block attributes.
-	 * @return bool
 	 */
 	private function is_all_stock_statuses( array $stock_status ): bool {
 		if ( empty( $stock_status ) ) {
@@ -448,7 +439,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 * Build tax query from taxQuery block attributes.
 	 *
 	 * @param array $tax_query_input Tax query input from block attributes.
-	 * @return array
 	 */
 	private function build_tax_query( array $tax_query_input ): array {
 		$tax_queries = array();
@@ -485,7 +475,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 	 * Build attribute query from woocommerceAttributes block attributes.
 	 *
 	 * @param array $attributes Attribute filters from block attributes.
-	 * @return array
 	 */
 	private function build_attribute_query( array $attributes ): array {
 		$attribute_queries = array();
@@ -756,8 +745,6 @@ class Product_Collection extends Abstract_Product_Block_Renderer {
 
 	/**
 	 * Render a no results message.
-	 *
-	 * @return string
 	 */
 	private function render_no_results_message(): string {
 		return sprintf(

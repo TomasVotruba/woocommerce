@@ -154,7 +154,6 @@ class FeatureEnabledTest extends WC_Unit_Test_Case {
 	 * Enable the analytics feature in the legacy admin feature list.
 	 *
 	 * @param array $features Feature slugs.
-	 * @return array
 	 */
 	public function enable_analytics_feature( array $features ): array {
 		$features[] = 'analytics';
@@ -166,7 +165,6 @@ class FeatureEnabledTest extends WC_Unit_Test_Case {
 	 * Disable the analytics feature in the legacy admin feature list.
 	 *
 	 * @param array $features Feature slugs.
-	 * @return array
 	 */
 	public function disable_analytics_feature( array $features ): array {
 		return array_values( array_diff( $features, array( 'analytics' ) ) );
@@ -176,7 +174,6 @@ class FeatureEnabledTest extends WC_Unit_Test_Case {
 	 * Disable the launch your store feature in the legacy admin feature list.
 	 *
 	 * @param array $features Feature slugs.
-	 * @return array
 	 */
 	public function disable_launch_your_store_feature( array $features ): array {
 		return array_values( array_diff( $features, array( 'launch-your-store' ) ) );
@@ -186,7 +183,6 @@ class FeatureEnabledTest extends WC_Unit_Test_Case {
 	 * Disable the customize store feature in the legacy admin feature list.
 	 *
 	 * @param array $features Feature slugs.
-	 * @return array
 	 */
 	public function disable_customize_store_feature( array $features ): array {
 		return array_values( array_diff( $features, array( 'customize-store' ) ) );

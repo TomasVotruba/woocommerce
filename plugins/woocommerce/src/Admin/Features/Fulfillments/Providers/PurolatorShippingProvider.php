@@ -8,8 +8,6 @@ namespace Automattic\WooCommerce\Admin\Features\Fulfillments\Providers;
 class PurolatorShippingProvider extends AbstractShippingProvider {
 	/**
 	 * Get the key of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_key(): string {
 		return 'purolator';
@@ -17,8 +15,6 @@ class PurolatorShippingProvider extends AbstractShippingProvider {
 
 	/**
 	 * Get the name of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string {
 		return 'Purolator';
@@ -26,8 +22,6 @@ class PurolatorShippingProvider extends AbstractShippingProvider {
 
 	/**
 	 * Get the icon of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_icon(): string {
 		return esc_url( WC()->plugin_url() ) . '/assets/images/shipping_providers/purolator.png';

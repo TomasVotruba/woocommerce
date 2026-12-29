@@ -1552,15 +1552,11 @@ class PushTokenRestControllerTest extends WC_Unit_Test_Case {
 	/**
 	 * Returns a controller that treats every request as signed by WPCOM with
 	 * the Jetpack blog token.
-	 *
-	 * @return PushTokenRestController
 	 */
 	private function create_blog_token_controller(): PushTokenRestController {
 		return new class() extends PushTokenRestController {
 			/**
 			 * Stands in for a request WPCOM signed with the Jetpack blog token.
-			 *
-			 * @return bool
 			 */
 			protected function is_signed_with_blog_token(): bool {
 				return true;
@@ -2148,7 +2144,6 @@ class PushTokenRestControllerTest extends WC_Unit_Test_Case {
 	 * @param PushTokensDataStore $data_store The data store.
 	 * @param int                 $user_id    The owner.
 	 * @param string              $name       Used as the device UUID and, prefixed, as the token.
-	 * @return PushToken
 	 */
 	private function create_index_token( PushTokensDataStore $data_store, int $user_id, string $name ): PushToken {
 		return $data_store->create(

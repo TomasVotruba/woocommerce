@@ -95,8 +95,6 @@ class InitTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get the specs transient name.
-	 *
-	 * @return string
 	 */
 	private function get_specs_transient_name(): string {
 		return 'woocommerce_admin_' . RemoteFreeExtensionsDataSourcePoller::ID . '_specs';

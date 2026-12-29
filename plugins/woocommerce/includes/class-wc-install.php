@@ -1395,8 +1395,6 @@ class WC_Install {
 	 * This ensures existing installations are not affected.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return void
 	 */
 	public static function enable_analytics_scheduled_import(): void {
 		// add_option only sets if option doesn't exist, returns false if it already exists.
@@ -1410,8 +1408,6 @@ class WC_Install {
 	 * opt-in default so their behavior is unchanged on upgrade.
 	 *
 	 * @since 11.0.0
-	 *
-	 * @return void
 	 */
 	public static function enable_product_instance_caching_for_newly_installed(): void {
 		$feature_controller = wc_get_container()->get( FeaturesController::class );
@@ -1422,8 +1418,6 @@ class WC_Install {
 	 * Disable the legacy variations price hash algorithm for new stores.
 	 *
 	 * @since 11.3.0
-	 *
-	 * @return void
 	 */
 	public static function disable_legacy_variation_price_hash_for_newly_installed(): void {
 		add_option( 'woocommerce_use_legacy_get_variations_price_hash', 'no', '', true );
@@ -1434,8 +1428,6 @@ class WC_Install {
 	 * Existing stores keep their setting, and a value set before this runs is kept.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return void
 	 */
 	public static function enable_ai_shopping_for_newly_installed(): void {
 		$feature_controller = wc_get_container()->get( FeaturesController::class );
@@ -1455,8 +1447,6 @@ class WC_Install {
 	 * @internal
 	 *
 	 * @since 11.5.0
-	 *
-	 * @return void
 	 */
 	public static function clear_update_offers(): void {
 		$version = explode( '-', (string) WC()->version, 2 )[0];

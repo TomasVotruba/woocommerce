@@ -87,7 +87,6 @@ class Assets_Manager {
 	 * Sets the path for the email editor assets.
 	 *
 	 * @param string $assets_path The path to the email editor assets directory.
-	 * @return void
 	 */
 	public function set_assets_path( string $assets_path ): void {
 		$this->assets_path = $assets_path;
@@ -97,7 +96,6 @@ class Assets_Manager {
 	 *  Sets the URL for the email editor assets.
 	 *
 	 * @param string $assets_url The URL to the email editor assets directory.
-	 * @return void
 	 */
 	public function set_assets_url( string $assets_url ): void {
 		$this->assets_url = $assets_url;

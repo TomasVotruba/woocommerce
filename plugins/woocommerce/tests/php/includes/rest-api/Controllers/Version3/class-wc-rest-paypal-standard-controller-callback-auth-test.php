@@ -267,7 +267,6 @@ class WC_REST_Paypal_Standard_Controller_Callback_Auth_Test extends WC_REST_Unit
 	 * Build an authorized cancellation request for the current provider order.
 	 *
 	 * @param WC_Order $order Order whose attempt is being canceled.
-	 * @return WP_REST_Request
 	 */
 	private function create_cancel_request( WC_Order $order ): WP_REST_Request {
 		$request = new WP_REST_Request( 'POST', '/wc/v3/paypal-buttons/cancel-payment' );
@@ -286,8 +285,6 @@ class WC_REST_Paypal_Standard_Controller_Callback_Auth_Test extends WC_REST_Unit
 
 	/**
 	 * Create an unpaid order with a provider order ID.
-	 *
-	 * @return WC_Order
 	 */
 	private function create_callback_order(): WC_Order {
 		$order = new WC_Order();
@@ -310,7 +307,6 @@ class WC_REST_Paypal_Standard_Controller_Callback_Auth_Test extends WC_REST_Unit
 	 * Build an otherwise valid shipping callback without a token.
 	 *
 	 * @param WC_Order $order Order receiving the update.
-	 * @return WP_REST_Request
 	 */
 	private function create_callback_request( WC_Order $order ): WP_REST_Request {
 		$request = new WP_REST_Request( 'POST', '/wc/v3/paypal-standard/update-shipping' );

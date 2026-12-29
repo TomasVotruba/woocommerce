@@ -149,7 +149,6 @@ class WC_REST_Refunds_V4_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 * Helper method to create a simple order.
 	 *
 	 * @param array $order_data Optional order data.
-	 * @return WC_Order
 	 */
 	private function create_test_order( array $order_data = array() ): WC_Order {
 		$default_data = array(
@@ -196,7 +195,6 @@ class WC_REST_Refunds_V4_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param WC_Order $order Order to refund.
 	 * @param array    $refund_data Optional refund data.
-	 * @return WC_Order_Refund
 	 */
 	private function create_test_refund( WC_Order $order, array $refund_data = array() ): WC_Order_Refund {
 		$default_data = array(
@@ -3650,7 +3648,6 @@ class WC_REST_Refunds_V4_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param int   $order_id   Order ID.
 	 * @param array $line_items Request line items.
-	 * @return WP_REST_Response
 	 */
 	private function dispatch_refund_request( int $order_id, array $line_items ): WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', '/wc/v4/refunds' );

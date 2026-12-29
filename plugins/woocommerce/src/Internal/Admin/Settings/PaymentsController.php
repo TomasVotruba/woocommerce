@@ -254,8 +254,6 @@ class PaymentsController {
 
 	/**
 	 * Handle the payments extension suggestion incentive dismissed event.
-	 *
-	 * @return void
 	 */
 	public function handle_incentive_dismissed(): void {
 		// Clear the transient to force a new check for providers with an incentive.
@@ -385,8 +383,6 @@ class PaymentsController {
 
 	/**
 	 * Check if the WooPayments account is onboarded.
-	 *
-	 * @return boolean
 	 */
 	private function is_woopayments_account_onboarded(): bool {
 		// Sanity check: the WooPayments extension must be active.

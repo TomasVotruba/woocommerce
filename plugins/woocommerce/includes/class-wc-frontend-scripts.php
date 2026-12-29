@@ -207,8 +207,6 @@ class WC_Frontend_Scripts {
 
 	/**
 	 * Get scripts for the frontend.
-	 *
-	 * @return array
 	 */
 	private static function get_scripts(): array {
 		$suffix  = Constants::is_true( 'SCRIPT_DEBUG' ) ? '' : '.min';

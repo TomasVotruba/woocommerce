@@ -109,8 +109,6 @@ class WC_REST_Offline_Payment_Methods_V4_Controller_Tests extends WC_REST_Unit_T
 
 	/**
 	 * Get mock payment providers data.
-	 *
-	 * @return array
 	 */
 	private function get_mock_payment_providers(): array {
 		return array(

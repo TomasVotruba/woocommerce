@@ -140,8 +140,6 @@ class OrdersTableMetaQuery {
 	 * Returns a list of names (corresponding to meta_query clauses) that can be used as an 'orderby' arg.
 	 *
 	 * @since 7.4
-	 *
-	 * @return array
 	 */
 	public function get_orderby_keys(): array {
 		if ( ! $this->flattened_clauses ) {
@@ -172,7 +170,6 @@ class OrdersTableMetaQuery {
 	 * @since 7.4
 	 *
 	 * @param string $key The key name.
-	 * @return string
 	 *
 	 * @throws \Exception When an invalid key is passed.
 	 */
@@ -265,7 +262,6 @@ class OrdersTableMetaQuery {
 	 * Makes sure we use an AND or OR relation. Defaults to AND.
 	 *
 	 * @param string $relation An unsanitized relation prop.
-	 * @return string
 	 */
 	private function sanitize_relation( string $relation ): string {
 		if ( ! empty( $relation ) && 'OR' === strtoupper( $relation ) ) {
@@ -339,8 +335,6 @@ class OrdersTableMetaQuery {
 
 	/**
 	 * Builds all the required internal bits for this meta query.
-	 *
-	 * @return void
 	 */
 	private function build_query(): void {
 		if ( ! $this->queries ) {

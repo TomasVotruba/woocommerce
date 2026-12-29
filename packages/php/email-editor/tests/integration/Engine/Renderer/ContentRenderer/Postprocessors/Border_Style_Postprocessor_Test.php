@@ -27,8 +27,6 @@ class Border_Style_Postprocessor_Test extends TestCase {
 
 	/**
 	 * Set up the test environment.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();

@@ -27,7 +27,6 @@ class WebhookUtil {
 	 * @param int      $old_user_id ID of the deleted user.
 	 * @param int|null $new_user_id ID of the user to reassign existing data to, or null if no re-assignment is requested.
 	 *
-	 * @return void
 	 * @since 7.8.0
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
@@ -47,7 +46,6 @@ class WebhookUtil {
 	 *
 	 * @param \WP_User $current_user The current logged in user.
 	 * @param array    $userids Array with the ids of the users that are about to be deleted.
-	 * @return void
 	 * @since 7.8.0
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.

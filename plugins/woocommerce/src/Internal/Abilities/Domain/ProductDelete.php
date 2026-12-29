@@ -82,8 +82,6 @@ class ProductDelete extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 10.9.0
 	 */
 	public static function get_registration_args(): array {
@@ -123,8 +121,6 @@ class ProductDelete extends ActionableAbility {
 
 	/**
 	 * A delete writes no extension fields.
-	 *
-	 * @return bool
 	 */
 	protected function writes_extension_fields(): bool {
 		return false;
@@ -316,7 +312,6 @@ class ProductDelete extends ActionableAbility {
 	 * Check whether the current user can delete the product.
 	 *
 	 * @param array $input Ability input.
-	 * @return bool
 	 */
 	public static function can_delete_product( $input = array() ): bool {
 		return self::check_product_permission( self::get_id_from_input( $input ), 'delete' );
@@ -324,8 +319,6 @@ class ProductDelete extends ActionableAbility {
 
 	/**
 	 * Get the input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(
@@ -351,8 +344,6 @@ class ProductDelete extends ActionableAbility {
 
 	/**
 	 * Get the output schema.
-	 *
-	 * @return array
 	 */
 	private static function build_output_schema(): array {
 		return array(

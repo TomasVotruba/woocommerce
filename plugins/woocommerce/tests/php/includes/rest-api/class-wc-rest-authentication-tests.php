@@ -66,7 +66,6 @@ class WC_REST_Authentication_Tests extends WC_REST_Unit_Test_Case {
 	 * Accessor for one of WC_REST_Authentication's protected authentication properties.
 	 *
 	 * @param string $name Property name.
-	 * @return ReflectionProperty
 	 */
 	private function authentication_property( string $name ): ReflectionProperty {
 		$property = new ReflectionProperty( WC_REST_Authentication::class, $name );
@@ -77,8 +76,6 @@ class WC_REST_Authentication_Tests extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Call the protected is_request_to_rest_api() for the request the test has set up.
-	 *
-	 * @return bool
 	 */
 	private function is_request_to_rest_api(): bool {
 		$method = new ReflectionMethod( $this->sut, 'is_request_to_rest_api' );
@@ -91,7 +88,6 @@ class WC_REST_Authentication_Tests extends WC_REST_Unit_Test_Case {
 	 * Simulate the value wp_is_rest_endpoint() should report for the current test.
 	 *
 	 * @param bool $dispatching Whether wp_is_rest_endpoint() should return true.
-	 * @return void
 	 */
 	private function simulate_rest_dispatching( bool $dispatching ): void {
 		remove_filter( 'wp_is_rest_endpoint', '__return_true' );
@@ -104,7 +100,6 @@ class WC_REST_Authentication_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param int    $user_id     User the key belongs to.
 	 * @param string $permissions Key permissions.
-	 * @return void
 	 */
 	private function authenticate_as( int $user_id, string $permissions = 'read_write' ): void {
 		$this->authentication_property( 'user' )->setValue(
@@ -986,8 +981,6 @@ class WC_REST_Authentication_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * This should only be for the 'primary' REST API request, and not programmatically
 	 * generated REST API requests used for internal purposes.
-	 *
-	 * @return void
 	 */
 	public function test_last_access(): void {
 		global $wp;
@@ -1188,8 +1181,6 @@ class WC_REST_Authentication_Tests extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Insert a real API key row for the nonce tests and return its key_id.
-	 *
-	 * @return int
 	 */
 	private function insert_nonce_test_key(): int {
 		global $wpdb;
@@ -1216,7 +1207,6 @@ class WC_REST_Authentication_Tests extends WC_REST_Unit_Test_Case {
 	 * would after WC_REST_Authentication re-reads the key row from the database.
 	 *
 	 * @param int $key_id API key row to fetch.
-	 * @return object
 	 */
 	private function fetch_nonce_test_user( int $key_id ): object {
 		global $wpdb;

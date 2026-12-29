@@ -100,7 +100,6 @@ class WC_REST_Customers_Session_Meta_Test extends WC_Unit_Test_Case {
 	 * Create a user and fail if the fixture cannot be saved.
 	 *
 	 * @param string $role User role.
-	 * @return int
 	 */
 	private function create_user_with_role( string $role ): int {
 		$user_id = self::factory()->user->create( array( 'role' => $role ) );

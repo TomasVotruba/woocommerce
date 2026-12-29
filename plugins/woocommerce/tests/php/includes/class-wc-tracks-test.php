@@ -8,8 +8,6 @@ class WC_Tracks_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Set up test
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();

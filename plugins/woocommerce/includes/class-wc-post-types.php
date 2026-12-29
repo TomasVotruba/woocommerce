@@ -274,7 +274,6 @@ class WC_Post_Types {
 	 *
 	 * @param stdClass   $tax        Attribute row from wc_get_attribute_taxonomies().
 	 * @param array|null $permalinks Permalink structure, so a loop reads it only once.
-	 * @return void
 	 */
 	private static function register_attribute_taxonomy( $tax, ?array $permalinks = null ): void {
 		global $wc_product_attributes;
@@ -376,7 +375,6 @@ class WC_Post_Types {
 	 *
 	 * @since 11.4.0
 	 * @param int $attribute_id Attribute ID.
-	 * @return void
 	 */
 	public static function refresh_attribute_taxonomy( int $attribute_id ): void {
 		if ( ! did_action( 'init' ) ) {
@@ -631,7 +629,6 @@ class WC_Post_Types {
 	 *
 	 * @param bool $theme_support     Whether the current request reports theme support.
 	 * @param bool $theme_unavailable Whether the active theme may not be loaded on this request.
-	 * @return bool
 	 */
 	private static function should_register_product_archive( bool $theme_support, bool $theme_unavailable ): bool {
 		if ( $theme_support || ! $theme_unavailable ) {
@@ -643,8 +640,6 @@ class WC_Post_Types {
 
 	/**
 	 * Determine whether WP-CLI skipped the active theme.
-	 *
-	 * @return bool
 	 */
 	private static function wp_cli_skips_active_theme(): bool {
 		$get_wp_cli_config = array( 'WP_CLI', 'get_config' );

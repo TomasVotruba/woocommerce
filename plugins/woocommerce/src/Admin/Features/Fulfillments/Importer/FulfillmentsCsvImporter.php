@@ -279,7 +279,6 @@ class FulfillmentsCsvImporter {
 	 * @since 11.5.0
 	 *
 	 * @param bool $notify_customer Whether the import sends customer notifications.
-	 * @return int
 	 */
 	public static function resolve_chunk_size( bool $notify_customer = false ): int {
 		/**
@@ -307,7 +306,6 @@ class FulfillmentsCsvImporter {
 	 * @since 11.4.0
 	 *
 	 * @param string $delimiter Raw delimiter input.
-	 * @return bool
 	 */
 	public static function is_tab_spelling( string $delimiter ): bool {
 		return in_array( strtolower( $delimiter ), self::TAB_SPELLINGS, true );
@@ -1072,7 +1070,6 @@ class FulfillmentsCsvImporter {
 	 * on the importer.
 	 *
 	 * @param string $order_number Order number cell.
-	 * @return WC_Order|null
 	 */
 	private function resolve_order( string $order_number ): ?WC_Order {
 		if ( array_key_exists( $order_number, $this->order_cache ) ) {
@@ -1126,7 +1123,6 @@ class FulfillmentsCsvImporter {
 	 *
 	 * @param array<int, Fulfillment> $fulfillments    Fulfillments of the order that are not deleted.
 	 * @param string                  $tracking_number Tracking number.
-	 * @return Fulfillment|null
 	 */
 	private static function find_existing_fulfillment( array $fulfillments, string $tracking_number ): ?Fulfillment {
 		$needle = strtolower( $tracking_number );
@@ -1411,7 +1407,6 @@ class FulfillmentsCsvImporter {
 	 * CSV never contains NUL, while UTF-16 text has one after every ASCII character.
 	 *
 	 * @param resource $handle Open file handle.
-	 * @return bool
 	 */
 	private function is_utf16( $handle ): bool {
 		rewind( $handle );
@@ -1430,7 +1425,6 @@ class FulfillmentsCsvImporter {
 	 * Stops at the first LF, so a normal CSV is not read to the end.
 	 *
 	 * @param resource $handle Open file handle.
-	 * @return bool
 	 */
 	private function is_cr_only( $handle ): bool {
 		$saw_cr = false;
@@ -1617,7 +1611,6 @@ class FulfillmentsCsvImporter {
 	 * iconv. Null means neither converter could produce UTF-8.
 	 *
 	 * @param string $value Cell text in Windows-1252.
-	 * @return string|null
 	 */
 	private function convert_windows_1252( string $value ): ?string {
 		if ( '' === $value ) {
@@ -1728,7 +1721,6 @@ class FulfillmentsCsvImporter {
 	 * Normalize a header cell to a lowercase snake-case string for fuzzy matching.
 	 *
 	 * @param string $name Raw header.
-	 * @return string
 	 */
 	private function normalize_header( string $name ): string {
 		$name = strtolower( trim( $name ) );
@@ -1802,7 +1794,6 @@ class FulfillmentsCsvImporter {
 	 * "0" is not.
 	 *
 	 * @param array<int, string> $row Decoded row.
-	 * @return bool
 	 */
 	private function is_blank_row( array $row ): bool {
 		foreach ( $row as $cell ) {

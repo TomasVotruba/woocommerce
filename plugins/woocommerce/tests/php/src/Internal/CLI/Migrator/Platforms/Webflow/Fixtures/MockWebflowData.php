@@ -21,7 +21,6 @@ class MockWebflowData {
 	 * Decode a JSON string to objects (mirrors what WebflowClient returns).
 	 *
 	 * @param string $json JSON string.
-	 * @return object
 	 */
 	private static function decode( string $json ): object {
 		return json_decode( $json );
@@ -29,8 +28,6 @@ class MockWebflowData {
 
 	/**
 	 * Single non-variant product (one SKU, no sku-properties).
-	 *
-	 * @return object
 	 */
 	public static function simple_product_item(): object {
 		return self::decode(
@@ -83,8 +80,6 @@ class MockWebflowData {
 	/**
 	 * Variable product with two sku-properties (Color, Size) and four SKUs,
 	 * each with its own main-image. Includes infinite inventory on one SKU.
-	 *
-	 * @return object
 	 */
 	public static function variable_product_item(): object {
 		return self::decode(
@@ -179,8 +174,6 @@ class MockWebflowData {
 
 	/**
 	 * Archived product — should map to draft status.
-	 *
-	 * @return object
 	 */
 	public static function archived_product_item(): object {
 		$item                      = self::simple_product_item();
@@ -191,8 +184,6 @@ class MockWebflowData {
 
 	/**
 	 * Raw products-list response body (two products, total 7).
-	 *
-	 * @return string
 	 */
 	public static function products_list_response_body(): string {
 		return wp_json_encode(
@@ -212,8 +203,6 @@ class MockWebflowData {
 
 	/**
 	 * Empty products-list response (total 0).
-	 *
-	 * @return string
 	 */
 	public static function empty_products_list_response_body(): string {
 		return wp_json_encode(
@@ -230,8 +219,6 @@ class MockWebflowData {
 
 	/**
 	 * First page of the categories collection (cat-outerwear), total spanning two pages.
-	 *
-	 * @return string
 	 */
 	public static function categories_collection_items_page_one_body(): string {
 		return wp_json_encode(
@@ -256,8 +243,6 @@ class MockWebflowData {
 
 	/**
 	 * Second page of the categories collection (cat-shirts), completing the two-page set.
-	 *
-	 * @return string
 	 */
 	public static function categories_collection_items_page_two_body(): string {
 		return wp_json_encode(
@@ -282,8 +267,6 @@ class MockWebflowData {
 
 	/**
 	 * Collections list response (one categories collection, one unrelated).
-	 *
-	 * @return string
 	 */
 	public static function collections_list_response_body(): string {
 		return wp_json_encode(
@@ -306,8 +289,6 @@ class MockWebflowData {
 
 	/**
 	 * Collection items response for the categories collection.
-	 *
-	 * @return string
 	 */
 	public static function categories_collection_items_response_body(): string {
 		return wp_json_encode(

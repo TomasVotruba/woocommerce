@@ -33,7 +33,6 @@ trait TaxRateAbilityTrait {
 	 * Get the error for a tax class slug that no class has.
 	 *
 	 * @param string $slug Tax class slug.
-	 * @return \WP_Error
 	 */
 	private static function get_tax_class_not_found_error( string $slug ): \WP_Error {
 		$classes = implode( ', ', array_merge( array( 'standard' ), \WC_Tax::get_tax_class_slugs() ) );
@@ -120,7 +119,6 @@ trait TaxRateAbilityTrait {
 	 *
 	 * @param array $columns Columns from get_rate_columns().
 	 * @param array $current The rate as stored, empty on create.
-	 * @return \WP_Error|null
 	 */
 	private static function check_rate_region( array $columns, array $current = array() ): ?\WP_Error {
 		if ( ! isset( $columns['tax_rate_country'] ) && ! isset( $columns['tax_rate_state'] ) ) {
@@ -197,7 +195,6 @@ trait TaxRateAbilityTrait {
 	 *
 	 * @param int   $rate_id   Tax rate ID.
 	 * @param array $locations Cleaned postcodes and cities.
-	 * @return \WP_Error|null
 	 */
 	private static function write_rate_locations( int $rate_id, array $locations ): ?\WP_Error {
 		global $wpdb;
@@ -224,7 +221,6 @@ trait TaxRateAbilityTrait {
 	 *
 	 * @param int    $rate_id Tax rate ID.
 	 * @param string $field   postcodes or cities.
-	 * @return \WP_Error
 	 */
 	private static function get_locations_failed_error( int $rate_id, string $field ): \WP_Error {
 		return new \WP_Error(
@@ -247,8 +243,6 @@ trait TaxRateAbilityTrait {
 
 	/**
 	 * Get the input schema of the fields that tax-rate-create and tax-rate-update write.
-	 *
-	 * @return array
 	 */
 	private static function get_rate_write_input_properties(): array {
 		$list = array(
@@ -347,7 +341,6 @@ trait TaxRateAbilityTrait {
 	 *
 	 * @param \stdClass $rate      Row of the tax rates table.
 	 * @param array     $locations Postcodes and cities of the rate.
-	 * @return array
 	 */
 	private static function format_rate_for_response( \stdClass $rate, array $locations ): array {
 		return array(
@@ -367,8 +360,6 @@ trait TaxRateAbilityTrait {
 
 	/**
 	 * Get the schema of a tax rate in a response.
-	 *
-	 * @return array
 	 */
 	private static function get_rate_output_schema(): array {
 		$list = array(

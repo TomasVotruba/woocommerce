@@ -37,8 +37,6 @@ class CheckoutSessionLockTests extends \WC_Unit_Test_Case {
 
 			/**
 			 * Get the simulated persisted session data.
-			 *
-			 * @return array
 			 */
 			public function get_session_data_from_storage(): array {
 				return $this->persisted_data;
@@ -83,8 +81,6 @@ class CheckoutSessionLockTests extends \WC_Unit_Test_Case {
 
 			/**
 			 * Get the simulated persisted session data.
-			 *
-			 * @return array
 			 */
 			public function get_session_data_from_storage(): array {
 				return $this->persisted_data;
@@ -141,8 +137,6 @@ class CheckoutSessionLockTests extends \WC_Unit_Test_Case {
 		$session          = new class() extends \WC_Session_Handler {
 			/**
 			 * Get the unchanged simulated persisted session data.
-			 *
-			 * @return array
 			 */
 			public function get_session_data_from_storage(): array {
 				return array( 'version' => 'loaded' );

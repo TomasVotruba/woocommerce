@@ -22,8 +22,6 @@ abstract class TableMigrator {
 
 	/**
 	 * Clear the error messages list.
-	 *
-	 * @return void
 	 */
 	protected function clear_errors(): void {
 		$this->errors = array();
@@ -33,7 +31,6 @@ abstract class TableMigrator {
 	 * Add an error message to the errors list unless it's there already.
 	 *
 	 * @param string $error The error message to add.
-	 * @return void
 	 */
 	protected function add_error( string $error ): void {
 		if ( is_null( $this->errors ) ) {
@@ -47,8 +44,6 @@ abstract class TableMigrator {
 
 	/**
 	 * Get the list of error messages added.
-	 *
-	 * @return array
 	 */
 	protected function get_errors(): array {
 		return $this->errors;
@@ -146,7 +141,6 @@ abstract class TableMigrator {
 	 * It doesn't need to deal with database errors nor with exceptions.
 	 *
 	 * @param array $entity_ids Order ids to migrate.
-	 * @return void
 	 *
 	 * @deprecated 8.0.0 Use `fetch_sanitized_migration_data` and `process_migration_data` instead.
 	 */

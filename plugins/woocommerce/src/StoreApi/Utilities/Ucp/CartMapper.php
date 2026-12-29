@@ -20,7 +20,6 @@ class CartMapper {
 	 * @param array                $cart Store API cart response, as nested arrays.
 	 * @param string               $cart_id Cart identifier.
 	 * @param array<string, mixed> $context Optional `messages` to merge in, and the `discount_codes` the request submitted.
-	 * @return array
 	 */
 	public function build_cart( array $cart, string $cart_id, array $context = array() ): array {
 		$payload = array(
@@ -62,7 +61,6 @@ class CartMapper {
 	 * `item.id` is the variant id for variations, matching the ids catalog hands out.
 	 *
 	 * @param array $items Store API cart items.
-	 * @return array
 	 */
 	private function line_items( array $items ): array {
 		$line_items = array();
@@ -119,7 +117,6 @@ class CartMapper {
 	 * carries no allocations, and the discount extension totals those under `discount`.
 	 *
 	 * @param array $cart_totals Store API cart totals, already in minor units.
-	 * @return array
 	 */
 	private function totals( array $cart_totals ): array {
 		$totals = array(
@@ -202,7 +199,6 @@ class CartMapper {
 	 * item was added, as recoverable messages.
 	 *
 	 * @param array $errors Store API cart errors, each `{ code, message }`.
-	 * @return array
 	 */
 	private function error_messages( array $errors ): array {
 		$messages = array();
@@ -234,7 +230,6 @@ class CartMapper {
 	 * which may expire mid-request.
 	 *
 	 * @param string $cart_id Cart identifier, passed to the filter.
-	 * @return string
 	 */
 	public function continue_url( string $cart_id ): string {
 		$customer_id  = WC()->session ? (string) WC()->session->get_customer_id() : '';

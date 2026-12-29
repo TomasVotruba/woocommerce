@@ -48,7 +48,6 @@ class ProductTransientsDeferrer {
 	 * @internal
 	 *
 	 * @param ProductUtil $product_util The product utility instance.
-	 * @return void
 	 */
 	final public function init( ProductUtil $product_util ): void {
 		$this->product_util = $product_util;
@@ -56,8 +55,6 @@ class ProductTransientsDeferrer {
 
 	/**
 	 * Start deferring product transient deletions. Calls can be nested.
-	 *
-	 * @return void
 	 */
 	public function start_deferring(): void {
 		++$this->deferral_level;
@@ -70,8 +67,6 @@ class ProductTransientsDeferrer {
 	 * Stop deferring product transient deletions.
 	 *
 	 * When the outermost deferral ends, all collected product IDs are flushed.
-	 *
-	 * @return void
 	 */
 	public function stop_deferring(): void {
 		if ( 0 === $this->deferral_level ) {
@@ -106,8 +101,6 @@ class ProductTransientsDeferrer {
 	 * Flushes pending deletions if deferral was not explicitly stopped.
 	 *
 	 * @internal
-	 *
-	 * @return void
 	 */
 	public function handle_shutdown(): void {
 		$this->deferral_level = 0;
@@ -116,8 +109,6 @@ class ProductTransientsDeferrer {
 
 	/**
 	 * Delete transients for all collected product IDs and reset the collection.
-	 *
-	 * @return void
 	 */
 	private function flush(): void {
 		if ( empty( $this->deferred_product_ids ) ) {

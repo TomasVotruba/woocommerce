@@ -152,8 +152,6 @@ class WC_Admin_Marketplace_Promotions {
 
 	/**
 	 * Whether promotions should be neither fetched nor shown: the suppression filter says so, or marketplace suggestions are off.
-	 *
-	 * @return bool
 	 */
 	private static function are_promotions_suppressed(): bool {
 		/**
@@ -219,8 +217,6 @@ class WC_Admin_Marketplace_Promotions {
 
 	/**
 	 * Whether the current screen is the WooCommerce Orders list (HPOS or legacy).
-	 *
-	 * @return bool
 	 */
 	private static function is_orders_screen(): bool {
 		$screen = get_current_screen();
@@ -285,7 +281,6 @@ class WC_Admin_Marketplace_Promotions {
 	 * `pages` entry of `{ "page": "wc-orders" }`.
 	 *
 	 * @param array $promotion The promotion definition.
-	 * @return bool
 	 */
 	private static function promotion_targets_orders( array $promotion ): bool {
 		foreach ( (array) ( $promotion['pages'] ?? array() ) as $page ) {
@@ -345,7 +340,6 @@ class WC_Admin_Marketplace_Promotions {
 	 * @internal
 	 *
 	 * @param \WP_REST_Request<array<string, mixed>> $request The dismiss request.
-	 * @return \WP_REST_Response
 	 */
 	public static function handle_dismiss_request( \WP_REST_Request $request ): \WP_REST_Response { // phpcs:ignore Squiz.Commenting.FunctionComment.IncorrectTypeHint
 		$id        = (string) $request->get_param( 'id' );
@@ -366,7 +360,6 @@ class WC_Admin_Marketplace_Promotions {
 	 * Unsupported stores ignore the custom format entirely.
 	 *
 	 * @param array $promotions Promotions data received from WCCOM.
-	 * @return array
 	 */
 	private static function resolve_rule_based_promotions( array $promotions ): array {
 		$resolved_promotions = array();
@@ -401,7 +394,6 @@ class WC_Admin_Marketplace_Promotions {
 	 * processors. Unknown or malformed rules fail closed.
 	 *
 	 * @param mixed $rules Rule definitions from the promotions payload.
-	 * @return bool
 	 */
 	private static function promotion_rules_pass( $rules ): bool {
 		if ( ! is_array( $rules ) || empty( $rules ) ) {
@@ -431,7 +423,6 @@ class WC_Admin_Marketplace_Promotions {
 	 * but always fails), so they are rejected here too. Anything not well-formed fails closed.
 	 *
 	 * @param mixed $rules A decoded rule object or array of rule objects.
-	 * @return bool
 	 */
 	private static function rules_are_valid( $rules ): bool {
 		if ( is_object( $rules ) ) {
@@ -593,8 +584,6 @@ class WC_Admin_Marketplace_Promotions {
 	 *
 	 * @param ?array  $promotions  Array of data about promotions of all formats.
 	 * @param ?string $format      Format we want to filter for.
-	 *
-	 * @return array
 	 */
 	private static function get_promotions_of_format( $promotions = array(), $format = '' ): array {
 		if ( empty( $promotions ) || empty( $format ) ) {
@@ -655,8 +644,6 @@ class WC_Admin_Marketplace_Promotions {
 	 *
 	 * @param ?array $promotions  Promotions data received from WCCOM.
 	 *                            May have an element with the key 'promos', which contains an array.
-	 *
-	 * @return array
 	 * */
 	private static function merge_promos( ?array $promotions = array() ): array {
 		if (
@@ -678,8 +665,6 @@ class WC_Admin_Marketplace_Promotions {
 	 *
 	 * @param array  $menu_items  Arrays representing items in nav menu.
 	 * @param ?array $promotion   Data about a promotion from the WooCommerce.com API.
-	 *
-	 * @return array
 	 */
 	public static function filter_marketplace_menu_items( $menu_items, $promotion = array() ): array {
 		if ( ! isset( $promotion['menu_item_id'] ) || ! isset( $promotion['content'] ) ) {
@@ -705,8 +690,6 @@ class WC_Admin_Marketplace_Promotions {
 	 *
 	 * @param string $menu_item_text Text of menu item we want to change.
 	 * @param string $bubble_text    Text of bubble.
-	 *
-	 * @return string
 	 */
 	private static function append_bubble( string $menu_item_text, string $bubble_text ): string {
 		// Strip out update count bubble added by Marketplace::get_marketplace_update_count_html.

@@ -241,7 +241,6 @@ class InternalNotificationDispatcherTest extends WC_Unit_Test_Case {
 	 * Creates a mock NewOrderNotification that avoids database calls.
 	 *
 	 * @param int $resource_id The resource ID.
-	 * @return NewOrderNotification
 	 */
 	private function create_order_mock( int $resource_id ): NewOrderNotification {
 		return $this->getMockBuilder( NewOrderNotification::class )
@@ -254,7 +253,6 @@ class InternalNotificationDispatcherTest extends WC_Unit_Test_Case {
 	 * Creates a mock NewReviewNotification that avoids database calls.
 	 *
 	 * @param int $resource_id The resource ID.
-	 * @return NewReviewNotification
 	 */
 	private function create_review_mock( int $resource_id ): NewReviewNotification {
 		return $this->getMockBuilder( NewReviewNotification::class )

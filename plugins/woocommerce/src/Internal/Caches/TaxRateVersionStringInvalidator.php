@@ -22,8 +22,6 @@ class TaxRateVersionStringInvalidator {
 	 * - The REST API caching feature is enabled
 	 * - The backend caching setting is active
 	 *
-	 * @return void
-	 *
 	 * @since 10.6.0
 	 *
 	 * @internal
@@ -45,8 +43,6 @@ class TaxRateVersionStringInvalidator {
 	 * Register all tax rate-related hooks.
 	 *
 	 * Registers hooks for tax rate CRUD operations fired by WC_Tax class.
-	 *
-	 * @return void
 	 */
 	private function register_hooks(): void {
 		add_action( 'woocommerce_tax_rate_added', array( $this, 'handle_woocommerce_tax_rate_added' ), 10, 1 );
@@ -58,8 +54,6 @@ class TaxRateVersionStringInvalidator {
 	 * Handle the woocommerce_tax_rate_added hook.
 	 *
 	 * @param int $tax_rate_id The tax rate ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 *
@@ -75,8 +69,6 @@ class TaxRateVersionStringInvalidator {
 	 *
 	 * @param int $tax_rate_id The tax rate ID.
 	 *
-	 * @return void
-	 *
 	 * @since 10.6.0
 	 *
 	 * @internal
@@ -90,8 +82,6 @@ class TaxRateVersionStringInvalidator {
 	 * Handle the woocommerce_tax_rate_deleted hook.
 	 *
 	 * @param int $tax_rate_id The tax rate ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 *
@@ -107,8 +97,6 @@ class TaxRateVersionStringInvalidator {
 	 *
 	 * Called when tax rates are added, updated, or deleted,
 	 * as these operations affect collection/list endpoints.
-	 *
-	 * @return void
 	 */
 	private function invalidate_tax_rates_list(): void {
 		wc_get_container()->get( VersionStringGenerator::class )->delete_version( 'list_tax_rates' );
@@ -118,8 +106,6 @@ class TaxRateVersionStringInvalidator {
 	 * Invalidate a tax rate version string.
 	 *
 	 * @param int $tax_rate_id The tax rate ID.
-	 *
-	 * @return void
 	 *
 	 * @since 10.6.0
 	 */

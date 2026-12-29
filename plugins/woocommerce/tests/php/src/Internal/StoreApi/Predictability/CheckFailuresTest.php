@@ -796,7 +796,6 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	 * @param callable|null $site_code Code the site runs on every request.
 	 * @param string[]      $changes   Changes: "add", "update" or "coupon".
 	 * @param callable|null $after     Called at the end of the last request.
-	 * @return TraceRecorder
 	 */
 	private function trace( ?callable $site_code, array $changes, ?callable $after = null ): TraceRecorder {
 		$product  = \WC_Helper_Product::create_simple_product();
@@ -848,7 +847,6 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	 * Serves some of the traced carts through a traced harness.
 	 *
 	 * @param string[] $names The names of the carts.
-	 * @return TraceRecorder
 	 */
 	private function trace_carts( array $names ): TraceRecorder {
 		$store = new TracedCarts();
@@ -868,7 +866,6 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	 * The checks over a model.
 	 *
 	 * @param array|null $model The model; the model file by default.
-	 * @return Checks
 	 */
 	private function checks( ?array $model = null ): Checks {
 		return new Checks( ( new Model() )->compile( $model ?? ( new Model() )->get() ), new SourceScanner() );
@@ -876,8 +873,6 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * The pluggable functions WooCommerce defines.
-	 *
-	 * @return array
 	 */
 	private function pluggable(): array {
 		$scanner = new SourceScanner();
@@ -889,7 +884,6 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param string[] $messages Messages.
 	 * @param string   $needle   What the message mentions.
-	 * @return string
 	 */
 	private function message_about( array $messages, string $needle ): string {
 		foreach ( $messages as $message ) {

@@ -23,8 +23,6 @@ class Params implements FilterUrlParam {
 
 	/**
 	 * Get the param keys.
-	 *
-	 * @return array
 	 */
 	public function get_param_keys(): array {
 		if ( empty( self::$params ) ) {
@@ -89,7 +87,6 @@ class Params implements FilterUrlParam {
 	 * Get the param.
 	 *
 	 * @param string $type The type of param to get.
-	 * @return array
 	 */
 	public function get_param( string $type ): array {
 		if ( empty( self::$params ) ) {
@@ -115,8 +112,6 @@ class Params implements FilterUrlParam {
 
 	/**
 	 * Initialize the params.
-	 *
-	 * @return void
 	 */
 	private function init_params(): void {
 		$params = array(
@@ -168,8 +163,6 @@ class Params implements FilterUrlParam {
 
 	/**
 	 * Get the attribute params.
-	 *
-	 * @return array
 	 */
 	private function get_attribute_params(): array {
 		$params = array();
@@ -182,8 +175,6 @@ class Params implements FilterUrlParam {
 
 	/**
 	 * Get the taxonomy params.
-	 *
-	 * @return array
 	 */
 	private function get_taxonomy_params(): array {
 		$public_product_taxonomies = get_taxonomies(

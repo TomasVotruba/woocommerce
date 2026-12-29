@@ -958,7 +958,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 	 * Run the orders query ability and return the arguments of its order query.
 	 *
 	 * @param array $input Ability input.
-	 * @return array
 	 */
 	private function capture_order_query_args( array $input ): array {
 		$captured = null;
@@ -3035,7 +3034,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param array  $fields       Field names.
 	 * @param string $product_type Product type.
-	 * @return array
 	 */
 	public function add_price_to_test_bundle( array $fields, string $product_type ): array {
 		if ( 'test-bundle' === $product_type ) {
@@ -3686,8 +3684,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Statuses of a new variation added through the parent.
-	 *
-	 * @return array
 	 */
 	public function new_variation_status_provider(): array {
 		return array(
@@ -4145,7 +4141,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param int    $attribute_id  ID of the global size attribute.
 	 * @param string $second_option Option of the second variation.
-	 * @return array
 	 */
 	private function get_global_size_shirt_input( int $attribute_id, string $second_option ): array {
 		return array(
@@ -4183,8 +4178,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * The input of a variable shirt with two variations.
-	 *
-	 * @return array
 	 */
 	private function get_shirt_input(): array {
 		return array(
@@ -4229,7 +4222,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 	 * @internal
 	 *
 	 * @param array $types Product types.
-	 * @return array
 	 */
 	public function add_test_product_types( array $types ): array {
 		$types['test-bundle']       = 'Test bundle';
@@ -4517,8 +4509,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Store timezones and dates, including daylight saving and fractional offsets.
-	 *
-	 * @return array
 	 */
 	public function provider_output_date_timezones(): array {
 		return array(
@@ -5862,7 +5852,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 	 * Create an order with a product line and a shipping line, for the order write tests.
 	 *
 	 * @param string $status Order status.
-	 * @return \WC_Order
 	 */
 	private function create_order_for_update( string $status ): \WC_Order {
 		$order = \WC_Helper_Order::create_order();
@@ -6845,7 +6834,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 	 * Create a user with specific capabilities.
 	 *
 	 * @param array<int, string> $capabilities Capabilities to grant.
-	 * @return int
 	 */
 	private function create_user_with_caps( array $capabilities ): int {
 		$user_id = $this->factory->user->create( array( 'role' => 'subscriber' ) );
@@ -6864,7 +6852,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 	 * Add the test extension ability definition class.
 	 *
 	 * @param array $classes Ability definition class names.
-	 * @return array
 	 */
 	public function add_test_extension_ability_definition_class( array $classes ): array {
 		$classes[] = TestExtensionAbilityDefinition::class;
@@ -6876,7 +6863,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 	 * Add the test reserved WooCommerce ability definition class.
 	 *
 	 * @param array $classes Ability definition class names.
-	 * @return array
 	 */
 	public function add_reserved_woocommerce_ability_definition_class( array $classes ): array {
 		$classes[] = TestReservedWooAbilityDefinition::class;
@@ -6888,7 +6874,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 	 * Preserve fractional stock amounts for filtered stock quantity tests.
 	 *
 	 * @param mixed $amount Stock amount.
-	 * @return float
 	 */
 	public function preserve_fractional_stock_amount( $amount ): float {
 		return (float) $amount;
@@ -6937,7 +6922,6 @@ class AbilitiesLoaderTest extends \WC_Unit_Test_Case {
 	 * @param string $billing_email Billing email.
 	 * @param string $date_created  Created date.
 	 * @param string $date_modified Modified date.
-	 * @return \WC_Order
 	 */
 	private function create_order_for_query_sorting( string $billing_email, string $date_created, string $date_modified ): \WC_Order {
 		$order = wc_create_order();

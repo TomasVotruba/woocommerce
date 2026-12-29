@@ -20,7 +20,6 @@ class WC_Admin_Tests_RemoteSpecs_RuleProcessors_Comparison_Operation extends WC_
 
 	/**
 	 * setUp
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();

@@ -45,7 +45,6 @@ class Order_Reference_Test extends BaseTestCase {
 	 *
 	 * @param int   $id   Order id.
 	 * @param array $meta Meta, by key.
-	 * @return WC_Order
 	 */
 	private function order( int $id, array $meta = array() ): WC_Order {
 		$order = new WC_Order();
@@ -129,8 +128,6 @@ class Order_Reference_Test extends BaseTestCase {
 
 	/**
 	 * Invalid stored values.
-	 *
-	 * @return array
 	 */
 	public function invalid_stored_values(): array {
 		return array(
@@ -209,8 +206,6 @@ class Order_Reference_Test extends BaseTestCase {
 
 	/**
 	 * WooCommerce versions on each side of the range where forgetting marks the order modified.
-	 *
-	 * @return array
 	 */
 	public function woocommerce_versions(): array {
 		return array(

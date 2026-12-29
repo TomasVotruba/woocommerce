@@ -33,7 +33,6 @@ abstract class AbstractResource {
 	 * The ID of an object of the resource.
 	 *
 	 * @param mixed $subject An object of the resource.
-	 * @return int
 	 */
 	abstract public static function get_object_id( $subject ): int;
 
@@ -41,7 +40,6 @@ abstract class AbstractResource {
 	 * The type of an object of the resource.
 	 *
 	 * @param mixed $subject An object of the resource.
-	 * @return string
 	 */
 	abstract public static function get_object_type( $subject ): string;
 
@@ -50,7 +48,6 @@ abstract class AbstractResource {
 	 *
 	 * @param mixed $subject An object of the resource.
 	 * @param int   $id      The ID of the object. A deleted object may no longer carry it.
-	 * @return void
 	 */
 	abstract public static function clean_cache( $subject, int $id ): void;
 
@@ -79,8 +76,6 @@ abstract class AbstractResource {
 
 	/**
 	 * Register the resource with ExtensibleAbilitiesRuntime.
-	 *
-	 * @return void
 	 */
 	public static function register(): void {
 		ExtensibleAbilitiesRuntime::register_resource( static::get_name(), static::get_args() );

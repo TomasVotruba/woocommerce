@@ -76,8 +76,6 @@ class Theme_Controller_Test extends \Email_Editor_Integration_Test_Case {
 
 	/**
 	 * Test it get the theme json
-	 *
-	 * @return void
 	 */
 	public function testItGetThemeJson(): void {
 		$theme_json     = $this->theme_controller->get_theme();

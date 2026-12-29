@@ -164,7 +164,6 @@ class ProductUtil {
 	 * @internal
 	 *
 	 * @param mixed $last_id Last product ID processed.
-	 * @return void
 	 * @throws \RuntimeException If the batch cannot be read or continued.
 	 */
 	public function handle_woocommerce_delete_product_transients_batch( $last_id ): void {
@@ -246,7 +245,6 @@ class ProductUtil {
 	 * woocommerce_delete_product_transients action fires once per product ID.
 	 *
 	 * @param array $product_ids Product IDs whose transients are being deleted.
-	 * @return void
 	 */
 	public function delete_product_transients_for_products( array $product_ids ): void {
 		$product_ids = array_unique( array_map( 'absint', $product_ids ) );
@@ -339,7 +337,6 @@ class ProductUtil {
 	 * batched query, instead of priming each product's images separately.
 	 *
 	 * @param array $products Products whose image attachments should be primed. Non-product items are ignored.
-	 * @return void
 	 */
 	public function prime_image_caches( array $products ): void {
 		$products  = array_filter( $products, static fn( $product ) => $product instanceof \WC_Product );
@@ -359,7 +356,6 @@ class ProductUtil {
 	 * @since 11.2.0
 	 *
 	 * @param mixed $join SQL JOIN clause supplied by query filters.
-	 * @return string
 	 */
 	public function append_product_sorting_table_join( $join ): string {
 		global $wpdb;

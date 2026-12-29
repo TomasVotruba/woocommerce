@@ -18,8 +18,6 @@ class LocalPluginResourceStorageTest extends TestCase {
 
 	/**
 	 * Set up the test.
-	 *
-	 * @return void
 	 */
 	protected function setUp(): void {
 		parent::setUp();
@@ -34,8 +32,6 @@ class LocalPluginResourceStorageTest extends TestCase {
 
 	/**
 	 * Tear down the test.
-	 *
-	 * @return void
 	 */
 	protected function tearDown(): void {
 		// Cleanup temporary directory after test.

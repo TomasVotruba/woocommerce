@@ -21,8 +21,6 @@ interface SettingsUIPageInterface {
 	 * Get the stable page id used for scoping the settings UI.
 	 *
 	 * @since 10.9.0
-	 *
-	 * @return string
 	 */
 	public function get_page_id(): string;
 
@@ -39,7 +37,6 @@ interface SettingsUIPageInterface {
 	 * @since 10.9.0
 	 *
 	 * @param string $section Section id. Empty string means the default section.
-	 * @return array
 	 */
 	public function get_schema( string $section ): array;
 
@@ -61,7 +58,6 @@ interface SettingsUIPageInterface {
 	 * @since 10.9.0
 	 *
 	 * @param string $section Section id. Empty string means the default section.
-	 * @return string
 	 */
 	public function get_save_adapter( string $section ): string;
 }

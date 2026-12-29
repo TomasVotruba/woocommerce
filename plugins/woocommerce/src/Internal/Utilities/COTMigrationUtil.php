@@ -47,8 +47,6 @@ class COTMigrationUtil {
 	 * Helper function to get screen name of orders page in wp-admin.
 	 *
 	 * @throws \Exception If called from outside of wp-admin.
-	 *
-	 * @return string
 	 */
 	public function get_order_admin_screen() : string {
 		if ( ! is_admin() ) {
@@ -61,8 +59,6 @@ class COTMigrationUtil {
 
 	/**
 	 * Helper function to get whether custom order tables are enabled or not.
-	 *
-	 * @return bool
 	 */
 	private function custom_orders_table_usage_is_enabled() : bool {
 		return $this->table_controller->custom_orders_table_usage_is_enabled();
@@ -70,8 +66,6 @@ class COTMigrationUtil {
 
 	/**
 	 * Checks if posts and order custom table sync is enabled and there are no pending orders.
-	 *
-	 * @return bool
 	 */
 	public function is_custom_order_tables_in_sync() : bool {
 		if ( ! $this->data_synchronizer->data_sync_is_enabled() ) {

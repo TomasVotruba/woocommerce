@@ -14,7 +14,6 @@ class Meta {
 	 * The meta line shown above the heading, parts joined by the separator.
 	 *
 	 * @param WC_Order $order Order being reviewed.
-	 * @return string
 	 */
 	public static function line_for_order( WC_Order $order ): string {
 		// Spaces inside the string: a locale that needs a full-width
@@ -71,7 +70,6 @@ class Meta {
 	 * @since 11.4.0
 	 *
 	 * @param WC_Order $order Order being reviewed.
-	 * @return bool
 	 */
 	private static function viewer_is_signed_in_owner( WC_Order $order ): bool {
 		$customer_id = $order->get_customer_id();

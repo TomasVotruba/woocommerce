@@ -40,7 +40,6 @@ final class ProductDataView implements \ArrayAccess, \JsonSerializable {
 	 * Whether `woocommerce/products` holds a record under this ID.
 	 *
 	 * @param mixed $offset The product or variation ID.
-	 * @return bool
 	 */
 	public function offsetExists( $offset ): bool {
 		return null !== $this->offsetGet( $offset );
@@ -63,7 +62,6 @@ final class ProductDataView implements \ArrayAccess, \JsonSerializable {
 	 *
 	 * @param mixed $offset The product or variation ID.
 	 * @param mixed $value  The record.
-	 * @return void
 	 * @throws \LogicException Always.
 	 */
 	public function offsetSet( $offset, $value ): void {
@@ -74,7 +72,6 @@ final class ProductDataView implements \ArrayAccess, \JsonSerializable {
 	 * Removing through the view is not supported: product data is put in `woocommerce/products`.
 	 *
 	 * @param mixed $offset The product or variation ID.
-	 * @return void
 	 * @throws \LogicException Always.
 	 */
 	public function offsetUnset( $offset ): void {
@@ -83,8 +80,6 @@ final class ProductDataView implements \ArrayAccess, \JsonSerializable {
 
 	/**
 	 * Serialize as an empty object, so the records are sent to the page only under `woocommerce/products`.
-	 *
-	 * @return object
 	 */
 	public function jsonSerialize(): object {
 		return new \stdClass();

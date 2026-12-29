@@ -48,8 +48,6 @@ class BlocksSharedState {
 
 	/**
 	 * Prevent caching on certain pages.
-	 *
-	 * @return void
 	 */
 	private static function prevent_cache(): void {
 		\WC_Cache_Helper::set_nocache_constants();
@@ -75,7 +73,6 @@ class BlocksSharedState {
 	 * Load store config (currency, locale, core data) into interactivity config.
 	 *
 	 * @param string $consent_statement The consent statement string.
-	 * @return void
 	 * @throws InvalidArgumentException If consent statement doesn't match.
 	 */
 	public static function load_store_config( string $consent_statement ): void {
@@ -95,7 +92,6 @@ class BlocksSharedState {
 	 * Load cart state into interactivity state.
 	 *
 	 * @param string $consent_statement The consent statement string.
-	 * @return void
 	 * @throws InvalidArgumentException If consent statement doesn't match.
 	 */
 	public static function load_cart_state( string $consent_statement ): void {
@@ -133,8 +129,6 @@ class BlocksSharedState {
 
 	/**
 	 * Get currency data to include in settings.
-	 *
-	 * @return array
 	 */
 	private static function get_currency_data(): array {
 		$currency = get_woocommerce_currency();
@@ -154,8 +148,6 @@ class BlocksSharedState {
 
 	/**
 	 * Get locale data to include in settings.
-	 *
-	 * @return array
 	 */
 	private static function get_locale_data(): array {
 		global $wp_locale;
@@ -195,7 +187,6 @@ class BlocksSharedState {
 	 * Load placeholder image into interactivity config.
 	 *
 	 * @param string $consent_statement The consent statement string.
-	 * @return void
 	 * @throws InvalidArgumentException If consent statement doesn't match.
 	 */
 	public static function load_placeholder_image( string $consent_statement ): void {

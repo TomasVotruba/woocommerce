@@ -270,8 +270,6 @@ class WooCommercePayments extends Task {
 	 * Check if the store has any enabled ecommerce gateways, other than WooPayments.
 	 *
 	 * We exclude offline payment methods from this check.
-	 *
-	 * @return bool
 	 */
 	public static function has_other_ecommerce_gateways(): bool {
 		$gateways         = WC()->payment_gateways()->payment_gateways;

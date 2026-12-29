@@ -1048,7 +1048,6 @@ class WC_Product_Variable_Data_Store_CPT extends WC_Product_Data_Store_CPT imple
 	 * Get the registered custom stock status every child shares, or out of stock when they don't all share one.
 	 *
 	 * @param WC_Product_Variable $product Product object.
-	 * @return string
 	 */
 	private function get_unanimous_custom_child_stock_status( $product ): string {
 		$custom_statuses = $this->get_custom_stock_status_options();
@@ -1105,7 +1104,6 @@ class WC_Product_Variable_Data_Store_CPT extends WC_Product_Data_Store_CPT imple
 	 *
 	 * @param int[]                                                          $child_ids Child product IDs.
 	 * @param array<int, array{child_id: string, stock_status: string|null}> $rows      Stored stock status rows of those children.
-	 * @return string|null
 	 */
 	private function get_shared_stock_status( array $child_ids, array $rows ): ?string {
 		$child_statuses = array_filter( array_column( $rows, 'stock_status', 'child_id' ) );

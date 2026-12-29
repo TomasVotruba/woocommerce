@@ -233,7 +233,6 @@ class WC_Settings_Payment_Gateways extends WC_Settings_Page {
 	 * Check if a section is registered through the settings section registry.
 	 *
 	 * @param mixed $section Section id.
-	 * @return bool
 	 */
 	private function is_registered_settings_section( $section ): bool {
 		if ( '' === (string) $section ) {

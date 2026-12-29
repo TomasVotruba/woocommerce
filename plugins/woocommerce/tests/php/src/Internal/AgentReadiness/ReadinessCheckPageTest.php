@@ -49,7 +49,6 @@ class ReadinessCheckPageTest extends WC_Unit_Test_Case {
 	 *
 	 * @param array<int, bool> $answers Pending answers in call order.
 	 * @param bool             $queued  What queue_first() answers: whether it queued the first scan.
-	 * @return ScheduledScan
 	 */
 	private function scan_with_pending_answers( array $answers, bool $queued = false ): ScheduledScan {
 		$scan          = new class() extends ScheduledScan {

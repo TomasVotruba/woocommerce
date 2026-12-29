@@ -355,8 +355,6 @@ class AbstractPaymentGatewaySettingsSchemaTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a concrete implementation of the abstract schema for testing.
-	 *
-	 * @return AbstractPaymentGatewaySettingsSchema
 	 */
 	private function create_concrete_schema(): AbstractPaymentGatewaySettingsSchema {
 		return new class() extends AbstractPaymentGatewaySettingsSchema {
@@ -366,7 +364,6 @@ class AbstractPaymentGatewaySettingsSchemaTest extends WC_Unit_Test_Case {
 			 * @param WC_Payment_Gateway $gateway              Gateway instance.
 			 * @param array              $core_field_overrides  Core field overrides.
 			 * @param array              $skip_field_ids        Field IDs to skip.
-			 * @return array
 			 */
 			public function public_build_fields( WC_Payment_Gateway $gateway, array $core_field_overrides, array $skip_field_ids = array() ): array {
 				return $this->build_fields_from_form_fields( $gateway, $core_field_overrides, $skip_field_ids );
@@ -378,7 +375,6 @@ class AbstractPaymentGatewaySettingsSchemaTest extends WC_Unit_Test_Case {
 	 * Create a mock gateway with specified form fields.
 	 *
 	 * @param array $form_fields Form fields definition.
-	 * @return WC_Payment_Gateway
 	 */
 	private function create_mock_gateway( array $form_fields ): WC_Payment_Gateway {
 		$gateway = new class() extends WC_Payment_Gateway {
@@ -408,7 +404,6 @@ class AbstractPaymentGatewaySettingsSchemaTest extends WC_Unit_Test_Case {
 	 * @param WC_Payment_Gateway $gateway              Gateway instance.
 	 * @param array              $core_field_overrides  Core field overrides.
 	 * @param array              $skip_field_ids        Field IDs to skip.
-	 * @return array
 	 */
 	private function invoke_build_fields( WC_Payment_Gateway $gateway, array $core_field_overrides, array $skip_field_ids = array() ): array {
 		return $this->sut->public_build_fields( $gateway, $core_field_overrides, $skip_field_ids );

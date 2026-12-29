@@ -83,7 +83,6 @@ final class MenuIcons {
 	 *
 	 * @param string $icon_name Namespaced icon name.
 	 * @param string $fallback  Legacy Dashicon class or SVG data URI.
-	 * @return string
 	 */
 	public function get_icon( string $icon_name, string $fallback ): string {
 		return $this->is_supported() && class_exists( '\WP_Icons_Registry' ) && \WP_Icons_Registry::get_instance()->is_registered( $icon_name ) ? $icon_name : $fallback;
@@ -116,8 +115,6 @@ final class MenuIcons {
 
 	/**
 	 * Check menu support as well as API availability, since Gutenberg can provide APIs on older WordPress.
-	 *
-	 * @return bool
 	 */
 	private function is_supported(): bool {
 		return version_compare( get_bloginfo( 'version' ), '7.2-alpha', '>=' ) && function_exists( 'wp_is_valid_icon_name' );

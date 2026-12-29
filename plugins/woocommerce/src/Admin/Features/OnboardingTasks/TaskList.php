@@ -446,8 +446,6 @@ class TaskList {
 	 * @deprecated 10.9.0 The reminder bar feature was removed; this method is now a no-op.
 	 *                    Retained as a stub to avoid fatal errors in third-party code that
 	 *                    references the method.
-	 *
-	 * @return void
 	 */
 	public static function possibly_remove_reminder_bar(): void {
 		wc_deprecated_function( __METHOD__, '10.9.0' );

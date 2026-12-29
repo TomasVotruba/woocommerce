@@ -20,8 +20,6 @@ final class Runner {
 
 	/**
 	 * Register the commands for the migrator.
-	 *
-	 * @return void
 	 */
 	public static function register_commands(): void {
 		// Initialize built-in platforms.
@@ -65,8 +63,6 @@ final class Runner {
 
 	/**
 	 * Initialize built-in migration platforms.
-	 *
-	 * @return void
 	 */
 	private static function init_platforms(): void {
 		ShopifyPlatform::init();

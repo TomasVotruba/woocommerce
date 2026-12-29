@@ -18,8 +18,6 @@ class WC_Email_Order_Details_RTL_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Renders the order details template and returns the HTML.
-	 *
-	 * @return string
 	 */
 	private function render_order_details_template(): string {
 		$order = wc_create_order();

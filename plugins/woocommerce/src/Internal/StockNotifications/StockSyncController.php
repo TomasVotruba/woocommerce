@@ -133,8 +133,6 @@ class StockSyncController {
 	 *
 	 * Called on shutdown to schedule Action Scheduler jobs
 	 * for each product ID in the queue.
-	 *
-	 * @return void
 	 */
 	public function process_queue(): void {
 		$product_ids = array_filter( array_keys( $this->queue ) );
@@ -168,8 +166,6 @@ class StockSyncController {
 	 *
 	 * Only store managers get a notice: a restock made by another user (for example, through an admin-ajax
 	 * action from the storefront or a logged-out request) stores nothing.
-	 *
-	 * @return void
 	 */
 	private function store_admin_notice(): void {
 		$product_ids              = array_keys( $this->notice_product_ids );
@@ -194,8 +190,6 @@ class StockSyncController {
 
 	/**
 	 * Output the admin notice for the current user, naming the restocked products.
-	 *
-	 * @return void
 	 */
 	public function output_admin_notice(): void {
 		if ( ! get_current_user_id() || ! function_exists( 'wp_admin_notice' ) ) {
@@ -243,8 +237,6 @@ class StockSyncController {
 
 	/**
 	 * Get the transient key holding the current user's pending notice product IDs.
-	 *
-	 * @return string
 	 */
 	private function get_notice_transient_key(): string {
 		return 'wc_customer_stock_notifications_product_sync_notice_' . get_current_user_id();

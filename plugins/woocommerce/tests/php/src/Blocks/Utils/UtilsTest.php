@@ -158,7 +158,6 @@ class UtilsTest extends WC_Unit_Test_Case {
 	 * @param string|null $query_string            The raw query string, or null to omit it.
 	 * @param bool        $use_trailing_slashes    Whether permalinks should use trailing slashes.
 	 * @param bool        $using_index_permalinks  Whether PATHINFO (index.php) permalinks are enabled.
-	 * @return string
 	 */
 	private function get_current_page_url_with_request_state( string $request_path, ?string $query_string, bool $use_trailing_slashes, bool $using_index_permalinks = false ): string {
 		global $wp, $wp_rewrite;

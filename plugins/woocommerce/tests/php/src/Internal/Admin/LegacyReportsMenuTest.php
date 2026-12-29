@@ -469,8 +469,6 @@ class LegacyReportsMenuTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Build the WooCommerce menu, run the admin_menu handler on a fresh instance, and report whether Reports is visible.
-	 *
-	 * @return bool
 	 */
 	private function is_menu_shown(): bool {
 		$GLOBALS['menu']    = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
@@ -494,8 +492,6 @@ class LegacyReportsMenuTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a user that can view reports but cannot see the WooCommerce menu.
-	 *
-	 * @return int
 	 */
 	private function create_reports_only_user(): int {
 		$user_id = $this->factory->user->create( array( 'role' => 'subscriber' ) );
@@ -509,7 +505,6 @@ class LegacyReportsMenuTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $menu_global The global to search: 'menu' or 'submenu'.
 	 * @param string $slug        The menu slug.
-	 * @return bool
 	 */
 	private function has_hide_class( string $menu_global, string $slug ): bool {
 		return false !== strpos( $this->get_menu_item_classes( $menu_global, $slug ), WC_Admin_Menus::HIDE_CSS_CLASS );
@@ -520,7 +515,6 @@ class LegacyReportsMenuTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $menu_global The global to search: 'menu' or 'submenu'.
 	 * @param string $slug        The menu slug.
-	 * @return string
 	 */
 	private function get_menu_item_classes( string $menu_global, string $slug ): string {
 		$items = 'menu' === $menu_global ? $GLOBALS['menu'] : ( $GLOBALS['submenu']['woocommerce'] ?? array() );
@@ -536,8 +530,6 @@ class LegacyReportsMenuTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Whether the current user can open admin.php?page=wc-reports.
-	 *
-	 * @return bool
 	 */
 	private function can_access_reports_page(): bool {
 		$GLOBALS['pagenow']     = 'admin.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited

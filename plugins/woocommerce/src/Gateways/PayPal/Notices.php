@@ -84,7 +84,6 @@ class Notices {
 	 * Add PayPal Standard notices.
 	 *
 	 * @since 10.5.0
-	 * @return void
 	 */
 	public function add_paypal_notices(): void {
 		// Show only to users who can manage the site.
@@ -106,7 +105,6 @@ class Notices {
 	 * Add PayPal notices on the payments settings page.
 	 *
 	 * @since 10.5.0
-	 * @return void
 	 */
 	public function add_paypal_notices_on_payments_settings_page(): void {
 		global $current_tab, $current_section;
@@ -128,7 +126,6 @@ class Notices {
 	 * Add notice warning about the migration to PayPal Payments.
 	 *
 	 * @since 10.5.0
-	 * @return void
 	 */
 	public function add_paypal_migration_notice(): void {
 		// Skip if the notice has been dismissed.
@@ -157,7 +154,6 @@ class Notices {
 	 * Add notice warning about PayPal account restriction.
 	 *
 	 * @since 10.5.0
-	 * @return void
 	 */
 	private function add_paypal_account_restricted_notice(): void {
 		// Skip if there's no account restriction flag.
@@ -192,7 +188,6 @@ class Notices {
 	 * Add notice warning when PayPal does not support the store's currency.
 	 *
 	 * @since 10.5.0
-	 * @return void
 	 */
 	private function add_paypal_unsupported_currency_notice(): void {
 		$currency = get_woocommerce_currency();
@@ -227,7 +222,6 @@ class Notices {
 	 *
 	 * @since 10.5.0
 	 * @param string $notice_name The name of the notice.
-	 * @return string
 	 */
 	private function get_dismiss_url( string $notice_name ): string {
 		return wp_nonce_url(
@@ -249,7 +243,6 @@ class Notices {
 	 *
 	 * @since 10.5.0
 	 * @param string $notice_name The name of the notice.
-	 * @return bool
 	 */
 	private function is_notice_dismissed( string $notice_name ): bool {
 		return (bool) get_user_meta( get_current_user_id(), 'dismissed_' . $notice_name . '_notice', true );
@@ -259,7 +252,6 @@ class Notices {
 	 * Check if there's a flag indicating PayPal account restriction.
 	 *
 	 * @since 10.5.0
-	 * @return bool
 	 */
 	private function has_account_restriction_flag(): bool {
 		return 'yes' === get_option( 'woocommerce_paypal_account_restricted_status', 'no' );
@@ -269,7 +261,6 @@ class Notices {
 	 * Set the flag indicating PayPal account restriction.
 	 *
 	 * @since 10.5.0
-	 * @return void
 	 */
 	public static function set_account_restriction_flag(): void {
 		if ( 'no' === get_option( 'woocommerce_paypal_account_restricted_status', 'no' ) ) {
@@ -281,7 +272,6 @@ class Notices {
 	 * Clear the flag indicating PayPal account restriction.
 	 *
 	 * @since 10.5.0
-	 * @return void
 	 */
 	public static function clear_account_restriction_flag(): void {
 		if ( 'yes' === get_option( 'woocommerce_paypal_account_restricted_status', 'no' ) ) {
@@ -296,7 +286,6 @@ class Notices {
 	 * @param int|string $http_code     The HTTP status code from the PayPal API response.
 	 * @param array      $response_data The decoded response data from the PayPal API.
 	 * @param WC_Order   $order         The WooCommerce order object.
-	 * @return void
 	 */
 	public static function manage_account_restriction_flag_for_notice( $http_code, array $response_data, WC_Order $order ): void {
 		// Clear the restriction flag on successful responses.

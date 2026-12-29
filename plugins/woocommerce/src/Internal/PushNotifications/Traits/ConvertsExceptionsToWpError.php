@@ -28,7 +28,6 @@ trait ConvertsExceptionsToWpError {
 	 * the REST response.
 	 *
 	 * @param Exception $e The exception to convert.
-	 * @return WP_Error
 	 */
 	protected function convert_exception_to_wp_error( Exception $e ): WP_Error {
 		// Non-500 WC_Data_Exception: client-recoverable, surface details.

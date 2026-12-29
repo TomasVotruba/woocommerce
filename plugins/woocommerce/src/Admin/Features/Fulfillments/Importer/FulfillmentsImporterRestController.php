@@ -83,8 +83,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 * Get the WooCommerce REST API namespace key for this controller.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return string
 	 */
 	protected function get_rest_api_namespace(): string {
 		return 'fulfillments_importer';
@@ -192,8 +190,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the response schema for the prepare endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_prepare(): array {
 		$schema               = $this->get_base_schema();
@@ -232,8 +228,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the response schema for the run endpoint.
-	 *
-	 * @return array
 	 */
 	private function get_schema_for_run(): array {
 		$counts = array(
@@ -781,7 +775,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 * number, so the mapping was right even though nothing was written.
 	 *
 	 * @param array<string, int> $counts Counts of the finished run.
-	 * @return bool
 	 */
 	private function mapping_worked( array $counts ): bool {
 		$reached = (int) ( $counts[ FulfillmentsCsvImporter::STATUS_CREATED ] ?? 0 )
@@ -972,7 +965,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 * which reports it without ending the session.
 	 *
 	 * @param ImportSession $session Session of the run.
-	 * @return bool
 	 */
 	private function staged_file_changed( ImportSession $session ): bool {
 		$file = $session->file();
@@ -1076,7 +1068,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 * A read that fails counts as a lost lock: the caller cannot confirm it is alone.
 	 *
 	 * @param array $lock Lock acquire_run_lock() returned.
-	 * @return bool
 	 *
 	 * @phpstan-param array{table:string, name:string, value:string} $lock
 	 */
@@ -1112,8 +1103,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 * Build the 409 error for a request that arrives while another one holds the run lock.
 	 *
 	 * The holder is a chunk being imported or, for a moment, an upload being stored.
-	 *
-	 * @return WP_Error
 	 */
 	private function chunk_in_progress_error(): WP_Error {
 		return new WP_Error(
@@ -1125,8 +1114,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 
 	/**
 	 * Build the 400 error for a session that does not exist, has expired or belongs to another user.
-	 *
-	 * @return WP_Error
 	 */
 	private function token_invalid_error(): WP_Error {
 		return new WP_Error(
@@ -1138,8 +1125,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 
 	/**
 	 * Build the 409 error for an offset that is not the recorded progress.
-	 *
-	 * @return WP_Error
 	 */
 	private function offset_mismatch_error(): WP_Error {
 		return new WP_Error(
@@ -1153,7 +1138,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 * Build the 400 error for a mapping the import cannot run with.
 	 *
 	 * @param string $message Translated reason.
-	 * @return WP_Error
 	 */
 	private function mapping_invalid_error( string $message ): WP_Error {
 		return new WP_Error(
@@ -1350,8 +1334,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 
 	/**
 	 * Build the 400 error for a request without a file.
-	 *
-	 * @return WP_Error
 	 */
 	private function no_file_error(): WP_Error {
 		return new WP_Error(
@@ -1365,8 +1347,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 * Build the 400 error for a file that could not be uploaded or staged.
 	 *
 	 * The message is fixed because the underlying reason can carry server paths; the reason is logged instead.
-	 *
-	 * @return WP_Error
 	 */
 	private function upload_failed_error(): WP_Error {
 		return new WP_Error(
@@ -1380,7 +1360,6 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 * Build the 413 error for an upload above the size limit.
 	 *
 	 * @param int $upload_limit Effective limit in bytes.
-	 * @return WP_Error
 	 */
 	private function file_too_large_error( int $upload_limit ): WP_Error {
 		return new WP_Error(

@@ -34,7 +34,6 @@ trait ProductReviewAbilityTrait {
 	 * Get the moderation status of a review. Values outside the vocabulary, such as `post-trashed`, are returned as stored.
 	 *
 	 * @param \WP_Comment $review Review.
-	 * @return string
 	 */
 	protected static function get_review_status( \WP_Comment $review ): string {
 		$status = array_search( (string) $review->comment_approved, self::get_review_statuses(), true );
@@ -46,7 +45,6 @@ trait ProductReviewAbilityTrait {
 	 * Load a review. Legacy plain comments on a product count only when they carry a rating; replies never count.
 	 *
 	 * @param int $review_id Comment ID.
-	 * @return \WP_Comment|null
 	 */
 	protected static function get_review( int $review_id ): ?\WP_Comment {
 		$comment = get_comment( $review_id );
@@ -67,7 +65,6 @@ trait ProductReviewAbilityTrait {
 	 * Load a direct reply to a review, on the review's own product. Deeper replies do not count.
 	 *
 	 * @param int $reply_id Comment ID.
-	 * @return \WP_Comment|null
 	 */
 	protected static function get_review_reply( int $reply_id ): ?\WP_Comment {
 		$comment = get_comment( $reply_id );
@@ -156,7 +153,6 @@ trait ProductReviewAbilityTrait {
 	 *
 	 * @param string $context   Permission context: `read`, `edit` or `create`.
 	 * @param int    $review_id Review ID, or zero when no review is involved yet.
-	 * @return bool
 	 */
 	protected static function check_review_permission( string $context, int $review_id ): bool {
 		$permission = 'read' === $context ? current_user_can( 'moderate_comments', $review_id ) : current_user_can( 'edit_products' );
@@ -176,8 +172,6 @@ trait ProductReviewAbilityTrait {
 
 	/**
 	 * Schema of a review as the review abilities output it.
-	 *
-	 * @return array
 	 */
 	protected static function get_review_output_schema(): array {
 		return array(
@@ -236,8 +230,6 @@ trait ProductReviewAbilityTrait {
 
 	/**
 	 * Schema of a reply as the review abilities output it. A reply held for moderation has the status `hold`.
-	 *
-	 * @return array
 	 */
 	protected static function get_reply_output_schema(): array {
 		$schema = array(
@@ -300,7 +292,6 @@ trait ProductReviewAbilityTrait {
 	 * strtotime() rolls into year -1 rather than rejecting.
 	 *
 	 * @param string|null $date_gmt comment_date_gmt as stored.
-	 * @return string|null
 	 */
 	protected static function format_comment_date( ?string $date_gmt ): ?string {
 		$date_gmt  = trim( (string) $date_gmt );

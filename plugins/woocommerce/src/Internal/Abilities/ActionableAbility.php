@@ -132,7 +132,6 @@ abstract class ActionableAbility extends Ability {
 	 * @since 11.5.0
 	 *
 	 * @param object $subject An object of the call.
-	 * @return bool
 	 */
 	protected function has_staged_fields( $subject ): bool {
 		return null !== $this->staged && $this->staged->offsetExists( $subject );
@@ -142,8 +141,6 @@ abstract class ActionableAbility extends Ability {
 	 * Whether the ability accepts extension fields in its input. A delete returns false.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return bool
 	 */
 	protected function writes_extension_fields(): bool {
 		return true;
@@ -231,7 +228,6 @@ abstract class ActionableAbility extends Ability {
 	 * @param object   $subject    The changed object.
 	 * @param callable $replace    Takes the object that is really saved in place of $subject, and sets the fields on it. Returns a WP_Error or null.
 	 * @param callable $after_save Runs the after-save callbacks on the saved objects. Returns a WP_Error or null.
-	 * @return \WP_Error|null
 	 */
 	protected function commit( $subject, callable $replace, callable $after_save ): ?\WP_Error {
 		return DatabaseTransaction::run(
@@ -415,7 +411,6 @@ abstract class ActionableAbility extends Ability {
 	 *
 	 * @param string $resource_name Resource that is not registered.
 	 * @param string $method        Method of the ability that names the resource.
-	 * @return \WP_Error
 	 */
 	private function unknown_resource_error( string $resource_name, string $method ): \WP_Error {
 		wc_doing_it_wrong(
@@ -722,7 +717,6 @@ abstract class ActionableAbility extends Ability {
 	 * @param array<string, array> $fields              Fields of the namespace that the object can take.
 	 * @param string               $extension_namespace Extension namespace from the input.
 	 * @param string               $field               Field name from the input.
-	 * @return string
 	 */
 	private static function describe_unknown_field( array $fields, string $extension_namespace, string $field ): string {
 		$writable = array_keys( array_filter( $fields, static fn( array $args ): bool => isset( $args['input_schema'] ) ) );
@@ -739,7 +733,6 @@ abstract class ActionableAbility extends Ability {
 	 * when the feature is on.
 	 *
 	 * @param array $args Ability arguments.
-	 * @return array
 	 */
 	protected function prepare_properties( array $args ): array {
 		$args['execute_callback'] = array( $this, 'execute_change' );
@@ -934,7 +927,6 @@ abstract class ActionableAbility extends Ability {
 	 * messages stay as they are for the clients that read all of them.
 	 *
 	 * @param \WP_Error $refused Refusals in run order.
-	 * @return \WP_Error
 	 */
 	private static function join_refusals( \WP_Error $refused ): \WP_Error {
 		$messages = $refused->get_error_messages();
@@ -954,7 +946,6 @@ abstract class ActionableAbility extends Ability {
 	 * @param callable             $callback Field callback, validator or after-save callback.
 	 * @param array                $args     Callback arguments.
 	 * @param array<string, mixed> $data     Data that names the field or the namespace.
-	 * @return \WP_Error|null
 	 */
 	private static function run_callback( callable $callback, array $args, array $data ): ?\WP_Error {
 		try {
@@ -1019,8 +1010,6 @@ abstract class ActionableAbility extends Ability {
 	 * The error for a save that failed.
 	 *
 	 * @since 11.5.0
-	 *
-	 * @return \WP_Error
 	 */
 	protected static function save_failed(): \WP_Error {
 		return new \WP_Error(
@@ -1037,7 +1026,6 @@ abstract class ActionableAbility extends Ability {
 	 *
 	 * @param \WP_Error            $error Error.
 	 * @param array<string, mixed> $data  Data to add.
-	 * @return \WP_Error
 	 */
 	private static function with_data( \WP_Error $error, array $data ): \WP_Error {
 		foreach ( $error->get_error_codes() as $code ) {

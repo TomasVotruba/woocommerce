@@ -93,8 +93,6 @@ class WooCommerceRestTransport {
 
 	/**
 	 * Get the error returned in place of the removed authentication.
-	 *
-	 * @return WP_Error
 	 */
 	private static function get_removed_error(): WP_Error {
 		return new WP_Error(

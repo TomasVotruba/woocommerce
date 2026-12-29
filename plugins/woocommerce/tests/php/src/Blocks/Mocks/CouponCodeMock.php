@@ -32,7 +32,6 @@ class CouponCodeMock extends CouponCode {
 	 * @param array          $attributes Block attributes.
 	 * @param string         $content Block content.
 	 * @param \WP_Block|null $block Block instance.
-	 * @return string
 	 */
 	public function call_render( array $attributes, string $content = '', $block = null ): string {
 		return $this->render( $attributes, $content, $block );
@@ -44,7 +43,6 @@ class CouponCodeMock extends CouponCode {
 	 * @param string            $coupon_code Coupon code text.
 	 * @param array             $attributes Block attributes.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	public function call_build_coupon_html( string $coupon_code, array $attributes, Rendering_Context $rendering_context ): string {
 		$reflection = new \ReflectionClass( $this );
@@ -58,7 +56,6 @@ class CouponCodeMock extends CouponCode {
 	 * Public wrapper for the is_css_color_value method via reflection.
 	 *
 	 * @param string $value Value to check.
-	 * @return bool
 	 */
 	public function call_is_css_color_value( string $value ): bool {
 		$reflection = new \ReflectionClass( $this );
@@ -72,7 +69,6 @@ class CouponCodeMock extends CouponCode {
 	 * Public wrapper for the get_alignment method via reflection.
 	 *
 	 * @param array $parsed_block Parsed block data.
-	 * @return string
 	 */
 	public function call_get_alignment( array $parsed_block ): string {
 		$reflection = new \ReflectionClass( $this );

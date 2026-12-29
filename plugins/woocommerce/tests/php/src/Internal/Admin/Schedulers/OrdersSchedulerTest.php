@@ -111,7 +111,6 @@ class OrdersSchedulerTest extends WC_Unit_Test_Case {
 	 * Status recorded for a record in the order stats table.
 	 *
 	 * @param int $order_id Order or refund ID.
-	 * @return string|null
 	 */
 	private function get_imported_status( int $order_id ): ?string {
 		global $wpdb;
@@ -2077,8 +2076,6 @@ class OrdersSchedulerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Clear any scheduled batch processor actions.
-	 *
-	 * @return void
 	 */
 	private function clear_scheduled_batch_processor(): void {
 		$action_hook = OrdersScheduler::get_action( 'process_pending_batch' );
@@ -2106,8 +2103,6 @@ class OrdersSchedulerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Check if the batch processor action is scheduled.
-	 *
-	 * @return bool
 	 */
 	private function is_batch_processor_scheduled(): bool {
 		$action_hook = OrdersScheduler::get_action( 'process_pending_batch' );
@@ -2118,7 +2113,6 @@ class OrdersSchedulerTest extends WC_Unit_Test_Case {
 	 * Clear any scheduled single-order import actions for an order.
 	 *
 	 * @param int $order_id Order ID.
-	 * @return void
 	 */
 	private function clear_scheduled_import( int $order_id ): void {
 		$action_hook = OrdersScheduler::get_action( 'import' );
@@ -2131,7 +2125,6 @@ class OrdersSchedulerTest extends WC_Unit_Test_Case {
 	 * Check whether a single-order import action is scheduled for an order.
 	 *
 	 * @param int $order_id Order ID.
-	 * @return bool
 	 */
 	private function is_import_scheduled( int $order_id ): bool {
 		$action_hook = OrdersScheduler::get_action( 'import' );

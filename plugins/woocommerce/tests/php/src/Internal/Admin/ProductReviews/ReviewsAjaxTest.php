@@ -207,7 +207,6 @@ class ReviewsAjaxTest extends WP_Ajax_UnitTestCase {
 	 *
 	 * @param int    $product_id Product ID.
 	 * @param string $content    Review content.
-	 * @return WP_Comment
 	 */
 	private function create_review( int $product_id, string $content ): WP_Comment {
 		$review = $this->factory()->comment->create_and_get(
@@ -229,7 +228,6 @@ class ReviewsAjaxTest extends WP_Ajax_UnitTestCase {
 	 * Dispatch an AJAX request that must return a well-formed XML response.
 	 *
 	 * @param string $action AJAX action.
-	 * @return \SimpleXMLElement
 	 */
 	private function dispatch_successful_ajax( string $action ): \SimpleXMLElement {
 		$this->_last_response = '';

@@ -54,7 +54,6 @@ class Default_Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function emergency( string $message, array $context = array() ): void {
 		$this->log( self::EMERGENCY, $message, $context );
@@ -65,7 +64,6 @@ class Default_Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function alert( string $message, array $context = array() ): void {
 		$this->log( self::ALERT, $message, $context );
@@ -76,7 +74,6 @@ class Default_Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function critical( string $message, array $context = array() ): void {
 		$this->log( self::CRITICAL, $message, $context );
@@ -88,7 +85,6 @@ class Default_Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function error( string $message, array $context = array() ): void {
 		$this->log( self::ERROR, $message, $context );
@@ -99,7 +95,6 @@ class Default_Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function warning( string $message, array $context = array() ): void {
 		$this->log( self::WARNING, $message, $context );
@@ -110,7 +105,6 @@ class Default_Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function notice( string $message, array $context = array() ): void {
 		$this->log( self::NOTICE, $message, $context );
@@ -121,7 +115,6 @@ class Default_Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function info( string $message, array $context = array() ): void {
 		$this->log( self::INFO, $message, $context );
@@ -132,7 +125,6 @@ class Default_Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function debug( string $message, array $context = array() ): void {
 		$this->log( self::DEBUG, $message, $context );
@@ -144,7 +136,6 @@ class Default_Email_Editor_Logger implements Email_Editor_Logger_Interface {
 	 * @param string $level   The log level.
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function log( string $level, string $message, array $context = array() ): void {
 		if ( ! $this->log_file ) {

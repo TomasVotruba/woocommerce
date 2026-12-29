@@ -21,7 +21,6 @@ trait DomainAbilityHelpers {
 	 *
 	 * @param mixed $date Date to format.
 	 * @param bool  $utc  Whether to use UTC instead of the store timezone.
-	 * @return string|null
 	 */
 	protected static function format_date_for_response( $date, bool $utc = true ): ?string {
 		if ( ! $date instanceof \WC_DateTime ) {
@@ -49,7 +48,6 @@ trait DomainAbilityHelpers {
 	 *
 	 * @param string $collection_key Collection property key.
 	 * @param array  $item_schema    JSON schema describing a single item in the collection.
-	 * @return array
 	 */
 	protected static function get_collection_output_schema( string $collection_key, array $item_schema ): array {
 		return array(
@@ -86,7 +84,6 @@ trait DomainAbilityHelpers {
 	 *
 	 * @param string $entity_key  Entity property key.
 	 * @param array  $item_schema JSON schema describing the entity.
-	 * @return array
 	 */
 	protected static function get_entity_output_schema( string $entity_key, array $item_schema ): array {
 		return array(
@@ -102,7 +99,6 @@ trait DomainAbilityHelpers {
 	 * Get an ID value from ability input.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return int
 	 */
 	protected static function get_id_from_input( $input ): int {
 		return $input['id'] ?? 0;

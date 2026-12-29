@@ -50,8 +50,6 @@ class ProductCreate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 10.9.0
 	 */
 	public static function get_registration_args(): array {
@@ -226,7 +224,6 @@ class ProductCreate extends ActionableAbility {
 	 * Check product creation access.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 *
 	 * @since 10.9.0
 	 */
@@ -244,8 +241,6 @@ class ProductCreate extends ActionableAbility {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return self::get_product_create_input_schema();

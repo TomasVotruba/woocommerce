@@ -131,8 +131,6 @@ class Settings {
 	 * consumer, so the filtered value applies everywhere without saving the option.
 	 *
 	 * @since 11.2.0
-	 *
-	 * @return array
 	 */
 	public static function get_default_excluded_order_statuses(): array {
 		$builtin_default = array( OrderStatus::PENDING, OrderStatus::CANCELLED, OrderStatus::FAILED );
@@ -155,8 +153,6 @@ class Settings {
 	 * consumer, so the filtered value applies everywhere without saving the option.
 	 *
 	 * @since 11.2.0
-	 *
-	 * @return array
 	 */
 	public static function get_default_actionable_order_statuses(): array {
 		$builtin_default = array( OrderStatus::PROCESSING, OrderStatus::ON_HOLD );
@@ -194,7 +190,6 @@ class Settings {
 	 *
 	 * @param mixed $value    Value to validate.
 	 * @param array $fallback Default to use if $value is not an array.
-	 * @return array
 	 */
 	public static function get_valid_order_statuses_or_default( $value, array $fallback ): array {
 		if ( ! is_array( $value ) ) {

@@ -49,8 +49,6 @@ class TexturizeExclusions implements RegisterHooksInterface {
 
 	/**
 	 * Whether this block-theme request shows a customer email inside an address element.
-	 *
-	 * @return bool
 	 */
 	private function should_skip_address_texturize(): bool {
 		global $wp;
@@ -75,8 +73,6 @@ class TexturizeExclusions implements RegisterHooksInterface {
 	 * Whether this request is the Review Order page for an order.
 	 *
 	 * A review-order query var on any other page does not count, matching Endpoint::render_shortcode().
-	 *
-	 * @return bool
 	 */
 	private function is_review_order_page(): bool {
 		global $wp;
@@ -91,8 +87,6 @@ class TexturizeExclusions implements RegisterHooksInterface {
 	 *
 	 * Guest resends redirect to the product or shop page, so they are not a fixed endpoint. wptexturize() only skips by tag name,
 	 * so on that page view every address element keeps its plain punctuation, not just the notice.
-	 *
-	 * @return bool
 	 */
 	private function queued_notices_contain_verification_email(): bool {
 		$marker = '<address class="' . self::VERIFICATION_EMAIL_CLASS . '">';

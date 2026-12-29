@@ -1203,8 +1203,6 @@ class AbilitiesTrackingTest extends WC_Unit_Test_Case {
 
 			/**
 			 * Report the configured process type.
-			 *
-			 * @return bool
 			 */
 			protected function is_long_running_process(): bool {
 				return $this->long_running;
@@ -1323,7 +1321,6 @@ class AbilitiesTrackingTest extends WC_Unit_Test_Case {
 	 * Count callbacks of an instance attached to any hook, except the constructor's init hook.
 	 *
 	 * @param object $instance The instance.
-	 * @return int
 	 */
 	private function count_hooked_callbacks( object $instance ): int {
 		global $wp_filter;

@@ -146,7 +146,6 @@ final class BlockTypesLazyController {
 	 * Create a render callback that lazily instantiates the block class on it's first render.
 	 *
 	 * @param string $block_type_class Fully-qualified class name.
-	 * @return callable
 	 */
 	private function create_lazy_render_callback( string $block_type_class ): callable {
 		$asset_api           = $this->asset_api;

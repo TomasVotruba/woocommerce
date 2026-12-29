@@ -59,7 +59,6 @@ class Email_Api_Controller {
 	 * Sends preview email.
 	 *
 	 * @param WP_REST_Request $request Route request parameters.
-	 * @return WP_REST_Response
 	 * @phpstan-param WP_REST_Request<array{_locale: string, email: string, postId: int}> $request
 	 */
 	public function send_preview_email_data( WP_REST_Request $request ): WP_REST_Response {
@@ -93,7 +92,6 @@ class Email_Api_Controller {
 	 * We might consider removing it in the future (perhaps in late 2026).
 	 *
 	 * @deprecated Use get_personalization_tags_collection instead.
-	 * @return WP_REST_Response
 	 */
 	public function get_personalization_tags(): WP_REST_Response {
 		$tags = $this->personalization_tags_registry->get_all();
@@ -126,7 +124,6 @@ class Email_Api_Controller {
 	 * the array directly instead of wrapping it in a response object.
 	 *
 	 * @param WP_REST_Request $request The REST request object.
-	 * @return WP_REST_Response
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
 	 */
 	public function get_personalization_tags_collection( WP_REST_Request $request ): WP_REST_Response {
@@ -168,8 +165,6 @@ class Email_Api_Controller {
 
 	/**
 	 * Returns the schema for email data.
-	 *
-	 * @return array
 	 */
 	public function get_email_data_schema(): array {
 		return Builder::object()->to_array();

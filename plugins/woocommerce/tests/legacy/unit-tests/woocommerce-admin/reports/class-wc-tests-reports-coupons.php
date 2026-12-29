@@ -516,7 +516,6 @@ class WC_Admin_Tests_Reports_Coupons extends WC_Unit_Test_Case {
 	 * Read the coupon lookup rows of an order as discount amounts keyed by coupon ID.
 	 *
 	 * @param int $order_id Order ID.
-	 * @return array
 	 */
 	private function get_coupon_lookup_rows( int $order_id ): array {
 		global $wpdb;

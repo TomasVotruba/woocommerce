@@ -213,7 +213,6 @@ class EmailApiControllerTest extends \WC_Unit_Test_Case {
 	 * Create a controller whose email registry contains only the given email.
 	 *
 	 * @param \WC_Email $email The email to register.
-	 * @return EmailApiController
 	 */
 	private function create_controller_with_email( \WC_Email $email ): EmailApiController {
 		$controller = $this->getMockBuilder( EmailApiController::class )
@@ -227,8 +226,6 @@ class EmailApiControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a test email that opts out of Cc/Bcc support.
-	 *
-	 * @return EmailStub
 	 */
 	private function create_email_without_cc_bcc_support(): EmailStub {
 		return new class() extends EmailStub {
@@ -410,15 +407,11 @@ class EmailApiControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a test email that has the unpaid timeout form field.
-	 *
-	 * @return EmailStub
 	 */
 	private function create_email_with_unpaid_timeout_field(): EmailStub {
 		return new class() extends EmailStub {
 			/**
 			 * Get form fields.
-			 *
-			 * @return array
 			 */
 			public function get_form_fields(): array {
 				return array_merge( parent::get_form_fields(), array( 'send_on_unpaid_timeout' => array( 'default' => '' ) ) );
@@ -1097,7 +1090,6 @@ class EmailApiControllerTest extends \WC_Unit_Test_Case {
 	 * Helper: resolve a WC_Email instance by email type ID.
 	 *
 	 * @param string $email_type Email type ID.
-	 * @return \WC_Email|null
 	 */
 	private function resolve_wc_email( string $email_type ): ?\WC_Email {
 		foreach ( WC()->mailer()->get_emails() as $email ) {

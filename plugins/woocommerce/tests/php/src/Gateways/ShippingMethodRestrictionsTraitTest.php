@@ -85,8 +85,6 @@ class ShippingMethodRestrictionsTraitTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider with the gateway classes using the trait.
-	 *
-	 * @return array
 	 */
 	public function gateway_classes(): array {
 		return array(
@@ -157,8 +155,6 @@ class ShippingMethodRestrictionsTraitTest extends WC_Unit_Test_Case {
 	 * Data provider for the shipping method restriction scenarios.
 	 *
 	 * Rates are named symbolically because the zone's instance ids are only known once it is created in setUp().
-	 *
-	 * @return array
 	 */
 	public function availability_scenarios(): array {
 		return array(
@@ -426,7 +422,6 @@ class ShippingMethodRestrictionsTraitTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $gateway_class Gateway class name.
 	 * @param array  $settings      Settings to save.
-	 * @return WC_Payment_Gateway
 	 */
 	private function create_gateway( string $gateway_class, array $settings ): WC_Payment_Gateway {
 		update_option( 'woocommerce_' . $gateway_class::ID . '_settings', $settings );
@@ -440,7 +435,6 @@ class ShippingMethodRestrictionsTraitTest extends WC_Unit_Test_Case {
 	 * Bare method ids such as "flat_rate" (any instance) are passed through unchanged.
 	 *
 	 * @param string $name Symbolic rate name or method id.
-	 * @return string
 	 */
 	private function resolve_rate_id( string $name ): string {
 		return $this->rate_ids[ $name ] ?? $name;
@@ -468,7 +462,6 @@ class ShippingMethodRestrictionsTraitTest extends WC_Unit_Test_Case {
 	 * Create an order with a shipping line for the given rate, or without shipping.
 	 *
 	 * @param string|null $rate Symbolic name of the rate, or null for no shipping line.
-	 * @return WC_Order
 	 */
 	private function create_order_with_shipping( ?string $rate ): WC_Order {
 		$order = new WC_Order();

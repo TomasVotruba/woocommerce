@@ -601,8 +601,6 @@ class WC_Tests_Session_Handler extends WC_Unit_Test_Case {
 
 	/**
 	 * Tests expired sessions cleanup: indirectly verifies that batched deletion works and targeted caches cleanup.
-	 *
-	 * @return void
 	 */
 	public function test_cleanup_sessions(): void {
 		global $wpdb;
@@ -672,8 +670,6 @@ class WC_Tests_Session_Handler extends WC_Unit_Test_Case {
 
 	/**
 	 * Helper function to read the cookie name used by the handler under test.
-	 *
-	 * @return string
 	 */
 	protected function get_session_cookie_name(): string {
 		$cookie_property = ( new ReflectionClass( $this->handler ) )->getProperty( '_cookie' );

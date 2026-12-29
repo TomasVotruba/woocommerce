@@ -250,7 +250,6 @@ class VariationMatcherTest extends WC_Unit_Test_Case {
 	 * Create a variable product.
 	 *
 	 * @param array<int, array{name: string, options: array<int, string>}> $attributes Attribute name and options.
-	 * @return WC_Product_Variable
 	 */
 	private function create_variable_product( array $attributes ): WC_Product_Variable {
 		$product            = new WC_Product_Variable();
@@ -277,7 +276,6 @@ class VariationMatcherTest extends WC_Unit_Test_Case {
 	 * @param array<string, string> $attributes     Variation attributes.
 	 * @param string                $price          Regular price.
 	 * @param int                   $menu_order     Menu order.
-	 * @return WC_Product_Variation
 	 */
 	private function create_variation( WC_Product_Variable $parent_product, array $attributes, string $price, int $menu_order ): WC_Product_Variation {
 		$variation = new WC_Product_Variation();

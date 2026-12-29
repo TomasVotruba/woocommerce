@@ -21,8 +21,6 @@ if ( ! class_exists( ComingSoonRequestHandler::class, false ) ) {
 
 		/**
 		 * Whether the coming soon screen was selected for this request.
-		 *
-		 * @return bool
 		 */
 		public static function is_showing_coming_soon(): bool {
 			return self::$showing;

@@ -141,8 +141,6 @@ class FulfillmentsController {
 
 	/**
 	 * Create the database tables if they do not exist.
-	 *
-	 * @return void
 	 */
 	private function maybe_create_db_tables(): void {
 		global $wpdb;

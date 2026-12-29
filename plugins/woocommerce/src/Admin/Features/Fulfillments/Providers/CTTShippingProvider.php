@@ -8,8 +8,6 @@ namespace Automattic\WooCommerce\Admin\Features\Fulfillments\Providers;
 class CTTShippingProvider extends AbstractShippingProvider {
 	/**
 	 * Get the key of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_key(): string {
 		return 'ctt';
@@ -17,8 +15,6 @@ class CTTShippingProvider extends AbstractShippingProvider {
 
 	/**
 	 * Get the name of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string {
 		return 'CTT';
@@ -26,8 +22,6 @@ class CTTShippingProvider extends AbstractShippingProvider {
 
 	/**
 	 * Get the icon of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_icon(): string {
 		return esc_url( WC()->plugin_url() ) . '/assets/images/shipping_providers/ctt.png';

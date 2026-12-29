@@ -578,7 +578,6 @@ class MyAccountEndpoint {
 	 * Get the URL of the My Account > stock notifications endpoint.
 	 *
 	 * @param int $page 1-indexed page to link to. Page 1 has no page segment.
-	 * @return string
 	 */
 	public static function get_endpoint_url( int $page = 1 ): string {
 		$value = $page > 1 ? (string) $page : '';

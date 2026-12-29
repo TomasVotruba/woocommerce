@@ -223,7 +223,6 @@ class ReadinessRestController extends RestApiControllerBase {
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
-	 * @return \WP_REST_Response
 	 */
 	protected function queue_scan( WP_REST_Request $request ): \WP_REST_Response {
 		$this->scheduled_scan->queue();

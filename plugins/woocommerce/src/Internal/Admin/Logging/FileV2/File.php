@@ -162,8 +162,6 @@ class File {
 	 * @param int|null $rotation Optional. The 0-based incremental rotation marker, if the file has been rotated.
 	 *                           Should only be a single digit.
 	 * @param int      $created  Optional. The date the file was created, as a Unix timestamp.
-	 *
-	 * @return string
 	 */
 	public static function generate_file_id( string $source, ?int $rotation = null, int $created = 0 ): string {
 		$file_id = static::sanitize_source( $source );
@@ -183,8 +181,6 @@ class File {
 	 * Generate a hash to use as the suffix on a log filename.
 	 *
 	 * @param string $file_id A file ID (file basename without the hash).
-	 *
-	 * @return string
 	 */
 	public static function generate_hash( string $file_id ): string {
 		$key = Constants::get_constant( 'AUTH_SALT' ) ?? 'wc-logs';
@@ -196,8 +192,6 @@ class File {
 	 * Sanitize the source property of a log file.
 	 *
 	 * @param string $source The source of the log entries contained in the file.
-	 *
-	 * @return string
 	 */
 	public static function sanitize_source( string $source ): string {
 		return sanitize_file_name( $source );
@@ -205,8 +199,6 @@ class File {
 
 	/**
 	 * Parse the log file path and assign various properties to this class instance.
-	 *
-	 * @return void
 	 */
 	protected function ingest_path(): void {
 		$parsed_path    = static::parse_path( $this->path );
@@ -220,8 +212,6 @@ class File {
 	 * Check if the filename structure is in the expected format.
 	 *
 	 * @see parse_path().
-	 *
-	 * @return bool
 	 */
 	public function has_standard_filename(): bool {
 		return ! ! $this->get_hash();
@@ -229,8 +219,6 @@ class File {
 
 	/**
 	 * Check if the file represented by the class instance is a file and is readable.
-	 *
-	 * @return bool
 	 */
 	public function is_readable(): bool {
 		try {
@@ -245,8 +233,6 @@ class File {
 
 	/**
 	 * Check if the file represented by the class instance is a file and is writable.
-	 *
-	 * @return bool
 	 */
 	public function is_writable(): bool {
 		try {
@@ -282,8 +268,6 @@ class File {
 	 *
 	 * The stream will also close automatically when the class instance destructs, but this can be useful for
 	 * avoiding having a large number of streams open simultaneously.
-	 *
-	 * @return bool
 	 */
 	public function close_stream(): bool {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_fclose -- No suitable alternative.
@@ -292,8 +276,6 @@ class File {
 
 	/**
 	 * Get the full absolute path of the file.
-	 *
-	 * @return string
 	 */
 	public function get_path(): string {
 		return $this->path;
@@ -301,8 +283,6 @@ class File {
 
 	/**
 	 * Get the name of the file, with extension, but without full path.
-	 *
-	 * @return string
 	 */
 	public function get_basename(): string {
 		return basename( $this->path );
@@ -310,8 +290,6 @@ class File {
 
 	/**
 	 * Get the file's source property.
-	 *
-	 * @return string
 	 */
 	public function get_source(): string {
 		return $this->source;
@@ -319,8 +297,6 @@ class File {
 
 	/**
 	 * Get the file's rotation property.
-	 *
-	 * @return int|null
 	 */
 	public function get_rotation(): ?int {
 		return $this->rotation;
@@ -328,8 +304,6 @@ class File {
 
 	/**
 	 * Get the file's hash property.
-	 *
-	 * @return string
 	 */
 	public function get_hash(): string {
 		return $this->hash;
@@ -337,8 +311,6 @@ class File {
 
 	/**
 	 * Get the file's public ID.
-	 *
-	 * @return string
 	 */
 	public function get_file_id(): string {
 		$created = 0;
@@ -357,8 +329,6 @@ class File {
 
 	/**
 	 * Get the file's created property.
-	 *
-	 * @return int
 	 */
 	public function get_created_timestamp(): int {
 		if ( ! $this->created && $this->is_readable() ) {
@@ -407,8 +377,6 @@ class File {
 
 	/**
 	 * Create and set permissions on the file.
-	 *
-	 * @return bool
 	 */
 	protected function create(): bool {
 		try {
@@ -426,8 +394,6 @@ class File {
 	 * Write content to the file, appending it to the end.
 	 *
 	 * @param string $text The content to add to the file.
-	 *
-	 * @return bool
 	 */
 	public function write( string $text ): bool {
 		if ( '' === $text ) {

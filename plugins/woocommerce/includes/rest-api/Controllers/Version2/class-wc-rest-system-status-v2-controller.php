@@ -1257,7 +1257,6 @@ class WC_REST_System_Status_V2_Controller extends WC_REST_Controller {
 	 * Whether a remote check outcome is a 2xx HTTP status code.
 	 *
 	 * @param int|string $result HTTP status code, or the error message of a failed request.
-	 * @return bool
 	 */
 	private function is_successful_remote_check( $result ): bool {
 		return is_numeric( $result ) && $result >= 200 && $result < 300;

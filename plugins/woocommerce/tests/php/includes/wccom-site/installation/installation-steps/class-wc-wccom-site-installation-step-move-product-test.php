@@ -55,8 +55,6 @@ class WC_WCCOM_Site_Installation_Step_Move_Product_Test extends WC_Unit_Test_Cas
 
 	/**
 	 * Requirements a package can declare, and the error the step should report.
-	 *
-	 * @return array
 	 */
 	public function unmet_requirements(): array {
 		return array(
@@ -224,7 +222,6 @@ class WC_WCCOM_Site_Installation_Step_Move_Product_Test extends WC_Unit_Test_Cas
 	 * Installation state for the fixture product.
 	 *
 	 * @param string $type 'plugin' or 'theme'.
-	 * @return WC_WCCOM_Site_Installation_State
 	 */
 	private function state( string $type ): WC_WCCOM_Site_Installation_State {
 		$state = WC_WCCOM_Site_Installation_State::initiate_new( 123, 'test-key' );
@@ -238,7 +235,6 @@ class WC_WCCOM_Site_Installation_Step_Move_Product_Test extends WC_Unit_Test_Cas
 	 * Where the fixture would be installed.
 	 *
 	 * @param string $type 'plugin' or 'theme'.
-	 * @return string
 	 */
 	private function destination( string $type ): string {
 		return ( 'plugin' === $type ? WP_PLUGIN_DIR : get_theme_root() ) . '/' . self::SLUG;

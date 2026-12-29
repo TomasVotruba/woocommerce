@@ -29,7 +29,6 @@ class ProductReviewReply extends ActionableAbility {
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -59,7 +58,6 @@ class ProductReviewReply extends ActionableAbility {
 	 *
 	 * @since 11.4.0
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	public static function can_reply_to_review( $input = array() ): bool {
 		$review_id = self::get_id_from_input( $input );
@@ -254,8 +252,6 @@ class ProductReviewReply extends ActionableAbility {
 
 	/**
 	 * Get the input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(

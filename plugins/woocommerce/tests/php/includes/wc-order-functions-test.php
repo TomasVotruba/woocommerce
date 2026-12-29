@@ -130,8 +130,6 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Refund processing outcomes.
-	 *
-	 * @return array
 	 */
 	public static function data_provider_refund_payment_failures(): array {
 		return array(
@@ -1002,8 +1000,6 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Provide refundable item types and metadata operations.
-	 *
-	 * @return array
 	 */
 	public static function data_provider_refund_item_metadata(): array {
 		$cases = array();
@@ -1260,7 +1256,6 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param string   $email        Billing email.
 	 * @param string[] $coupon_codes Coupon codes.
-	 * @return WC_Order
 	 */
 	private function create_counted_guest_order( string $email, array $coupon_codes ): WC_Order {
 		$order = WC_Helper_Order::create_order( 0 );
@@ -1279,7 +1274,6 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param int    $customer_id Customer user ID.
 	 * @param string $coupon_code Coupon code.
-	 * @return WC_Order
 	 */
 	private function create_counted_customer_order( int $customer_id, string $coupon_code ): WC_Order {
 		$order = WC_Helper_Order::create_order( $customer_id );

@@ -3083,8 +3083,6 @@ function wc_update_930_migrate_user_meta_for_launch_your_store_tour() {
 
 /**
  * Recreate FTS index if it already exists, so that phone number can be added to the index.
- *
- * @return void
  */
 function wc_update_940_add_phone_to_order_address_fts_index(): void {
 	$fts_already_exists = get_option( CustomOrdersTableController::HPOS_FTS_ADDRESS_INDEX_CREATED_OPTION ) === 'yes';
@@ -3159,8 +3157,6 @@ function wc_update_940_remove_help_panel_highlight_shown() {
  * This preserves WooCommerce's historic handling of cross-network user visibility for existing
  * networks. New sites, or sites that are newly turned into networks at some later point, will
  * instead use updated and stricter handling.
- *
- * @return void
  */
 function wc_update_1000_multisite_visibility_setting(): void {
 	if ( ! is_multisite() ) {
@@ -3413,8 +3409,6 @@ function wc_update_1050_enable_autoload_options() {
  * returns the deprecated_value directly without reading from the database.
  *
  * @since 10.5.0
- *
- * @return void
  */
 function wc_update_1050_remove_deprecated_marketplace_option(): void {
 	delete_option( 'woocommerce_feature_marketplace_enabled' );
@@ -3424,8 +3418,6 @@ function wc_update_1050_remove_deprecated_marketplace_option(): void {
  * Add the `woo_idx_comment_approved_type` index to improve the performance of comment-related queries in the admin area.
  *
  * @since 10.6.0
- *
- * @return void
  */
 function wc_update_1060_add_woo_idx_comment_approved_type_index(): void {
 	global $wpdb;
@@ -3443,8 +3435,6 @@ function wc_update_1060_add_woo_idx_comment_approved_type_index(): void {
  * HPOS sync-on-read status is now shown in Site Health.
  *
  * @since 10.7.0
- *
- * @return void
  */
 function wc_update_1070_disable_hpos_sync_on_read(): void {
 	// Intentionally empty. The admin notice this update function used to queue has been
@@ -3461,8 +3451,6 @@ function wc_update_1070_disable_hpos_sync_on_read(): void {
  * value 'no') silently reverted to immediate imports on upgrade.
  *
  * @since 10.8.0
- *
- * @return void
  */
 function wc_update_1080_migrate_analytics_import_option(): void {
 	$legacy_option = 'woocommerce_analytics_immediate_import';
@@ -3516,8 +3504,6 @@ function wc_update_1080_migrate_analytics_import_option(): void {
  * storage benefit of the slim attempt.
  *
  * @since 10.8.0
- *
- * @return void
  */
 function wc_update_10802_restore_orders_meta_key_value_index(): void {
 	global $wpdb;
@@ -3593,8 +3579,6 @@ function wc_update_1090_remove_task_list_reminder_bar_hidden_option() {
  * stores upgrading across the 10.5.0 boundary.
  *
  * @since 10.9.2
- *
- * @return void
  */
 function wc_update_10902_remove_deprecated_push_notifications_option(): void {
 	delete_option( 'woocommerce_feature_push_notifications_enabled' );
@@ -3623,8 +3607,6 @@ function wc_update_1100_enable_point_of_sale_feature() {
  * returns the deprecated_value directly without reading from the database.
  *
  * @since 11.1.0
- *
- * @return void
  */
 function wc_update_11101_remove_deprecated_variation_gallery_option(): void {
 	delete_option( VariationGalleryPackage::ENABLE_OPTION_NAME );
@@ -3737,8 +3719,6 @@ function wc_update_1120_migrate_stock_notifications_alpha_constant() {
  * Delete the retired Surface Cart and Checkout inbox note.
  *
  * @since 11.2.0
- *
- * @return void
  */
 function wc_update_1120_delete_surface_cart_checkout_note(): void {
 	InboxNotifications::delete_surface_cart_checkout_blocks_notification();
@@ -4483,8 +4463,6 @@ function wc_update_1150_remove_ptk_patterns(): void {
  * so turning the feature on later starts from verified sign-ups.
  *
  * @since 11.5.0
- *
- * @return void
  */
 function wc_update_1150_set_stock_notification_defaults(): void {
 	$enabled = 'yes' === get_option( StockNotifications::ENABLE_OPTION_NAME );

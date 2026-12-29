@@ -7,8 +7,6 @@ class WC_Site_Tracking_Tests extends WC_Unit_Test_Case {
 	/**
 	 * Describes when tracking cookies should and should not be set, in relation to
 	 * the 'tracking enabled' setting.
-	 *
-	 * @return void
 	 */
 	public function test_set_tracking_cookie(): void {
 		$last_cookie_key = '';

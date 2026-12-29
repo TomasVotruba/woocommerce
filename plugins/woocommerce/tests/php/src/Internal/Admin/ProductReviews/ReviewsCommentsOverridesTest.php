@@ -42,7 +42,6 @@ class ReviewsCommentsOverridesTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsCommentsOverrides::exclude_reviews_from_comments()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_exclude_reviews_from_comments() : void {

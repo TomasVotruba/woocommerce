@@ -245,8 +245,6 @@ class WC_Formatting_Functions_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Reads the private static $errors array from WC_Admin_Settings via reflection.
-	 *
-	 * @return array
 	 */
 	private function get_wc_admin_settings_errors(): array {
 		return $this->wc_admin_settings_errors_property()->getValue();
@@ -254,8 +252,6 @@ class WC_Formatting_Functions_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Returns the private static $errors property of WC_Admin_Settings.
-	 *
-	 * @return ReflectionProperty
 	 */
 	private function wc_admin_settings_errors_property(): ReflectionProperty {
 		$reflection = new \ReflectionClass( WC_Admin_Settings::class );

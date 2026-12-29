@@ -1436,7 +1436,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * ID of an object a prime callback receives.
 	 *
 	 * @param \WC_Data|\WP_Term|\WP_Comment|\stdClass $data_object Object, or an attribute as wc_get_attribute() returns it.
-	 * @return int
 	 */
 	private static function prime_object_id( $data_object ): int {
 		if ( $data_object instanceof \stdClass ) {
@@ -4809,8 +4808,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		) extends ActionableAbility {
 			/**
 			 * The ticket resource.
-			 *
-			 * @return string
 			 */
 			public function get_resource(): string {
 				return 'ticket';
@@ -5279,8 +5276,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		) extends TestProductRenameAbility {
 			/**
 			 * The resource of the extension.
-			 *
-			 * @return string
 			 */
 			public function get_resource(): string {
 				return 'ticket';
@@ -6070,8 +6065,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 	/**
 	 * Has a line, shipping, fee, tax and coupon item, one of each group.
-	 *
-	 * @return \WC_Order
 	 */
 	private static function create_order_with_every_item_type(): \WC_Order {
 		$order = \WC_Helper_Order::create_order();
@@ -6533,8 +6526,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 	/**
 	 * The input of a variable shirt with two variations.
-	 *
-	 * @return array
 	 */
 	private function get_shirt_input(): array {
 		return array(
@@ -6813,8 +6804,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		) extends TestProductRenameAbility {
 			/**
 			 * A resource that is not registered.
-			 *
-			 * @return string
 			 */
 			public function get_resource(): string {
 				return 'ticket';
@@ -6922,8 +6911,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 	/**
 	 * Change failures with a working or failing logger.
-	 *
-	 * @return array
 	 */
 	public static function provider_change_failures(): array {
 		return array(
@@ -7277,7 +7264,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * Its `saved` property tells whether save() ran.
 	 *
 	 * @param array<int, array{0: object, 1: string}> $others Objects deleted with the ticket, with their resources.
-	 * @return ActionableAbility
 	 */
 	private function get_ticket_delete_ability( array $others ): ActionableAbility {
 		$ability         = new class(
@@ -7313,8 +7299,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 			/**
 			 * The ticket resource.
-			 *
-			 * @return string
 			 */
 			public function get_resource(): string {
 				return 'ticket';
@@ -7322,8 +7306,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 			/**
 			 * A delete writes no extension fields.
-			 *
-			 * @return bool
 			 */
 			protected function writes_extension_fields(): bool {
 				return false;
@@ -7364,8 +7346,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 			/**
 			 * The ticket, in the object-only form, and the other objects with their resources.
-			 *
-			 * @return array
 			 */
 			protected function get_objects_to_delete(): array {
 				return array_merge( array( $this->ticket ), $this->others );
@@ -7373,8 +7353,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 			/**
 			 * The same objects, once saved.
-			 *
-			 * @return array
 			 */
 			protected function get_deleted_objects(): array {
 				return $this->saved ? $this->get_objects_to_delete() : array();
@@ -9184,8 +9162,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 	/**
 	 * Create an order without lines whose total leaves room for small refunds.
-	 *
-	 * @return \WC_Order
 	 */
 	private static function create_order_with_total(): \WC_Order {
 		$order = wc_create_order();
@@ -9422,7 +9398,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 *
 	 * @param string $name  Ability name.
 	 * @param array  $input Ability input.
-	 * @return array
 	 */
 	private function run_ability( string $name, array $input ): array {
 		$response = $this->run_ability_response( $name, $input );
@@ -9436,7 +9411,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 *
 	 * @param string $name  Ability name.
 	 * @param array  $input Ability input.
-	 * @return \WP_REST_Response
 	 */
 	private function run_ability_response( string $name, array $input ): \WP_REST_Response {
 		$annotations = wp_get_ability( $name )->get_meta()['annotations'] ?? array();
@@ -9457,7 +9431,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * Read an ability's output schema through the REST route.
 	 *
 	 * @param string $name Ability name.
-	 * @return array
 	 */
 	private function get_output_schema( string $name ): array {
 		return $this->get_ability( $name )['output_schema'];
@@ -9467,7 +9440,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * Read an ability through the REST route.
 	 *
 	 * @param string $name Ability name.
-	 * @return array
 	 */
 	private function get_ability( string $name ): array {
 		$response = $this->server->dispatch( new \WP_REST_Request( 'GET', '/wp-abilities/v1/abilities/' . $name ) );

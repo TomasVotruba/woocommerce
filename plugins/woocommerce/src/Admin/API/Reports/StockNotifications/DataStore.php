@@ -277,7 +277,6 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 * Get the current version of this report's cache.
 	 *
 	 * @internal
-	 * @return string
 	 */
 	public static function get_cache_version(): string {
 		return (string) \WC_Cache_Helper::get_transient_version( self::CACHE_VERSION_GROUP );

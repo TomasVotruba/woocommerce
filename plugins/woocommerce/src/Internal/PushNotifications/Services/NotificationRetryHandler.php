@@ -78,8 +78,6 @@ class NotificationRetryHandler {
 	/**
 	 * Registers the ActionScheduler hook for retry jobs.
 	 *
-	 * @return void
-	 *
 	 * @since 10.8.0
 	 */
 	public function register(): void {
@@ -101,7 +99,6 @@ class NotificationRetryHandler {
 	 * @param Notification $notification    The notification that failed.
 	 * @param int|null     $retry_after     Optional Retry-After value from WPCOM (seconds).
 	 * @param int          $current_attempt The attempt number that just failed (0-based).
-	 * @return void
 	 *
 	 * @since 10.8.0
 	 */
@@ -220,7 +217,6 @@ class NotificationRetryHandler {
 	 * @param int    $resource_id The resource ID.
 	 * @param int    $attempt     The current retry attempt number (1-based).
 	 * @param array  $extra       Identity fields from {@see Notification::get_identity_data()}.
-	 * @return void
 	 *
 	 * @since 10.8.0
 	 */

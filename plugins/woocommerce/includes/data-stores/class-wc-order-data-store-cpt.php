@@ -720,7 +720,6 @@ class WC_Order_Data_Store_CPT extends Abstract_WC_Order_Data_Store_CPT implement
 	 * @internal For use by WC_Abstract_Order::remove_coupon() only.
 	 *
 	 * @param WC_Order $order Order object.
-	 * @return bool
 	 */
 	public function get_stored_recorded_coupon_usage_counts( $order ): bool {
 		global $wpdb;
@@ -1154,7 +1153,6 @@ class WC_Order_Data_Store_CPT extends Abstract_WC_Order_Data_Store_CPT implement
 	 * registered on `init`, all of them count as known, so early queries (e.g. during upgrades) still find orders.
 	 *
 	 * @param array $wp_query_args Final WP_Query args.
-	 * @return bool
 	 */
 	private function has_only_unknown_statuses( array $wp_query_args ): bool {
 		$post_status = $wp_query_args['post_status'] ?? null;

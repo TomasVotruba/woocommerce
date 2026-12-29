@@ -62,8 +62,6 @@ add_action(
 
 /**
  * Whether the current user may use these helpers.
- *
- * @return bool
  */
 function qit_e2e_helper_is_allowed(): bool {
 	return current_user_can( 'manage_options' );

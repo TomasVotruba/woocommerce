@@ -1444,8 +1444,6 @@ class OrdersTableDataStoreTests extends \HposTestCase {
 
 	/**
 	 * @testdox Test pagination works for COT queries.
-	 *
-	 * @return void
 	 */
 	public function test_cot_query_pagination(): void {
 		$test_orders = array();
@@ -5009,8 +5007,6 @@ class OrdersTableDataStoreTests extends \HposTestCase {
 
 	/**
 	 * Create a cancelled order marked as having its coupon usage counted.
-	 *
-	 * @return WC_Order
 	 */
 	private function create_cancelled_order_with_counted_coupon_usage(): WC_Order {
 		$order = OrderHelper::create_order();

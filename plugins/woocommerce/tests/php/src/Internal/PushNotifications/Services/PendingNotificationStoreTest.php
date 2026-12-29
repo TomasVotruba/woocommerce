@@ -433,7 +433,6 @@ class PendingNotificationStoreTest extends WC_Unit_Test_Case {
 	 * Creates a mock NewOrderNotification that avoids database calls.
 	 *
 	 * @param int $resource_id The resource ID.
-	 * @return NewOrderNotification
 	 */
 	private function create_order_mock( int $resource_id ): NewOrderNotification {
 		return $this->getMockBuilder( NewOrderNotification::class )
@@ -446,7 +445,6 @@ class PendingNotificationStoreTest extends WC_Unit_Test_Case {
 	 * Creates a mock NewReviewNotification that avoids database calls.
 	 *
 	 * @param int $resource_id The resource ID.
-	 * @return NewReviewNotification
 	 */
 	private function create_review_mock( int $resource_id ): NewReviewNotification {
 		return $this->getMockBuilder( NewReviewNotification::class )
@@ -460,7 +458,6 @@ class PendingNotificationStoreTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int    $resource_id The resource ID.
 	 * @param string $event_type  The stock event type.
-	 * @return StockNotification
 	 */
 	private function create_stock_mock( int $resource_id, string $event_type ): StockNotification {
 		return $this->getMockBuilder( StockNotification::class )

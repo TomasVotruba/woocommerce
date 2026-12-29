@@ -59,7 +59,6 @@ class TracedRun {
 	 *
 	 * @param TestCase $test The test that serves them. It must run in a process of its own: annotate it with
 	 *                       "@runInSeparateProcess" and "@preserveGlobalState disabled".
-	 * @return TracedRun
 	 * @throws \LogicException When the test does not run in a process of its own.
 	 */
 	public static function serve( TestCase $test ): TracedRun {
@@ -107,8 +106,6 @@ class TracedRun {
 
 	/**
 	 * The run as plain data, which PHPUnit can hand from the test that served it to the tests that depend on it.
-	 *
-	 * @return array
 	 */
 	public function export(): array {
 		return array(
@@ -129,7 +126,6 @@ class TracedRun {
 	 * A run from the data export() returned.
 	 *
 	 * @param array $data Exported run.
-	 * @return TracedRun
 	 */
 	public static function import( array $data ): TracedRun {
 		$run           = new self();

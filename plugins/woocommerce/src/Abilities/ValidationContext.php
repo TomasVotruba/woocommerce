@@ -120,8 +120,6 @@ final class ValidationContext {
 	/**
 	 * Whether the call deletes or trashes object(), such as a variation of a deleted parent, or an item
 	 * with `delete` in the `variations` input.
-	 *
-	 * @return bool
 	 */
 	public function deleting(): bool {
 		return in_array( $this->subject, $this->objects_to_delete, true );

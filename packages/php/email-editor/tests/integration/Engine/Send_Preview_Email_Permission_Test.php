@@ -52,7 +52,6 @@ class Send_Preview_Email_Permission_Test extends \Email_Editor_Integration_Test_
 	 * Creates a user and returns an integer ID.
 	 *
 	 * @param array $args Arguments for user creation.
-	 * @return int
 	 */
 	private function create_user( array $args ): int {
 		$result = self::factory()->user->create( $args );
@@ -64,7 +63,6 @@ class Send_Preview_Email_Permission_Test extends \Email_Editor_Integration_Test_
 	 * Creates an email post and returns an integer ID.
 	 *
 	 * @param array $args Arguments for post creation.
-	 * @return int
 	 */
 	private function create_post( array $args = array() ): int {
 		$result = self::factory()->post->create( array_merge( array( 'post_type' => self::EMAIL_POST_TYPE ), $args ) );

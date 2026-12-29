@@ -35,8 +35,6 @@ final class ThemeStub {
 
 	/**
 	 * Get the theme stylesheet.
-	 *
-	 * @return string
 	 */
 	public function get_stylesheet(): string {
 		return $this->stylesheet;
@@ -46,7 +44,6 @@ final class ThemeStub {
 	 * Get a theme header.
 	 *
 	 * @param string $header Theme header name.
-	 * @return string
 	 */
 	public function get( string $header ): string {
 		return 'Name' === $header ? $this->name : '';

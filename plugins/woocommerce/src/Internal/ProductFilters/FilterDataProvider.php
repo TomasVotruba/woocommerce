@@ -46,8 +46,6 @@ class FilterDataProvider {
 	 *
 	 * @param TaxonomyHierarchyData $taxonomy_hierarchy_data Instance of TaxonomyHierarchyData.
 	 * @param Params                $params Instance of Params.
-	 *
-	 * @return void
 	 */
 	final public function init( TaxonomyHierarchyData $taxonomy_hierarchy_data, Params $params ): void {
 		$this->taxonomy_hierarchy_data = $taxonomy_hierarchy_data;

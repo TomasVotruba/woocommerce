@@ -27,7 +27,6 @@ class VariationSelectorAttribute extends AbstractBlock {
 	 * @param array $attributes  Any attributes that currently are available from the block.
 	 *                           Note, this will be empty in the editor context when the block is
 	 *                           not in the post content on editor load.
-	 * @return void
 	 */
 	protected function enqueue_data( array $attributes = array() ): void {
 		parent::enqueue_data( $attributes );
@@ -280,7 +279,6 @@ class VariationSelectorAttribute extends AbstractBlock {
 	 * @param string      $attribute_slug Attribute slug.
 	 * @param array       $attribute_terms Terms from context.
 	 * @param string|null $default_selected Default selected attribute value.
-	 * @return array
 	 */
 	private function build_variation_selectable_items( string $attribute_name, string $attribute_slug, array $attribute_terms, ?string $default_selected ): array {
 		$id_prefix    = sanitize_title( $attribute_slug );
@@ -321,7 +319,6 @@ class VariationSelectorAttribute extends AbstractBlock {
 	 * @param string          $attribute_name Name of the attribute.
 	 * @param \WC_Product     $product Product object.
 	 * @param string          $selected_attribute Default selected attribute value.
-	 * @return array
 	 */
 	private function map_term_to_option( $term, string $attribute_name, \WC_Product $product, string $selected_attribute ): array {
 		if ( $term instanceof \WP_Term ) {

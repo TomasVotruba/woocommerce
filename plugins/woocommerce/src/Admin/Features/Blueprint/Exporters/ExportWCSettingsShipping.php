@@ -84,8 +84,6 @@ class ExportWCSettingsShipping extends ExportWCSettings {
 
 	/**
 	 * Get the name of the step.
-	 *
-	 * @return string
 	 */
 	public function get_step_name(): string {
 		return RunSql::get_step_name();
@@ -93,8 +91,6 @@ class ExportWCSettingsShipping extends ExportWCSettings {
 
 	/**
 	 * Return label used in the frontend.
-	 *
-	 * @return string
 	 */
 	public function get_label(): string {
 		return __( 'Shipping', 'woocommerce' );
@@ -102,8 +98,6 @@ class ExportWCSettingsShipping extends ExportWCSettings {
 
 	/**
 	 * Return description used in the frontend.
-	 *
-	 * @return string
 	 */
 	public function get_description(): string {
 		return __( 'Includes all settings in WooCommerce | Settings | Shipping.', 'woocommerce' );
@@ -111,8 +105,6 @@ class ExportWCSettingsShipping extends ExportWCSettings {
 
 	/**
 	 * Get the alias.
-	 *
-	 * @return string
 	 */
 	public function get_alias(): string {
 		return 'setWCShipping';
@@ -198,8 +190,6 @@ class ExportWCSettingsShipping extends ExportWCSettings {
 
 	/**
 	 * Get the page ID for the settings page.
-	 *
-	 * @return string
 	 */
 	public function get_page_id(): string {
 		return 'shipping';

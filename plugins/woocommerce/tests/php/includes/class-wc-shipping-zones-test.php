@@ -458,7 +458,6 @@ class WC_Shipping_Zones_Test extends WC_Unit_Test_Case {
 	 * @param string $name Zone name.
 	 * @param int    $order Zone order.
 	 * @param array  $locations Zone locations.
-	 * @return WC_Shipping_Zone
 	 */
 	private function create_zone( string $name, int $order, array $locations ): WC_Shipping_Zone {
 		$zone = new WC_Shipping_Zone();
@@ -481,7 +480,6 @@ class WC_Shipping_Zones_Test extends WC_Unit_Test_Case {
 	 * @param string $code  Location code, e.g. 'US' or '90210...90220'.
 	 * @param string $type  Location type: 'country', 'state', 'continent' or 'postcode'.
 	 * @param int    $order Zone order.
-	 * @return WC_Shipping_Zone
 	 */
 	private function zone_with( string $name, string $code, string $type, int $order = 1 ): WC_Shipping_Zone {
 		$zone = new WC_Shipping_Zone();
@@ -496,7 +494,6 @@ class WC_Shipping_Zones_Test extends WC_Unit_Test_Case {
 	 * The name of the zone an address lands in.
 	 *
 	 * @param array $destination Destination with 'country', 'state', 'postcode' keys.
-	 * @return string
 	 */
 	private function matched_zone_name( array $destination ): string {
 		return WC_Shipping_Zones::get_zone_matching_package( array( 'destination' => $destination ) )->get_zone_name();

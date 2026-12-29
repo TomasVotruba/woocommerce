@@ -72,7 +72,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 	 * Build the `ucp` envelope for a response from this route.
 	 *
 	 * @param string $status Response status, `success` or `error`.
-	 * @return array
 	 */
 	protected function ucp_metadata( string $status ): array {
 		return Utils::response_metadata( $this->capability(), $status );
@@ -129,8 +128,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 	 * @param \WP_REST_Request $request Request object.
 	 *
 	 * @phpstan-param \WP_REST_Request<array<string, mixed>> $request
-	 *
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_ucp_request( \WP_REST_Request $request ): \WP_REST_Response {
 		if ( '' !== $this->route_cart_id( $request ) && '' === $this->validated_cart_id( $request ) ) {
@@ -335,8 +332,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 	 *
 	 * Token-keyed, so an id this store signed is the only way to reach a cart. Without a
 	 * valid token it mints an empty session, which is what cart creation needs.
-	 *
-	 * @return string
 	 */
 	public static function session_handler_class(): string {
 		return SessionHandler::class;
@@ -351,8 +346,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 	 * @param \WP_REST_Request $request Request object.
 	 *
 	 * @phpstan-param \WP_REST_Request<array<string, mixed>> $request
-	 *
-	 * @return string
 	 */
 	protected function validated_cart_id( \WP_REST_Request $request ): string {
 		$cart_id = $this->route_cart_id( $request );
@@ -449,8 +442,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 
 	/**
 	 * Key of the session the request is bound to.
-	 *
-	 * @return string
 	 */
 	protected function bound_session_key(): string {
 		return WC()->session ? (string) WC()->session->get_customer_id() : '';
@@ -458,8 +449,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 
 	/**
 	 * Whether the bound session's cart was cancelled through UCP.
-	 *
-	 * @return bool
 	 */
 	protected function cart_is_cancelled(): bool {
 		$session = WC()->session;
@@ -505,7 +494,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 	 * Whether a checkout is completed or canceled.
 	 *
 	 * @param array<string, mixed> $state Checkout state.
-	 * @return bool
 	 */
 	protected function is_terminal( array $state ): bool {
 		return in_array( $state['status'] ?? '', array( CheckoutMapper::STATUS_COMPLETED, CheckoutMapper::STATUS_CANCELED ), true );
@@ -516,7 +504,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 	 *
 	 * @param string               $cart_id Cart identifier.
 	 * @param array<string, mixed> $context Optional `messages` and `discount_codes`, as {@see CartMapper::build_cart()} takes them.
-	 * @return \WP_REST_Response
 	 */
 	protected function cart_response( string $cart_id, array $context = array() ): \WP_REST_Response {
 		return new \WP_REST_Response(
@@ -530,8 +517,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 
 	/**
 	 * Build the Store API cart response for the current cart, as nested arrays.
-	 *
-	 * @return array
 	 */
 	protected function cart_item_response(): array {
 		// Nested values are stdClass; decode through JSON for uniform array access.
@@ -561,7 +546,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 	 * @param string $severity Error severity.
 	 * @param int    $status HTTP status.
 	 * @param string $path JSONPath of the offending field.
-	 * @return \WP_REST_Response
 	 */
 	protected function ucp_error( string $code, string $message, string $severity, int $status, string $path = '$' ): \WP_REST_Response {
 		return Utils::error_response( $this->capability(), $code, $message, $severity, $status, $path );
@@ -597,8 +581,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 	 *
 	 * Never existed, expired and cancelled are reported alike, and at 200: the request was
 	 * valid, so the refusal is a business outcome. See `ucp_error()`.
-	 *
-	 * @return \WP_REST_Response
 	 */
 	protected function ucp_not_found(): \WP_REST_Response {
 		return Utils::error_response( Utils::CAPABILITY_CART, 'not_found', __( 'Cart not found.', 'woocommerce' ), 'unrecoverable', 200, '$.id' );
@@ -852,7 +834,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 	 *
 	 * @param string   $code The refused coupon code.
 	 * @param int|null $reason The `WC_Coupon::E_WC_COUPON_*` code coupon validation gave, or null when it never ran.
-	 * @return string
 	 */
 	private function discount_error_code( string $code, ?int $reason ): string {
 		switch ( $reason ) {
@@ -877,7 +858,6 @@ abstract class AbstractCartRoute extends StoreApiCartRoute {
 	 * @param string $code Rejection code.
 	 * @param string $content Message for the buyer.
 	 * @param int    $index Position of the code in `discounts.codes`.
-	 * @return array
 	 */
 	private function discount_warning( string $code, string $content, int $index ): array {
 		return array(

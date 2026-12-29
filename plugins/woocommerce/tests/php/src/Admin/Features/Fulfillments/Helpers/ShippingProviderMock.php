@@ -15,8 +15,6 @@ use Automattic\WooCommerce\Admin\Features\Fulfillments\Providers\AbstractShippin
 class ShippingProviderMock extends AbstractShippingProvider {
 	/**
 	 * Get the key of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_key(): string {
 		return 'mock_shipping_provider';
@@ -24,8 +22,6 @@ class ShippingProviderMock extends AbstractShippingProvider {
 
 	/**
 	 * Get the name of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string {
 		return 'Mock Shipping Provider';
@@ -33,8 +29,6 @@ class ShippingProviderMock extends AbstractShippingProvider {
 
 	/**
 	 * Get the icon of the shipping provider.
-	 *
-	 * @return string
 	 */
 	public function get_icon(): string {
 		return 'https://example.com/icon.png';

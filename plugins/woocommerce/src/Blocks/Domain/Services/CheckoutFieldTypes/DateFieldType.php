@@ -338,7 +338,6 @@ class DateFieldType extends AbstractFieldType {
 	 * Returns true if the given value is a date in YYYY-MM-DD format.
 	 *
 	 * @param mixed $value The value to check.
-	 * @return bool
 	 */
 	private function is_absolute_date( $value ): bool {
 		return is_string( $value ) && 1 === preg_match( '/^' . self::DATE_PATTERN . '$/', $value );

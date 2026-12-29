@@ -19,8 +19,6 @@ trait ProductTermAbilityTrait {
 	/**
 	 * Get the taxonomy input schema. The abilities check the taxonomy when they run, because an attribute or an
 	 * extension can add one after they register.
-	 *
-	 * @return array
 	 */
 	private static function get_taxonomy_input_schema(): array {
 		return array(
@@ -77,7 +75,6 @@ trait ProductTermAbilityTrait {
 	 * Another plugin can register its own `pa_` taxonomy, so a `pa_` one must be a registered global attribute.
 	 *
 	 * @param string $taxonomy Taxonomy name.
-	 * @return bool
 	 */
 	private static function is_available_product_taxonomy( string $taxonomy ): bool {
 		return 0 === strpos( $taxonomy, 'pa_' ) ? taxonomy_is_product_attribute( $taxonomy ) : in_array( $taxonomy, self::get_product_taxonomies(), true );
@@ -89,7 +86,6 @@ trait ProductTermAbilityTrait {
 	 * @param string $taxonomy  Taxonomy name.
 	 * @param string $context   `read`, `create`, `edit` or `delete`.
 	 * @param int    $object_id Term ID, for `edit` and `delete`.
-	 * @return bool
 	 */
 	private static function can_manage_product_terms( string $taxonomy, string $context, int $object_id = 0 ): bool {
 		if ( ! self::is_available_product_taxonomy( $taxonomy ) ) {
@@ -103,7 +99,6 @@ trait ProductTermAbilityTrait {
 	 * Get the error for a taxonomy that the term abilities do not accept, such as a deleted attribute.
 	 *
 	 * @param string $taxonomy Taxonomy name.
-	 * @return \WP_Error
 	 */
 	private static function get_unavailable_taxonomy_error( string $taxonomy ): \WP_Error {
 		return new \WP_Error(
@@ -120,8 +115,6 @@ trait ProductTermAbilityTrait {
 
 	/**
 	 * Get the input schemas of the term fields that create and update both write.
-	 *
-	 * @return array
 	 */
 	private static function get_term_write_properties(): array {
 		return array(
@@ -153,7 +146,6 @@ trait ProductTermAbilityTrait {
 	 * @param string|null $slug      Term slug, sanitized, or null when none was sent.
 	 * @param int         $parent_id Parent term ID.
 	 * @param int         $term_id   ID of the term being updated, or zero for a new term.
-	 * @return \WP_Error|null
 	 */
 	private static function check_term_write( string $taxonomy, ?string $name, ?string $slug, int $parent_id, int $term_id = 0 ): ?\WP_Error {
 		if ( '' === $name ) {
@@ -234,8 +226,6 @@ trait ProductTermAbilityTrait {
 
 	/**
 	 * Get the term output schema, with the fields extensions register on product terms.
-	 *
-	 * @return array
 	 */
 	private static function get_product_term_output_schema(): array {
 		return ExtensibleAbilitiesRuntime::add_fields_schema( self::get_term_schema(), 'product_term' );
@@ -245,8 +235,6 @@ trait ProductTermAbilityTrait {
 	 * Get the query's term fields without descriptions or the image breakdown.
 	 *
 	 * A write echoes the agent's own input, so those would cost tokens on every request and tell it nothing.
-	 *
-	 * @return array
 	 */
 	private static function get_written_term_output_schema(): array {
 		$schema = self::get_term_schema();
@@ -314,8 +302,6 @@ trait ProductTermAbilityTrait {
 
 	/**
 	 * Get the term output schema, including taxonomy-specific fields.
-	 *
-	 * @return array
 	 */
 	private static function get_term_schema(): array {
 		return array(

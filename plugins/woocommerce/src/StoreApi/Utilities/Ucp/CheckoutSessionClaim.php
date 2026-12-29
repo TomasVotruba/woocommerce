@@ -104,8 +104,6 @@ final class CheckoutSessionClaim {
 
 	/**
 	 * Whether this request still owns the claim, which a request that outlived it may not. An owned claim is renewed.
-	 *
-	 * @return bool
 	 */
 	public function is_held(): bool {
 		global $wpdb;

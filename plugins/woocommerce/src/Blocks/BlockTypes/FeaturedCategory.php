@@ -76,7 +76,6 @@ class FeaturedCategory extends FeaturedItem {
 	 *
 	 * @param array $attributes Block attributes.
 	 * @param array $context Block context.
-	 * @return int
 	 */
 	private static function resolve_category_id( array $attributes, array $context ): int {
 		if ( ! empty( $attributes['categoryId'] ) ) {

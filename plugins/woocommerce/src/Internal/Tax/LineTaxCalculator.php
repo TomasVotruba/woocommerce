@@ -97,7 +97,6 @@ class LineTaxCalculator {
 	 *
 	 * @param array $rates Rates, as WC_Tax::calc_tax() takes them.
 	 * @param array $other Other rates.
-	 * @return bool
 	 */
 	public function are_same_rates( array $rates, array $other ): bool {
 		$values = static fn( array $set ) => array_map(

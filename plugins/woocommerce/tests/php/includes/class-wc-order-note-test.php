@@ -35,8 +35,6 @@ class WC_Order_Note_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Set up test
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -50,8 +48,6 @@ class WC_Order_Note_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Teardown test
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		$this->clean_up_cot_setup();

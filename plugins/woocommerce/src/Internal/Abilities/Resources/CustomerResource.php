@@ -33,7 +33,6 @@ final class CustomerResource extends WCDataResource {
 	 * The role of the customer.
 	 *
 	 * @param \WC_Customer $subject The object.
-	 * @return string
 	 */
 	public static function get_object_type( $subject ): string {
 		return $subject->get_role();

@@ -227,7 +227,6 @@ class WC_Emails {
 	 *
 	 * @param string $filter Email hook that fired, which may have ended by the time a held email goes out.
 	 * @param array  $args   Args from the email hook.
-	 * @return void
 	 */
 	private static function send_notification( string $filter, array $args ): void {
 		try {

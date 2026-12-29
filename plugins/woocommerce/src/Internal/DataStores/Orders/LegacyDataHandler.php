@@ -150,7 +150,6 @@ class LegacyDataHandler {
 	 *
 	 * @param int  $order_id    Order ID.
 	 * @param bool $skip_checks Whether to skip the checks that happen before the order is cleaned up.
-	 * @return void
 	 * @throws \Exception When an error occurs.
 	 */
 	public function cleanup_post_data( int $order_id, bool $skip_checks = false ): void {

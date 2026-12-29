@@ -321,7 +321,6 @@ class ProductAttributeDeleteTest extends WC_Unit_Test_Case {
 	 * Count the stored terms of a taxonomy, which may no longer be registered.
 	 *
 	 * @param string $taxonomy Taxonomy name.
-	 * @return int
 	 */
 	private function count_terms( string $taxonomy ): int {
 		global $wpdb;
@@ -334,7 +333,6 @@ class ProductAttributeDeleteTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $name Attribute name.
 	 * @param string $slug Slug without the pa_ prefix.
-	 * @return int
 	 */
 	private function create_attribute( string $name, string $slug ): int {
 		$id = wc_create_attribute(

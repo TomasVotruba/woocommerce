@@ -102,7 +102,6 @@ class CartSelectShippingRate extends ControllerTestCase {
 	 * @param array  $data          Cart response data.
 	 * @param string $rate_id       Rate id to look up.
 	 * @param int    $package_index Package to read, defaulting to the first.
-	 * @return bool
 	 */
 	private function is_selected( array $data, string $rate_id, int $package_index = 0 ): bool {
 		foreach ( $data['shipping_rates'][ $package_index ]['shipping_rates'] as $rate ) {

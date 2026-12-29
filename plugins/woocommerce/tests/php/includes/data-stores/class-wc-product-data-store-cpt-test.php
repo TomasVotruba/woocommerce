@@ -420,8 +420,6 @@ class WC_Product_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Ensure product rating counts are calculated correctly.
-	 *
-	 * @return void
 	 */
 	public function test_rating_counts_are_summed_correctly(): void {
 		$product = WC_Helper_Product::create_simple_product(
@@ -945,8 +943,6 @@ class WC_Product_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_malformed_date_arg_returns_no_products.
-	 *
-	 * @return array
 	 */
 	public function malformed_date_arg_provider(): array {
 		return array(

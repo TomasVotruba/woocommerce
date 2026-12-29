@@ -211,7 +211,6 @@ class UnexpectedErrorHandlingTest extends WC_Unit_Test_Case {
 	 * Dispatch a batch request whose inner REST server dispatch throws the given failure.
 	 *
 	 * @param \Throwable $failure Failure thrown by the REST server while serving the batch.
-	 * @return WP_REST_Response
 	 */
 	private function dispatch_batch_route( \Throwable $failure ): WP_REST_Response {
 		global $wp_rest_server;
@@ -264,7 +263,6 @@ class UnexpectedErrorHandlingTest extends WC_Unit_Test_Case {
 	 * Create a generic route with a configurable failure.
 	 *
 	 * @param \Throwable $failure Failure thrown during route dispatch.
-	 * @return AbstractRoute
 	 */
 	private function create_abstract_route( \Throwable $failure ): AbstractRoute {
 		return new class( $failure ) extends AbstractRoute {
@@ -277,7 +275,6 @@ class UnexpectedErrorHandlingTest extends WC_Unit_Test_Case {
 	 *
 	 * @param \Throwable|null $failure            Configured route failure, or null for success.
 	 * @param bool            $fail_while_loading Whether to fail while loading the cart session.
-	 * @return AbstractCartRoute
 	 */
 	private function create_cart_route( ?\Throwable $failure, bool $fail_while_loading = false ): AbstractCartRoute {
 		return new class( $failure, $fail_while_loading ) extends AbstractCartRoute {
@@ -321,7 +318,6 @@ class UnexpectedErrorHandlingTest extends WC_Unit_Test_Case {
 	 * Create a checkout route with a configurable dispatch failure.
 	 *
 	 * @param \Throwable $failure Failure thrown during route dispatch.
-	 * @return Checkout
 	 */
 	private function create_checkout_route( \Throwable $failure ): Checkout {
 		return new class( $failure ) extends Checkout {

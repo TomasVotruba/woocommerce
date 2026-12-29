@@ -182,8 +182,6 @@ class ProductUtilTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for injected status types that PHP may coerce when used as array keys.
-	 *
-	 * @return array
 	 */
 	public function provider_injected_status_types(): array {
 		return array(
@@ -382,8 +380,6 @@ class ProductUtilTest extends \WC_Unit_Test_Case {
 		$join = new class() {
 			/**
 			 * Return an existing lookup join.
-			 *
-			 * @return string
 			 */
 			public function __toString(): string {
 				return ' LEFT JOIN lookup_table wc_product_meta_lookup ON posts.ID = wc_product_meta_lookup.product_id ';

@@ -209,7 +209,6 @@ trait DraftOrderTrait {
 	 *
 	 * @param array $order_location    Location the order was priced for.
 	 * @param array $customer_location Location the session customer would give it.
-	 * @return bool
 	 */
 	private function locations_match( array $order_location, array $customer_location ): bool {
 		if ( ! OrderController::locations_differ( $order_location, $customer_location ) ) {
@@ -228,7 +227,6 @@ trait DraftOrderTrait {
 	 * country's states, such a state is read as empty so the same address still compares as equal.
 	 *
 	 * @param array $location Location with country and state keys.
-	 * @return array
 	 */
 	private function without_default_state( array $location ): array {
 		$country = strtoupper( (string) ( $location['country'] ?? '' ) );
@@ -267,7 +265,6 @@ trait DraftOrderTrait {
 	 * the order object may be one held since before its usage was counted.
 	 *
 	 * @param \WC_Order $order_object Order object to check.
-	 * @return bool
 	 */
 	private function cart_keeps_counted_coupons( \WC_Order $order_object ): bool {
 		$data_store = $order_object->get_data_store();
@@ -319,7 +316,6 @@ trait DraftOrderTrait {
 	 * placed would otherwise pass for an extension's code.
 	 *
 	 * @param string $code Coupon code as applied to the cart.
-	 * @return bool
 	 */
 	private function is_stored_coupon_code( string $code ): bool {
 		global $wpdb;
@@ -342,7 +338,6 @@ trait DraftOrderTrait {
 	 * OrderController::validate_location_change(), its first address is allowed.
 	 *
 	 * @param \WC_Order $order_object Order object to check.
-	 * @return bool
 	 */
 	private function order_awaits_first_address( \WC_Order $order_object ): bool {
 		return ! $order_object->get_shipping_country() && ! $order_object->get_billing_country() && 'store-api' !== $order_object->get_created_via();
@@ -352,7 +347,6 @@ trait DraftOrderTrait {
 	 * Whether a zero-total order is still awaiting payment, such as a fully discounted renewal order.
 	 *
 	 * @param \WC_Order $order_object Order object to check.
-	 * @return bool
 	 */
 	private function is_zero_total_order_awaiting_payment( \WC_Order $order_object ): bool {
 		if ( $order_object->get_total() > 0 ) {

@@ -91,8 +91,6 @@ class NotificationsProcessorTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * `pre_wp_mail` filter: skip the actual send and report the configured result.
-	 *
-	 * @return bool
 	 */
 	public function short_circuit_wp_mail(): bool {
 		return $this->wp_mail_result;

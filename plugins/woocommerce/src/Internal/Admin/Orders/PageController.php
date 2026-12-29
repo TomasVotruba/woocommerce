@@ -124,8 +124,6 @@ class PageController {
 
 	/**
 	 * Sets up the page controller, including registering the menu item.
-	 *
-	 * @return void
 	 */
 	public function setup(): void {
 		global $plugin_page, $pagenow;
@@ -233,8 +231,6 @@ class PageController {
 
 	/**
 	 * Sets the current action based on querystring arguments. Defaults to 'list_orders'.
-	 *
-	 * @return void
 	 */
 	private function set_action(): void {
 		switch ( isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : '' ) {
@@ -252,8 +248,6 @@ class PageController {
 
 	/**
 	 * Registers the "Orders" menu.
-	 *
-	 * @return void
 	 */
 	public function register_menu(): void {
 		$order_types = wc_get_order_types( 'admin-menu' );
@@ -285,8 +279,6 @@ class PageController {
 
 	/**
 	 * Outputs content for the current orders screen.
-	 *
-	 * @return void
 	 */
 	public function output(): void {
 		switch ( $this->current_action ) {
@@ -304,8 +296,6 @@ class PageController {
 
 	/**
 	 * Handles initialization of the orders list table.
-	 *
-	 * @return void
 	 */
 	private function setup_action_list_orders(): void {
 		$this->orders_table = wc_get_container()->get( ListTable::class );
@@ -355,8 +345,6 @@ class PageController {
 
 	/**
 	 * Handles initialization of the orders edit form.
-	 *
-	 * @return void
 	 */
 	private function setup_action_edit_order(): void {
 		global $theorder;
@@ -370,8 +358,6 @@ class PageController {
 
 	/**
 	 * Handles initialization of the orders edit form with a new order.
-	 *
-	 * @return void
 	 */
 	private function setup_action_new_order(): void {
 		global $theorder;
@@ -473,7 +459,6 @@ class PageController {
 	 * Helper method to generate a link for creating order.
 	 *
 	 * @param string $order_type The order type. Defaults to 'shop_order'.
-	 * @return string
 	 */
 	public function get_new_page_url( $order_type = 'shop_order' ) : string {
 		$url = wc_get_container()->get( CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled() ?
@@ -487,8 +472,6 @@ class PageController {
 	 * Helper method to generate a link to the main screen for a custom order type.
 	 *
 	 * @param string $order_type The order type.
-	 *
-	 * @return string
 	 *
 	 * @throws \Exception When an invalid order type is passed.
 	 */
@@ -509,8 +492,6 @@ class PageController {
 	 * @param string $type   Optional. The order type to check for. Default shop_order.
 	 * @param string $action Optional. The purpose of the screen to check for. 'list', 'edit', or 'new'.
 	 *                       Leave empty to check for any order screen.
-	 *
-	 * @return bool
 	 */
 	public function is_order_screen( $type = 'shop_order', $action = '' ) : bool {
 		if ( ! did_action( 'current_screen' ) ) {

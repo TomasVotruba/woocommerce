@@ -90,7 +90,6 @@ class CallbackMatcher {
 	 *
 	 * @param array $entry    Reviewed callback.
 	 * @param mixed $callback The callback WordPress holds.
-	 * @return bool
 	 */
 	public function matches( array $entry, $callback ): bool {
 		if ( isset( $entry['function'] ) ) {
@@ -119,7 +118,6 @@ class CallbackMatcher {
 	 * The name of a function or static method callback, as "function" or "Class::method".
 	 *
 	 * @param mixed $callback Callback.
-	 * @return string|null
 	 */
 	private function function_name( $callback ): ?string {
 		if ( is_string( $callback ) ) {
@@ -155,7 +153,6 @@ class CallbackMatcher {
 	 * Whether a string is an accessor this class can resolve.
 	 *
 	 * @param string $accessor Accessor.
-	 * @return bool
 	 */
 	public static function is_accessor( string $accessor ): bool {
 		return null !== self::parse( $accessor );

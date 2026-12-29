@@ -75,8 +75,6 @@ class PushNotificationStatusRestController extends RestApiControllerBase {
 	 * in the same module would overwrite them.
 	 *
 	 * @since 11.2.0
-	 *
-	 * @return string
 	 */
 	protected function get_rest_api_namespace(): string {
 		return 'wc-push-notifications-status';
@@ -86,8 +84,6 @@ class PushNotificationStatusRestController extends RestApiControllerBase {
 	 * Register the REST API endpoints handled by this controller.
 	 *
 	 * @since 11.2.0
-	 *
-	 * @return void
 	 */
 	public function register_routes(): void {
 		register_rest_route(

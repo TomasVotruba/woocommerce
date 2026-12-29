@@ -1108,7 +1108,6 @@ class WC_Checkout_Test extends \WC_Unit_Test_Case {
 	 * @param string $location Zone location code.
 	 * @param string $type     Zone location type.
 	 * @param string $cost     Flat rate cost.
-	 * @return WC_Shipping_Zone
 	 */
 	private function create_flat_rate_zone( int $order, string $location, string $type, string $cost ): WC_Shipping_Zone {
 		$zone = new WC_Shipping_Zone();
@@ -2760,7 +2759,6 @@ class WC_Checkout_Test extends \WC_Unit_Test_Case {
 	 * Creates a coupon with a usage limit, so checkout holds a use of it for each order.
 	 *
 	 * @param int $usage_limit The coupon's usage limit.
-	 * @return WC_Coupon
 	 */
 	private function create_coupon_with_usage_limit( int $usage_limit ): WC_Coupon {
 		$coupon = WC_Helper_Coupon::create_coupon( 'limited-coupon' );
@@ -3686,7 +3684,6 @@ class WC_Checkout_Test extends \WC_Unit_Test_Case {
 	 * Content of the most recent note on an order, or an empty string.
 	 *
 	 * @param WC_Order $order Order object.
-	 * @return string
 	 */
 	private function latest_note( WC_Order $order ): string {
 		$notes = wc_get_order_notes(
@@ -3704,7 +3701,6 @@ class WC_Checkout_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param string   $id              Gateway ID.
 	 * @param callable $process_payment Called with the WC_Order; throw from it to simulate a gateway failure.
-	 * @return WC_Payment_Gateway
 	 */
 	private function create_gateway( string $id, callable $process_payment ): WC_Payment_Gateway {
 		// phpcs:disable Generic.CodeAnalysis, Squiz.Commenting

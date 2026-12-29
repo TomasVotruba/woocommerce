@@ -175,7 +175,6 @@ class WC_Email_Order_Details_Shipping_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $method_id Shipping method id, such as `flat_rate`.
 	 * @param string $total     Shipping cost.
-	 * @return WC_Order
 	 */
 	private function create_order_with_shipping( string $method_id, string $total ): WC_Order {
 		$item = new WC_Order_Item_Shipping();
@@ -201,7 +200,6 @@ class WC_Email_Order_Details_Shipping_Test extends \WC_Unit_Test_Case {
 	 * @param string   $template   Template path.
 	 * @param WC_Order $order      Order to render.
 	 * @param bool     $plain_text Whether the template is the plain text one.
-	 * @return string
 	 */
 	private function render( string $template, WC_Order $order, bool $plain_text ): string {
 		return wc_get_template_html(
@@ -219,7 +217,6 @@ class WC_Email_Order_Details_Shipping_Test extends \WC_Unit_Test_Case {
 	 * Reads the value cell out of the shipping row of a rendered HTML email.
 	 *
 	 * @param string $content Rendered template.
-	 * @return string
 	 */
 	private function get_html_shipping_value( string $content ): string {
 		return $this->match_html_shipping_row( $content, 2 );
@@ -229,7 +226,6 @@ class WC_Email_Order_Details_Shipping_Test extends \WC_Unit_Test_Case {
 	 * Reads the row header out of the shipping row of a rendered HTML email.
 	 *
 	 * @param string $content Rendered template.
-	 * @return string
 	 */
 	private function get_html_shipping_header( string $content ): string {
 		return $this->match_html_shipping_row( $content, 1 );
@@ -240,7 +236,6 @@ class WC_Email_Order_Details_Shipping_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $content Rendered template.
 	 * @param int    $group   1 for the row header, 2 for the value cell.
-	 * @return string
 	 */
 	private function match_html_shipping_row( string $content, int $group ): string {
 		$matched = preg_match(
@@ -260,7 +255,6 @@ class WC_Email_Order_Details_Shipping_Test extends \WC_Unit_Test_Case {
 	 * The template pads the label to 40 characters, then a space, then the value.
 	 *
 	 * @param string $content Rendered template.
-	 * @return string
 	 */
 	private function get_plain_shipping_value( string $content ): string {
 		foreach ( explode( "\n", $content ) as $line ) {

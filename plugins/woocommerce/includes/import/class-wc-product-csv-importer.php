@@ -563,7 +563,6 @@ class WC_Product_CSV_Importer extends WC_Product_Importer {
 	 * Convert a cell from the file to UTF-8 before it is parsed.
 	 *
 	 * @param string $value Raw cell value.
-	 * @return string
 	 */
 	private static function convert_to_utf8( $value ): string {
 		if ( ! function_exists( 'mb_convert_encoding' ) ) {
@@ -582,7 +581,6 @@ class WC_Product_CSV_Importer extends WC_Product_Importer {
 	 * comes from another site most likely points at a product of that site as well.
 	 *
 	 * @param int $product_id Existing product ID matched by SKU.
-	 * @return bool
 	 */
 	private function row_can_update_product( int $product_id ): bool {
 		if ( ! $this->row_type_matches_product( $product_id ) ) {
@@ -606,7 +604,6 @@ class WC_Product_CSV_Importer extends WC_Product_Importer {
 	 * A file without a Type column cannot convert anything.
 	 *
 	 * @param int $product_id Existing product ID matched by SKU.
-	 * @return bool
 	 */
 	private function row_type_matches_product( int $product_id ): bool {
 		if ( ! in_array( 'type', $this->get_mapped_keys(), true ) ) {
@@ -631,7 +628,6 @@ class WC_Product_CSV_Importer extends WC_Product_Importer {
 	 * The cell also holds the virtual and downloadable flags. The first other value is the type, and an empty cell means simple.
 	 *
 	 * @param string[] $values Parsed Type cell values, lowercased.
-	 * @return string
 	 */
 	private static function get_type_from_values( array $values ): string {
 		$type = current( array_diff( $values, array( 'virtual', 'downloadable' ) ) );
@@ -1927,7 +1923,6 @@ class WC_Product_CSV_Importer extends WC_Product_Importer {
 	 * @param int      $id          Existing product ID the row's ID column matched.
 	 * @param string   $sku         SKU column value of the row.
 	 * @param int      $id_from_sku Product ID that already uses the row's SKU.
-	 * @return WP_Error
 	 */
 	private function add_sku_conflict_hint( WP_Error $error, int $id, string $sku, int $id_from_sku ): WP_Error {
 		if ( 'woocommerce_product_importer_invalid_type' === $error->get_error_code() ) {

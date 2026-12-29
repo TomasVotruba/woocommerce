@@ -105,7 +105,6 @@ trait ImageAttachmentTrait {
 	 * @param int    $attachment_id Attachment the size belongs to.
 	 * @param array  $metadata      Stored attachment metadata.
 	 * @param string $size          Size name.
-	 * @return string
 	 */
 	private function get_attachment_size_path( int $attachment_id, array $metadata, string $size ): string {
 		return trailingslashit( dirname( get_attached_file( $attachment_id ) ) ) . $metadata['sizes'][ $size ]['file'];

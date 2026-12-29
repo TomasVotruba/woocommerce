@@ -961,8 +961,6 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Filter callback that shrinks the import batch to a single row.
-	 *
-	 * @return int
 	 */
 	public function return_one(): int {
 		return 1;
@@ -974,7 +972,6 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 	 * @param string $position        Import position to request.
 	 * @param string $csv             CSV contents to import.
 	 * @param bool   $update_existing Whether to update existing products.
-	 * @return array
 	 */
 	private function dispatch_import_request( string $position, string $csv = self::MARKER_CSV, bool $update_existing = false ): array {
 		$decoded = $this->send_import_request( $position, $csv, $update_existing );
@@ -993,7 +990,6 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 	 * @param string $position        Import position to request.
 	 * @param string $csv             CSV contents to import.
 	 * @param bool   $update_existing Whether to update existing products.
-	 * @return array
 	 */
 	private function send_import_request( string $position, string $csv = self::MARKER_CSV, bool $update_existing = false ): array {
 		// A fresh lock instance per request, like a real AJAX request, so the run must resume from $_POST['lock'].
@@ -1046,8 +1042,6 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Filter callback returning a wp_die() handler that throws instead of exiting.
-	 *
-	 * @return callable
 	 */
 	public function get_throwing_die_handler(): callable {
 		return function () {
@@ -1059,7 +1053,6 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 	 * Write the test CSV to the uploads directory, the only place the importer accepts a file from.
 	 *
 	 * @param string $csv CSV contents to write.
-	 * @return string
 	 */
 	private function write_import_csv( string $csv ): string {
 		$uploads = wp_upload_dir();
@@ -1084,7 +1077,6 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 	 * Get the number of product lookup rows for a product.
 	 *
 	 * @param int $product_id Product ID.
-	 * @return int
 	 */
 	private function get_product_lookup_row_count( int $product_id ): int {
 		global $wpdb;
@@ -1136,8 +1128,6 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Path to the sample CSV used by the server-path tests.
-	 *
-	 * @return string
 	 */
 	private function sample_csv(): string {
 		return WC_Unit_Tests_Bootstrap::instance()->plugin_dir . '/tests/php/includes/importer/sample.csv';

@@ -45,8 +45,6 @@ class AdminScreens {
 
 	/**
 	 * Path to the wp-build entry point.
-	 *
-	 * @return string
 	 */
 	private function get_build_file(): string {
 		return WC_ABSPATH . 'assets/client/routes/build.php';

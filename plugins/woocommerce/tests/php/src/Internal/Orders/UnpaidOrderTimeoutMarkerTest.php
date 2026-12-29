@@ -37,7 +37,6 @@ class UnpaidOrderTimeoutMarkerTest extends WC_Unit_Test_Case {
 	 * Load an order from the database, bypassing the order cache.
 	 *
 	 * @param int $order_id Order ID.
-	 * @return WC_Order
 	 */
 	private function reload( int $order_id ): WC_Order {
 		wc_get_container()->get( OrderCache::class )->remove( $order_id );
@@ -93,8 +92,6 @@ class UnpaidOrderTimeoutMarkerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for statuses an order can be restored to.
-	 *
-	 * @return array
 	 */
 	public function provide_restore_statuses(): array {
 		return array(

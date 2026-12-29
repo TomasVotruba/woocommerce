@@ -33,8 +33,6 @@ class SystemStatusToolRun extends AbstractDomainAbility implements AbilityDefini
 	/**
 	 * Ability ID, stable once released.
 	 *
-	 * @return string
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
@@ -43,8 +41,6 @@ class SystemStatusToolRun extends AbstractDomainAbility implements AbilityDefini
 
 	/**
 	 * Write registration; running a tool twice has the same effect as once.
-	 *
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -135,8 +131,6 @@ class SystemStatusToolRun extends AbstractDomainAbility implements AbilityDefini
 	/**
 	 * Same check as running a tool through the REST API.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.4.0
 	 */
 	public static function can_run_tools(): bool {
@@ -145,8 +139,6 @@ class SystemStatusToolRun extends AbstractDomainAbility implements AbilityDefini
 
 	/**
 	 * The enum refuses every tool outside the allowlist before the callback runs.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		return array(
@@ -165,8 +157,6 @@ class SystemStatusToolRun extends AbstractDomainAbility implements AbilityDefini
 
 	/**
 	 * A tool that schedules work reports it as scheduled, not done.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		return array(

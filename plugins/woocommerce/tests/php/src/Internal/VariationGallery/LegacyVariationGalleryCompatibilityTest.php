@@ -102,8 +102,6 @@ class LegacyVariationGalleryCompatibilityTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a variation for testing.
-	 *
-	 * @return WC_Product_Variation
 	 */
 	private function create_variation(): WC_Product_Variation {
 		$product = WC_Helper_Product::create_variation_product();
@@ -115,7 +113,6 @@ class LegacyVariationGalleryCompatibilityTest extends \WC_Unit_Test_Case {
 	 * Create a test attachment.
 	 *
 	 * @param string $title Attachment title.
-	 * @return int
 	 */
 	private function create_attachment( string $title ): int {
 		return wp_insert_attachment(

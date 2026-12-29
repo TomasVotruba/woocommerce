@@ -145,7 +145,6 @@ class BlockTemplatesControllerTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $slug          Post slug.
 	 * @param string $theme         Theme term name.
-	 * @return \WP_Post
 	 */
 	private function create_template_part( string $slug, string $theme ): \WP_Post {
 		$term = get_term_by( 'name', $theme, 'wp_theme', ARRAY_A );

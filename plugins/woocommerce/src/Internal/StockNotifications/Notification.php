@@ -441,7 +441,6 @@ class Notification extends \WC_Data {
 	 * Keys that no longer belong to the variation (e.g. a removed attribute) are dropped.
 	 *
 	 * @param \WC_Product_Variation $product The notification's variation.
-	 * @return array
 	 */
 	private function get_variation_attributes_with_posted_data( \WC_Product_Variation $product ): array {
 		$variation_attributes = $product->get_variation_attributes();
@@ -582,8 +581,6 @@ class Notification extends \WC_Data {
 	 * unlike `get_meta_data()`.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return bool
 	 */
 	public function has_meta_changes(): bool {
 		if ( is_null( $this->meta_data ) ) {

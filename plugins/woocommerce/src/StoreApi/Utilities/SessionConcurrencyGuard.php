@@ -37,7 +37,6 @@ final class SessionConcurrencyGuard {
 	 * Check whether persisted data changed after it was last loaded or saved by this handler.
 	 *
 	 * @param WC_Session $session Session handler.
-	 * @return bool
 	 */
 	public static function has_changed( WC_Session $session ): bool {
 		$baseline_hashes = self::get_baseline_hashes();
@@ -80,7 +79,6 @@ final class SessionConcurrencyGuard {
 	 * Get a stable hash for persisted session data.
 	 *
 	 * @param array $data Session data to hash.
-	 * @return string
 	 */
 	private static function hash( array $data ): string {
 		return hash( 'sha256', maybe_serialize( $data ) );

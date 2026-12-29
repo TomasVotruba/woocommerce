@@ -123,8 +123,6 @@ class ControllerTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Sort columns that read from the product lookup table.
-	 *
-	 * @return array
 	 */
 	public function provide_lookup_table_orderby(): array {
 		return array(
@@ -385,7 +383,6 @@ class ControllerTest extends WC_REST_Unit_Test_Case {
 	 * Create a product with the given status.
 	 *
 	 * @param string $status Product status.
-	 * @return WC_Product_Simple
 	 */
 	private function create_product( string $status ): WC_Product_Simple {
 		$product = new WC_Product_Simple();

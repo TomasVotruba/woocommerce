@@ -284,7 +284,6 @@ class ProductSalesTest extends WC_Unit_Test_Case {
 	 * @param array<int, array{0:\WC_Product,1:int}> $lines   Products and quantities.
 	 * @param string                                 $status  Order status.
 	 * @param int|null                               $created When the order was created, or now.
-	 * @return \WC_Order
 	 */
 	private function order( array $lines, string $status, ?int $created = null ): \WC_Order {
 		$order = wc_create_order();

@@ -568,8 +568,6 @@ class Universal_Test extends BaseTestCase {
 
 	/**
 	 * An order with two line items that order_process() will load.
-	 *
-	 * @return WC_Order
 	 */
 	private function two_item_order(): WC_Order {
 		global $wc_get_order_mock_return;
@@ -944,8 +942,6 @@ class Universal_Test extends BaseTestCase {
 
 	/**
 	 * A cart mock whose totals all read as zero.
-	 *
-	 * @return object
 	 */
 	private function cart_mock(): object {
 		return new class() {
@@ -1149,8 +1145,6 @@ class Universal_Test extends BaseTestCase {
 	/**
 	 * Read WC_Analytics_Tracking::$pixel_batch_queue via reflection to
 	 * verify whether a pixel was queued.
-	 *
-	 * @return array
 	 */
 	private function get_pixel_batch_queue(): array {
 		$reflection = new \ReflectionClass( WC_Analytics_Tracking::class );

@@ -127,8 +127,6 @@ class LaunchYourStoreTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Provides site freshness and existing visibility states.
-	 *
-	 * @return array
 	 */
 	public function provide_initial_visibility_defaults(): array {
 		return array(
@@ -183,8 +181,6 @@ class LaunchYourStoreTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Provides scope values that hide the whole site.
-	 *
-	 * @return array
 	 */
 	public function provide_whole_site_visibility_states(): array {
 		return array(
@@ -262,8 +258,6 @@ class LaunchYourStoreTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Provides valid and invalid initialization filter values.
-	 *
-	 * @return array
 	 */
 	public function provide_filtered_visibility_states(): array {
 		return array(

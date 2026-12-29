@@ -77,7 +77,6 @@ class NotificationStepLogger {
 	 * @param string       $step         Machine-readable step name, e.g. `recipients`.
 	 * @param string       $outcome      Machine-readable outcome, e.g. `ok` or `no_tokens`.
 	 * @param array        $context      Extra scalar fields to store with the line.
-	 * @return void
 	 *
 	 * @since 11.3.0
 	 */
@@ -96,7 +95,6 @@ class NotificationStepLogger {
 	 * @param string       $step         Machine-readable step name, e.g. `token_excluded`.
 	 * @param string       $outcome      Machine-readable outcome, e.g. `notifications_off`.
 	 * @param array        $context      Extra fields to store with the line.
-	 * @return void
 	 *
 	 * @since 11.3.0
 	 */
@@ -120,7 +118,6 @@ class NotificationStepLogger {
 	 * @param string       $level        `error` or `warning`.
 	 * @param string       $message      Human-readable message for the error log.
 	 * @param array        $context      Extra scalar fields to store with both lines.
-	 * @return void
 	 *
 	 * @since 11.3.0
 	 */
@@ -147,7 +144,6 @@ class NotificationStepLogger {
 	 * @param string $step    Machine-readable step name, e.g. `loopback_requested`.
 	 * @param string $outcome Machine-readable outcome, e.g. `ok`.
 	 * @param array  $context Extra fields to store with the line.
-	 * @return void
 	 *
 	 * @since 11.3.0
 	 */
@@ -180,7 +176,6 @@ class NotificationStepLogger {
 	 * @param string $step    Machine-readable step name, e.g. `stale_token_cleanup`.
 	 * @param string $outcome Machine-readable outcome, e.g. `completed`.
 	 * @param array  $context Extra fields to store with the line.
-	 * @return void
 	 */
 	public function log_maintenance_step( string $step, string $outcome, array $context = array() ): void {
 		try {
@@ -207,7 +202,6 @@ class NotificationStepLogger {
 	 * @param string $level   `error` or `warning`.
 	 * @param string $message Human-readable message for the error log.
 	 * @param array  $context Extra scalar fields to store with the line.
-	 * @return void
 	 *
 	 * @since 11.3.0
 	 */
@@ -222,7 +216,6 @@ class NotificationStepLogger {
 	 * Builds the log source for a notification type.
 	 *
 	 * @param Notification $notification The notification.
-	 * @return string
 	 *
 	 * @since 11.3.0
 	 */
@@ -234,7 +227,6 @@ class NotificationStepLogger {
 	 * Builds the log source for a notification type name.
 	 *
 	 * @param string $type The notification type, e.g. `store_order`.
-	 * @return string
 	 *
 	 * @since 11.3.0
 	 */
@@ -250,8 +242,6 @@ class NotificationStepLogger {
 	 *
 	 * A filter callback that throws turns logging off, since callers outside
 	 * this class read the answer without guarding against it.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.3.0
 	 */
@@ -293,7 +283,6 @@ class NotificationStepLogger {
 	 * @param string       $outcome      Machine-readable outcome.
 	 * @param array        $context      Extra fields to store with the line.
 	 * @param bool         $suppressed   True to write to the store-wide suppressed source instead of the notification type's.
-	 * @return void
 	 */
 	private function write( Notification $notification, string $step, string $outcome, array $context, bool $suppressed = false ): void {
 		try {
@@ -319,7 +308,6 @@ class NotificationStepLogger {
 	 * @param string $level   `error` or `warning`.
 	 * @param string $message Human-readable message.
 	 * @param array  $context Fields to store with the line.
-	 * @return void
 	 */
 	private function write_error( string $level, string $message, array $context ): void {
 		try {
@@ -341,7 +329,6 @@ class NotificationStepLogger {
 	 *
 	 * @param string $value The value.
 	 * @param int    $limit The most characters to keep.
-	 * @return string
 	 */
 	private static function clean( string $value, int $limit ): string {
 		// Matched bytewise, because a caller controls these bytes and they need
@@ -364,7 +351,6 @@ class NotificationStepLogger {
 	 * reason, is cut per list and counted per key.
 	 *
 	 * @param array $context The context.
-	 * @return array
 	 */
 	private static function bound( array $context ): array {
 		$bounded = array();
@@ -420,7 +406,6 @@ class NotificationStepLogger {
 	 * @param string       $step         Machine-readable step name.
 	 * @param string       $outcome      Machine-readable outcome.
 	 * @param array        $context      The caller's context.
-	 * @return array
 	 */
 	private static function identify( Notification $notification, string $step, string $outcome, array $context ): array {
 		return array_merge(
@@ -442,7 +427,6 @@ class NotificationStepLogger {
 	 *
 	 * @param string $step    Machine-readable step name.
 	 * @param string $outcome Machine-readable outcome.
-	 * @return string
 	 */
 	private static function format_message( string $step, string $outcome ): string {
 		return sprintf( '%s: %s', ucfirst( str_replace( '_', ' ', $step ) ), str_replace( '_', ' ', $outcome ) );

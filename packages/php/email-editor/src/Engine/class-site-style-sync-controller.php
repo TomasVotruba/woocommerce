@@ -59,8 +59,6 @@ class Site_Style_Sync_Controller {
 	 * Initialize the sync controller
 	 *
 	 * Hook into theme changes to trigger automatic sync
-	 *
-	 * @return void
 	 */
 	public function initialize(): void {
 		add_action( 'switch_theme', array( $this, 'invalidate_site_theme_cache' ) );
@@ -119,8 +117,6 @@ class Site_Style_Sync_Controller {
 
 	/**
 	 * Check if site style sync is enabled
-	 *
-	 * @return bool
 	 */
 	public function is_sync_enabled(): bool {
 		/**
@@ -133,8 +129,6 @@ class Site_Style_Sync_Controller {
 
 	/**
 	 * Invalidate cached site theme data
-	 *
-	 * @return void
 	 */
 	public function invalidate_site_theme_cache(): void {
 		if ( ! $this->is_sync_enabled() ) {
@@ -145,8 +139,6 @@ class Site_Style_Sync_Controller {
 
 	/**
 	 * Get site theme data
-	 *
-	 * @return WP_Theme_JSON
 	 */
 	private function get_site_theme(): WP_Theme_JSON {
 		$blog_id = get_current_blog_id();
@@ -298,7 +290,6 @@ class Site_Style_Sync_Controller {
 	 * the whole email palette, so it swaps such a reference for its color or leaves it out.
 	 *
 	 * @param mixed $color Color value from the site theme.
-	 * @return bool
 	 */
 	private function is_usable_color( $color ): bool {
 		if ( is_string( $color ) && 1 === preg_match( '/^var\(--wp--preset--color--[\w-]+\)$/', trim( $color ) ) ) {

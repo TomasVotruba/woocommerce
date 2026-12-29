@@ -94,7 +94,6 @@ class ProductFilterTaxonomyTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $name      Term name.
 	 * @param int    $parent_id Parent term ID.
-	 * @return int
 	 */
 	private function insert_term( string $name, int $parent_id = 0 ): int {
 		$term = wp_insert_term( $name, 'product_cat', array( 'parent' => $parent_id ) );
@@ -140,7 +139,6 @@ class ProductFilterTaxonomyTest extends WC_Unit_Test_Case {
 	 * Render a taxonomy filter block with a checkbox list inner block.
 	 *
 	 * @param string $sort_order Sort order attribute, such as name-asc or count-desc.
-	 * @return string
 	 */
 	private function render_taxonomy_filter_with_checkbox_list( string $sort_order = 'name-asc' ): string {
 		$taxonomy_block = array(

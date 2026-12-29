@@ -30,7 +30,6 @@ class ProductTermUpdate extends ActionableAbility {
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -60,7 +59,6 @@ class ProductTermUpdate extends ActionableAbility {
 	 *
 	 * @since 11.4.0
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	public static function can_update_term( $input = array() ): bool {
 		return self::can_manage_product_terms( $input['taxonomy'], 'edit', $input['id'] );
@@ -136,8 +134,6 @@ class ProductTermUpdate extends ActionableAbility {
 
 	/**
 	 * Get the input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(

@@ -176,7 +176,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param string $content   File content.
 	 * @param string $extension File extension without the dot.
-	 * @return string
 	 */
 	private function make_staged_file( string $content, string $extension = 'csv' ): string {
 		// Stage inside wc-imports, like CSVUploadHelper does in production, so the
@@ -192,7 +191,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 * Create an attachment post for a staged file.
 	 *
 	 * @param string $file Absolute path of the staged file.
-	 * @return int
 	 */
 	private function make_attachment( string $file ): int {
 		$attachment_id = wp_insert_attachment(
@@ -212,7 +210,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param string $file          Absolute path of the staged file.
 	 * @param int    $attachment_id Attachment post for the file.
-	 * @return ImportSession
 	 */
 	private function make_session( string $file, int $attachment_id = 0 ): ImportSession {
 		$session = ImportSession::create(
@@ -238,7 +235,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 * @param string        $file          Path to return as the staged file.
 	 * @param int           $attachment_id Attachment ID to return with it.
 	 * @param callable|null $on_stage      Runs while the upload is being staged, to simulate another request landing in between.
-	 * @return FulfillmentsImporterRestController
 	 */
 	private function make_controller_with_staged_file( string $file, int $attachment_id = 0, ?callable $on_stage = null ): FulfillmentsImporterRestController {
 		$sut = new class() extends FulfillmentsImporterRestController {
@@ -295,7 +291,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 * replacement has to be registered before a fresh controller is resolved.
 	 *
 	 * @param CSVUploadHelper $helper Mocked helper.
-	 * @return FulfillmentsImporterRestController
 	 */
 	private function controller_with_helper( CSVUploadHelper $helper ): FulfillmentsImporterRestController {
 		wc_get_container()->replace( CSVUploadHelper::class, $helper );
@@ -341,8 +336,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Build a prepare request with the default parameters.
-	 *
-	 * @return WP_REST_Request
 	 */
 	private function make_prepare_request(): WP_REST_Request {
 		$request = new WP_REST_Request( 'POST', '/wc/v3/fulfillments/import/prepare' );
@@ -429,7 +422,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 * Count the callbacks registered on a hook.
 	 *
 	 * @param string $hook_name Hook name.
-	 * @return int
 	 */
 	private function callback_count( string $hook_name ): int {
 		global $wp_filter;
@@ -443,7 +435,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 * Build a CSV with the given number of data rows.
 	 *
 	 * @param int $rows Number of data rows.
-	 * @return string
 	 */
 	private function csv_with_rows( int $rows ): string {
 		$csv = "order_number,tracking_number,shipment_provider\n";
@@ -531,7 +522,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 * Read the fulfillments of an order.
 	 *
 	 * @param int $order_id Order ID.
-	 * @return array
 	 */
 	private function fulfillments_of( int $order_id ): array {
 		return WC_Data_Store::load( 'order-fulfillment' )->read_fulfillments( WC_Order::class, (string) $order_id );
@@ -1025,7 +1015,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 			 * @param string     $import_type        Unused.
 			 * @param string     $files_index        Unused.
 			 * @param array|null $allowed_mime_types Unused.
-			 * @return array
 			 * @throws \Exception Always, after the file and attachment exist.
 			 */
 			public function handle_csv_upload( string $import_type, string $files_index = 'import', ?array $allowed_mime_types = null ): array {
@@ -2610,7 +2599,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 * the row does.
 	 *
 	 * @param string $row Data row of the file, without its newline.
-	 * @return ImportSession
 	 */
 	private function make_run_session_for_row( string $row ): ImportSession {
 		$headers = array( 'order_number', 'tracking_number', 'shipment_provider' );

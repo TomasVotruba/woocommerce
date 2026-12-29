@@ -21,7 +21,6 @@ interface MainQueryClausesGenerator {
 	 *
 	 * @param array     $args     Query args.
 	 * @param \WP_Query $wp_query WP_Query object.
-	 * @return array
 	 */
 	public function add_query_clauses_for_main_query( array $args, \WP_Query $wp_query ): array;
 }

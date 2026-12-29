@@ -62,7 +62,6 @@ trait HPOSToggleTrait {
 	 * Enables or disables the custom orders table feature, and sets the orders table as authoritative, across WP temporarily.
 	 *
 	 * @param boolean $enabled TRUE to enable COT or FALSE to disable.
-	 * @return void
 	 */
 	private function toggle_cot_feature_and_usage( bool $enabled ): void {
 		OrderHelper::toggle_cot_feature_and_usage( $enabled );

@@ -16,8 +16,6 @@ class WC_Tests_Log_Handler_File extends WC_Unit_Test_Case {
 
 	/**
 	 * Runs after each test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		$log_files = array(

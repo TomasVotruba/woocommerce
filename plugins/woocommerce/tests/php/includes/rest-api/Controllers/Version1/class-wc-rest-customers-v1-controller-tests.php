@@ -34,8 +34,6 @@ class WC_REST_Customers_V1_Controller_Tests extends WC_Unit_Test_Case {
 
 	/**
 	 * Test setup.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();

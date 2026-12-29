@@ -812,7 +812,6 @@ class Html_Processing_Helper {
 	 * don't count, since the email doesn't show them.
 	 *
 	 * @param string $html HTML to check.
-	 * @return bool
 	 */
 	public static function has_visible_content( string $html ): bool {
 		$processor = new \WP_HTML_Tag_Processor( $html );

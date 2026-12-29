@@ -129,8 +129,6 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
@@ -139,8 +137,6 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -280,7 +276,6 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 	 * @param \WC_Order $order      Order.
 	 * @param string    $email_name Email name from the input.
 	 * @param array     $emails     Emails from get_emails().
-	 * @return null|\WP_Error
 	 */
 	private static function get_status_refusal( \WC_Order $order, string $email_name, array $emails ): ?\WP_Error {
 		$statuses = $emails[ $email_name ]['statuses'];
@@ -317,7 +312,6 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 	 * Get the ability input schema.
 	 *
 	 * @param array $emails Emails from get_emails().
-	 * @return array
 	 */
 	private static function get_input_schema( array $emails ): array {
 		$lines = array();
@@ -353,7 +347,6 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 	 * Get the ability output schema.
 	 *
 	 * @param array $emails Emails from get_emails().
-	 * @return array
 	 */
 	private static function get_output_schema( array $emails ): array {
 		return array(

@@ -302,8 +302,6 @@ class WC_REST_Product_Reviews_Controller_Tests extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Review content that must be stored exactly as sent.
-	 *
-	 * @return array
 	 */
 	public function provide_review_content_with_slashes(): array {
 		return array(

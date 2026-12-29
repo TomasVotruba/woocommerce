@@ -127,8 +127,6 @@ class Config {
 
 	/**
 	 * Get the metadata name for product-level signups.
-	 *
-	 * @return string
 	 */
 	public static function get_product_signups_meta_key(): string {
 		return 'customer_stock_notifications_enable_signups';
@@ -136,8 +134,6 @@ class Config {
 
 	/**
 	 * Check if signups are allowed.
-	 *
-	 * @return bool
 	 */
 	public static function allows_signups(): bool {
 		return 'yes' === get_option( 'woocommerce_customer_stock_notifications_allow_signups', 'no' );
@@ -147,8 +143,6 @@ class Config {
 	 * Check if double opt-in is required.
 	 *
 	 * On when never saved, so a store that turns the feature on later starts with verified sign-ups.
-	 *
-	 * @return bool
 	 */
 	public static function requires_double_opt_in(): bool {
 		return 'yes' === get_option( 'woocommerce_customer_stock_notifications_require_double_opt_in', 'yes' );
@@ -156,8 +150,6 @@ class Config {
 
 	/**
 	 * Check if an account is required.
-	 *
-	 * @return bool
 	 */
 	public static function requires_account(): bool {
 		return 'yes' === get_option( 'woocommerce_customer_stock_notifications_require_account', 'no' );
@@ -169,8 +161,6 @@ class Config {
 	 * Guest sign-ups no longer create accounts, so this always returns false.
 	 *
 	 * @deprecated 11.2.0 Account creation on sign-up was removed.
-	 *
-	 * @return bool
 	 */
 	public static function creates_account_on_signup(): bool {
 		wc_deprecated_function( __METHOD__, '11.2.0' );
@@ -179,8 +169,6 @@ class Config {
 
 	/**
 	 * How long to keep pending notifications before deleting them (in days).
-	 *
-	 * @return int
 	 */
 	public static function get_unverified_deletion_days_threshold(): int {
 		return max(
@@ -194,8 +182,6 @@ class Config {
 
 	/**
 	 * Returns verification codes expiration time threshold (in seconds).
-	 *
-	 * @return int
 	 */
 	public static function get_verification_expiration_time_threshold(): int {
 		if ( ! is_null( self::$verification_expiration_time_threshold ) ) {

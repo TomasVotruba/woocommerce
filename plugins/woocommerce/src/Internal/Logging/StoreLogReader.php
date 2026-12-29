@@ -352,7 +352,6 @@ class StoreLogReader {
 	 * Every wpdb query resets last_error, so it describes only the latest one.
 	 *
 	 * @phpstan-impure
-	 * @return bool
 	 */
 	private static function last_query_failed(): bool {
 		global $wpdb;
@@ -365,7 +364,6 @@ class StoreLogReader {
 	 *
 	 * @param array $entry   Parsed entry.
 	 * @param array $filters Minimum severity and Unix timestamp bounds.
-	 * @return bool
 	 */
 	private static function matches( array $entry, array $filters ): bool {
 		return WC_Log_Levels::get_level_severity( $entry['level'] ) >= $filters['severity']

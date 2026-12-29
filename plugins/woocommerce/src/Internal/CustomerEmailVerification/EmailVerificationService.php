@@ -52,7 +52,6 @@ class EmailVerificationService {
 	 * key's email-binding hash stay consistent however the address was capitalised.
 	 *
 	 * @param int $user_id WordPress user ID.
-	 * @return string|null
 	 */
 	private function get_account_email( int $user_id ): ?string {
 		$user = get_user_by( 'id', $user_id );
@@ -91,7 +90,6 @@ class EmailVerificationService {
 	 *
 	 * @param int         $user_id        WordPress user ID.
 	 * @param string|null $expected_email Email address proven by the verification flow. If omitted or null, no verification is performed.
-	 * @return void
 	 */
 	public function mark_verified( int $user_id, ?string $expected_email = null ): void {
 		if ( $this->is_verified( $user_id ) ) {
@@ -137,7 +135,6 @@ class EmailVerificationService {
 	 * @since 11.0.0
 	 *
 	 * @param int $user_id WordPress user ID.
-	 * @return void
 	 */
 	public function clear_verification( int $user_id ): void {
 		Users::delete_site_user_meta( $user_id, self::VERIFIED_META );
@@ -254,7 +251,6 @@ class EmailVerificationService {
 	 * @since 11.0.0
 	 *
 	 * @param int $user_id WordPress user ID.
-	 * @return bool
 	 */
 	public function has_pending_key( int $user_id ): bool {
 		$parsed = $this->parse_stored_key( $user_id );

@@ -41,8 +41,6 @@ trait ShippingMethodWriteTrait {
 
 	/**
 	 * Resource being changed.
-	 *
-	 * @return string
 	 */
 	public function get_resource(): string {
 		return 'shipping_method';
@@ -54,7 +52,6 @@ trait ShippingMethodWriteTrait {
 	 *
 	 * @param \WC_Shipping_Method $method Method.
 	 * @param array               $input  Ability input with optional `enabled`, `order` and `settings`.
-	 * @return null|\WP_Error
 	 */
 	private function stage_method_changes( \WC_Shipping_Method $method, array $input ): ?\WP_Error {
 		$this->sent_changes      = array_keys( array_intersect_key( $input, array_flip( array( 'settings', 'enabled', 'order' ) ) ) );
@@ -106,7 +103,6 @@ trait ShippingMethodWriteTrait {
 	 * when the stored value is the same, so only a stored value that differs counts as a failed write.
 	 *
 	 * @param \WC_Shipping_Method $method Method with its instance ID.
-	 * @return null|\WP_Error
 	 */
 	private function write_method( \WC_Shipping_Method $method ): ?\WP_Error {
 		$staged = $this->has_staged_fields( $method );

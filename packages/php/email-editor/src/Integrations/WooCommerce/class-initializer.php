@@ -45,7 +45,6 @@ class Initializer {
 	 * Set `supports.email = true` and configure render_email_callback for supported blocks.
 	 *
 	 * @param array $settings Block settings.
-	 * @return array
 	 */
 	public function update_block_settings( array $settings ): array {
 		if ( ! isset( $settings['name'] ) ) {
@@ -71,7 +70,6 @@ class Initializer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block settings.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	public function render_block( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		if ( isset( $parsed_block['blockName'] ) ) {
@@ -86,7 +84,6 @@ class Initializer {
 	 * Return an instance of Abstract_Block_Renderer by the block name.
 	 *
 	 * @param string $block_name Block name.
-	 * @return Abstract_Block_Renderer
 	 */
 	private function get_block_renderer( string $block_name ): Abstract_Block_Renderer {
 		if ( isset( $this->renderers[ $block_name ] ) ) {

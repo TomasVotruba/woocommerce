@@ -444,8 +444,6 @@ class WC_Shortcode_Checkout {
 	 *
 	 * @param WC_Order $order   The order for which a need for email verification is being determined.
 	 * @param string   $context The context in which email verification is being tested.
-	 *
-	 * @return bool
 	 */
 	private static function guest_should_verify_email( WC_Order $order, string $context ): bool {
 		// If we cannot match the order with the current user, ask that they verify their email address.

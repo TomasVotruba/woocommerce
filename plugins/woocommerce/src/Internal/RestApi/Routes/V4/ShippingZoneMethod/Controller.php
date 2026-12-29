@@ -287,8 +287,6 @@ class Controller extends AbstractController {
 
 	/**
 	 * Get the schema for shipping methods.
-	 *
-	 * @return array
 	 */
 	protected function get_schema(): array {
 		return $this->method_schema->get_item_schema();
@@ -299,7 +297,6 @@ class Controller extends AbstractController {
 	 *
 	 * @param mixed           $zone    Shipping method data.
 	 * @param WP_REST_Request $request Request object.
-	 * @return array
 	 */
 	protected function get_item_response( $zone, WP_REST_Request $request ): array {
 		return $this->method_schema->get_item_response( $zone, $request, $this->get_fields_for_response( $request ) );

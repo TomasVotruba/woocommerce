@@ -662,8 +662,6 @@ class OrderLogsCleanupTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Get the IDs of the pending extended cleanup actions.
-	 *
-	 * @return array
 	 */
 	private function get_pending_extended_cleanup_ids(): array {
 		return as_get_scheduled_actions(
@@ -680,8 +678,6 @@ class OrderLogsCleanupTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Count the `_debug_log_source` meta entries in the HPOS orders meta table.
-	 *
-	 * @return int
 	 */
 	private function count_debug_log_source_meta_entries(): int {
 		global $wpdb;

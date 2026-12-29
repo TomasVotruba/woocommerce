@@ -669,7 +669,6 @@ class WCEmailTemplateSyncBackfillTest extends \WC_Unit_Test_Case {
 	 * static analysis and failures produce a readable stack trace.
 	 *
 	 * @param int $post_id The post ID to load.
-	 * @return \WP_Post
 	 */
 	private function require_post( int $post_id ): \WP_Post {
 		$post = get_post( $post_id );

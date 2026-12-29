@@ -73,7 +73,6 @@ class ProductMapper implements ProductShapeMapperInterface {
 	 * Initialize the mapper.
 	 *
 	 * @internal
-	 * @return void
 	 */
 	final public function init(): void {
 		$this->products_controller   = new WC_REST_Products_Controller();
@@ -86,7 +85,6 @@ class ProductMapper implements ProductShapeMapperInterface {
 	 * @since 10.5.0
 	 *
 	 * @param string|null $fields Fields to include in the product mapping.
-	 * @return void
 	 */
 	public function set_fields( ?string $fields = null ): void {
 		$this->fields           = $fields;
@@ -99,7 +97,6 @@ class ProductMapper implements ProductShapeMapperInterface {
 	 * @since 10.5.0
 	 *
 	 * @param string|null $fields Fields to include in the variation mapping.
-	 * @return void
 	 */
 	public function set_variation_fields( ?string $fields = null ): void {
 		$this->variation_fields   = $fields;

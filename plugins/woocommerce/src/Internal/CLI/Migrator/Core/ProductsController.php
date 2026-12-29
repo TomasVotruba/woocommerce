@@ -114,7 +114,6 @@ class ProductsController {
 	 *
 	 * @param array  $assoc_args Command-line arguments.
 	 * @param string $platform   Optional pre-resolved platform (to avoid duplicate resolution).
-	 * @return void
 	 */
 	public function migrate_products( array $assoc_args, string $platform = '' ): void {
 		$this->parsed_args = $this->parse_and_validate_args( $assoc_args, $platform );
@@ -233,7 +232,6 @@ class ProductsController {
 	 * @param object $fetcher  The platform fetcher instance.
 	 * @param object $mapper   The platform mapper instance.
 	 * @param object $progress The WP_CLI progress bar instance.
-	 * @return void
 	 */
 	private function execute_migration_loop( $fetcher, $mapper, $progress ): void {
 		$limit_remaining            = $this->parsed_args['limit'];

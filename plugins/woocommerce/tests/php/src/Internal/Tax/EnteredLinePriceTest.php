@@ -483,8 +483,6 @@ class EnteredLinePriceTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Ways other code changes a line, for test_calculates_a_changed_line_as_before().
-	 *
-	 * @return array
 	 */
 	public function changed_line_provider(): array {
 		return array(
@@ -497,7 +495,6 @@ class EnteredLinePriceTest extends WC_Unit_Test_Case {
 	 * Get the ID of the line's tax rate.
 	 *
 	 * @param WC_Order_Item_Product $item Order line.
-	 * @return int
 	 */
 	private function get_rate_id( WC_Order_Item_Product $item ): int {
 		return (int) array_key_first( $item->get_taxes()['subtotal'] );
@@ -505,8 +502,6 @@ class EnteredLinePriceTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Create an order for a GB customer with the product added as on the order screen, and its totals calculated.
-	 *
-	 * @return WC_Order
 	 */
 	private function create_order(): WC_Order {
 		$order = wc_create_order();
@@ -551,7 +546,6 @@ class EnteredLinePriceTest extends WC_Unit_Test_Case {
 	 * Get an order's only product line.
 	 *
 	 * @param WC_Order $order Order.
-	 * @return WC_Order_Item_Product
 	 */
 	private function get_line( WC_Order $order ): WC_Order_Item_Product {
 		$items = $order->get_items();
@@ -564,7 +558,6 @@ class EnteredLinePriceTest extends WC_Unit_Test_Case {
 	 *
 	 * @param WC_Order_Item_Product $item  Line.
 	 * @param string                $field `subtotal` or `total`.
-	 * @return string
 	 */
 	private function get_tax( WC_Order_Item_Product $item, string $field ): string {
 		return wc_format_decimal( array_sum( array_map( 'floatval', $item->get_taxes()[ $field ] ) ), 2 );

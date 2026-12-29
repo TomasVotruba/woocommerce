@@ -127,8 +127,6 @@ class WCAdminAssetsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Invokes the private get_design_tokens_handle() method.
-	 *
-	 * @return string
 	 */
 	private function invoke_get_design_tokens_handle(): string {
 		$method = new \ReflectionMethod( WCAdminAssets::class, 'get_design_tokens_handle' );

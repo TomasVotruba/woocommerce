@@ -34,7 +34,6 @@ final class ProductTermResource extends AbstractResource {
 	 * The ID of the term.
 	 *
 	 * @param \WP_Term $subject The term.
-	 * @return int
 	 */
 	public static function get_object_id( $subject ): int {
 		return $subject->term_id;
@@ -44,7 +43,6 @@ final class ProductTermResource extends AbstractResource {
 	 * The taxonomy of the term.
 	 *
 	 * @param \WP_Term $subject The term.
-	 * @return string
 	 */
 	public static function get_object_type( $subject ): string {
 		return $subject->taxonomy;
@@ -55,7 +53,6 @@ final class ProductTermResource extends AbstractResource {
 	 *
 	 * @param \WP_Term $subject The term.
 	 * @param int      $id      The term ID.
-	 * @return void
 	 */
 	public static function clean_cache( $subject, int $id ): void {
 		global $wpdb;

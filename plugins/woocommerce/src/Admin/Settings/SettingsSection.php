@@ -47,7 +47,6 @@ abstract class SettingsSection implements SettingsSectionInterface, SettingsSect
 	 * @since 10.9.0
 	 *
 	 * @param \WC_Settings_Page $parent_page Parent settings page.
-	 * @return string
 	 */
 	public function get_save_adapter( \WC_Settings_Page $parent_page ): string {
 		return 'form_post';

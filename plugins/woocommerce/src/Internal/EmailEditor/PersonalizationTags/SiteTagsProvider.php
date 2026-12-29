@@ -20,7 +20,6 @@ class SiteTagsProvider extends AbstractTagProvider {
 	 * Register site tags with the registry.
 	 *
 	 * @param Personalization_Tags_Registry $registry The personalization tags registry.
-	 * @return void
 	 */
 	public function register_tags( Personalization_Tags_Registry $registry ): void {
 		$registry->register(

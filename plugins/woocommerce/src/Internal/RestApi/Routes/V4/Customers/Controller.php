@@ -81,8 +81,6 @@ class Controller extends AbstractController {
 
 	/**
 	 * Get the collection args schema.
-	 *
-	 * @return array
 	 */
 	protected function get_query_schema(): array {
 		return $this->collection_query->get_query_schema();
@@ -195,7 +193,6 @@ class Controller extends AbstractController {
 	 *
 	 * @param WC_Customer     $customer Customer object.
 	 * @param WP_REST_Request $request Request object.
-	 * @return array
 	 */
 	protected function get_item_response( $customer, WP_REST_Request $request ): array {
 		return $this->item_schema->get_item_response( $customer, $request, $this->get_fields_for_response( $request ) );

@@ -119,7 +119,6 @@ class WebhookTopicNoticesTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $name  Webhook name.
 	 * @param string $topic Webhook topic.
-	 * @return WC_Webhook
 	 */
 	private function create_webhook( string $name, string $topic ): WC_Webhook {
 		$webhook = new WC_Webhook();
@@ -151,7 +150,6 @@ class WebhookTopicNoticesTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int    $webhook_id Webhook ID.
 	 * @param string $column     Column name.
-	 * @return string
 	 */
 	private function get_raw_column( int $webhook_id, string $column ): string {
 		global $wpdb;

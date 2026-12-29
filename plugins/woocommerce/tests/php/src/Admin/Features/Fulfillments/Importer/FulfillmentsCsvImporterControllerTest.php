@@ -179,8 +179,6 @@ class FulfillmentsCsvImporterControllerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Enqueue the importer on the HPOS orders list as a shop manager and return its localized settings.
-	 *
-	 * @return array
 	 */
 	private function enqueue_and_get_settings(): array {
 		$this->ensure_asset_registry( 'wp-admin-scripts/fulfillments-importer' );
@@ -199,8 +197,6 @@ class FulfillmentsCsvImporterControllerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Capture what the mount point callback prints.
-	 *
-	 * @return string
 	 */
 	private function get_mount_point_output(): string {
 		ob_start();

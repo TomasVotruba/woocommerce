@@ -173,7 +173,6 @@ final class UcpDiscovery implements RegisterHooksInterface {
 	 * Register the discovery query var.
 	 *
 	 * @param array $vars Public query vars.
-	 * @return array
 	 */
 	public function add_query_var( $vars ): array {
 		$vars[] = self::QUERY_VAR;
@@ -260,7 +259,6 @@ final class UcpDiscovery implements RegisterHooksInterface {
 	 * Whether the static file exists and the web server can remove it: unlink needs write access to the directory, not the file.
 	 *
 	 * @param string $path Absolute file path.
-	 * @return bool
 	 */
 	private function is_deletable( string $path ): bool {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable
@@ -271,7 +269,6 @@ final class UcpDiscovery implements RegisterHooksInterface {
 	 * Whether the static file was written by WooCommerce. Unreadable or non-JSON files count as not owned.
 	 *
 	 * @param string $path Absolute file path.
-	 * @return bool
 	 */
 	private function is_owned( string $path ): bool {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
@@ -284,8 +281,6 @@ final class UcpDiscovery implements RegisterHooksInterface {
 	 * Whether the permalink structure routes `/.well-known/ucp` to WordPress.
 	 * Structures that start with index.php (PATHINFO) do not: the web server only does
 	 * when it sends every path to WordPress, and the static file covers that case.
-	 *
-	 * @return bool
 	 */
 	private static function rewrite_serves_discovery(): bool {
 		global $wp_rewrite;
@@ -298,7 +293,6 @@ final class UcpDiscovery implements RegisterHooksInterface {
 	 * One file under ABSPATH can't hold a profile per site, so multisite never can.
 	 *
 	 * @param string $path Absolute file path.
-	 * @return bool
 	 */
 	private static function can_create_file( string $path ): bool {
 		if ( is_multisite() ) {
@@ -320,8 +314,6 @@ final class UcpDiscovery implements RegisterHooksInterface {
 
 	/**
 	 * Path of the static discovery file served under plain permalinks.
-	 *
-	 * @return string
 	 */
 	private static function get_file_path(): string {
 		/**
@@ -369,8 +361,6 @@ final class UcpDiscovery implements RegisterHooksInterface {
 
 	/**
 	 * Build the discovery profile.
-	 *
-	 * @return array
 	 */
 	public function get_profile(): array {
 		return array(

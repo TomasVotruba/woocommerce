@@ -236,8 +236,6 @@ final class ImportCommand {
 	 * Empty means autodetect and is accepted. Without mbstring the importer skips conversion, so any value is accepted.
 	 *
 	 * @param string $encoding The `--character-encoding` value.
-	 *
-	 * @return bool
 	 */
 	private function is_supported_encoding( string $encoding ): bool {
 		if ( '' === $encoding || ! function_exists( 'mb_list_encodings' ) ) {
@@ -264,8 +262,6 @@ final class ImportCommand {
 	 *
 	 * The admin CSV importer sizes its batches through the same filter, so an extension that
 	 * lowers it for memory reasons applies here as well. An explicit `--batch-size` still wins.
-	 *
-	 * @return int
 	 */
 	private function get_default_batch_size(): int {
 		/**
@@ -321,8 +317,6 @@ final class ImportCommand {
 	 * Format a number of minutes as "1 minute" or "N minutes".
 	 *
 	 * @param int $minutes Number of minutes.
-	 *
-	 * @return string
 	 */
 	private function format_minutes( int $minutes ): string {
 		return sprintf( 1 === $minutes ? '%d minute' : '%d minutes', $minutes );
@@ -536,8 +530,6 @@ final class ImportCommand {
 	 * Format the row counts of an import result for the summary line.
 	 *
 	 * @param array $results An import result, or the counts of the batches completed so far.
-	 *
-	 * @return string
 	 */
 	private function format_counts( array $results ): string {
 		return sprintf(

@@ -34,7 +34,6 @@ final class ProductAttributeResource extends AbstractResource {
 	 * The attribute ID.
 	 *
 	 * @param \stdClass $subject The attribute.
-	 * @return int
 	 */
 	public static function get_object_id( $subject ): int {
 		return (int) $subject->id;
@@ -44,7 +43,6 @@ final class ProductAttributeResource extends AbstractResource {
 	 * The attribute type, such as `select`.
 	 *
 	 * @param \stdClass $subject The attribute.
-	 * @return string
 	 */
 	public static function get_object_type( $subject ): string {
 		return (string) $subject->type;
@@ -55,7 +53,6 @@ final class ProductAttributeResource extends AbstractResource {
 	 *
 	 * @param \stdClass $subject The attribute.
 	 * @param int       $id      The attribute ID.
-	 * @return void
 	 */
 	public static function clean_cache( $subject, int $id ): void {
 		global $wc_product_attributes;

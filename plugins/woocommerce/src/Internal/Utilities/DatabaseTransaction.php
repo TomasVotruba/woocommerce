@@ -174,8 +174,6 @@ final class DatabaseTransaction {
 
 	/**
 	 * Whether run() uses a transaction. With WC_USE_TRANSACTIONS false, it calls the callback without one.
-	 *
-	 * @return bool
 	 */
 	public static function is_enabled(): bool {
 		wc_maybe_define_constant( 'WC_USE_TRANSACTIONS', true );
@@ -184,8 +182,6 @@ final class DatabaseTransaction {
 
 	/**
 	 * Whether run() owns an open transaction.
-	 *
-	 * @return bool
 	 */
 	public static function is_open(): bool {
 		return self::$depth > 0;
@@ -292,8 +288,6 @@ final class DatabaseTransaction {
 
 	/**
 	 * Whether the connection commits each query on its own, which MySQL does by default.
-	 *
-	 * @return bool
 	 */
 	private static function is_autocommit_on(): bool {
 		global $wpdb;
@@ -304,8 +298,6 @@ final class DatabaseTransaction {
 	/**
 	 * Whether the connection reports that autocommit is off. A failed read is not, because the queries might then
 	 * have been stored.
-	 *
-	 * @return bool
 	 */
 	private static function is_autocommit_off(): bool {
 		global $wpdb;

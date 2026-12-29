@@ -202,8 +202,6 @@ class URL {
 
 	/**
 	 * Returns the processed URL as a string.
-	 *
-	 * @return string
 	 */
 	public function __toString(): string {
 		return $this->get_url();
@@ -323,8 +321,6 @@ class URL {
 	 * Borrows from https://www.php.net/manual/en/function.parse-url.php#106731
 	 *
 	 * @param array $component_overrides If provided, these will override values set in $this->components.
-	 *
-	 * @return string
 	 */
 	public function get_url( array $component_overrides = array() ): string {
 		$components = array_merge( $this->components, $component_overrides );
@@ -353,8 +349,6 @@ class URL {
 	 * Outputs the path. Especially useful if it was a a regular filepath that was passed in originally.
 	 *
 	 * @param string|null $path_override If provided this will be used as the URL path. Does not impact drive letter.
-	 *
-	 * @return string
 	 */
 	public function get_path( ?string $path_override = null ): string {
 		return ( $this->components['drive'] ? $this->components['drive'] . ':' : '' ) . ( $path_override ?? $this->components['path'] );

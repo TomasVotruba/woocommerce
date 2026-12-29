@@ -34,8 +34,6 @@ class ShippingControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Initialize the registry instance.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -76,8 +74,6 @@ class ShippingControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Tear down the test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		global $woocommerce;
@@ -401,7 +397,6 @@ class ShippingControllerTest extends \WC_Unit_Test_Case {
 	 * Build a shipping package the way WC_Shipping hands one to the filters.
 	 *
 	 * @param array $rate_keys Rate ids, e.g. array( 'flat_rate:1', 'pickup_location:0' ).
-	 * @return array
 	 */
 	private function package_offering( array $rate_keys ): array {
 		$rates = array();
@@ -545,8 +540,6 @@ class ShippingControllerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Addresses a shopper can be part way through typing.
-	 *
-	 * @return array
 	 */
 	public function provider_incomplete_addresses(): array {
 		return array(
@@ -723,8 +716,6 @@ class ShippingControllerTest extends \WC_Unit_Test_Case {
 	/**
 	 * The two places a hidden flag can come from. They have separate filters, because
 	 * `WC_Countries::get_country_locale()` rebuilds its default entry after the country one.
-	 *
-	 * @return array
 	 */
 	public function provider_locales_that_hide_the_postcode(): array {
 		return array(

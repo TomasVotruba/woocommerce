@@ -31,8 +31,6 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 	/**
 	 * Ability ID, stable once released.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -41,8 +39,6 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 
 	/**
 	 * Destructive registration; a canceled action cannot be restored.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -145,7 +141,6 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 	 *
 	 * @param \ActionScheduler_Action $action Action to check.
 	 * @param string                  $status Status of the action.
-	 * @return bool
 	 *
 	 * @since 11.5.0
 	 */

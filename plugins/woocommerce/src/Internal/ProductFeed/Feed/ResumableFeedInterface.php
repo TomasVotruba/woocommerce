@@ -42,8 +42,6 @@ interface ResumableFeedInterface extends FeedInterface {
 	 * Called at the end of a chunk that is not the last one, so a later chunk can resume.
 	 *
 	 * @since 11.0.0
-	 *
-	 * @return void
 	 */
 	public function flush(): void;
 
@@ -53,7 +51,6 @@ interface ResumableFeedInterface extends FeedInterface {
 	 * @since 11.0.0
 	 *
 	 * @param string $identifier The identifier returned by {@see open()}.
-	 * @return void
 	 */
 	public function delete( string $identifier ): void;
 

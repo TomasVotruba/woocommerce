@@ -579,7 +579,6 @@ class WC_AJAX_Test extends \WP_Ajax_UnitTestCase {
 	 * Runs the woocommerce_remove_coupon AJAX action and returns its output.
 	 *
 	 * @param string $coupon_code Coupon code to remove.
-	 * @return string
 	 */
 	private function do_remove_coupon_request( string $coupon_code ): string {
 		$_POST['security'] = wp_create_nonce( 'remove-coupon' );
@@ -1389,7 +1388,6 @@ class WC_AJAX_Test extends \WP_Ajax_UnitTestCase {
 	 * Register a product attribute taxonomy created inside a test.
 	 *
 	 * @param int $attribute_id Attribute ID.
-	 * @return string
 	 */
 	private function register_attribute_taxonomy_for_test( int $attribute_id ): string {
 		global $wc_product_attributes;
@@ -1487,7 +1485,6 @@ class WC_AJAX_Test extends \WP_Ajax_UnitTestCase {
 	 * @param string $term     Search term.
 	 * @param int    $limit    Maximum result count.
 	 * @param string $orderby  Result ordering.
-	 * @return array
 	 */
 	private function search_taxonomy_terms_via_ajax_for_test( string $taxonomy, string $term, int $limit, string $orderby ): array {
 		$original_get     = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preserve test globals before building the authenticated request.
@@ -3104,7 +3101,6 @@ class WC_AJAX_Test extends \WP_Ajax_UnitTestCase {
 	 * refund amount limit never blocks a refund before the quantity check does.
 	 *
 	 * @param int|float $quantity Quantity of the first (cheaper) product.
-	 * @return WC_Order
 	 */
 	private function create_order_for_refund_quantity_test( $quantity ): WC_Order {
 		$expensive_product = WC_Helper_Product::create_simple_product();
@@ -3383,8 +3379,6 @@ class WC_AJAX_Test extends \WP_Ajax_UnitTestCase {
 
 	/**
 	 * Editor address cases for the Add product request.
-	 *
-	 * @return array
 	 */
 	public function add_order_item_editor_tax_location_cases(): array {
 		return array(
@@ -3740,7 +3734,6 @@ class WC_AJAX_Test extends \WP_Ajax_UnitTestCase {
 	 * Create an order for one $100 product with a 20% tax rate for order fee AJAX tests.
 	 *
 	 * @param bool $prices_include_tax Whether the $100 price includes tax.
-	 * @return WC_Order
 	 */
 	private function create_order_with_20_percent_tax( bool $prices_include_tax = false ): WC_Order {
 		update_option( 'woocommerce_calc_taxes', 'yes' );
@@ -3798,7 +3791,6 @@ class WC_AJAX_Test extends \WP_Ajax_UnitTestCase {
 	 *
 	 * @param WC_Order $order  Order to add the fee to.
 	 * @param string   $amount Fee amount as typed in the admin prompt, fixed or with a trailing "%".
-	 * @return WC_Order_Item_Fee
 	 */
 	private function add_order_fee_via_ajax( WC_Order $order, string $amount ): WC_Order_Item_Fee {
 		$fee_count = count( wc_get_order( $order->get_id() )->get_fees() );

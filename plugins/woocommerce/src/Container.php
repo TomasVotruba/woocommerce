@@ -73,8 +73,6 @@ final class Container {
 	 * See the comment in RuntimeContainer::has.
 	 *
 	 * @param class-string $id Class name.
-	 *
-	 * @return bool
 	 */
 	public function has( string $id ): bool {
 		return $this->container->has( $id );

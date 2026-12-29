@@ -40,7 +40,6 @@ class UnpaidOrderTimeoutMarker implements RegisterHooksInterface {
 	 * Whether the unpaid order timer cancelled the order.
 	 *
 	 * @param WC_Order $order The order.
-	 * @return bool
 	 */
 	public static function is_marked( WC_Order $order ): bool {
 		return 'yes' === $order->get_meta( self::META_KEY );

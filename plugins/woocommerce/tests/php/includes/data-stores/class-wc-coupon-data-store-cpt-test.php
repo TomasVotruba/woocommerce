@@ -60,8 +60,6 @@ class WC_Coupon_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 	 * puts 'date_expires' in the payload. This throwaway save creates the row, and
 	 * reloading the coupon gives the assertions a fresh data store without that
 	 * throwaway write in its updated-props accumulator.
-	 *
-	 * @return WC_Coupon
 	 */
 	private function create_settled_coupon(): WC_Coupon {
 		$coupon = WC_Helper_Coupon::create_coupon( 'updated-props-test' );
@@ -325,8 +323,6 @@ class WC_Coupon_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 		$store = new class() extends WC_Coupon_Data_Store_CPT {
 			/**
 			 * Expose the deprecated updated-props state that a subclass may still read.
-			 *
-			 * @return array
 			 */
 			public function get_updated_props(): array {
 				return $this->updated_props;
@@ -428,7 +424,6 @@ class WC_Coupon_Data_Store_CPT_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $code           Coupon code.
 	 * @param int    $limit_per_user Usage limit per user, 0 for none.
-	 * @return WC_Coupon
 	 */
 	private function create_limited_coupon( string $code, int $limit_per_user = 1 ): WC_Coupon {
 		WC_Helper_Coupon::create_coupon( $code, array( 'usage_limit_per_user' => $limit_per_user ? (string) $limit_per_user : '' ) );

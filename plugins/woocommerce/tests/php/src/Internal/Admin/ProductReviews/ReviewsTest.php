@@ -47,8 +47,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 * @testdox `get_capability` gets the filterable user capability for viewing the product reviews page.
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::get_capability()
-	 *
-	 * @return void
 	 */
 	public function test_get_view_page_capability() : void {
 
@@ -70,7 +68,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::load_reviews_screen()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method or the property is not found.
 	 */
 	public function test_load_reviews_screen() : void {
@@ -99,7 +96,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::load_reviews_screen()
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::add_screen_options()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the property is not found.
 	 */
 	public function test_load_reviews_screen_registers_per_page_option(): void {
@@ -135,8 +131,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 * @testdox `set_reviews_per_page_option` saves values within the 1–999 bounds and rejects everything else.
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::set_reviews_per_page_option()
-	 *
-	 * @return void
 	 */
 	public function test_set_reviews_per_page_option(): void {
 		$reviews = wc_get_container()->get( Reviews::class );
@@ -160,8 +154,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::__construct()
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::set_reviews_per_page_option()
-	 *
-	 * @return void
 	 */
 	public function test_set_reviews_per_page_option_filter(): void {
 		wc_get_container()->get( Reviews::class );
@@ -179,8 +171,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::__construct()
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::apply_legacy_reviews_per_page_filter()
-	 *
-	 * @return void
 	 */
 	public function test_reviews_per_page_filter_bridge_and_precedence(): void {
 		$legacy    = static function () {
@@ -216,7 +206,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 * @param int    $number_pending Number of pending product reviews.
 	 * @param string $expected_html  Expected return value.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_pending_count_bubble( int $number_pending, string $expected_html ) : void {
@@ -287,7 +276,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::edit_review_parent_file()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_edit_review_parent_file() : void {
@@ -311,7 +299,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::render_reviews_list_table()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the property doesn't exist.
 	 */
 	public function test_render_reviews_list_table() : void {
@@ -359,8 +346,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 *
 	 * @param mixed $new_current_screen The value of the global $pageview var.
 	 * @param bool  $expected_result    The expected bool result.
-	 *
-	 * @return void
 	 */
 	public function test_is_reviews_page( $new_current_screen, bool $expected_result ) : void {
 		global $current_screen;
@@ -404,8 +389,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 * @testdox `load_javascript` enqueues both core comment scripts that drive the review row actions on the reviews screen.
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::load_javascript()
-	 *
-	 * @return void
 	 */
 	public function test_load_javascript_enqueues_the_comment_scripts_on_the_reviews_screen(): void {
 		$reviews = wc_get_container()->get( Reviews::class );
@@ -438,8 +421,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 * @testdox `load_javascript` leaves both core comment scripts alone outside the reviews screen.
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::load_javascript()
-	 *
-	 * @return void
 	 */
 	public function test_load_javascript_does_not_enqueue_the_comment_scripts_outside_the_reviews_screen(): void {
 		$reviews = wc_get_container()->get( Reviews::class );
@@ -466,8 +447,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 * Turn the core comment keyboard shortcuts on for the current user.
 	 *
 	 * `enqueue_comment_hotkeys_js()` enqueues its script only for a user who has them on.
-	 *
-	 * @return void
 	 */
 	private function turn_on_comment_hotkeys_for_the_current_user(): void {
 		wp_set_current_user( $this->factory()->user->create( array( 'role' => 'administrator' ) ) );
@@ -478,7 +457,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 * Make an admin screen current without running the `current_screen` callbacks.
 	 *
 	 * @param string $hook_name Screen hook name.
-	 * @return void
 	 */
 	private function set_admin_screen( string $hook_name ): void {
 		$GLOBALS['current_screen'] = WP_Screen::get( $hook_name ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- tearDown restores the pre-test screen.
@@ -509,7 +487,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 * @param int      $count           The number of affected comments.
 	 * @param array    $expected_result The action notice messages.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_bulk_action_notice_messages( array $statuses, int $count, array $expected_result ) : void {
@@ -636,7 +613,6 @@ class ReviewsTest extends WC_Unit_Test_Case {
 	 * @param array  $messages        The action notice messages.
 	 * @param string $expected_result The expected result.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_maybe_display_reviews_bulk_action_notice( array $messages, string $expected_result ) : void {
@@ -688,7 +664,6 @@ test2</p></div>',
 	 * @param bool $is_reviews_page                Whether the current page is the reviews page or not.
 	 * @param bool $should_call_the_display_method Indicates if the display method should be called.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_display_notices( bool $is_reviews_page, bool $should_call_the_display_method ) : void {
@@ -733,7 +708,6 @@ test2</p></div>',
 	 * @param WP_Comment|array|null $object   Object to pass in to the method.
 	 * @param bool                  $expected Expected result.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_is_not_review_or_reply( $object, bool $expected ) : void {
@@ -755,7 +729,6 @@ test2</p></div>',
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::is_review_or_reply()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_is_review_or_reply_with_comment_object() : void {
@@ -807,8 +780,6 @@ test2</p></div>',
 	 * @testdox `get_reviews_page_url` returns the admin URL for the product reviews page.
 	 *
 	 * @covers Reviews::get_reviews_page_url()
-	 *
-	 * @return void
 	 */
 	public function test_get_reviews_page_url() : void {
 		$this->assertSame( 'http://' . WP_TESTS_DOMAIN . '/wp-admin/edit.php?post_type=product&page=product-reviews', Reviews::get_reviews_page_url() );
@@ -818,8 +789,6 @@ test2</p></div>',
 	 * @testdox `handle_reply_to_review` approves the parent review when replying to an unapproved review.
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::handle_reply_to_review()
-	 *
-	 * @return void
 	 */
 	public function test_handle_reply_to_review_approves_unapproved_parent_review(): void {
 		$admin_id = $this->factory()->user->create( array( 'role' => 'administrator' ) );

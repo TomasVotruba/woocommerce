@@ -21,7 +21,6 @@ class Product_Button extends Abstract_Product_Block_Renderer {
 	 *
 	 * @param array             $block_attributes Block attributes.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return array
 	 */
 	private function get_wrapper_styles( array $block_attributes, Rendering_Context $rendering_context ): array {
 		$block_styles = Styles_Helper::get_block_styles( $block_attributes, $rendering_context, array( 'border', 'background-color', 'color', 'typography', 'spacing' ) );
@@ -40,7 +39,6 @@ class Product_Button extends Abstract_Product_Block_Renderer {
 	 *
 	 * @param array             $block_attributes Block attributes.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return array
 	 */
 	private function get_button_styles( array $block_attributes, Rendering_Context $rendering_context ): array {
 		$block_styles = Styles_Helper::get_block_styles( $block_attributes, $rendering_context, array( 'color', 'typography' ) );
@@ -61,7 +59,6 @@ class Product_Button extends Abstract_Product_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$product = $this->get_product_from_context( $parsed_block );

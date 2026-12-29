@@ -28,7 +28,6 @@ class TemplatesController {
 	 * Initialize the controller by registering hooks.
 	 *
 	 * @internal
-	 * @return void
 	 */
 	final public function init(): void {
 		add_filter( 'woocommerce_email_editor_register_templates', array( $this, 'register_templates' ) );

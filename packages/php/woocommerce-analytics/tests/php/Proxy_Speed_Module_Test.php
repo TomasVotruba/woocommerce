@@ -92,8 +92,6 @@ class Proxy_Speed_Module_Test extends BaseTestCase {
 
 	/**
 	 * Requests the module must not answer.
-	 *
-	 * @return array
 	 */
 	public static function provide_requests_left_to_the_rest_route(): array {
 		$route = '/wp-json/woocommerce-analytics/v1/track';
@@ -167,8 +165,6 @@ class Proxy_Speed_Module_Test extends BaseTestCase {
 
 	/**
 	 * Requests the module answers.
-	 *
-	 * @return array
 	 */
 	public static function provide_requests_the_module_answers(): array {
 		return array(
@@ -255,8 +251,6 @@ class Proxy_Speed_Module_Test extends BaseTestCase {
 
 	/**
 	 * Request bodies and the responses they get.
-	 *
-	 * @return array
 	 */
 	public static function provide_request_bodies(): array {
 		return array(
@@ -401,8 +395,6 @@ class Proxy_Speed_Module_Test extends BaseTestCase {
 
 	/**
 	 * Read the properties of the one queued pixel.
-	 *
-	 * @return array
 	 */
 	private function get_queued_pixel_props(): array {
 		$queue = ( new \ReflectionClass( WC_Analytics_Tracking::class ) )->getProperty( 'pixel_batch_queue' );
@@ -465,8 +457,6 @@ class Proxy_Speed_Module_Test extends BaseTestCase {
 
 	/**
 	 * Read what enable() recorded.
-	 *
-	 * @return bool
 	 */
 	private function is_enabled(): bool {
 		$property = ( new \ReflectionClass( Proxy_Speed_Module::class ) )->getProperty( 'enabled' );

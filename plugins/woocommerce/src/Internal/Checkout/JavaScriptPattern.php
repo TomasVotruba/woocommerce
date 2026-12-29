@@ -292,7 +292,6 @@ final class JavaScriptPattern {
 	 *
 	 * @param string $text   The text to inspect.
 	 * @param int    $offset Position of the opening brace.
-	 * @return bool
 	 */
 	private static function has_braced_hex( string $text, int $offset ): bool {
 		$close = strpos( $text, '}', $offset + 1 );
@@ -308,7 +307,6 @@ final class JavaScriptPattern {
 	 * Whether a `\p{...}` or `\P{...}` escape has a non-empty name in braces.
 	 *
 	 * @param string $text The text after the escape letter, starting at the brace.
-	 * @return bool
 	 */
 	private static function has_braced_name( string $text ): bool {
 		if ( 0 !== strpos( $text, '{' ) ) {

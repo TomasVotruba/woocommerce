@@ -739,7 +739,6 @@ class IntegrationTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $email_type  Email type to stamp into the meta.
 	 * @param string $post_status Post status. Defaults to `auto-draft`.
-	 * @return \WP_Post
 	 */
 	private function create_woo_email_post( string $email_type, string $post_status = 'auto-draft' ): \WP_Post {
 		$post = $this->factory()->post->create_and_get(

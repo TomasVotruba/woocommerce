@@ -186,7 +186,6 @@ class ControllerTest extends WC_Unit_Test_Case {
 	 * Create a Post Title block with context from rendering its parent Product Collection.
 	 *
 	 * @param array $attributes Block attributes.
-	 * @return \WP_Block
 	 */
 	private function create_post_title_block( array $attributes ): \WP_Block {
 		$product_collection = new \WP_Block(

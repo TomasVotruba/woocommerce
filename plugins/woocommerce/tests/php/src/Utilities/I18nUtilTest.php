@@ -45,8 +45,6 @@ class I18nUtilTest extends \WC_Unit_Test_Case {
 	 * Simulate a string getting translated.
 	 *
 	 * @param string $translated The "translated" string before we modify it.
-	 *
-	 * @return string
 	 */
 	public static function filter_gettext( $translated ): string {
 		return sprintf( '%s (translated)', $translated );

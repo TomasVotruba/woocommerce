@@ -39,7 +39,6 @@ class WooContentProcessor {
 	 * Get the WooCommerce content excluding headers and footers.
 	 *
 	 * @param \WC_Email $wc_email WooCommerce email.
-	 * @return string
 	 */
 	public function get_woo_content( \WC_Email $wc_email ): string {
 		$woo_content          = $this->capture_woo_content( $wc_email );
@@ -61,7 +60,6 @@ class WooContentProcessor {
 	 *
 	 * @since 10.8.0
 	 * @param string $css CSS.
-	 * @return string
 	 */
 	public function prepare_css( string $css ): string {
 		remove_filter( 'woocommerce_email_styles', array( $this, 'prepare_css' ) );
@@ -94,7 +92,6 @@ class WooContentProcessor {
 	 * Get the content of the body tag from the HTML.
 	 *
 	 * @param string $html HTML.
-	 * @return string
 	 */
 	private function get_html_body_content( string $html ): string {
 		// Extract content between <body> and </body> tags using regex.
@@ -108,7 +105,6 @@ class WooContentProcessor {
 	 * Inline the CSS from the email theme and user email settings.
 	 *
 	 * @param string $woo_content WooCommerce content.
-	 * @return string
 	 */
 	private function inline_css( string $woo_content ): string {
 		if ( empty( $woo_content ) ) {
@@ -186,7 +182,6 @@ class WooContentProcessor {
 	 * Capture the WooCommerce content excluding headers and footers.
 	 *
 	 * @param \WC_Email $wc_email WooCommerce email.
-	 * @return string
 	 */
 	private function capture_woo_content( \WC_Email $wc_email ): string {
 		return $wc_email->get_block_editor_email_template_content();

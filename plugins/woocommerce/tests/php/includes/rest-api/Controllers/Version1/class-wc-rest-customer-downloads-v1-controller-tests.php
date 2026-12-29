@@ -9,8 +9,6 @@ use Automattic\WooCommerce\Testing\Tools\DependencyManagement\MockableLegacyProx
 class WC_REST_Customer_Downloads_V1_Controller_Tests extends WC_Unit_Test_Case {
 	/**
 	 * Describes the basic expectations for permission checks, as implemented for the customer downloads endpoint.
-	 *
-	 * @return void
 	 */
 	public function test_get_items_permissions_check(): void {
 		$sut                 = new WC_REST_Customer_Downloads_V1_Controller();

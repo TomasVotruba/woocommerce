@@ -95,7 +95,6 @@ class WC_Gateway_Paypal_Helper {
 	 * @deprecated 10.5.0 Use Automattic\WooCommerce\Gateways\PayPal\Helper::update_addresses_in_order() instead.
 	 * @param WC_Order|null $order The order object.
 	 * @param array         $paypal_order_details The PayPal order details.
-	 * @return void
 	 */
 	public static function update_addresses_in_order( ?WC_Order $order, array $paypal_order_details ): void {
 		wc_deprecated_function( __METHOD__, '10.5.0', 'Automattic\WooCommerce\Gateways\PayPal\Helper::update_addresses_in_order()' );

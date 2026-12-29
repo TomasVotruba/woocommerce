@@ -161,7 +161,6 @@ class ProductSales implements RegisterHooksInterface {
 	 * Check the persisted order, rather than an item's potentially stale order instance.
 	 *
 	 * @param int $order_id Order ID.
-	 * @return bool
 	 */
 	private function has_recorded_sales( int $order_id ): bool {
 		$order = $order_id ? wc_get_order( $order_id ) : false;

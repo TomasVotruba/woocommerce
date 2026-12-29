@@ -85,8 +85,6 @@ class Pixel_Builder_Test extends BaseTestCase {
 
 	/**
 	 * Data provider for valid event names.
-	 *
-	 * @return array
 	 */
 	public static function valid_event_names_provider(): array {
 		return array(
@@ -112,8 +110,6 @@ class Pixel_Builder_Test extends BaseTestCase {
 
 	/**
 	 * Data provider for invalid event names.
-	 *
-	 * @return array
 	 */
 	public static function invalid_event_names_provider(): array {
 		return array(
@@ -140,8 +136,6 @@ class Pixel_Builder_Test extends BaseTestCase {
 
 	/**
 	 * Data provider for valid property names.
-	 *
-	 * @return array
 	 */
 	public static function valid_prop_names_provider(): array {
 		return array(
@@ -167,8 +161,6 @@ class Pixel_Builder_Test extends BaseTestCase {
 
 	/**
 	 * Data provider for invalid property names.
-	 *
-	 * @return array
 	 */
 	public static function invalid_prop_names_provider(): array {
 		return array(

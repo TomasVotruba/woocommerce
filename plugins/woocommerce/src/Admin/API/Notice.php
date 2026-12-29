@@ -95,8 +95,6 @@ class Notice extends \WC_REST_Data_Controller {
 
 	/**
 	 * Check user has the necessary permissions to perform this action.
-	 *
-	 * @return bool
 	 */
 	public function get_permission(): bool {
 		return current_user_can( 'manage_woocommerce' );

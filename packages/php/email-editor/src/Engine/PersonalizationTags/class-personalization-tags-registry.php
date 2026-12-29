@@ -41,8 +41,6 @@ class Personalization_Tags_Registry {
 	/**
 	 * Initialize the personalization tags registry.
 	 * This method should be called only once.
-	 *
-	 * @return void
 	 */
 	public function initialize(): void {
 		$this->logger->info( 'Initializing personalization tags registry' );
@@ -54,7 +52,6 @@ class Personalization_Tags_Registry {
 	 * Register a new personalization instance in the registry.
 	 *
 	 * @param Personalization_Tag $tag The personalization tag to register.
-	 * @return void
 	 */
 	public function register( Personalization_Tag $tag ): void {
 		if ( isset( $this->tags[ $tag->get_token() ] ) ) {

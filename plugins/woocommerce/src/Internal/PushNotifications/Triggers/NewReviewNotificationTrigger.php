@@ -19,8 +19,6 @@ class NewReviewNotificationTrigger {
 	/**
 	 * Registers WordPress hooks for review events.
 	 *
-	 * @return void
-	 *
 	 * @since 10.7.0
 	 */
 	public function register(): void {
@@ -35,7 +33,6 @@ class NewReviewNotificationTrigger {
 	 * @param int        $comment_id       The comment ID.
 	 * @param int|string $comment_approved 1 if approved, 0 if not, 'spam' if spam.
 	 * @param array      $commentdata      The comment data.
-	 * @return void
 	 *
 	 * @since 10.7.0
 	 */

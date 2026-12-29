@@ -22,7 +22,6 @@ class Audio extends Abstract_Block_Renderer {
 	 * @param string            $block_content The block content.
 	 * @param array             $parsed_block The parsed block.
 	 * @param Rendering_Context $rendering_context The rendering context.
-	 * @return string
 	 */
 	public function render( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		// Validate input parameters and required dependencies.
@@ -59,7 +58,6 @@ class Audio extends Abstract_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context (required by parent contract but unused in this implementation).
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string { // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable
 		$attr = $parsed_block['attrs'];

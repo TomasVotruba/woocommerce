@@ -249,8 +249,6 @@ class OrderAttributionController implements RegisterHooksInterface {
 
 	/**
 	 * Get all of the field names.
-	 *
-	 * @return array
 	 */
 	public function get_field_names(): array {
 		return $this->field_names;
@@ -258,8 +256,6 @@ class OrderAttributionController implements RegisterHooksInterface {
 
 	/**
 	 * Get the prefix for the fields.
-	 *
-	 * @return string
 	 */
 	public function get_prefix(): string {
 		return $this->field_prefix;
@@ -387,8 +383,6 @@ class OrderAttributionController implements RegisterHooksInterface {
 	 * Display the origin column in the orders table.
 	 *
 	 * @param int $order_id The order ID.
-	 *
-	 * @return void
 	 */
 	private function display_origin_column( $order_id ): void {
 		try {
@@ -560,8 +554,6 @@ class OrderAttributionController implements RegisterHooksInterface {
 
 	/**
 	 * Get the screen ID for the orders page.
-	 *
-	 * @return string
 	 */
 	private function get_order_screen_id(): string {
 		return OrderUtil::custom_orders_table_usage_is_enabled() ? wc_get_page_screen_id( 'shop-order' ) : 'shop_order';

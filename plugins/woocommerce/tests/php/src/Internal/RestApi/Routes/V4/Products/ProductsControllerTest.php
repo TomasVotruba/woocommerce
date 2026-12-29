@@ -351,7 +351,6 @@ class ProductsControllerTest extends WC_Unit_Test_Case {
 	 * Create a variable product with the requested number of variations.
 	 *
 	 * @param int $variation_count Number of variations to create.
-	 * @return \WC_Product_Variable
 	 */
 	private function create_variable_product_with_variations( int $variation_count ): \WC_Product_Variable {
 		$product = new \WC_Product_Variable();
@@ -1471,7 +1470,6 @@ class ProductsControllerTest extends WC_Unit_Test_Case {
 	 * stock_quantity row in the product meta lookup table.
 	 *
 	 * @param array<int, array{quantity: int|null, status?: string}> $variation_data Variation stock and status data.
-	 * @return \WC_Product_Variable
 	 */
 	private function create_variable_product_with_stock( array $variation_data ): \WC_Product_Variable {
 		$product = new \WC_Product_Variable();

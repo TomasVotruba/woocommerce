@@ -251,7 +251,6 @@ class DownloadableFileAttachments implements RegisterHooksInterface {
 	 * Check whether an attachment is a downloadable product file the current user should not see.
 	 *
 	 * @param int $attachment_id Attachment ID.
-	 * @return bool
 	 */
 	private function is_hidden_attachment( int $attachment_id ): bool {
 		return $this->is_downloadable_file( $attachment_id ) && ! $this->current_user_can_see_files();
@@ -261,7 +260,6 @@ class DownloadableFileAttachments implements RegisterHooksInterface {
 	 * Check whether an attachment is stored in the woocommerce_uploads directory.
 	 *
 	 * @param int $attachment_id Attachment ID.
-	 * @return bool
 	 */
 	private function is_downloadable_file( int $attachment_id ): bool {
 		// Checking the post type first skips a meta lookup for the posts that comment and GUID hooks run on.
@@ -281,8 +279,6 @@ class DownloadableFileAttachments implements RegisterHooksInterface {
 
 	/**
 	 * Check whether the current user may see downloadable product file URLs.
-	 *
-	 * @return bool
 	 */
 	private function current_user_can_see_files(): bool {
 		return current_user_can( 'upload_files' ) || current_user_can( 'manage_woocommerce' );

@@ -188,8 +188,6 @@ class DefaultFreeExtensionsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Gets default core profiler plugin specs.
-	 *
-	 * @return array
 	 */
 	private function get_core_profiler_plugins(): array {
 		foreach ( DefaultFreeExtensions::get_all() as $bundle ) {
@@ -205,7 +203,6 @@ class DefaultFreeExtensionsTest extends WC_Unit_Test_Case {
 	 * Gets a default core profiler plugin by slug.
 	 *
 	 * @param string $slug Plugin slug.
-	 * @return object
 	 */
 	private function get_core_profiler_plugin_by_slug( string $slug ): object {
 		foreach ( $this->get_core_profiler_plugins() as $plugin ) {

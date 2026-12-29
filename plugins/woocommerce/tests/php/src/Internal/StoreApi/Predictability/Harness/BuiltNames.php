@@ -65,8 +65,6 @@ class BuiltNames {
 
 	/**
 	 * Reads a second setting on the same line as a first, only when the first does not decide.
-	 *
-	 * @return bool
 	 */
 	public function either(): bool {
 		return 'yes' === get_option( 'woocommerce_manage_stock' ) || 'yes' === get_option( 'woocommerce_traced_second_setting' );
@@ -74,8 +72,6 @@ class BuiltNames {
 
 	/**
 	 * Reads a network setting on the same line as a setting, only when the setting does not decide.
-	 *
-	 * @return bool
 	 */
 	public function either_network(): bool {
 		return 'yes' === get_option( 'woocommerce_manage_stock' ) || 'yes' === get_site_option( 'woocommerce_traced_network_setting' );
@@ -104,8 +100,6 @@ class BuiltNames {
 
 	/**
 	 * Whether this object has a title or, only when it has none, a setting is set.
-	 *
-	 * @return bool
 	 */
 	public function titled(): bool {
 		return (bool) $this->get_option( 'title' ) || (bool) get_option( 'woocommerce_traced_fallback_setting' );
@@ -117,7 +111,6 @@ class BuiltNames {
 	 * the spaces inside the quotes.
 	 *
 	 * @param string $type Part of the names known only at run time.
-	 * @return array
 	 */
 	public function quoted( string $type ): array {
 		return array(

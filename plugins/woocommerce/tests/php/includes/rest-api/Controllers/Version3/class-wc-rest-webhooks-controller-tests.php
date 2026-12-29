@@ -538,8 +538,6 @@ class WC_REST_Webhooks_Controller_Tests extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * The webhook pings the inherited fixture captured.
-	 *
-	 * @return array
 	 */
 	private function captured_pings(): array {
 		return array_values(

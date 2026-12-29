@@ -148,8 +148,6 @@ class WC_Shipping_Free_Shipping_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Whether the method currently offers itself.
-	 *
-	 * @return bool
 	 */
 	private function is_offered(): bool {
 		return $this->sut->is_available( array( 'destination' => array( 'country' => 'US' ) ) );

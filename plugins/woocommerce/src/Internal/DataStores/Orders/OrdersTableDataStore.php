@@ -622,8 +622,6 @@ class OrdersTableDataStore extends \Abstract_WC_Order_Data_Store_CPT implements 
 
 	/**
 	 * The group name to use when caching order object data.
-	 *
-	 * @return string
 	 */
 	private function get_cache_group(): string {
 		return 'orders_data';
@@ -884,7 +882,6 @@ class OrdersTableDataStore extends \Abstract_WC_Order_Data_Store_CPT implements 
 	 * raw query, where MySQL truncates instead of failing, so they are not checked.
 	 *
 	 * @param array $db_updates Rows to persist, as returned by get_db_rows_for_order().
-	 * @return void
 	 * @throws \Exception When a value is longer than its column allows.
 	 */
 	private function validate_db_row_lengths( array $db_updates ): void {
@@ -1059,7 +1056,6 @@ class OrdersTableDataStore extends \Abstract_WC_Order_Data_Store_CPT implements 
 	 * @internal For use by WC_Abstract_Order::remove_coupon() only.
 	 *
 	 * @param \WC_Order $order Order object.
-	 * @return bool
 	 */
 	public function get_stored_recorded_coupon_usage_counts( $order ): bool {
 		global $wpdb;
@@ -1920,8 +1916,6 @@ WHERE
 	 *
 	 * @param \WC_Abstract_Order $order Order object.
 	 * @param \WC_Abstract_Order $post_order Order object read from posts.
-	 *
-	 * @return void
 	 */
 	private function migrate_post_record( \WC_Abstract_Order &$order, \WC_Abstract_Order $post_order ): void {
 		self::$sync_on_read_order_ids[ $order->get_id() ] = true;
@@ -2616,7 +2610,6 @@ FROM $order_meta_table
 	 * @param string             $context The context: 'create' or 'update'.
 	 * @param boolean            $only_changes Whether to consider only changes in the order for generating the rows.
 	 *
-	 * @return array
 	 * @throws \Exception When invalid data is found for the given context.
 	 *
 	 * @since 6.8.0
@@ -2877,7 +2870,6 @@ FROM $order_meta_table
 	 * and the sync process will detect these and take care of deleting the appropriate post records.
 	 *
 	 * @param int $order_id Th id of the order that has been deleted from the orders table.
-	 * @return void
 	 */
 	protected function handle_order_deletion_with_sync_disabled( $order_id ): void {
 		global $wpdb;
@@ -2931,8 +2923,6 @@ FROM $order_meta_table
 	 * for the order is hierarchical, just delete the child orders otherwise.
 	 *
 	 * @param \WC_Abstract_Order $order Order object.
-	 *
-	 * @return void
 	 */
 	private function upshift_or_delete_child_orders( $order ): void {
 		global $wpdb;
@@ -3573,7 +3563,6 @@ FROM $order_meta_table
 	 *
 	 * @param array $order_ids  List of order IDs to prime caches for.
 	 * @param array $query_vars Original query arguments.
-	 * @return void
 	 */
 	public function prime_caches_for_orders( array $order_ids, array $query_vars ): void {
 		$this->prime_order_item_caches_for_orders( $order_ids, $query_vars );

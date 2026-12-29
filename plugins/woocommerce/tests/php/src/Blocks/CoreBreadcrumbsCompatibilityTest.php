@@ -80,8 +80,6 @@ class CoreBreadcrumbsCompatibilityTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Sets up test fixtures.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -128,8 +126,6 @@ class CoreBreadcrumbsCompatibilityTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Tear down test fixtures.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		global $wp;

@@ -29,8 +29,6 @@ class ActionController {
 
 	/**
 	 * Get endpoint args for the actions.
-	 *
-	 * @return array
 	 */
 	public function get_endpoint_args_for_actions(): array {
 		return array(

@@ -31,7 +31,6 @@ class WC_Email_Reply_To_Header_Test extends \WC_Unit_Test_Case {
 	 * smuggle extra headers are all normalized the same way.
 	 *
 	 * @param string $headers Raw header string.
-	 * @return array
 	 */
 	private function split_headers( string $headers ): array {
 		$normalized = str_replace( array( "\r\n", "\r" ), array( "\n", "\n" ), $headers );
@@ -41,8 +40,6 @@ class WC_Email_Reply_To_Header_Test extends \WC_Unit_Test_Case {
 	/**
 	 * Data provider of admin order emails and line-break separators used to
 	 * try to inject an extra header via the billing name.
-	 *
-	 * @return array
 	 */
 	public function admin_order_email_and_separator_provider(): array {
 		$emails = array(

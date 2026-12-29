@@ -27,8 +27,6 @@ class AccountSettingsSchema extends AbstractSchema {
 
 	/**
 	 * Return all properties for the item schema.
-	 *
-	 * @return array
 	 */
 	public function get_item_schema_properties(): array {
 		return array(
@@ -97,8 +95,6 @@ class AccountSettingsSchema extends AbstractSchema {
 
 	/**
 	 * Get the schema for individual setting fields.
-	 *
-	 * @return array
 	 */
 	private function get_field_schema(): array {
 		return array(
@@ -140,7 +136,6 @@ class AccountSettingsSchema extends AbstractSchema {
 	 * @param mixed           $item             Raw settings array.
 	 * @param WP_REST_Request $request          Request object.
 	 * @param array           $include_fields   Fields to include.
-	 * @return array
 	 */
 	public function get_item_response( $item, WP_REST_Request $request, array $include_fields = array() ): array {
 		$raw_settings = $item;

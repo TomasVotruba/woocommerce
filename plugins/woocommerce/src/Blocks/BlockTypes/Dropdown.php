@@ -23,7 +23,6 @@ final class Dropdown extends AbstractBlock {
 	 * Plain-text label for a select option (no HTML in `<option>`).
 	 *
 	 * @param array $item Selectable item from context.
-	 * @return string
 	 */
 	private function get_option_text( array $item ): string {
 		if ( isset( $item['label'] ) && is_string( $item['label'] ) ) {
@@ -88,7 +87,6 @@ final class Dropdown extends AbstractBlock {
 	 * @param array     $selectable_items Selectable items context.
 	 * @param \WP_Block $block            Block instance.
 	 * @param array     $field_props      Field classes and styles.
-	 * @return string
 	 */
 	private function render_single( array $selectable_items, \WP_Block $block, array $field_props ): string {
 		$items              = $selectable_items['items'];
@@ -191,7 +189,6 @@ final class Dropdown extends AbstractBlock {
 	 * Summarize the first two selected labels and the remaining count.
 	 *
 	 * @param array $items Selectable items.
-	 * @return string
 	 */
 	private function get_selection_summary( array $items ): string {
 		$selected = array_values( array_filter( $items, static fn( $item ) => ! empty( $item['selected'] ) ) );
@@ -207,7 +204,6 @@ final class Dropdown extends AbstractBlock {
 	 *
 	 * @param array $selectable_items Selectable items context.
 	 * @param array $field_props Field classes and styles.
-	 * @return string
 	 */
 	private function render_multiple( array $selectable_items, array $field_props ): string {
 		$items = $selectable_items['items'];

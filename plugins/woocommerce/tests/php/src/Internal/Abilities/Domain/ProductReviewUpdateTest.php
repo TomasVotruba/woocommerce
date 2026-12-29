@@ -83,7 +83,6 @@ class ProductReviewUpdateTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $status Moderation status.
 	 * @param array  $args   Comment overrides.
-	 * @return int
 	 */
 	private function review( string $status, array $args = array() ): int {
 		$id = self::factory()->comment->create(

@@ -46,8 +46,6 @@ final class DataStoreHasCallableExtension implements MethodTypeSpecifyingExtensi
 
 	/**
 	 * Class whose method this extension handles.
-	 *
-	 * @return string
 	 */
 	public function getClass(): string {
 		return 'WC_Data_Store';
@@ -59,7 +57,6 @@ final class DataStoreHasCallableExtension implements MethodTypeSpecifyingExtensi
 	 * @param MethodReflection     $method_reflection Called method.
 	 * @param MethodCall           $node              Method call node.
 	 * @param TypeSpecifierContext $context           Context of the call.
-	 * @return bool
 	 */
 	public function isMethodSupported( MethodReflection $method_reflection, MethodCall $node, TypeSpecifierContext $context ): bool {
 		return 'has_callable' === $method_reflection->getName() && $context->true() && count( $node->getArgs() ) > 0;
@@ -72,7 +69,6 @@ final class DataStoreHasCallableExtension implements MethodTypeSpecifyingExtensi
 	 * @param MethodCall           $node              Method call node.
 	 * @param Scope                $scope             Scope of the call.
 	 * @param TypeSpecifierContext $context           Context of the call.
-	 * @return SpecifiedTypes
 	 */
 	public function specifyTypes( MethodReflection $method_reflection, MethodCall $node, Scope $scope, TypeSpecifierContext $context ): SpecifiedTypes {
 		$method_names = $scope->getType( $node->getArgs()[0]->value )->getConstantStrings();

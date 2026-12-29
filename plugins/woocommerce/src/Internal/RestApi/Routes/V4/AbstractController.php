@@ -72,8 +72,6 @@ abstract class AbstractController extends WP_REST_Controller {
 
 	/**
 	 * Get the collection args schema.
-	 *
-	 * @return array
 	 */
 	protected function get_query_schema(): array {
 		return array();
@@ -81,8 +79,6 @@ abstract class AbstractController extends WP_REST_Controller {
 
 	/**
 	 * List of args for endpoints. These may alter how data is returned or formatted. Extended by routes.
-	 *
-	 * @return array
 	 */
 	protected function get_endpoint_args(): array {
 		return array();
@@ -143,7 +139,6 @@ abstract class AbstractController extends WP_REST_Controller {
 	 * @param mixed            $item WordPress representation of the item.
 	 * @param WP_REST_Request  $request Request object.
 	 * @param WP_REST_Response $response Response object.
-	 * @return array
 	 */
 	protected function prepare_links( $item, WP_REST_Request $request, WP_REST_Response $response ): array {
 		return array();

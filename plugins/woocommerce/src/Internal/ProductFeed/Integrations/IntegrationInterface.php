@@ -32,8 +32,6 @@ interface IntegrationInterface {
 
 	/**
 	 * Register hooks for the integration.
-	 *
-	 * @return void
 	 */
 	public function register_hooks(): void;
 
@@ -43,8 +41,6 @@ interface IntegrationInterface {
 	 * This method is called when the plugin is activated.
 	 * If there is ever a setting that controls active integrations,
 	 * this method might also be called when the integration is activated.
-	 *
-	 * @return void
 	 */
 	public function activate(): void;
 
@@ -54,8 +50,6 @@ interface IntegrationInterface {
 	 * This method is called when the plugin is deactivated.
 	 * If there is ever a setting that controls active integrations,
 	 * this method might also be called when the integration is deactivated.
-	 *
-	 * @return void
 	 */
 	public function deactivate(): void;
 

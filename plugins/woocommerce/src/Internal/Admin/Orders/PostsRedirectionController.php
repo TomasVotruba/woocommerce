@@ -61,8 +61,6 @@ class PostsRedirectionController {
 
 	/**
 	 * If needed, performs a redirection to the main orders page.
-	 *
-	 * @return void
 	 */
 	private function maybe_redirect_to_orders_page(): void {
 		$post_type = $_GET['post_type'] ?? ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -107,8 +105,6 @@ class PostsRedirectionController {
 
 	/**
 	 * If needed, performs a redirection to the new order page.
-	 *
-	 * @return void
 	 */
 	private function maybe_redirect_to_new_order_page(): void {
 		$post_type = $_GET['post_type'] ?? ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -130,8 +126,6 @@ class PostsRedirectionController {
 
 	/**
 	 * If needed, performs a redirection to the edit order page.
-	 *
-	 * @return void
 	 */
 	private function maybe_redirect_to_edit_order_page(): void {
 		$post_id = absint( $_GET['post'] ?? 0 );

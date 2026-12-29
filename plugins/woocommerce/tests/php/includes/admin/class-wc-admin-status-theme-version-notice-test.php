@@ -123,7 +123,6 @@ class WC_Admin_Status_Theme_Version_Notice_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $html  The report HTML.
 	 * @param string $label The row's data-export-label.
-	 * @return string
 	 */
 	private function get_theme_row( string $html, string $label ): string {
 		$theme_section = strstr( $html, 'data-export-label="Theme"' );

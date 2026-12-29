@@ -130,8 +130,6 @@ class ModelChecksTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * The checks over the model as it is.
-	 *
-	 * @return Checks
 	 */
 	private function checks(): Checks {
 		return new Checks( ( new Model() )->get(), new SourceScanner() );
@@ -139,8 +137,6 @@ class ModelChecksTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * The registrations the Store API's extension registry holds.
-	 *
-	 * @return array
 	 */
 	private function registrations(): array {
 		$extend = StoreApi::container()->get( ExtendSchema::class );
@@ -151,8 +147,6 @@ class ModelChecksTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * The maps of WooCommerce's deprecated-hook handlers, by handler.
-	 *
-	 * @return array
 	 */
 	private function deprecated_maps(): array {
 		$maps = array();

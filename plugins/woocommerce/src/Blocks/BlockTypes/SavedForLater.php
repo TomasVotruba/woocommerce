@@ -93,8 +93,6 @@ final class SavedForLater extends AbstractBlock {
 
 	/**
 	 * Whether the Saved for Later feature is enabled.
-	 *
-	 * @return bool
 	 */
 	private function is_feature_enabled(): bool {
 		return wc_get_container()->get( ShopperListsController::class )->is_enabled( 'saved-for-later' );
@@ -323,8 +321,6 @@ final class SavedForLater extends AbstractBlock {
 	 * the client. Pre-rendered children sit alongside as `data-wp-each-child`
 	 * elements so first paint is populated. Composes the shared row markup
 	 * with Saved for Later's quantity span and Move-to-cart action button.
-	 *
-	 * @return string
 	 */
 	private function render_template_markup(): string {
 		$row_inner = ShopperListRenderer::render_template_common_row()
@@ -338,7 +334,6 @@ final class SavedForLater extends AbstractBlock {
 	 * `data-wp-each-child` after hydration.
 	 *
 	 * @param array<int, array<string, mixed>> $items Schema-shape items.
-	 * @return string
 	 */
 	private function render_items_markup( array $items ): string {
 		$markup = '';
@@ -353,7 +348,6 @@ final class SavedForLater extends AbstractBlock {
 	 * markup with the SFL-specific quantity span and Move-to-cart button.
 	 *
 	 * @param array<string, mixed> $item Schema-shape item.
-	 * @return string
 	 */
 	private function render_item_markup( array $item ): string {
 		$row_inner = ShopperListRenderer::render_ssr_common_row( $item, $this->get_remove_label_template() )
@@ -365,8 +359,6 @@ final class SavedForLater extends AbstractBlock {
 	/**
 	 * Template-mode markup for the quantity span. SFL-specific — Wishlist
 	 * has no quantity column.
-	 *
-	 * @return string
 	 */
 	private function render_template_quantity(): string {
 		return sprintf(
@@ -377,8 +369,6 @@ final class SavedForLater extends AbstractBlock {
 
 	/**
 	 * Template-mode markup for the Move-to-cart action button. SFL-specific.
-	 *
-	 * @return string
 	 */
 	private function render_template_move_to_cart(): string {
 		ob_start();
@@ -401,7 +391,6 @@ final class SavedForLater extends AbstractBlock {
 	 * SSR-mode markup for the quantity span. SFL-specific.
 	 *
 	 * @param array<string, mixed> $item Schema-shape item.
-	 * @return string
 	 */
 	private function render_ssr_quantity( array $item ): string {
 		$quantity       = (int) ( $item['quantity'] ?? 1 );
@@ -420,7 +409,6 @@ final class SavedForLater extends AbstractBlock {
 	 * purchasable.
 	 *
 	 * @param array<string, mixed> $item Schema-shape item.
-	 * @return string
 	 */
 	private function render_ssr_move_to_cart( array $item ): string {
 		$is_move_to_cart_hidden = empty( $item['is_purchasable'] );
@@ -458,7 +446,6 @@ final class SavedForLater extends AbstractBlock {
 	 *
 	 * @param string $content  Rendered inner-block content (typically the heading HTML).
 	 * @param bool   $is_empty Whether the saved-for-later list is empty on initial paint.
-	 * @return string
 	 */
 	private function render_header_markup( string $content, bool $is_empty ): string {
 		if ( '' === $content ) {
@@ -477,8 +464,6 @@ final class SavedForLater extends AbstractBlock {
 	 * toggle it on once the last item is removed. Initially hidden: SSR
 	 * never shows the message, since `state.isEmpty` requires the JS-side
 	 * `hasShownItems` context flag to flip first.
-	 *
-	 * @return string
 	 */
 	private function render_empty_markup(): string {
 		return ShopperListRenderer::render_empty_state(

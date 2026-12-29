@@ -56,8 +56,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test constructor sets gateway.
-	 *
-	 * @return void
 	 */
 	public function test_constructor_sets_gateway(): void {
 		$account_manager = new PayPalTransactAccountManager( $this->gateway );
@@ -72,8 +70,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test do_onboarding when email is empty.
-	 *
-	 * @return void
 	 */
 	public function test_do_onboarding_when_email_empty(): void {
 		$this->gateway->email = '';
@@ -86,8 +82,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test do_onboarding when Jetpack registration fails.
-	 *
-	 * @return void
 	 */
 	public function test_do_onboarding_when_jetpack_registration_fails(): void {
 		// Mock the gateway to return a mock Jetpack connection manager.
@@ -112,8 +106,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test do_onboarding when merchant account creation fails.
-	 *
-	 * @return void
 	 */
 	public function test_do_onboarding_when_merchant_account_creation_fails(): void {
 		// Mock the gateway to return a mock Jetpack connection manager.
@@ -150,8 +142,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test do_onboarding when provider account creation fails.
-	 *
-	 * @return void
 	 */
 	public function test_do_onboarding_when_provider_account_creation_fails(): void {
 		// Mock the gateway to return a mock Jetpack connection manager.
@@ -188,8 +178,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_merchant_account_data returns cached data when available.
-	 *
-	 * @return void
 	 */
 	public function test_get_merchant_account_data_returns_cached_data(): void {
 		// Return valid cache data.
@@ -212,8 +200,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_merchant_account_data returns null when cache is expired.
-	 *
-	 * @return void
 	 */
 	public function test_get_merchant_account_data_returns_null_when_cache_expired(): void {
 		// Mock cache to return expired data.
@@ -235,8 +221,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_merchant_account_data fetches when cache is empty and caches fetched data.
-	 *
-	 * @return void
 	 */
 	public function test_get_merchant_account_data_fetches_and_caches_data(): void {
 		// Return empty cache.
@@ -277,8 +261,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_provider_account_data returns cached data when available.
-	 *
-	 * @return void
 	 */
 	public function test_get_provider_account_data_returns_cached_data(): void {
 		// Return valid cache data.
@@ -301,8 +283,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_provider_account_data returns null when cache is expired.
-	 *
-	 * @return void
 	 */
 	public function test_get_provider_account_data_returns_null_when_cache_expired(): void {
 		// Mock cache to return expired data.
@@ -324,8 +304,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_provider_account_data fetches when cache is empty and caches fetched data.
-	 *
-	 * @return void
 	 */
 	public function test_get_provider_account_data_fetches_and_caches_data(): void {
 		// Return empty cache.
@@ -363,8 +341,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test fetch_merchant_account when API request fails.
-	 *
-	 * @return void
 	 */
 	public function test_fetch_merchant_account_when_api_request_fails(): void {
 		// Mock Jetpack options to return a valid site ID.
@@ -393,8 +369,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test fetch_merchant_account when API response is successful.
-	 *
-	 * @return void
 	 */
 	public function test_fetch_merchant_account_when_api_response_successful(): void {
 		// Mock Jetpack options to return a valid site ID.
@@ -423,8 +397,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test fetch_provider_account when API request fails.
-	 *
-	 * @return void
 	 */
 	public function test_fetch_provider_account_when_api_request_fails(): void {
 		// Mock Jetpack options to return a valid site ID.
@@ -455,8 +427,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test fetch_provider_account when API response is successful.
-	 *
-	 * @return void
 	 */
 	public function test_fetch_provider_account_when_api_response_successful(): void {
 		// Mock Jetpack options to return a valid site ID.
@@ -485,8 +455,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test create_merchant_account when API request fails.
-	 *
-	 * @return void
 	 */
 	public function test_create_merchant_account_when_api_request_fails(): void {
 		// Mock Jetpack options to return a valid site ID.
@@ -519,8 +487,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test create_merchant_account when API response is successful.
-	 *
-	 * @return void
 	 */
 	public function test_create_merchant_account_when_api_response_successful(): void {
 		// Mock Jetpack options to return a valid site ID.
@@ -553,8 +519,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test create_provider_account when API request fails.
-	 *
-	 * @return void
 	 */
 	public function test_create_provider_account_when_api_request_fails(): void {
 		// Mock Jetpack options to return a valid site ID.
@@ -583,8 +547,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test create_provider_account when API response is successful.
-	 *
-	 * @return void
 	 */
 	public function test_create_provider_account_when_api_response_successful(): void {
 		// Mock Jetpack options to return a valid site ID.
@@ -649,8 +611,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 	 * Helper method to return null site ID for Jetpack options.
 	 *
 	 * @param mixed $value The option value.
-	 *
-	 * @return array
 	 */
 	public function return_null_site_id( $value ): array {
 		return array( 'id' => null );
@@ -660,8 +620,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 	 * Helper method to return valid site ID for Jetpack options.
 	 *
 	 * @param mixed $value The option value.
-	 *
-	 * @return array
 	 */
 	public function return_valid_site_id( $value ): array {
 		return array( 'id' => 12345 );
@@ -678,8 +636,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Helper method to return expired merchant account cache.
-	 *
-	 * @return array
 	 */
 	public function return_expired_merchant_account_cache(): array {
 		return array(
@@ -690,8 +646,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Helper method to return valid merchant account cache.
-	 *
-	 * @return array
 	 */
 	public function return_valid_merchant_account_cache(): array {
 		return array(
@@ -711,8 +665,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Helper method to return expired provider account cache.
-	 *
-	 * @return array
 	 */
 	public function return_expired_provider_account_cache(): array {
 		return array(
@@ -723,8 +675,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Helper method to return valid provider account cache.
-	 *
-	 * @return array
 	 */
 	public function return_valid_provider_account_cache(): array {
 		return array(
@@ -737,8 +687,6 @@ class TransactAccountManagerTest extends \WC_Unit_Test_Case {
 	 * Helper method to return valid blog token for Jetpack options.
 	 *
 	 * @param mixed $value The option value.
-	 *
-	 * @return array
 	 */
 	public function return_blog_token( $value ): array {
 		return array( 'blog_token' => 'IAM.AJETPACKBLOGTOKEN' );

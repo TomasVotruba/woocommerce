@@ -226,8 +226,6 @@ class UserDataCleanupServiceTest extends WC_Unit_Test_Case {
 
 	/**
 	 * A minimal valid preferences envelope.
-	 *
-	 * @return array
 	 */
 	private function preferences_envelope(): array {
 		return array(

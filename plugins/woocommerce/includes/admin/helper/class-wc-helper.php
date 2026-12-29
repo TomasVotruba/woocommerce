@@ -130,7 +130,6 @@ class WC_Helper {
 	 *
 	 * @param int    $code    HTTP status code, or 0 for a transport-level failure.
 	 * @param string $message Fallback message for failures with no HTTP status.
-	 * @return void
 	 */
 	private static function record_api_error( int $code, string $message ): void {
 		if ( $code < 100 ) {
@@ -227,8 +226,6 @@ class WC_Helper {
 
 	/**
 	 * Clear the recorded Helper API subscriptions failure.
-	 *
-	 * @return void
 	 */
 	private static function clear_api_error(): void {
 		delete_transient( self::CACHE_KEY_API_ERROR );
@@ -1629,7 +1626,6 @@ class WC_Helper {
 	 * Check that a URL points at WooCommerce.com, using the same scheme, host and port as the woo_com_base_url filter.
 	 *
 	 * @param string $url URL to check.
-	 * @return bool
 	 */
 	private static function is_woocommerce_com_url( string $url ): bool {
 		// Browsers read a backslash or credentials differently from wp_parse_url(), so the host could differ.
@@ -2104,7 +2100,6 @@ class WC_Helper {
 	 * Verify request hash created by WooCommerce.com.
 	 *
 	 * @param string $request_hash request hash to be verified.
-	 * @return bool
 	 */
 	public static function verify_request_hash( string $request_hash ): bool {
 		$request = WC_Helper_API::get(
@@ -2217,8 +2212,6 @@ class WC_Helper {
 	 * Whether the subscription list is cached, so get_subscriptions() won't call WooCommerce.com.
 	 *
 	 * @since 11.3.0
-	 *
-	 * @return bool
 	 */
 	public static function has_cached_subscriptions(): bool {
 		return is_array( get_transient( self::CACHE_KEY_SUBSCRIPTIONS ) );
@@ -2655,8 +2648,6 @@ class WC_Helper {
 	 *
 	 * @param string $type     'plugin' or 'theme'.
 	 * @param string $filename Plugin file, or a theme's stylesheet followed by /style.css.
-	 *
-	 * @return bool
 	 */
 	private static function has_woo_header( string $type, string $filename ): bool {
 		$woo_products = 'theme' === $type ? self::get_local_woo_themes() : self::get_local_woo_plugins();
@@ -2676,8 +2667,6 @@ class WC_Helper {
 	 * @param bool   $enabled     Whether auto-updates should be on.
 	 *
 	 * @throws Exception If the subscription, or the product backing it, can't be acted on.
-	 *
-	 * @return void
 	 */
 	public static function set_subscription_auto_update( string $product_key, bool $enabled ): void {
 		$subscription = self::get_subscription( $product_key );
@@ -3207,8 +3196,6 @@ class WC_Helper {
 	 * so the next call rescans the installed products.
 	 *
 	 * @since 11.2.0
-	 *
-	 * @return void
 	 */
 	public static function flush_local_woo_products_cache(): void {
 		self::$local_woo_plugins_cache = null;
@@ -3349,8 +3336,6 @@ class WC_Helper {
 
 	/**
 	 * Checks if `access_token` exists in `auth` option.
-	 *
-	 * @return bool
 	 */
 	public static function is_site_connected(): bool {
 		$auth = WC_Helper_Options::get( 'auth' );
@@ -3411,8 +3396,6 @@ class WC_Helper {
 	 * @param string $access_token_secret The secret access token.
 	 * @param int    $site_id The site id returned by the API.
 	 * @param string $home_url Home url of the site.
-	 *
-	 * @return void
 	 */
 	public static function update_auth_option( string $access_token, string $access_token_secret, int $site_id, string $home_url ): void {
 		WC_Helper_Options::update(
@@ -3509,8 +3492,6 @@ class WC_Helper {
 	 * Activate the product subscription to WCCOM
 	 *
 	 * @param string $product_key the product key to be activated.
-	 *
-	 * @return array
 	 */
 	protected static function wccom_activate( $product_key ): array {
 		$activation_response = WC_Helper_API::post(

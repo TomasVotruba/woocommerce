@@ -385,7 +385,6 @@ class EmailManager {
 	 *
 	 * @param string       $email_key    The key the email is registered under in `WC_Emails`.
 	 * @param Notification $notification The notification object.
-	 * @return void
 	 */
 	private function log_missing_email( string $email_key, Notification $notification ): void {
 		wc_get_logger()->warning(

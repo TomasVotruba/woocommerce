@@ -531,8 +531,6 @@ class FulfillmentsDataStoreHookTest extends WC_Unit_Test_Case {
 	 * Create a test fulfillment to use in the tests.
 	 *
 	 * @param int $order_id The ID of the order to create a fulfillment for.
-	 *
-	 * @return Fulfillment
 	 */
 	private function get_test_fulfillment( $order_id ): Fulfillment {
 		// Create a fulfillment for the order.
@@ -547,7 +545,6 @@ class FulfillmentsDataStoreHookTest extends WC_Unit_Test_Case {
 	 * Get test fulfillment data.
 	 *
 	 * @param int $order_id The ID of the order to create a fulfillment for.
-	 * @return array
 	 */
 	private function get_test_fulfillment_data( $order_id ): array {
 		return array(

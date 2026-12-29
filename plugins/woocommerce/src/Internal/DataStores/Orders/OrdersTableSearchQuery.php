@@ -100,8 +100,6 @@ class OrdersTableSearchQuery {
 	 * Generates the necessary JOIN clauses for the order search to be performed.
 	 *
 	 * @throws Exception May be triggered if a table name cannot be determined.
-	 *
-	 * @return string
 	 */
 	private function generate_join(): string {
 		$join = array();
@@ -243,8 +241,6 @@ class OrdersTableSearchQuery {
 	 * Generates the necessary WHERE clauses for the order search to be performed.
 	 *
 	 * @throws Exception May be triggered if a table name cannot be determined.
-	 *
-	 * @return string
 	 */
 	private function generate_where(): string {
 		$where             = array();
@@ -423,8 +419,6 @@ GROUP BY search_query_meta.order_id
 	 *
 	 * These will be returned as a single string, where the meta keys have been escaped, quoted and are
 	 * comma-separated (ie, "'abc', 'foo'" - ready for inclusion in a SQL IN() clause).
-	 *
-	 * @return string
 	 */
 	private function get_meta_fields_to_be_searched(): string {
 		$meta_fields_to_search = array(

@@ -171,7 +171,6 @@ class DriverAvailabilityService {
 	 *
 	 * @param bool   $result    The value the check returned.
 	 * @param string $check_key The check to look up in {@see self::$failed_checks}.
-	 * @return bool|null
 	 */
 	private function resolve( bool $result, string $check_key ): ?bool {
 		return empty( $this->failed_checks[ $check_key ] ) ? $result : null;
@@ -181,8 +180,6 @@ class DriverAvailabilityService {
 	 * Determines whether push notifications can currently be sent through the
 	 * remote proxy driver: the feature must be enabled and Jetpack connected.
 	 * This is the proxy driver's availability, which also gates the module.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.2.0
 	 */
@@ -215,8 +212,6 @@ class DriverAvailabilityService {
 	 * Determines whether the remote proxy driver is enabled (i.e. the feature is
 	 * not disabled via the filter), a dependency of that driver.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.2.0
 	 */
 	protected function is_remote_proxy_enabled(): bool {
@@ -240,8 +235,6 @@ class DriverAvailabilityService {
 	 * on every request through {@see self::is_remote_proxy_available()}, so an
 	 * escaping throwable here is a fatal on every page load rather than one bad
 	 * endpoint response.
-	 *
-	 * @return bool
 	 */
 	private function read_disabled_filter(): bool {
 		return ! wc_string_to_bool(
@@ -269,8 +262,6 @@ class DriverAvailabilityService {
 	 * can be supplied by an unrelated plugin, in which case there is no Jetpack
 	 * Sync flow for the apps to fall back to.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.2.0
 	 */
 	protected function is_jetpack_sync_installed(): bool {
@@ -286,7 +277,6 @@ class DriverAvailabilityService {
 	 * without this a test can only assert the implementation against itself.
 	 *
 	 * @param string $class_name The fully qualified class name.
-	 * @return bool
 	 *
 	 * @since 11.2.0
 	 */
@@ -303,8 +293,6 @@ class DriverAvailabilityService {
 	 * {@see \Automattic\WooCommerce\Internal\RestApiControllerBase::run()},
 	 * which catches `Exception` only, and turn an endpoint whose purpose is to
 	 * stay reachable into a 500.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.2.0
 	 */
@@ -335,8 +323,6 @@ class DriverAvailabilityService {
 	 * Determines whether the site has an active Jetpack blog connection, which
 	 * the remote proxy driver requires.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.2.0
 	 */
 	protected function has_blog_connection(): bool {
@@ -349,8 +335,6 @@ class DriverAvailabilityService {
 	/**
 	 * Determines whether the site has a connected Jetpack user (owner), which
 	 * the Jetpack Sync driver requires.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.2.0
 	 */
@@ -376,7 +360,6 @@ class DriverAvailabilityService {
 	 *
 	 * @param string                                   $check_key Identifies the check, so a failure is recorded against the driver that depends on it.
 	 * @param callable(JetpackConnectionManager): bool $check     The connection check to run.
-	 * @return bool
 	 */
 	private function query_jetpack_connection( string $check_key, callable $check ): bool {
 		// Resolved before the try so the catch below cannot re-run the call that
@@ -409,7 +392,6 @@ class DriverAvailabilityService {
 	 * @param string           $message The message describing what was being determined.
 	 * @param Throwable        $e       The caught throwable.
 	 * @param LegacyProxy|null $proxy  An already-resolved proxy, when the caller has one.
-	 * @return void
 	 */
 	private function log_throwable( string $message, Throwable $e, ?LegacyProxy $proxy = null ): void {
 		try {
@@ -427,7 +409,6 @@ class DriverAvailabilityService {
 	 * @param string           $message The message describing what was being determined.
 	 * @param Throwable        $e       The caught throwable.
 	 * @param LegacyProxy|null $proxy   An already-resolved proxy, when the caller has one.
-	 * @return void
 	 */
 	private function write_log( string $message, Throwable $e, ?LegacyProxy $proxy = null ): void {
 		$proxy  = $proxy ?? wc_get_container()->get( LegacyProxy::class );

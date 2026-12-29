@@ -34,8 +34,6 @@ class LocalPluginResourceStorage implements ResourceStorage {
 	 * Return the full path.
 	 *
 	 * @param string $slug The slug of the plugin to be downloaded.
-	 *
-	 * @return string|null
 	 */
 	public function download( $slug ): ?string {
 		foreach ( $this->paths as $path ) {

@@ -171,7 +171,6 @@ class UcpCheckout extends ControllerTestCase {
 	 *
 	 * @param int $index Fixture index.
 	 * @param int $quantity Quantity.
-	 * @return array
 	 */
 	private function line_item( int $index, int $quantity ): array {
 		return array(

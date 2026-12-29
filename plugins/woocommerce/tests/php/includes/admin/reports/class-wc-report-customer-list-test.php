@@ -118,7 +118,6 @@ class WC_Report_Customer_List_Test extends WC_Unit_Test_Case {
 	 * @param string $status      Order status.
 	 * @param int    $created     Creation timestamp.
 	 * @param int    $customer_id Customer ID, 0 for a guest order.
-	 * @return WC_Order
 	 */
 	private function create_order( string $status, int $created, int $customer_id ): WC_Order {
 		$order = new WC_Order();

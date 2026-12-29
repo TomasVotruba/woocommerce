@@ -19,7 +19,6 @@ class ProductDescriptionUtils {
 	 * Whether the current visitor can access a product's description.
 	 *
 	 * @param \WC_Product $product Product object.
-	 * @return bool
 	 */
 	private static function is_description_accessible( \WC_Product $product ): bool {
 		if ( post_password_required( $product->get_id() ) ) {

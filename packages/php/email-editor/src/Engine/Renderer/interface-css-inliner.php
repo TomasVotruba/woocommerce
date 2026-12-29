@@ -28,8 +28,6 @@ interface Css_Inliner {
 
 	/**
 	 * Renders the normalized and processed HTML.
-	 *
-	 * @return string
 	 */
 	public function render(): string;
 }

@@ -225,7 +225,6 @@ class WC_Tests_Template_Functions extends WC_Unit_Test_Case {
 	 * @param string $url            URL to parse.
 	 * @param string $expected_name  Expected hidden field name attribute.
 	 * @param string $expected_value Expected hidden field value attribute.
-	 * @return void
 	 */
 	public function test_wc_query_string_form_fields_nested_arrays( string $url, string $expected_name, string $expected_value ): void {
 		$html = wc_query_string_form_fields( $url, array(), '', true );

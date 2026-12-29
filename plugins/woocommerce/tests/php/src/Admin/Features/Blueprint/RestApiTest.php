@@ -297,7 +297,6 @@ class RestApiTest extends WC_Unit_Test_Case {
 	 *
 	 * @param array  $options       Site options to import.
 	 * @param string $session_token Import session token.
-	 * @return WP_REST_Request
 	 */
 	private function create_import_request( array $options, string $session_token = '' ): WP_REST_Request {
 		$request = new WP_REST_Request( 'POST', '/wc-admin/blueprint/import-step' );

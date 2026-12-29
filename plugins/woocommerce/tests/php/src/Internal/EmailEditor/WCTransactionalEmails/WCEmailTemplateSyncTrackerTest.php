@@ -429,7 +429,6 @@ class WCEmailTemplateSyncTrackerTest extends \WC_Unit_Test_Case {
 	 * Inject a stub WC_Email into the global container and register it for sync.
 	 *
 	 * @param string $email_id Email ID to register.
-	 * @return \WC_Email
 	 */
 	private function register_fixture_email( string $email_id ): \WC_Email {
 		$stub = $this->getMockBuilder( \WC_Email::class )

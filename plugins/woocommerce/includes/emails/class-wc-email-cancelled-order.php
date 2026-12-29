@@ -127,7 +127,6 @@ if ( ! class_exists( 'WC_Email_Cancelled_Order', false ) ) :
 		 * Whether the email should go out, given the setting for orders the unpaid order timer cancelled.
 		 *
 		 * @param WC_Order $order The order.
-		 * @return bool
 		 */
 		private function should_send_for_unpaid_timeout( WC_Order $order ): bool {
 			return 'yes' === $this->get_option( 'send_on_unpaid_timeout', 'yes' ) || ! UnpaidOrderTimeoutMarker::is_marked( $order );

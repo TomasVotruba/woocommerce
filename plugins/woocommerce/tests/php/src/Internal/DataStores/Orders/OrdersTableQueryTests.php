@@ -230,8 +230,6 @@ class OrdersTableQueryTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_malformed_date_arg_returns_no_orders.
-	 *
-	 * @return array
 	 */
 	public function malformed_date_arg_provider(): array {
 		return array(
@@ -273,8 +271,6 @@ class OrdersTableQueryTests extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_date_time_arg_matches_order.
-	 *
-	 * @return array
 	 */
 	public function date_time_arg_provider(): array {
 		$date_time = new \WC_DateTime( '2000-01-01T10:00:00', new \DateTimeZone( 'UTC' ) );
@@ -624,7 +620,6 @@ class OrdersTableQueryTests extends \WC_Unit_Test_Case {
 	 *
 	 * @param array $args                      Query arguments.
 	 * @param int   $expected_count_statements Expected number of order count statements.
-	 * @return OrdersTableQuery
 	 */
 	private function query_and_assert_count_statements( array $args, int $expected_count_statements ): OrdersTableQuery {
 		global $wpdb;

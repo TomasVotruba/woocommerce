@@ -30,50 +30,36 @@ interface MarketingChannelInterface {
 
 	/**
 	 * Returns the unique identifier string for the marketing channel extension, also known as the plugin slug.
-	 *
-	 * @return string
 	 */
 	public function get_slug(): string;
 
 	/**
 	 * Returns the name of the marketing channel.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string;
 
 	/**
 	 * Returns the description of the marketing channel.
-	 *
-	 * @return string
 	 */
 	public function get_description(): string;
 
 	/**
 	 * Returns the path to the channel icon.
-	 *
-	 * @return string
 	 */
 	public function get_icon_url(): string;
 
 	/**
 	 * Returns the setup status of the marketing channel.
-	 *
-	 * @return bool
 	 */
 	public function is_setup_completed(): bool;
 
 	/**
 	 * Returns the URL to the settings page, or the link to complete the setup/onboarding if the channel has not been set up yet.
-	 *
-	 * @return string
 	 */
 	public function get_setup_url(): string;
 
 	/**
 	 * Returns the status of the marketing channel's product listings.
-	 *
-	 * @return string
 	 */
 	public function get_product_listings_status(): string;
 

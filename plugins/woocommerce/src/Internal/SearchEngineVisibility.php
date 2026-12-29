@@ -65,8 +65,6 @@ class SearchEngineVisibility {
 
 	/**
 	 * Check whether the current page should receive a noindex directive.
-	 *
-	 * @return bool
 	 */
 	private function is_noindex_page(): bool {
 		$page_ids = $this->get_excluded_page_ids();

@@ -273,7 +273,6 @@ class AbilitiesLoader {
 	 * @since 11.4.0
 	 *
 	 * @param string $ability_name Ability name.
-	 * @return bool
 	 */
 	public static function is_registered_ability( string $ability_name ): bool {
 		if ( ! isset( self::$registered_abilities[ $ability_name ] ) ) {
@@ -312,7 +311,6 @@ class AbilitiesLoader {
 	 * Check whether an ability definition class is provided by WooCommerce core.
 	 *
 	 * @param class-string $class_name Ability definition class name.
-	 * @return bool
 	 */
 	private static function is_core_ability_definition_class( string $class_name ): bool {
 		return in_array( $class_name, self::CORE_ABILITY_DEFINITION_CLASSES, true );
@@ -322,7 +320,6 @@ class AbilitiesLoader {
 	 * Check whether an ability name uses WooCommerce's reserved namespace.
 	 *
 	 * @param string $ability_name Ability name.
-	 * @return bool
 	 */
 	private static function is_reserved_woocommerce_ability_name( string $ability_name ): bool {
 		return 0 === strpos( $ability_name, 'woocommerce/' );

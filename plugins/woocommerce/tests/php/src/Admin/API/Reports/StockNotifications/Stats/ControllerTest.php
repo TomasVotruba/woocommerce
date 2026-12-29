@@ -216,7 +216,6 @@ class ControllerTest extends WC_REST_Unit_Test_Case {
 	 * Get the stats response data.
 	 *
 	 * @param array $params Query parameters.
-	 * @return array
 	 */
 	private function get_stats( array $params ): array {
 		$response = $this->request( self::ENDPOINT, $params );
@@ -229,7 +228,6 @@ class ControllerTest extends WC_REST_Unit_Test_Case {
 	 * Flatten an interval to its id and subtotals.
 	 *
 	 * @param array $interval Interval.
-	 * @return array
 	 */
 	private function flatten_interval( array $interval ): array {
 		return array_merge( array( 'interval' => $interval['interval'] ), $interval['subtotals'] );

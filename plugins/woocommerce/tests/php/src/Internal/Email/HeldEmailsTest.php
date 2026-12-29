@@ -162,7 +162,6 @@ class HeldEmailsTest extends WC_Unit_Test_Case {
 	 * Send that records the name of its email.
 	 *
 	 * @param string $name Name of the email.
-	 * @return callable
 	 */
 	private function send( string $name ): callable {
 		return function () use ( $name ): void {

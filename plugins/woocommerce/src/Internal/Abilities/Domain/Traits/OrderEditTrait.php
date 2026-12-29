@@ -250,7 +250,6 @@ trait OrderEditTrait {
 	 * Whether a stored line has new line data. An amount set to the value it has, such as `10.00` for `10`, is not new.
 	 *
 	 * @param \WC_Order_Item $item Order line.
-	 * @return bool
 	 */
 	private static function has_new_values( \WC_Order_Item $item ): bool {
 		$amounts = array( 'subtotal', 'subtotal_tax', 'total', 'total_tax', 'taxes', 'amount', 'discount', 'discount_tax' );
@@ -268,7 +267,6 @@ trait OrderEditTrait {
 	 *
 	 * @param mixed $stored Stored amount.
 	 * @param mixed $value  New amount.
-	 * @return bool
 	 */
 	private static function is_same_amount( $stored, $value ): bool {
 		if ( is_array( $stored ) && is_array( $value ) ) {
@@ -298,7 +296,6 @@ trait OrderEditTrait {
 	 * The name in refusals of a line that the input does not name: its ID, or the name of a new line.
 	 *
 	 * @param \WC_Order_Item $item Order line.
-	 * @return string
 	 */
 	private static function line_label( \WC_Order_Item $item ): string {
 		return $item->get_id() ? 'line ' . $item->get_id() : 'new line "' . $item->get_name() . '"';
@@ -307,8 +304,6 @@ trait OrderEditTrait {
 	/**
 	 * The refusal of a coupon line that a field added, removed or changed, because the line alone does not update the
 	 * usage of the coupon or check its limits. WC_Order::apply_coupon() and WC_Order::remove_coupon() do.
-	 *
-	 * @return \WP_Error
 	 */
 	private static function coupon_line_changed(): \WP_Error {
 		return new \WP_Error(
@@ -322,7 +317,6 @@ trait OrderEditTrait {
 	 * The refusal of a change to the lines of an order that is not editable.
 	 *
 	 * @param \WC_Order $order Order.
-	 * @return \WP_Error
 	 */
 	private static function order_not_editable( \WC_Order $order ): \WP_Error {
 		return new \WP_Error(
@@ -438,7 +432,6 @@ trait OrderEditTrait {
 	 * @param \WC_Order   $order    Order.
 	 * @param \WC_Product $product  Product.
 	 * @param float       $quantity Quantity.
-	 * @return \WC_Order_Item_Product
 	 */
 	private static function build_product_line( \WC_Order $order, \WC_Product $product, float $quantity ): \WC_Order_Item_Product {
 		$total = wc_get_price_excluding_tax(
@@ -526,7 +519,6 @@ trait OrderEditTrait {
 	 * Each step is checked on its own, because the next save clears the error of a failed one.
 	 *
 	 * @param \WC_Order $order Saved order.
-	 * @return null|\WP_Error
 	 */
 	private function recalculate_saved_order( \WC_Order $order ): ?\WP_Error {
 		$steps = array();
@@ -560,7 +552,6 @@ trait OrderEditTrait {
 	 * @param \WC_Order $order Order.
 	 * @param array     $line  Shipping line input.
 	 * @param string    $label Name of the line in the input, such as `shipping_lines[0]`.
-	 * @return null|\WP_Error
 	 */
 	private function set_shipping_line( \WC_Order $order, array $line, string $label ): ?\WP_Error {
 		// wc_format_decimal() drops the exponent of a number such as 1e3, which changes its value.
@@ -618,7 +609,6 @@ trait OrderEditTrait {
 	 *
 	 * @param \WC_Order $order      Order.
 	 * @param string    $gateway_id Gateway ID sent by the client.
-	 * @return null|\WP_Error
 	 */
 	private static function set_payment_method( \WC_Order $order, string $gateway_id ): ?\WP_Error {
 		if ( '' !== $gateway_id && $order->get_payment_method() === $gateway_id ) {
@@ -667,7 +657,6 @@ trait OrderEditTrait {
 	 * @param \WC_Order $order Order.
 	 * @param array     $line  Product line input.
 	 * @param string    $label Name of the line in the input, such as `line_items[0]`.
-	 * @return null|\WP_Error
 	 */
 	private function add_product_line( \WC_Order $order, array $line, string $label ): ?\WP_Error {
 		$product  = wc_get_product( $line['product_id'] );
@@ -720,7 +709,6 @@ trait OrderEditTrait {
 	 * Build the error for a line that the order does not have.
 	 *
 	 * @param int $item_id Order item ID sent by the client.
-	 * @return \WP_Error
 	 */
 	private static function line_not_found( int $item_id ): \WP_Error {
 		return new \WP_Error(
@@ -733,8 +721,6 @@ trait OrderEditTrait {
 
 	/**
 	 * A number, since a woocommerce_stock_amount filter can let the store keep fractional quantities.
-	 *
-	 * @return array
 	 */
 	private static function get_line_item_quantity_input_schema(): array {
 		return array(
@@ -748,7 +734,6 @@ trait OrderEditTrait {
 	 * Refuse a quantity of 0 or below, or one the store would round, such as 1.5 where the stock amount filter keeps whole units.
 	 *
 	 * @param float $quantity Quantity sent by the client.
-	 * @return null|\WP_Error
 	 */
 	private static function check_line_item_quantity( float $quantity ): ?\WP_Error {
 		if ( $quantity > 0 && (float) wc_stock_amount( $quantity ) === $quantity ) {
@@ -768,7 +753,6 @@ trait OrderEditTrait {
 	 * Build the error for a quantity below the minimum of a product.
 	 *
 	 * @param \Exception $exception The refusal of ItemQuantityLimits, which names the product and the minimum.
-	 * @return \WP_Error
 	 */
 	private static function quantity_error( \Exception $exception ): \WP_Error {
 		return new \WP_Error( 'woocommerce_order_line_item_quantity_invalid', $exception->getMessage(), array( 'status' => 400 ) );

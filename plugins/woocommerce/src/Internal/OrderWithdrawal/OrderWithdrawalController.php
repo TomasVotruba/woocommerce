@@ -145,7 +145,6 @@ final class OrderWithdrawalController implements RegisterHooksInterface {
 	 * Register the order withdrawal query var.
 	 *
 	 * @param array $query_vars Existing query vars keyed by endpoint key.
-	 * @return array
 	 *
 	 * @since 11.1.0
 	 */
@@ -167,7 +166,6 @@ final class OrderWithdrawalController implements RegisterHooksInterface {
 	 * Order withdrawal endpoint page title.
 	 *
 	 * @param string $title Default title.
-	 * @return string
 	 *
 	 * @since 11.1.0
 	 */
@@ -179,7 +177,6 @@ final class OrderWithdrawalController implements RegisterHooksInterface {
 	 * Add the endpoint setting when the feature is enabled.
 	 *
 	 * @param array $settings Page settings.
-	 * @return array
 	 *
 	 * @since 11.1.0
 	 */

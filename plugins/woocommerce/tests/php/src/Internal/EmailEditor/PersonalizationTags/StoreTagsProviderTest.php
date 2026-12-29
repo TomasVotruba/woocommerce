@@ -153,7 +153,6 @@ class StoreTagsProviderTest extends WC_Unit_Test_Case {
 	 * Build a triggered fulfillment created email whose fulfillment covers the order at the given quantity.
 	 *
 	 * @param int $quantity Quantity fulfilled per order item.
-	 * @return \WC_Email_Customer_Fulfillment_Created
 	 */
 	private function create_fulfillment_email( int $quantity ): \WC_Email_Customer_Fulfillment_Created {
 		require_once WC_ABSPATH . 'includes/emails/class-wc-email-customer-fulfillment-created.php';

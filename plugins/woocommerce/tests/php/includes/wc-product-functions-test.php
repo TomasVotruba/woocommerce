@@ -1576,7 +1576,6 @@ class WC_Product_Functions_Tests extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $hook       Action hook name.
 	 * @param int    $product_id Product ID.
-	 * @return int
 	 */
 	private function count_pending_sale_actions( string $hook, int $product_id ): int {
 		$actions = as_get_scheduled_actions(

@@ -36,7 +36,6 @@ class CacheController implements RegisterHooksInterface {
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 * @param TaxonomyHierarchyData $taxonomy_hierarchy_data Instance of TaxonomyHierarchyData.
-	 * @return void
 	 */
 	final public function init( TaxonomyHierarchyData $taxonomy_hierarchy_data ): void {
 		$this->taxonomy_hierarchy_data = $taxonomy_hierarchy_data;

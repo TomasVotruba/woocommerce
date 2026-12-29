@@ -15,7 +15,6 @@ class WC_Tests_Cancel_Unpaid_Orders extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up test environment.
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();

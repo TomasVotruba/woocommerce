@@ -54,8 +54,6 @@ class ShippingZoneMethodDelete extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_registration_args(): array {
@@ -113,8 +111,6 @@ class ShippingZoneMethodDelete extends ActionableAbility {
 
 	/**
 	 * A delete writes no extension fields.
-	 *
-	 * @return bool
 	 */
 	protected function writes_extension_fields(): bool {
 		return false;

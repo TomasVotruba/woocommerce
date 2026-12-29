@@ -688,7 +688,6 @@ class StoreResponses {
 	 * Whether a URL carries HTTP basic-auth details. Those are credentials, so the scan does not follow a redirect to it.
 	 *
 	 * @param string $url URL.
-	 * @return bool
 	 */
 	private static function url_has_userinfo( string $url ): bool {
 		$parts = wp_parse_url( $url );
@@ -706,7 +705,6 @@ class StoreResponses {
 	 * is dropped, because a URL there can be part of it.
 	 *
 	 * @param string $url URL, or several http(s) URLs separated by ", ".
-	 * @return string
 	 */
 	public static function shareable_url( string $url ): string {
 		$url = trim( substr( $url, 0, strcspn( $url, '?#' ) ) );
@@ -739,7 +737,6 @@ class StoreResponses {
 	 * redirect from the home page to "/?auto_login=1" reads as a redirect to itself.
 	 *
 	 * @param string $url URL.
-	 * @return string
 	 */
 	private static function listed_url( string $url ): string {
 		$shared = self::shareable_url( $url );

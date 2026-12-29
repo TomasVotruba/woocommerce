@@ -31,7 +31,6 @@ class ProductReviewsQuery extends AbstractDomainAbility implements AbilityDefini
 	 * Get the ability name.
 	 *
 	 * @since 11.4.0
-	 * @return string
 	 */
 	public static function get_name(): string {
 		return 'woocommerce/product-reviews-query';
@@ -41,7 +40,6 @@ class ProductReviewsQuery extends AbstractDomainAbility implements AbilityDefini
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		$output_schema                                   = self::get_output_schema();
@@ -75,7 +73,6 @@ class ProductReviewsQuery extends AbstractDomainAbility implements AbilityDefini
 	 *
 	 * @since 11.4.0
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 */
 	public static function can_query_reviews( $input = null ): bool {
 		return (bool) wc_rest_check_product_reviews_permissions( 'read' );
@@ -83,8 +80,6 @@ class ProductReviewsQuery extends AbstractDomainAbility implements AbilityDefini
 
 	/**
 	 * Get the output schema.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		return array(
@@ -320,7 +315,6 @@ class ProductReviewsQuery extends AbstractDomainAbility implements AbilityDefini
 	 * @param array $filters Review filters.
 	 * @param int   $page Current page.
 	 * @param int   $per_page Page size.
-	 * @return \WP_Comment_Query
 	 */
 	private static function query_reviews( array $filters, int $page, int $per_page ): \WP_Comment_Query {
 		$args = array(
@@ -396,7 +390,6 @@ class ProductReviewsQuery extends AbstractDomainAbility implements AbilityDefini
 	 *
 	 * @param array $scope Product and status scope.
 	 * @param int   $matching_reviews Total matching the page filters.
-	 * @return array
 	 */
 	private static function get_rating_summary( array $scope, int $matching_reviews ): array {
 		global $wpdb;

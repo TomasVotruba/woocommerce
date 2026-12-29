@@ -143,8 +143,6 @@ class WC_REST_Order_Refunds_Controller extends WC_REST_Order_Refunds_V2_Controll
 	 * @param array           $preview Preview response data.
 	 * @param WP_REST_Request $request The request.
 	 *
-	 * @return array
-	 *
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
 	 */
 	private function add_preview_additional_fields( array $preview, $request ): array {
@@ -336,8 +334,6 @@ class WC_REST_Order_Refunds_Controller extends WC_REST_Order_Refunds_V2_Controll
 	 * DataUtils is the calculation/validation engine shared with the wc/v4
 	 * refunds endpoints; using it here keeps wc/v3 and wc/v4 refund math
 	 * identical.
-	 *
-	 * @return DataUtils
 	 */
 	private function get_data_utils(): DataUtils {
 		return wc_get_container()->get( DataUtils::class );
@@ -357,8 +353,6 @@ class WC_REST_Order_Refunds_Controller extends WC_REST_Order_Refunds_V2_Controll
 	 * endpoint is built by normalize_line_item() with an explicit status.
 	 *
 	 * @param WP_Error $error The error whose code should be prefixed.
-	 *
-	 * @return WP_Error
 	 */
 	private function prefix_error_code( WP_Error $error ): WP_Error {
 		$code = (string) $error->get_error_code();

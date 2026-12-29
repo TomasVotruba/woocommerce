@@ -22,8 +22,6 @@ class TaxClassesQuery extends AbstractDomainAbility implements AbilityDefinition
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -32,8 +30,6 @@ class TaxClassesQuery extends AbstractDomainAbility implements AbilityDefinition
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -94,7 +90,6 @@ class TaxClassesQuery extends AbstractDomainAbility implements AbilityDefinition
 	 * List tax classes.
 	 *
 	 * @param array $input Ability input.
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -118,8 +113,6 @@ class TaxClassesQuery extends AbstractDomainAbility implements AbilityDefinition
 
 	/**
 	 * Check tax settings read access, as the REST tax classes endpoint does.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.5.0
 	 */

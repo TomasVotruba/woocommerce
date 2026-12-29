@@ -49,7 +49,6 @@ trait OrderStatusPreviewTrait {
 	 * @param string    $status New status, without the wc- prefix.
 	 * @param string    $note   Status change note.
 	 * @param bool      $manual Whether the call asked for the status, so the order note names the user.
-	 * @return null|\WP_Error
 	 */
 	private static function update_status( \WC_Order $order, string $status, string $note = '', bool $manual = false ): ?\WP_Error {
 		try {

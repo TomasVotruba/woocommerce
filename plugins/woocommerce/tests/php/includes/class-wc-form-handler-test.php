@@ -1808,7 +1808,6 @@ class WC_Form_Handler_Test extends WC_Unit_Test_Case {
 	 * Create a payable order outside the email verification grace period.
 	 *
 	 * @param int $customer_id Order owner, or zero for a guest.
-	 * @return WC_Order
 	 */
 	private function create_payment_order( int $customer_id = 0 ): WC_Order {
 		$order = new WC_Order();
@@ -2213,7 +2212,6 @@ class WC_Form_Handler_Test extends WC_Unit_Test_Case {
 	 * Creates the current customer with only one saved address type.
 	 *
 	 * @param string $address_type Address type to save.
-	 * @return WC_Customer
 	 */
 	private function create_customer_with_address( string $address_type ): WC_Customer {
 		$user_id = self::factory()->user->create(
@@ -2269,7 +2267,6 @@ class WC_Form_Handler_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $target_type Address type the copy targeted.
 	 * @param string $source_type Address type the copy read from.
-	 * @return string
 	 */
 	private function get_copy_address_form_url( string $target_type, string $source_type ): string {
 		return add_query_arg( 'copy-address-from', $source_type, wc_get_endpoint_url( 'edit-address', $target_type, wc_get_page_permalink( 'myaccount' ) ) );

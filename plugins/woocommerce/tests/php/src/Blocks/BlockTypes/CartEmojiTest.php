@@ -16,8 +16,6 @@ class CartEmojiTest extends \WP_UnitTestCase {
 
 	/**
 	 * Set up the test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -29,8 +27,6 @@ class CartEmojiTest extends \WP_UnitTestCase {
 
 	/**
 	 * Tear down after test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		// Restore emoji actions.
@@ -44,7 +40,6 @@ class CartEmojiTest extends \WP_UnitTestCase {
 	 * given block, remove emoji detection script and styles.
 	 *
 	 * @param string $block_name Full block name (e.g. 'woocommerce/cart').
-	 * @return void
 	 */
 	private function simulate_disable_wp_emoji( string $block_name ): void {
 		if ( has_block( $block_name ) ) {

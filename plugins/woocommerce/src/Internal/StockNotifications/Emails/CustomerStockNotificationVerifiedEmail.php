@@ -166,8 +166,6 @@ class CustomerStockNotificationVerifiedEmail extends WC_Email {
 
 	/**
 	 * Get template args.
-	 *
-	 * @return array
 	 */
 	private function get_additional_template_args(): array {
 		$notification    = $this->object;
@@ -235,7 +233,6 @@ class CustomerStockNotificationVerifiedEmail extends WC_Email {
 	 * Prepares the email based on the notification data.
 	 *
 	 * @param Notification $notification Notification.
-	 * @return void
 	 */
 	public function prepare_email( Notification $notification ): void {
 		$this->object                         = $notification;

@@ -141,8 +141,6 @@ trait AuthorizesPushNotificationRequests {
 	 * Determines whether the request is signed with the Jetpack blog token, which
 	 * only WPCOM holds.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.2.0
 	 */
 	protected function is_signed_with_blog_token(): bool {

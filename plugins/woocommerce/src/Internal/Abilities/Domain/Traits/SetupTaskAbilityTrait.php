@@ -79,7 +79,6 @@ trait SetupTaskAbilityTrait {
 	 * Get a task as the abilities return it.
 	 *
 	 * @param Task $task Task.
-	 * @return array
 	 */
 	private static function prepare_task( Task $task ): array {
 		$item = array(
@@ -103,7 +102,6 @@ trait SetupTaskAbilityTrait {
 	 * Get the status of a task. A task that is done counts as complete, also when it was dismissed.
 	 *
 	 * @param Task $task Task.
-	 * @return string
 	 */
 	private static function get_task_status( Task $task ): string {
 		if ( $task->is_complete() ) {
@@ -115,8 +113,6 @@ trait SetupTaskAbilityTrait {
 
 	/**
 	 * Get the output schema of one task.
-	 *
-	 * @return array
 	 */
 	private static function get_task_output_schema(): array {
 		return array(
@@ -149,8 +145,6 @@ trait SetupTaskAbilityTrait {
 
 	/**
 	 * Check the same capability as the onboarding tasks REST API.
-	 *
-	 * @return bool
 	 */
 	public static function can_manage_setup_tasks(): bool {
 		return current_user_can( 'manage_woocommerce' );

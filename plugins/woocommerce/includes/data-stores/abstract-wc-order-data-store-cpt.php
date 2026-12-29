@@ -730,7 +730,6 @@ abstract class Abstract_WC_Order_Data_Store_CPT extends WC_Data_Store_WP impleme
 	 *
 	 * @param array<int,object{order_item_id:int, order_item_type:string}>    $line_items_all           Line item entries.
 	 * @param array<int,array<int,object{meta_key:string, meta_value:mixed}>> $raw_meta_data_collection Meta-entries grouped by line item id.
-	 * @return void
 	 */
 	private function prime_product_post_caches_for_order_items( array $line_items_all, array $raw_meta_data_collection ): void {
 		$product_ids = array();
@@ -1368,7 +1367,6 @@ abstract class Abstract_WC_Order_Data_Store_CPT extends WC_Data_Store_WP impleme
 	 * @since 10.7.0
 	 * @param array $order_ids  Order IDs to prime cache for.
 	 * @param array $query_vars Query vars for the query.
-	 * @return void
 	 */
 	protected function prime_refund_total_caches_for_orders( $order_ids, $query_vars ): void {
 		global $wpdb;
@@ -1502,7 +1500,6 @@ abstract class Abstract_WC_Order_Data_Store_CPT extends WC_Data_Store_WP impleme
 	 * @param string $action            The action being dispatched.
 	 * @param int    $restored_order_id The ID of the order being restored.
 	 * @param array  $args              The runtime action arguments.
-	 * @return bool
 	 */
 	private function should_suppress_transactional_email_dispatch( string $action, int $restored_order_id, array $args ): bool {
 		if ( 0 !== strpos( $action, 'woocommerce_order_status_' ) ) {
@@ -1525,8 +1522,6 @@ abstract class Abstract_WC_Order_Data_Store_CPT extends WC_Data_Store_WP impleme
 	 * @since 10.9.0
 	 *
 	 * @param list<array{0: string, 1: int, 2: string, 3: callable}> $suspended Snapshot returned by suspend_transactional_email_dispatch().
-	 *
-	 * @return void
 	 */
 	protected function restore_transactional_email_dispatch( array $suspended ): void {
 		global $wp_filter;

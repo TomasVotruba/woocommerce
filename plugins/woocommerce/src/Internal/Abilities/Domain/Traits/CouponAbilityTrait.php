@@ -27,8 +27,6 @@ trait CouponAbilityTrait {
 
 	/**
 	 * Get the schema for a single coupon in a response, with the fields extensions register on coupons.
-	 *
-	 * @return array
 	 */
 	protected static function get_coupon_output_schema(): array {
 		$schema = array(
@@ -118,8 +116,6 @@ trait CouponAbilityTrait {
 
 	/**
 	 * Get the writable coupon field schemas shared by create and update.
-	 *
-	 * @return array
 	 */
 	protected static function get_coupon_writable_properties_schema(): array {
 		return array(
@@ -198,7 +194,6 @@ trait CouponAbilityTrait {
 	 *
 	 * @param string $code      Coupon code.
 	 * @param int    $coupon_id Coupon being saved, 0 for a new coupon.
-	 * @return bool
 	 */
 	protected static function is_coupon_code_taken( string $code, int $coupon_id = 0 ): bool {
 		$query = new \WP_Query(

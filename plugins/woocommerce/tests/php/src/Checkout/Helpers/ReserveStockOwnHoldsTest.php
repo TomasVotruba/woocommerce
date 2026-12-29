@@ -399,7 +399,6 @@ class ReserveStockOwnHoldsTest extends WC_Unit_Test_Case {
 	 * @param WC_Product_Simple $product          Product whose held stock is requested.
 	 * @param int               $exclude_order_id Order already excluded by the caller.
 	 * @param int               $threshold        Own-hold exclusion threshold in minutes.
-	 * @return int
 	 */
 	private function get_held_stock_quantity_with_threshold( WC_Product_Simple $product, int $exclude_order_id, int $threshold ): int {
 		$set_threshold = static function () use ( $threshold ) {
@@ -418,7 +417,6 @@ class ReserveStockOwnHoldsTest extends WC_Unit_Test_Case {
 	 * A simple product managing a fixed quantity of stock.
 	 *
 	 * @param int $quantity Stock quantity.
-	 * @return WC_Product_Simple
 	 */
 	private function create_stock_managed_product( int $quantity ): WC_Product_Simple {
 		$product = WC_Helper_Product::create_simple_product();

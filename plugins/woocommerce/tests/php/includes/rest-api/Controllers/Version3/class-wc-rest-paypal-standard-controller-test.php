@@ -492,7 +492,6 @@ class WC_REST_Paypal_Standard_Controller_Test extends WC_REST_Unit_Test_Case {
 	 * @param int|null &$product_order_item_id The ID of the product order item that gets created.
 	 * @param string   $regular_price          The regular price of the product.
 	 * @param string   $shipping_cost          The shipping cost of the order.
-	 * @return WC_Order
 	 */
 	private function create_paypal_order( string $shipping_rate_id, string $paypal_order_id, ?int &$product_order_item_id, string $regular_price = '50', string $shipping_cost = '10' ): WC_Order {
 		$product = WC_Helper_Product::create_simple_product();
@@ -570,7 +569,6 @@ class WC_REST_Paypal_Standard_Controller_Test extends WC_REST_Unit_Test_Case {
 	/**
 	 * Get the variation of the helper variable product that has an "Any" number attribute.
 	 *
-	 * @return WC_Product_Variation
 	 * @throws Exception If the variation is not found.
 	 */
 	private function get_any_number_variation(): WC_Product_Variation {
@@ -589,7 +587,6 @@ class WC_REST_Paypal_Standard_Controller_Test extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param array $shipping_address The PayPal shipping address.
 	 * @param mixed $shipping_option  The PayPal shipping option, omitted when null.
-	 * @return WP_REST_Response
 	 */
 	private function dispatch_update_shipping( array $shipping_address, $shipping_option ): WP_REST_Response {
 		$body = array(
@@ -643,7 +640,6 @@ class WC_REST_Paypal_Standard_Controller_Test extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param WC_Order $order                 The order to get the product order item from.
 	 * @param int|null $product_order_item_id The ID of the product order item to get.
-	 * @return WC_Order_Item_Product
 	 * @throws Exception If the product order item is not found.
 	 */
 	private function get_product_order_item( WC_Order $order, ?int $product_order_item_id ): WC_Order_Item_Product {
@@ -666,7 +662,6 @@ class WC_REST_Paypal_Standard_Controller_Test extends WC_REST_Unit_Test_Case {
 	 * Get the rate id for an order shipping line.
 	 *
 	 * @param WC_Order_Item_Shipping $item The shipping line.
-	 * @return string
 	 */
 	private function get_rate_id( WC_Order_Item_Shipping $item ): string {
 		return $item->get_method_id() . ':' . $item->get_instance_id();
@@ -674,8 +669,6 @@ class WC_REST_Paypal_Standard_Controller_Test extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * A PayPal shipping address in the US.
-	 *
-	 * @return array
 	 */
 	private function get_us_address(): array {
 		return array(
@@ -688,8 +681,6 @@ class WC_REST_Paypal_Standard_Controller_Test extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * A PayPal shipping address in Canada.
-	 *
-	 * @return array
 	 */
 	private function get_canada_address(): array {
 		return array(

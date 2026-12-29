@@ -237,7 +237,6 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 	 * Create a published coupon.
 	 *
 	 * @param string $code Coupon code.
-	 * @return \WC_Coupon
 	 */
 	private function create_coupon( string $code ): \WC_Coupon {
 		$coupon = new \WC_Coupon();
@@ -252,7 +251,6 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 	 * Execute the ability and check it succeeded.
 	 *
 	 * @param array $input Ability input.
-	 * @return array
 	 */
 	private function execute( array $input ): array {
 		$result = wp_get_ability( 'woocommerce/coupon-delete' )->execute( $input );

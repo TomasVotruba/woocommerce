@@ -23,8 +23,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * Get the product create input schema.
-	 *
-	 * @return array
 	 */
 	protected static function get_product_create_input_schema(): array {
 		return self::get_product_mutation_input_schema( true );
@@ -32,8 +30,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * Get the product update input schema.
-	 *
-	 * @return array
 	 */
 	protected static function get_product_update_input_schema(): array {
 		return self::get_product_mutation_input_schema( false );
@@ -48,7 +44,6 @@ trait ProductAbilityTrait {
 	 * `woocommerce_ability_field_unsupported`, naming the fields it takes.
 	 *
 	 * @param bool $creating Whether the schema is for product-create.
-	 * @return array
 	 */
 	private static function get_product_mutation_input_schema( bool $creating ): array {
 		$configs     = self::get_supported_product_type_configs( $creating );
@@ -98,8 +93,6 @@ trait ProductAbilityTrait {
 	 * attributes with their options, and a variation takes the option it picks
 	 * for each attribute. The ability checks the shape against the type. An
 	 * update of a variation refuses `attributes` and names its parent route.
-	 *
-	 * @return array
 	 */
 	private static function get_product_input_attributes_schema(): array {
 		return array(
@@ -122,7 +115,6 @@ trait ProductAbilityTrait {
 	 * with `global: true` or an `id` is a global attribute.
 	 *
 	 * @param bool $for_variation Whether the schema is for a variation.
-	 * @return array
 	 */
 	private static function get_product_attributes_schema( bool $for_variation ): array {
 		if ( $for_variation ) {
@@ -175,8 +167,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * Get the schema of the `id` of an attribute.
-	 *
-	 * @return array
 	 */
 	private static function get_global_attribute_id_schema(): array {
 		return array(
@@ -195,7 +185,6 @@ trait ProductAbilityTrait {
 	 * as they are.
 	 *
 	 * @param bool $creating Whether the schema is for a create.
-	 * @return array
 	 */
 	private static function get_product_variations_input_schema( bool $creating ): array {
 		$properties = array();
@@ -260,7 +249,6 @@ trait ProductAbilityTrait {
 	 * Get the product type schema.
 	 *
 	 * @param array<int, string> $product_types Product types to allow.
-	 * @return array
 	 */
 	protected static function get_product_type_schema( array $product_types ): array {
 		return array(
@@ -426,7 +414,6 @@ trait ProductAbilityTrait {
 	 * Schema of an input that takes positive IDs.
 	 *
 	 * @param string $description Field description.
-	 * @return array
 	 */
 	private static function get_product_id_list_input_schema( string $description ): array {
 		return array(
@@ -589,8 +576,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * The error for a product type that the ability does not support.
-	 *
-	 * @return \WP_Error
 	 */
 	private static function get_unsupported_product_type_error(): \WP_Error {
 		return new \WP_Error(
@@ -602,8 +587,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * The error for a product type without a class.
-	 *
-	 * @return \WP_Error
 	 */
 	private static function get_invalid_product_type_error(): \WP_Error {
 		return new \WP_Error(
@@ -861,7 +844,6 @@ trait ProductAbilityTrait {
 	 *
 	 * @param int    $product_id Product or variation ID.
 	 * @param string $context    `edit` or `delete`.
-	 * @return bool
 	 */
 	protected static function check_product_permission( int $product_id, string $context ): bool {
 		if ( $product_id <= 0 ) {
@@ -908,7 +890,6 @@ trait ProductAbilityTrait {
 	 *
 	 * @param array            $input   Ability input.
 	 * @param \WC_Product|null $product The product to update, null on create.
-	 * @return null|\WP_Error
 	 */
 	protected static function check_term_assign_permission( array $input, ?\WC_Product $product ): ?\WP_Error {
 		$refused    = array();
@@ -990,7 +971,6 @@ trait ProductAbilityTrait {
 	 *
 	 * @param string               $taxonomy_name Taxonomy.
 	 * @param array<\WP_Term|null> $terms        Terms.
-	 * @return bool
 	 */
 	private static function can_assign_terms( string $taxonomy_name, array $terms ): bool {
 		$taxonomy = get_taxonomy( $taxonomy_name );
@@ -1028,7 +1008,6 @@ trait ProductAbilityTrait {
 	 *
 	 * @param \WC_Product $product Loaded product or variation.
 	 * @param string      $context `edit` or `delete`.
-	 * @return null|\WP_Error
 	 */
 	protected static function recheck_product_permission( \WC_Product $product, string $context ): ?\WP_Error {
 		// The data store clears a variation's parent ID when its post parent is not a product.
@@ -1311,7 +1290,6 @@ trait ProductAbilityTrait {
 	 * The options a variation picks, as one string to compare variations with.
 	 *
 	 * @param \WC_Product_Variation $variation Variation.
-	 * @return string
 	 */
 	private static function get_variation_combination( \WC_Product_Variation $variation ): string {
 		$attributes = $variation->get_attributes();
@@ -1569,7 +1547,6 @@ trait ProductAbilityTrait {
 	 * How an error names a variation: by its position in a list, or alone.
 	 *
 	 * @param int $position Position in the input, or 0 for a single variation.
-	 * @return string
 	 */
 	private static function get_variation_label( int $position ): string {
 		/* translators: %d: variation position in the input. */
@@ -1578,8 +1555,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * Get the error for an `attributes` input of the wrong shape.
-	 *
-	 * @return \WP_Error
 	 */
 	private static function get_invalid_product_attributes_error(): \WP_Error {
 		return new \WP_Error(
@@ -1681,7 +1656,6 @@ trait ProductAbilityTrait {
 	 *
 	 * @param \WC_Product_Variable $parent_product Parent.
 	 * @param \WC_Product          $variation      Variation.
-	 * @return bool
 	 */
 	private static function parent_route_takes_attributes( \WC_Product_Variable $parent_product, \WC_Product $variation ): bool {
 		$parent_config    = self::get_product_config_for_product( $parent_product );
@@ -1843,8 +1817,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * Get a schema-compatible pattern for sale date inputs.
-	 *
-	 * @return string
 	 */
 	private static function get_product_date_input_pattern(): string {
 		return '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}(?:[T ](?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])?)?)?$';
@@ -1881,8 +1853,6 @@ trait ProductAbilityTrait {
 	/**
 	 * Characters a GTIN input may contain. The setter would strip any other character, so the schema
 	 * refuses it instead. The pattern ends with (?![\s\S]) because $ also matches before a final newline.
-	 *
-	 * @return string
 	 */
 	private static function get_global_unique_id_input_pattern(): string {
 		return '^[' . \WC_Product::GLOBAL_UNIQUE_ID_CHARACTERS . ']*(?![\s\S])';
@@ -1890,8 +1860,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * Get a schema-compatible pattern for non-negative weight and dimension inputs.
-	 *
-	 * @return string
 	 */
 	private static function get_product_measurement_input_pattern(): string {
 		$decimal_separators = preg_quote( implode( '', self::get_product_price_decimal_separators() ), '/' );
@@ -1901,8 +1869,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * Get a schema-compatible pattern for product price inputs.
-	 *
-	 * @return string
 	 */
 	private static function get_product_price_input_pattern(): string {
 		$decimal_separators        = array_map(
@@ -1944,7 +1910,6 @@ trait ProductAbilityTrait {
 	 * Convert a WooCommerce data exception to a WordPress error.
 	 *
 	 * @param \WC_Data_Exception $exception Exception.
-	 * @return \WP_Error
 	 */
 	protected static function get_product_data_exception_error( \WC_Data_Exception $exception ): \WP_Error {
 		return new \WP_Error(
@@ -2172,8 +2137,6 @@ trait ProductAbilityTrait {
 	/**
 	 * Get the output schema of product-create and product-update: the product,
 	 * and the variations the call created or changed.
-	 *
-	 * @return array
 	 */
 	protected static function get_product_mutation_output_schema(): array {
 		$schema = self::get_entity_output_schema( 'product', self::get_product_output_schema() );
@@ -2223,7 +2186,6 @@ trait ProductAbilityTrait {
 	 * does not apply to the variation.
 	 *
 	 * @param array<string, mixed> $args Field arguments from `register_field()`.
-	 * @return bool
 	 */
 	public static function field_applies_to_variations( array $args ): bool {
 		if ( empty( $args['object_types'] ) ) {
@@ -2273,7 +2235,6 @@ trait ProductAbilityTrait {
 	 * Keep the attachment ID even when its full-size URL is unavailable.
 	 *
 	 * @param int $attachment_id Image attachment ID.
-	 * @return array|null
 	 */
 	private static function format_product_image_for_response( int $attachment_id ): ?array {
 		if ( ! $attachment_id || ! wp_attachment_is_image( $attachment_id ) ) {
@@ -2295,7 +2256,6 @@ trait ProductAbilityTrait {
 	 * Get the featured image for editing. For variations, skip display filters and parent fallback so callers can write back the stored selection.
 	 *
 	 * @param \WC_Product $product Product object.
-	 * @return int
 	 */
 	private static function get_featured_image_id_for_response( \WC_Product $product ): int {
 		return (int) $product->get_image_id( $product instanceof \WC_Product_Variation ? 'edit' : 'view' );
@@ -2315,8 +2275,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * Get the schema for a single product in a response.
-	 *
-	 * @return array
 	 */
 	protected static function get_product_output_schema(): array {
 		return ExtensibleAbilitiesRuntime::add_fields_schema( self::get_single_product_output_schema(), 'product' );
@@ -2324,8 +2282,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * Get the schema of a product in a response.
-	 *
-	 * @return array
 	 */
 	private static function get_single_product_output_schema(): array {
 		$image_schema = array(
@@ -2549,8 +2505,6 @@ trait ProductAbilityTrait {
 
 	/**
 	 * Schema of a product's terms in one taxonomy.
-	 *
-	 * @return array
 	 */
 	private static function get_product_terms_output_schema(): array {
 		return array(
@@ -2572,8 +2526,6 @@ trait ProductAbilityTrait {
 	 *
 	 * WooCommerce stock quantities can support fractional values when the
 	 * stock amount filter is configured to return non-integer amounts.
-	 *
-	 * @return string
 	 */
 	protected static function get_product_stock_quantity_schema_type(): string {
 		return wc_is_stock_amount_integer() ? 'integer' : 'number';

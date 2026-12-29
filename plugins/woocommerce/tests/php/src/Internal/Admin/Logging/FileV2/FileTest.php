@@ -16,8 +16,6 @@ use WC_Unit_Test_Case;
 class FileTest extends WC_Unit_Test_Case {
 	/**
 	 * Tear down after each test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		// Delete all created files and directories.
@@ -35,8 +33,6 @@ class FileTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_parse_path.
-	 *
-	 * @return iterable
 	 */
 	public function provide_path_data(): iterable {
 		$hash = wp_hash( 'cheddar' );

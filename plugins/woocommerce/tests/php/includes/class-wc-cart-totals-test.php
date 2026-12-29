@@ -270,8 +270,6 @@ class WC_Cart_Totals_Tests extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for coupon sorting priorities.
-	 *
-	 * @return array
 	 */
 	public function data_provider_test_coupon_sorting_preserves_priority_contract(): array {
 		return array(
@@ -478,7 +476,6 @@ class WC_Cart_Totals_Tests extends WC_Unit_Test_Case {
 	 * @param array      $coupon_data         Coupon data keyed by fixture name.
 	 * @param array      $application_order   Coupon fixture names in application order.
 	 * @param array|null $sort_priorities     Optional filtered priorities keyed by discount type.
-	 * @return array
 	 */
 	private function calculate_cart_coupon_scenario( string $product_price, string $sequential_setting, array $coupon_data, array $application_order, ?array $sort_priorities ): array {
 		update_option( 'woocommerce_calc_discounts_sequentially', $sequential_setting );

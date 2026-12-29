@@ -233,8 +233,6 @@ class Utils {
 
 	/**
 	 * How long a cart or checkout id lasts from creation, in seconds.
-	 *
-	 * @return int
 	 */
 	public static function session_lifetime(): int {
 		/**
@@ -261,7 +259,6 @@ class Utils {
 	 *
 	 * @param string $customer_id Key of the WooCommerce session the id addresses.
 	 * @param int    $expiration Unix time the id stops working.
-	 * @return string
 	 */
 	public static function session_id( string $customer_id, int $expiration ): string {
 		return JsonWebToken::create(
@@ -298,8 +295,6 @@ class Utils {
 
 	/**
 	 * Secret the cart and checkout ids are signed with.
-	 *
-	 * @return string
 	 */
 	private static function session_id_secret(): string {
 		return 'ucp@' . wp_salt();
@@ -307,8 +302,6 @@ class Utils {
 
 	/**
 	 * Whether the UCP routes are registered.
-	 *
-	 * @return bool
 	 */
 	public static function is_enabled(): bool {
 		return FeaturesUtil::feature_is_enabled( self::FEATURE_ID );
@@ -318,8 +311,6 @@ class Utils {
 	 * Whether the checkout routes are served.
 	 *
 	 * They take guest orders only and create no account, so a store that requires one serves none of them.
-	 *
-	 * @return bool
 	 */
 	public static function is_checkout_enabled(): bool {
 		return ! WC()->checkout()->is_registration_required();
@@ -333,7 +324,6 @@ class Utils {
 	 *
 	 * @param string $capability One of the CAPABILITY_* constants.
 	 * @param string $status Response status, `success` or `error`.
-	 * @return array
 	 */
 	public static function response_metadata( string $capability, string $status ): array {
 		$declarations = self::capability_declarations( self::$negotiated_version );
@@ -356,7 +346,6 @@ class Utils {
 	 * Spec and schema references for every capability the store serves, keyed by capability name.
 	 *
 	 * @param string $version UCP version the references are for.
-	 * @return array
 	 */
 	public static function capability_declarations( string $version = self::VERSION ): array {
 		// From 2026-08-25 these pages are published under `shopping/`, and the extensions under `shopping/extensions/`.
@@ -416,7 +405,6 @@ class Utils {
 	 * @param string $severity Error severity.
 	 * @param int    $status HTTP status.
 	 * @param string $path JSONPath of the offending field.
-	 * @return \WP_REST_Response
 	 */
 	public static function error_response( string $capability, string $code, string $message, string $severity, int $status, string $path = '$' ): \WP_REST_Response {
 		return new \WP_REST_Response(
@@ -502,8 +490,6 @@ class Utils {
 	 * Version the current request is served under, as settled by refuse_unsupported_version().
 	 *
 	 * @since 11.5.0
-	 *
-	 * @return string
 	 */
 	public static function negotiated_version(): string {
 		return self::$negotiated_version;
@@ -615,7 +601,6 @@ class Utils {
 	 *
 	 * @param int   $variation_id Variation id.
 	 * @param array $attributes Attribute values by `attribute_` key; only "Any" attributes are read.
-	 * @return string
 	 */
 	public static function variant_id( int $variation_id, array $attributes ): string {
 		$chosen = array();

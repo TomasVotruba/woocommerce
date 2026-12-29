@@ -387,8 +387,6 @@ class WC_Query_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for visibility-based search tests.
-	 *
-	 * @return array
 	 */
 	public function visibility_search_provider(): array {
 		return array(

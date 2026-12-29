@@ -47,8 +47,6 @@ class DeleteDraftOrders extends \WC_Unit_Test_Case {
 
 	/**
 	 * During setup create some draft orders.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		global $wpdb;

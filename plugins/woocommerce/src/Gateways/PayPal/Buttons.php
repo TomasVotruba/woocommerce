@@ -68,8 +68,6 @@ class Buttons {
 	 * Get the options for the PayPal buttons.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return array
 	 */
 	public function get_options(): array {
 		$common_options = $this->get_common_options();
@@ -85,8 +83,6 @@ class Buttons {
 	 * Get the common attributes for the PayPal JS SDK script and modules.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return array
 	 */
 	public function get_common_options(): array {
 		$intent = $this->gateway->get_option( 'paymentaction' ) === 'authorization' ? 'authorize' : 'capture';
@@ -132,8 +128,6 @@ class Buttons {
 	 * Get the page type for the PayPal buttons.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return string
 	 */
 	public function get_page_type(): string {
 		$page_type = 'checkout';
@@ -150,8 +144,6 @@ class Buttons {
 	 * Whether PayPal Buttons is enabled.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return bool
 	 */
 	public function is_enabled(): bool {
 		return $this->enabled;
@@ -162,8 +154,6 @@ class Buttons {
 	 * Limited to checkout, cart, and product pages for security.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return string
 	 */
 	public function get_current_page_for_app_switch(): string {
 		// If checkout, cart or product page, return the current page URL.

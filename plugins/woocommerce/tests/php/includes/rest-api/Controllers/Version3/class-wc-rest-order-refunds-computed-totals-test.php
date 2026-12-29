@@ -1070,8 +1070,6 @@ class WC_REST_Order_Refunds_Computed_Totals_Test extends WC_REST_Unit_Test_Case 
 
 	/**
 	 * Provide taxed and untaxed lines for the explicit refund tax validation test.
-	 *
-	 * @return array
 	 */
 	public static function provide_lines_with_and_without_tax(): array {
 		return array(
@@ -1748,7 +1746,6 @@ class WC_REST_Order_Refunds_Computed_Totals_Test extends WC_REST_Unit_Test_Case 
 	 *
 	 * @param float $unit_price Unit price.
 	 * @param int   $quantity   Quantity.
-	 * @return WC_Order
 	 */
 	private function create_order_with_product( float $unit_price, int $quantity ): WC_Order {
 		$product = WC_Helper_Product::create_simple_product();
@@ -1781,7 +1778,6 @@ class WC_REST_Order_Refunds_Computed_Totals_Test extends WC_REST_Unit_Test_Case 
 	 *
 	 * @param float $product_price Product price.
 	 * @param float $fee_total     Fee total.
-	 * @return WC_Order
 	 */
 	private function create_order_with_product_and_fee( float $product_price, float $fee_total ): WC_Order {
 		$order = $this->create_order_with_product( $product_price, 1 );
@@ -1808,7 +1804,6 @@ class WC_REST_Order_Refunds_Computed_Totals_Test extends WC_REST_Unit_Test_Case 
 	 * @param int   $quantity      Quantity.
 	 * @param int   $tax_rate_id   Tax rate ID.
 	 * @param float $tax_amount    Tax amount.
-	 * @return WC_Order
 	 */
 	private function create_order_with_product_and_tax( float $product_price, int $quantity, int $tax_rate_id, float $tax_amount ): WC_Order {
 		$product = WC_Helper_Product::create_simple_product();
@@ -1895,7 +1890,6 @@ class WC_REST_Order_Refunds_Computed_Totals_Test extends WC_REST_Unit_Test_Case 
 	 *
 	 * @param int   $order_id Order ID.
 	 * @param array $body     Request body parameters.
-	 * @return WP_REST_Response
 	 */
 	private function do_create_request( int $order_id, array $body ): WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', '/wc/v3/orders/' . $order_id . '/refunds' );

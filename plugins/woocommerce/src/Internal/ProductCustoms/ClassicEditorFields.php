@@ -20,7 +20,6 @@ final class ClassicEditorFields {
 	 * @param WC_Product      $product        Product being edited.
 	 * @param WC_Product|null $parent_product Parent product whose values a variation inherits.
 	 * @param int|null        $loop           Variation index, or null for the parent product.
-	 * @return void
 	 */
 	public function render_fields( WC_Product $product, ?WC_Product $parent_product = null, ?int $loop = null ): void {
 		$countries      = WC()->countries->get_countries();
@@ -70,7 +69,6 @@ final class ClassicEditorFields {
 	 *
 	 * @param string   $property Customs prop name.
 	 * @param int|null $loop     Variation index, or null for the parent product.
-	 * @return array
 	 */
 	private function get_field_args( string $property, ?int $loop ): array {
 		if ( null === $loop ) {
@@ -94,7 +92,6 @@ final class ClassicEditorFields {
 	 *
 	 * @param string      $description Field help text.
 	 * @param string|null $inherited   Parent value shown to the merchant, or null.
-	 * @return string
 	 */
 	private function get_help_text( string $description, ?string $inherited ): string {
 		if ( null === $inherited ) {

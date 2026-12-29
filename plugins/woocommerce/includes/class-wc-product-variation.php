@@ -731,8 +731,6 @@ class WC_Product_Variation extends WC_Product_Simple {
 	 * If "additive" flag is set, the total value is equal to sum of the effective values of the variation and the parent product.
 	 * Otherwise, if the defined value for this variation is null, the effective value is equal to the effective value of the parent product.
 	 * Otherwise, the effective value is equal to the effective value of the variation.
-	 *
-	 * @return float
 	 */
 	protected function get_cogs_total_value_core(): float {
 		if ( $this->get_cogs_value_is_additive() ) {

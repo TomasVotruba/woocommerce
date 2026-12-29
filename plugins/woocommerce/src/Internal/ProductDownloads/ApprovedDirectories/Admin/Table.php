@@ -194,8 +194,6 @@ class Table extends WP_List_Table {
 	 * Rule-is-enabled column.
 	 *
 	 * @param StoredUrl $item The approved directory information for the current row.
-	 *
-	 * @return string
 	 */
 	public function column_enabled( StoredUrl $item ): string {
 		return $item->is_enabled()
@@ -222,8 +220,6 @@ class Table extends WP_List_Table {
 	 * @param string $action       The action to be created.
 	 * @param int    $id           The ID that is the subject of the action.
 	 * @param string $nonce_action Action used to add a nonce to the URL.
-	 *
-	 * @return string
 	 */
 	public function get_action_url( string $action, int $id, string $nonce_action = 'modify_approved_directories' ): string {
 		return add_query_arg(
@@ -238,8 +234,6 @@ class Table extends WP_List_Table {
 
 	/**
 	 * Supplies the 'base' admin URL for this admin table.
-	 *
-	 * @return string
 	 */
 	public function get_base_url(): string {
 		return add_query_arg(

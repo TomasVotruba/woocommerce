@@ -45,7 +45,6 @@ class ProductWalkerTest extends \WC_Unit_Test_Case {
 	 * Create a product object without persisting data that the walker never reads.
 	 *
 	 * @param int $id Product ID.
-	 * @return WC_Product
 	 */
 	private function create_in_memory_product( int $id ): WC_Product {
 		$product = new WC_Product_Simple();

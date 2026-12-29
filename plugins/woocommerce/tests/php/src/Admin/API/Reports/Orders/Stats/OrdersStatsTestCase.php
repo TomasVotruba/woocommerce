@@ -37,7 +37,6 @@ abstract class OrdersStatsTestCase extends WC_Unit_Test_Case {
 	 * Pass a 'products' value for totals-level blocks; interval subtotals omit it.
 	 *
 	 * @param array $values Non-zero values, keyed like the get_data() totals.
-	 * @return array
 	 */
 	protected function expected_totals( array $values ): array {
 		return array_merge(
@@ -69,7 +68,6 @@ abstract class OrdersStatsTestCase extends WC_Unit_Test_Case {
 	 * @param array  $totals     The expected totals, including 'products' where applicable.
 	 * @param string $date_start Interval start, in 'Y-m-d H:i:s' format.
 	 * @param string $date_end   Interval end, in 'Y-m-d H:i:s' format.
-	 * @return array
 	 */
 	protected function expected_stats_single_interval( array $totals, string $date_start, string $date_end ): array {
 		$subtotals = $totals;

@@ -18,7 +18,6 @@ class TemplateApiController {
 	 * Returns the sender settings for the given template.
 	 *
 	 * @param array $template_data - WP_Block_Template data.
-	 * @return array
 	 */
 	public function get_template_data( $template_data ): array {
 		$template_slug = $template_data['slug'] ?? null;
@@ -62,8 +61,6 @@ class TemplateApiController {
 
 	/**
 	 * Get the schema for the template data.
-	 *
-	 * @return array
 	 */
 	public function get_template_data_schema(): array {
 		return Builder::object(

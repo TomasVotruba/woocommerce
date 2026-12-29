@@ -25,8 +25,6 @@ class MarketingChannels {
 	 *
 	 * @param MarketingChannelInterface $channel The marketing channel to register.
 	 *
-	 * @return void
-	 *
 	 * @throws Exception If the given marketing channel is already registered.
 	 */
 	public function register( MarketingChannelInterface $channel ): void {
@@ -39,8 +37,6 @@ class MarketingChannels {
 
 	/**
 	 * Unregisters all marketing channels.
-	 *
-	 * @return void
 	 */
 	public function unregister_all(): void {
 		unset( $this->registered_channels );

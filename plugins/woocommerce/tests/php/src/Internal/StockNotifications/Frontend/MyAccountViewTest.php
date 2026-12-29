@@ -54,7 +54,6 @@ class MyAccountViewTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int    $product_id Product id.
 	 * @param string $status     Notification status.
-	 * @return Notification
 	 */
 	private function create_notification( int $product_id, string $status ): Notification {
 		$notification = new Notification();

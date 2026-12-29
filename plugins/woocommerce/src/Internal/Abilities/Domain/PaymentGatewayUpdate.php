@@ -25,8 +25,6 @@ class PaymentGatewayUpdate extends AbstractDomainAbility implements AbilityDefin
 	/**
 	 * Ability ID, stable once released.
 	 *
-	 * @return string
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
@@ -35,8 +33,6 @@ class PaymentGatewayUpdate extends AbstractDomainAbility implements AbilityDefin
 
 	/**
 	 * Idempotent, shop-manager-level registration.
-	 *
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -121,8 +117,6 @@ class PaymentGatewayUpdate extends AbstractDomainAbility implements AbilityDefin
 	/**
 	 * Same check as editing a payment gateway through the REST API.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.4.0
 	 */
 	public static function can_update_payment_gateways(): bool {
@@ -135,7 +129,6 @@ class PaymentGatewayUpdate extends AbstractDomainAbility implements AbilityDefin
 	 *
 	 * @param PaymentsProviders   $providers Payment providers.
 	 * @param \WC_Payment_Gateway $gateway   Gateway to turn on.
-	 * @return \WP_Error|null
 	 */
 	private static function refuse_if_needs_setup( PaymentsProviders $providers, \WC_Payment_Gateway $gateway ): ?\WP_Error {
 		$provider = $providers->get_payment_gateway_provider_instance( $gateway->id );
@@ -294,8 +287,6 @@ class PaymentGatewayUpdate extends AbstractDomainAbility implements AbilityDefin
 
 	/**
 	 * Only the three writable fields; any other field is a schema error.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		return array(

@@ -48,7 +48,6 @@ class EventsTest extends WC_Unit_Test_Case {
 	 * Recorded HTTP requests whose URL contains the given path.
 	 *
 	 * @param string $path URL fragment to match.
-	 * @return array
 	 */
 	private function requests_to( string $path ): array {
 		return array_filter( $this->http_requests, static fn( $request ) => str_contains( $request['url'], $path ) );

@@ -11,8 +11,6 @@ namespace Automattic\WooCommerce\Internal\ProductFilters\Interfaces;
 interface FilterUrlParam {
 	/**
 	 * Get the param keys.
-	 *
-	 * @return array
 	 */
 	public function get_param_keys(): array;
 
@@ -20,7 +18,6 @@ interface FilterUrlParam {
 	 * Get the param.
 	 *
 	 * @param string $type The type of param to get.
-	 * @return array
 	 */
 	public function get_param( string $type ): array;
 }

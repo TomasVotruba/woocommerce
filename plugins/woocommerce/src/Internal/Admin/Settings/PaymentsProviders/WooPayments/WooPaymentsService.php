@@ -685,7 +685,6 @@ class WooPaymentsService {
 	 * @param string|null $source   The source for the current onboarding flow.
 	 * @param array       $context  Additional event context (e.g. reason, error code).
 	 *
-	 * @return void
 	 * @throws ApiException Always. With a dedicated error code signaling the non-recoverable failure
 	 *                      when the step completion was persisted, or with the regular client API
 	 *                      error code when it wasn't — so the client offers a retry instead of
@@ -757,8 +756,6 @@ class WooPaymentsService {
 	 *
 	 * @param string $location The location for which we are onboarding.
 	 *                         This is an ISO 3166-1 alpha-2 country code.
-	 *
-	 * @return void
 	 */
 	private function maybe_backfill_test_account_skip_marker( string $location ): void {
 		if ( ! $this->was_onboarding_step_marked_completed( self::ONBOARDING_STEP_TEST_ACCOUNT, $location ) ||
@@ -1987,8 +1984,6 @@ class WooPaymentsService {
 	 *
 	 * @param Exception $e       The caught exception.
 	 * @param string    $message The human-readable, already-escaped error message.
-	 *
-	 * @return WP_Error
 	 */
 	private function get_onboarding_client_api_exception_error( Exception $e, string $message ): WP_Error {
 		// Deliberately exclude the exception stack trace from this error data. The data is
@@ -2093,7 +2088,6 @@ class WooPaymentsService {
 	 * @param string $location The location for which we are onboarding.
 	 *                         This is an ISO 3166-1 alpha-2 country code.
 	 *
-	 * @return void
 	 * @throws ApiArgumentException If the onboarding step ID is invalid.
 	 * @throws ApiException If the extension is not active or step requirements are not met.
 	 */
@@ -2162,8 +2156,6 @@ class WooPaymentsService {
 	 * This is used to prevent certain onboarding actions to happen while others have not finished.
 	 * This is especially important for actions that modify the account (initializing it, deleting it, etc.)
 	 * These actions tend to be longer-running and we want to have backstops in place to prevent race conditions.
-	 *
-	 * @return void
 	 */
 	private function set_onboarding_lock(): void {
 		$now = $this->proxy->call_function( 'time' );
@@ -2183,8 +2175,6 @@ class WooPaymentsService {
 	 * Do NOT call it after work that runs unlocked, where another request may have taken the
 	 * lock in the meantime. Safe concurrent release would require a per-request token
 	 * (compare-and-swap), which is deferred to the broader shared-lock work.
-	 *
-	 * @return void
 	 */
 	private function clear_onboarding_lock(): void {
 		// We update rather than delete the option for performance reasons.
@@ -2939,8 +2929,6 @@ class WooPaymentsService {
 
 	/**
 	 * Check if the WooPayments plugin is active.
-	 *
-	 * @return boolean
 	 */
 	private function is_extension_active(): bool {
 		return $this->proxy->call_function( 'class_exists', '\WC_Payments' );

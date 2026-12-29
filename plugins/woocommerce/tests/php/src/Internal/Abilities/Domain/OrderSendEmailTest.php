@@ -364,7 +364,6 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 	 * Create an order with a status.
 	 *
 	 * @param string $status Order status.
-	 * @return \WC_Order
 	 */
 	private function create_order( string $status ): \WC_Order {
 		$order = \WC_Helper_Order::create_order();

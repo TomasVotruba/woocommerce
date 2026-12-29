@@ -133,8 +133,6 @@ class EditTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create an on-hold order with one item.
-	 *
-	 * @return \WC_Order
 	 */
 	private function create_order(): \WC_Order {
 		$order = OrderHelper::create_order();

@@ -29,8 +29,6 @@ class EmailStub extends \WC_Email {
 
 	/**
 	 * Get form fields.
-	 *
-	 * @return array
 	 */
 	public function get_form_fields(): array {
 		return array(
@@ -42,8 +40,6 @@ class EmailStub extends \WC_Email {
 
 	/**
 	 * Get default subject.
-	 *
-	 * @return string
 	 */
 	public function get_default_subject(): string {
 		return 'Default Subject';

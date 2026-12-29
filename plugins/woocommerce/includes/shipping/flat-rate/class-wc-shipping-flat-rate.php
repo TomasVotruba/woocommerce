@@ -334,7 +334,6 @@ class WC_Shipping_Flat_Rate extends WC_Shipping_Method {
 	 * Reject comma-grouped numbers in a cost formula, since evaluate_cost() reads every comma as a decimal point.
 	 *
 	 * @param string $value Cost formula.
-	 * @return void
 	 * @throws InvalidArgumentException If the formula contains a comma-grouped number such as 1,000.
 	 */
 	private function validate_formula_grouping( string $value ): void {

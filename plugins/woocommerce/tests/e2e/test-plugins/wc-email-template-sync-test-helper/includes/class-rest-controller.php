@@ -162,7 +162,6 @@ class REST_Controller {
 	 * then recreate a published post from the file template synchronously.
 	 *
 	 * @param WP_REST_Request $request The REST request. Expects `email_id` route parameter.
-	 * @return WP_REST_Response
 	 */
 	public function reset_post( WP_REST_Request $request ): WP_REST_Response {
 		$email_id = (string) $request->get_param( 'email_id' );
@@ -221,7 +220,6 @@ class REST_Controller {
 	 * `wp_update_post()` would be silently ignored.
 	 *
 	 * @param WP_REST_Request $request The REST request. Expects `post_id` route parameter and JSON body.
-	 * @return WP_REST_Response
 	 */
 	public function seed_meta( WP_REST_Request $request ): WP_REST_Response {
 		global $wpdb;
@@ -311,7 +309,6 @@ class REST_Controller {
 	 * List the email IDs enrolled in template sync, so a test can cover every shipped template.
 	 *
 	 * @param WP_REST_Request $request The REST request (unused).
-	 * @return WP_REST_Response
 	 */
 	public function sync_enabled_emails( WP_REST_Request $request ): WP_REST_Response {
 		unset( $request );
@@ -327,7 +324,6 @@ class REST_Controller {
 	 * assert that a save the merchant made no edits in leaves every block untouched.
 	 *
 	 * @param WP_REST_Request $request The REST request. Expects `post_id` route parameter.
-	 * @return WP_REST_Response
 	 */
 	public function merchant_edited_blocks( WP_REST_Request $request ): WP_REST_Response {
 		$post_id = (int) $request->get_param( 'post_id' );
@@ -373,7 +369,6 @@ class REST_Controller {
 	 * Read all post meta for a post. Mirrors seed-meta's response shape (without writes).
 	 *
 	 * @param WP_REST_Request $request The REST request. Expects `post_id` route parameter.
-	 * @return WP_REST_Response
 	 */
 	public function read_meta( WP_REST_Request $request ): WP_REST_Response {
 		$post_id = (int) $request->get_param( 'post_id' );
@@ -396,7 +391,6 @@ class REST_Controller {
 	 * doesn't reliably expose `content.raw` for custom post types under all auth modes.
 	 *
 	 * @param WP_REST_Request $request The REST request. Expects `post_id` route parameter.
-	 * @return WP_REST_Response
 	 */
 	public function read_post_content( WP_REST_Request $request ): WP_REST_Response {
 		$post_id = (int) $request->get_param( 'post_id' );
@@ -422,7 +416,6 @@ class REST_Controller {
 	 * (if any).
 	 *
 	 * @param WP_REST_Request $request The REST request. Expects `email_id` and `mode` params.
-	 * @return WP_REST_Response
 	 */
 	public function canonical_hash( WP_REST_Request $request ): WP_REST_Response {
 		$email_id = (string) $request->get_param( 'email_id' );
@@ -459,7 +452,6 @@ class REST_Controller {
 	 * `{ "seeds": [ { "post": <wp_insert_post args>, "meta": {key: value | null, ...} }, ... ] }`.
 	 *
 	 * @param WP_REST_Request $request The REST request.
-	 * @return WP_REST_Response
 	 */
 	public function seed_bulk( WP_REST_Request $request ): WP_REST_Response {
 		$body = $request->get_json_params();
@@ -512,7 +504,6 @@ class REST_Controller {
 	 * assertions can run immediately after this call returns.
 	 *
 	 * @param WP_REST_Request $request The REST request (unused).
-	 * @return WP_REST_Response
 	 */
 	public function trigger_sweep( WP_REST_Request $request ): WP_REST_Response {
 		unset( $request );
@@ -555,7 +546,6 @@ class REST_Controller {
 	 * because it pulls the value from the JSON body rather than sanitize_text_field.
 	 *
 	 * @param WP_REST_Request $request The REST request.
-	 * @return WP_REST_Response
 	 */
 	public function set_option( WP_REST_Request $request ): WP_REST_Response {
 		$body = $request->get_json_params();
@@ -575,7 +565,6 @@ class REST_Controller {
 	 * Delete a WordPress option. Body shape: `{ "option_name": string }`.
 	 *
 	 * @param WP_REST_Request $request The REST request.
-	 * @return WP_REST_Response
 	 */
 	public function delete_option_value( WP_REST_Request $request ): WP_REST_Response {
 		$body = $request->get_json_params();
@@ -595,7 +584,6 @@ class REST_Controller {
 	 * layer of defense.
 	 *
 	 * @param WP_REST_Request $request The REST request (unused).
-	 * @return bool
 	 */
 	public static function require_admin( WP_REST_Request $request ): bool {
 		unset( $request );

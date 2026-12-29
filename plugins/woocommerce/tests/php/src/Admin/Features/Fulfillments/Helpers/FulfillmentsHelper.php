@@ -20,8 +20,6 @@ class FulfillmentsHelper {
 	 * Call it from setUpBeforeClass(): creating tables inside a test's transaction is not allowed.
 	 * Hooks added there would stay for the whole run when the class runs first, so add them per test
 	 * with enable_fulfillments() instead.
-	 *
-	 * @return void
 	 */
 	public static function create_tables(): void {
 		$controller = wc_get_container()->get( FulfillmentsController::class );
@@ -36,8 +34,6 @@ class FulfillmentsHelper {
 	 * Call it from setUp(), after parent::setUp(): the test transaction rolls back the option and the
 	 * base tear-down removes the hooks. The shipping provider taxonomy it registers stays for the rest
 	 * of the process. The tables must already exist (see create_tables()).
-	 *
-	 * @return void
 	 */
 	public static function enable_fulfillments(): void {
 		update_option( 'woocommerce_feature_fulfillments_enabled', 'yes' );

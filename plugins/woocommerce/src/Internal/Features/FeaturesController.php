@@ -763,7 +763,6 @@ class FeaturesController {
 	 * Initialize the compatibility_info_by_feature property after all the features have been added.
 	 *
 	 * @param string|null $feature Feature ID (falls back to iterating all features).
-	 * @return void
 	 */
 	private function init_compatibility_info_by_feature( ?string $feature = null ): void {
 		foreach ( (array) ( $feature ?? array_keys( $this->features ) ) as $feature_id ) {
@@ -1057,7 +1056,6 @@ class FeaturesController {
 	 *
 	 * @internal For usage by WooCommerce core only. Backwards compatibility not guaranteed.
 	 * @since 10.1.0
-	 * @return void
 	 */
 	private function process_pending_declarations(): void {
 		if ( empty( $this->pending_declarations ) ) {
@@ -1237,8 +1235,6 @@ class FeaturesController {
 	 *
 	 * We delay adding these hooks until `init`, because both callbacks need to load our list of feature definitions,
 	 * and building that list requires translating various strings (which should not be done earlier than `init`).
-	 *
-	 * @return void
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
@@ -1811,8 +1807,6 @@ class FeaturesController {
 	 *
 	 * @see https://github.com/woocommerce/woocommerce/issues/37343
 	 *
-	 * @return void
-	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
 	public function maybe_invalidate_cached_plugin_data(): void {
@@ -1914,8 +1908,6 @@ class FeaturesController {
 
 	/**
 	 * Get the URL of the features settings page.
-	 *
-	 * @return string
 	 */
 	public function get_features_page_url(): string {
 		return admin_url( 'admin.php?page=wc-settings&tab=advanced&section=features' );

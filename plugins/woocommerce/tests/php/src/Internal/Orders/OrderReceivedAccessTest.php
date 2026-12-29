@@ -46,7 +46,6 @@ class OrderReceivedAccessTest extends WC_Unit_Test_Case {
 	 * Create a saved order with a billing email. The data store gives it an order key.
 	 *
 	 * @param int $customer_id Customer ID, or 0 for a guest order.
-	 * @return WC_Order
 	 */
 	private function create_order( int $customer_id = 0 ): WC_Order {
 		$order = new WC_Order();
@@ -61,7 +60,6 @@ class OrderReceivedAccessTest extends WC_Unit_Test_Case {
 	 * Create an order placed an hour ago, after the grace period.
 	 *
 	 * @param int $customer_id Customer ID, or 0 for a guest order.
-	 * @return WC_Order
 	 */
 	private function create_old_order( int $customer_id = 0 ): WC_Order {
 		$order = $this->create_order( $customer_id );

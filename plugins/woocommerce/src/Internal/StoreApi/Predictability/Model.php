@@ -69,8 +69,6 @@ class Model {
 
 	/**
 	 * Loads the model, with the patterns of its families of names compiled. It is loaded once per reader.
-	 *
-	 * @return array
 	 */
 	public function get(): array {
 		if ( null === $this->model ) {
@@ -165,7 +163,6 @@ class Model {
 	 * @param array  $model The model.
 	 * @param array  $entry Entry.
 	 * @param string $where A kind or a route identifier.
-	 * @return bool
 	 */
 	public function takes_part( array $model, array $entry, string $where ): bool {
 		if ( ! array_key_exists( 'in', $entry ) || in_array( $where, $entry['in'], true ) ) {
@@ -179,7 +176,6 @@ class Model {
 	 *
 	 * @param array  $model The model.
 	 * @param string $name  Name, such as "get_pa_{attribute}".
-	 * @return string|null
 	 */
 	public function family_pattern( array $model, string $name ): ?string {
 		if ( false === strpos( $name, '{' ) ) {
@@ -199,7 +195,6 @@ class Model {
 	 * @param array  $model   The model.
 	 * @param string $section Section: "hooks" or "settings".
 	 * @param string $name    Name.
-	 * @return array|null
 	 */
 	private function section_entry( array $model, string $section, string $name ): ?array {
 		if ( ! isset( $model['families'] ) ) {

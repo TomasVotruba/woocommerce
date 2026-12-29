@@ -101,8 +101,6 @@ class BlockRegistrationContext {
 	 * These are WooCommerce's own settings/status/analytics screens, which render no blocks. Only WooCommerce's
 	 * own pages are matched; core admin screens and the block/site editor are left registering. $pagenow is set
 	 * in wp-includes/vars.php before the plugins_loaded action, so it is available here.
-	 *
-	 * @return bool
 	 */
 	private function is_woocommerce_admin_page(): bool {
 		if ( ! is_admin() ) {
@@ -140,8 +138,6 @@ class BlockRegistrationContext {
 	 * Whether the request targets a WordPress endpoint that renders no block content: the favicon, robots.txt or
 	 * core XML sitemaps. The URI path is inspected directly because is_favicon()/is_robots() are unavailable this
 	 * early. WP core serves these in wp-includes/template-loader.php and the WP_Sitemaps class.
-	 *
-	 * @return bool
 	 */
 	private function is_non_rendering_path_request(): bool {
 		if ( empty( $_SERVER['REQUEST_URI'] ) ) {
@@ -175,8 +171,6 @@ class BlockRegistrationContext {
 	/**
 	 * Whether the request targets a WooCommerce-owned REST namespace other than the Store API, in either pretty
 	 * (/wp-json/<namespace>) or plain (?rest_route=/<namespace>) permalink form.
-	 *
-	 * @return bool
 	 */
 	private function is_woocommerce_rest_request(): bool {
 		if ( empty( $_SERVER['REQUEST_URI'] ) ) {

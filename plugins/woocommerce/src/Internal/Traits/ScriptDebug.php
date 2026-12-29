@@ -14,8 +14,6 @@ trait ScriptDebug {
 
 	/**
 	 * Get the script suffix based on the SCRIPT_DEBUG constant.
-	 *
-	 * @return string
 	 */
 	protected function get_script_suffix(): string {
 		return $this->is_script_debug_enabled() ? '' : '.min';
@@ -23,8 +21,6 @@ trait ScriptDebug {
 
 	/**
 	 * Check if SCRIPT_DEBUG is enabled.
-	 *
-	 * @return bool
 	 */
 	protected function is_script_debug_enabled(): bool {
 		return Constants::is_true( 'SCRIPT_DEBUG' );

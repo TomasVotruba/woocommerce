@@ -85,8 +85,6 @@ trait PushNotificationsTestTrait {
 	 * Removes new order trigger callbacks that WooCommerce registered when it booted.
 	 * Push notifications are off in tests, so the off-state marker is registered and
 	 * would otherwise mark orders before the code under test does.
-	 *
-	 * @return void
 	 */
 	protected function remove_trigger_callbacks_registered_at_boot(): void {
 		global $wp_filter;

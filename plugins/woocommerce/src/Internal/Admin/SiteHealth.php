@@ -150,7 +150,6 @@ class SiteHealth {
 	 * Get the REST API route segment for an asynchronous test.
 	 *
 	 * @param string $test_id Site Health test ID.
-	 * @return string
 	 */
 	private function get_async_test_route( string $test_id ): string {
 		return str_replace( '_', '-', $test_id );
@@ -160,7 +159,6 @@ class SiteHealth {
 	 * Run a registered WooCommerce Site Health test by ID.
 	 *
 	 * @param string $test_id Site Health test ID.
-	 * @return array
 	 */
 	public function run_test( string $test_id ): array {
 		$tests = $this->get_woocommerce_site_health_tests();
@@ -979,8 +977,6 @@ class SiteHealth {
 
 	/**
 	 * Check whether downloadable products use the "Redirect only" download method.
-	 *
-	 * @return bool
 	 */
 	private function uses_redirect_download_method(): bool {
 		return 'redirect' === get_option( 'woocommerce_file_download_method', 'force' );

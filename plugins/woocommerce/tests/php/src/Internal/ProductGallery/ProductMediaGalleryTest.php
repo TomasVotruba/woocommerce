@@ -270,7 +270,6 @@ class ProductMediaGalleryTest extends WC_Unit_Test_Case {
 	 * Get media item type and ID pairs.
 	 *
 	 * @param array $media_items Media items.
-	 * @return array
 	 */
 	private function get_media_item_summary( array $media_items ): array {
 		return array_map(
@@ -289,7 +288,6 @@ class ProductMediaGalleryTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $title     Attachment title.
 	 * @param string $mime_type Attachment MIME type.
-	 * @return int
 	 */
 	private function create_attachment( string $title, string $mime_type ): int {
 		return wp_insert_attachment(

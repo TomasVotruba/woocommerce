@@ -1072,7 +1072,6 @@ class NotificationProcessorTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int $id      The token post ID.
 	 * @param int $user_id The owning user.
-	 * @return PushToken
 	 */
 	private function create_token( int $id, int $user_id ): PushToken {
 		return new PushToken(
@@ -1102,8 +1101,6 @@ class NotificationProcessorTest extends WC_Unit_Test_Case {
 	/**
 	 * Creates a real step logger on a store that has registered tokens, so its
 	 * lines reach the spy logger.
-	 *
-	 * @return NotificationStepLogger
 	 */
 	private function create_real_step_logger(): NotificationStepLogger {
 		return new NotificationStepLogger();
@@ -1115,7 +1112,6 @@ class NotificationProcessorTest extends WC_Unit_Test_Case {
 	 * the production schedule shape rather than a hand-built fixture.
 	 *
 	 * @param Notification $notification The notification to schedule a safety net for.
-	 * @return void
 	 */
 	private function schedule_safety_net( Notification $notification ): void {
 		$store = new PendingNotificationStore();
@@ -1131,7 +1127,6 @@ class NotificationProcessorTest extends WC_Unit_Test_Case {
 	 * matched on its canonical args.
 	 *
 	 * @param Notification $notification The notification to check.
-	 * @return bool
 	 */
 	private function is_safety_net_pending( Notification $notification ): bool {
 		return as_has_scheduled_action(

@@ -22,7 +22,6 @@ class MenusController {
 	 * @internal
 	 *
 	 * @param NotificationsPage $notifications_page Notifications page.
-	 * @return void
 	 */
 	final public function init( NotificationsPage $notifications_page ): void {
 		$this->notifications_page = $notifications_page;
@@ -63,8 +62,6 @@ class MenusController {
 
 	/**
 	 * Add screen options support.
-	 *
-	 * @return void
 	 */
 	public function add_screen_options(): void {
 		$screen = get_current_screen();
@@ -127,7 +124,6 @@ class MenusController {
 	 * Add screen id to WooCommerce.
 	 *
 	 * @param array $screen_ids List of screen IDs.
-	 * @return array
 	 */
 	public static function add_screen_ids( $screen_ids ): array {
 		$screen_ids[] = 'woocommerce_page_wc-customer-stock-notifications';

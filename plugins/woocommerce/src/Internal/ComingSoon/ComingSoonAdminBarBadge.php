@@ -11,8 +11,6 @@ class ComingSoonAdminBarBadge {
 
 	/**
 	 * Check if the site visibility badge is enabled.
-	 *
-	 * @return bool
 	 */
 	private function is_badge_enabled(): bool {
 		return 'yes' === get_option( 'woocommerce_feature_site_visibility_badge_enabled', 'yes' );

@@ -582,8 +582,6 @@ class Checkout extends \WP_Test_REST_TestCase {
 
 	/**
 	 * Tax totals for a 132 catalog price with 20% base tax and 10% non-base tax, in minor units.
-	 *
-	 * @return array
 	 */
 	public static function checkout_tax_totals_provider(): array {
 		return array(
@@ -5819,7 +5817,6 @@ class Checkout extends \WP_Test_REST_TestCase {
 	 * The order's own address keeps the request from being refused for re-pricing the order.
 	 *
 	 * @param \WC_Order $order Order to pay for.
-	 * @return \WP_REST_Request
 	 */
 	private function build_pay_for_order_request( \WC_Order $order ): \WP_REST_Request {
 		$request = new \WP_REST_Request( 'POST', '/wc/store/v1/checkout/' . $order->get_id() );
@@ -5861,8 +5858,6 @@ class Checkout extends \WP_Test_REST_TestCase {
 
 	/**
 	 * Build a place order request for the current cart, as a new HTTP request would send it.
-	 *
-	 * @return \WP_REST_Request
 	 */
 	private function build_place_order_request(): \WP_REST_Request {
 		$request = $this->build_valid_post_request();
@@ -6484,7 +6479,6 @@ class Checkout extends \WP_Test_REST_TestCase {
 	 * @param string $method HTTP method.
 	 * @param string $route  Route path.
 	 * @param array  $body   Body parameters.
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_store_api_request( string $method, string $route, array $body = array() ): \WP_REST_Response {
 		$request = new \WP_REST_Request( $method, $route );
@@ -6507,7 +6501,6 @@ class Checkout extends \WP_Test_REST_TestCase {
 			 * Expose the protected check for the test.
 			 *
 			 * @param \WC_Order $order_object Order to check.
-			 * @return bool
 			 */
 			public function is_draft( $order_object ): bool {
 				return $this->is_valid_draft_order( $order_object );
@@ -6517,8 +6510,6 @@ class Checkout extends \WP_Test_REST_TestCase {
 
 	/**
 	 * Gives the customer a US shipping address and places a pending order for it from the cart.
-	 *
-	 * @return \WC_Order
 	 */
 	private function create_pending_order_for_us_customer(): \WC_Order {
 		WC()->customer->set_shipping_address_1( '123 Test St' );
@@ -6537,7 +6528,6 @@ class Checkout extends \WP_Test_REST_TestCase {
 	 * @param string $country  Country code.
 	 * @param string $postcode Postcode.
 	 * @param string $base     Shop base location.
-	 * @return \WC_Order
 	 */
 	private function create_pending_order_for_customer_without_state( string $country, string $postcode, string $base = 'US:CA' ): \WC_Order {
 		update_option( 'woocommerce_default_country', $base );
@@ -6590,7 +6580,6 @@ class Checkout extends \WP_Test_REST_TestCase {
 	 * Create an order from the cart and point the session at it, as Subscriptions does with a renewal order.
 	 *
 	 * @param string $status Order status.
-	 * @return \WC_Order
 	 */
 	private function create_session_order_from_cart( string $status ): \WC_Order {
 		WC()->cart->calculate_totals();

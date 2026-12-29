@@ -146,7 +146,6 @@ class DiagnosticMessageSniff extends AbstractFunctionParameterSniff {
 	 * Checks `call_function( 'wc_doing_it_wrong', ... )`, where every argument is shifted by one.
 	 *
 	 * @param array $parameters The call's parameters, from PassedParameters::getParameters().
-	 * @return void
 	 */
 	private function process_proxied_call( array $parameters ): void {
 		if ( ! isset( $parameters[1] ) ) {
@@ -175,7 +174,6 @@ class DiagnosticMessageSniff extends AbstractFunctionParameterSniff {
 	 *
 	 * @param array  $parameter  One parameter, from PassedParameters.
 	 * @param string $diagnostic The diagnostic function receiving it.
-	 * @return void
 	 */
 	private function flag_translations( array $parameter, string $diagnostic ): void {
 		for ( $i = $parameter['start']; $i <= $parameter['end']; $i++ ) {
@@ -201,7 +199,6 @@ class DiagnosticMessageSniff extends AbstractFunctionParameterSniff {
 	 * Determines whether a T_STRING token is a call to a global function rather than a method call.
 	 *
 	 * @param int $ptr Position of the T_STRING token.
-	 * @return bool
 	 */
 	private function is_function_call( int $ptr ): bool {
 		$next = $this->phpcsFile->findNext( Tokens::$emptyTokens, $ptr + 1, null, true );

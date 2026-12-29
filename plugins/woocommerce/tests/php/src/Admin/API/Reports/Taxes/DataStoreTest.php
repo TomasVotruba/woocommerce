@@ -106,7 +106,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 	 * @param string $rate     Tax rate percentage.
 	 * @param int    $priority Tax rate priority.
 	 * @param int    $compound Whether the rate is compound.
-	 * @return int
 	 */
 	private function insert_tax_rate( string $rate = '19', int $priority = 1, int $compound = 0 ): int {
 		return (int) WC_Tax::_insert_tax_rate(
@@ -187,7 +186,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 	 * @param string $after   Period start (GMT).
 	 * @param string $before  Period end (GMT).
 	 * @param int    $rate_id Tax rate id to scope to.
-	 * @return array
 	 */
 	private function taxes_query( string $after, string $before, int $rate_id ): array {
 		return array(
@@ -366,8 +364,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a completed DE order with two product units, a fee and shipping, all taxed.
-	 *
-	 * @return \WC_Order
 	 */
 	private function create_taxed_de_order(): \WC_Order {
 		$product = new WC_Product_Simple();
@@ -409,7 +405,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 	 * @param array  $lines       Tax lines. Each is `code`, `label`, `rate_id`, `tax_total`, and an optional `rate_percent`.
 	 * @param string $created_gmt Order creation datetime (GMT).
 	 * @param string $paid_gmt    Order payment datetime (GMT).
-	 * @return WC_Order
 	 */
 	private function seed_order_with_tax_lines( array $lines, string $created_gmt, string $paid_gmt ): WC_Order {
 		global $wpdb;
@@ -937,7 +932,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 	 * Refund the given order in full, mirroring its items and their taxes.
 	 *
 	 * @param \WC_Order $order Order to refund.
-	 * @return \WC_Order_Refund
 	 */
 	private function refund_order_in_full( \WC_Order $order ): \WC_Order_Refund {
 		$line_items = array();
@@ -1078,8 +1072,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 	/**
 	 * Four jurisdiction tax lines that all carry `rate_id = 0`, the shape produced by an
 	 * integration that calculates tax without registering its rates with WooCommerce.
-	 *
-	 * @return array
 	 */
 	private function tax_lines_sharing_a_rate_id(): array {
 		return array(
@@ -1118,7 +1110,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 	 * Read the lookup rows for an order.
 	 *
 	 * @param int $order_id Order id.
-	 * @return array
 	 */
 	private function lookup_rows( int $order_id ): array {
 		global $wpdb;
@@ -1138,7 +1129,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $after  Period start (GMT).
 	 * @param string $before Period end (GMT).
-	 * @return array
 	 */
 	private function all_taxes_query( string $after, string $before ): array {
 		return array(
@@ -1667,7 +1657,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $prefix Tax code prefix, so lines from different orders group separately.
 	 * @param int    $rate_id_base First rate id; the second line takes the next one.
-	 * @return array
 	 */
 	private function tax_lines_on_distinct_rate_ids( string $prefix, int $rate_id_base ): array {
 		return array(
@@ -1866,8 +1855,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 	/**
 	 * Tax lines of three jurisdictions, none of them backed by a row in the tax rates table,
 	 * which is the shape a rate that has since been edited or deleted leaves behind.
-	 *
-	 * @return array
 	 */
 	private function tax_lines_in_three_locations(): array {
 		return array(
@@ -1973,8 +1960,6 @@ class DataStoreTest extends WC_Unit_Test_Case {
 	/**
 	 * Tax lines whose codes hold a hyphen where the country, state, name and priority meet:
 	 * `DE-BW` is a state code in `i18n/states.php`, and a rate name can hold one too.
-	 *
-	 * @return array
 	 */
 	private function tax_lines_with_hyphenated_codes(): array {
 		return array(

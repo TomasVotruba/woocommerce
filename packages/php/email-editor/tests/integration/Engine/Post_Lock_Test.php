@@ -78,7 +78,6 @@ class Post_Lock_Test extends \Email_Editor_Integration_Test_Case {
 	 * Creates an editor and returns its ID.
 	 *
 	 * @param string $display_name The user's display name.
-	 * @return int
 	 */
 	private function create_user( string $display_name = 'Editor' ): int {
 		$user_id = self::factory()->user->create(
@@ -93,8 +92,6 @@ class Post_Lock_Test extends \Email_Editor_Integration_Test_Case {
 
 	/**
 	 * Creates a post.
-	 *
-	 * @return \WP_Post
 	 */
 	private function create_post(): \WP_Post {
 		$post = self::factory()->post->create_and_get();

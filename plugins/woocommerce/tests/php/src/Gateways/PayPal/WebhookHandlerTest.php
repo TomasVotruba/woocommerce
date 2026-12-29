@@ -35,8 +35,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Set up the test environment.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -50,8 +48,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Tear down the test environment.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		$this->webhook_handler = null;
@@ -61,8 +57,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Mock HTTP calls to PayPal endpoints in tests.
-	 *
-	 * @return array
 	 */
 	public function mock_paypal_http_response(): array {
 		return array( 'response' => array( 'code' => 200 ) );
@@ -70,8 +64,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox Processing checkout approval revokes the shipping callback credential.
-	 *
-	 * @return void
 	 */
 	public function test_process_checkout_order_approved_with_valid_data(): void {
 		$test_order = \WC_Helper_Order::create_order();
@@ -122,8 +114,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test process_checkout_order_approved skips already processed orders.
-	 *
-	 * @return void
 	 */
 	public function test_process_checkout_order_approved_skips_already_processed(): void {
 		$test_order = \WC_Helper_Order::create_order();
@@ -165,8 +155,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test process_payment_capture_completed with valid data.
-	 *
-	 * @return void
 	 */
 	public function test_process_payment_capture_completed_with_valid_data(): void {
 		$test_order = \WC_Helper_Order::create_order();
@@ -203,8 +191,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test process_payment_capture_completed skips already processed orders.
-	 *
-	 * @return void
 	 */
 	public function test_process_payment_capture_completed_skips_already_processed(): void {
 		$test_order = \WC_Helper_Order::create_order();
@@ -242,8 +228,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test process_payment_authorization_created with valid data.
-	 *
-	 * @return void
 	 */
 	public function test_process_payment_authorization_created_with_valid_data(): void {
 		$test_order = \WC_Helper_Order::create_order();
@@ -281,8 +265,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test process_payment_authorization_created skips already processed orders.
-	 *
-	 * @return void
 	 */
 	public function test_process_payment_authorization_created_skips_already_processed(): void {
 		$test_order = \WC_Helper_Order::create_order();
@@ -323,8 +305,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for get_action_url test scenarios.
-	 *
-	 * @return array
 	 */
 	public function provider_get_action_url_scenarios(): array {
 		return array(
@@ -399,7 +379,6 @@ class WebhookHandlerTest extends \WC_Unit_Test_Case {
 	 * @param array  $links    The links array.
 	 * @param string $action   The action to find.
 	 * @param mixed  $expected The expected result.
-	 * @return void
 	 */
 	public function test_get_action_url_scenarios( array $links, string $action, $expected ): void {
 		// Use reflection to test private method.

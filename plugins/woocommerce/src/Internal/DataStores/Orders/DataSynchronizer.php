@@ -222,8 +222,6 @@ class DataSynchronizer implements BatchProcessorInterface {
 
 	/**
 	 * Is the real-time data sync between old and new tables currently enabled?
-	 *
-	 * @return bool
 	 */
 	public function data_sync_is_enabled(): bool {
 		return 'yes' === get_option( self::ORDERS_DATA_SYNC_ENABLED_OPTION );
@@ -231,8 +229,6 @@ class DataSynchronizer implements BatchProcessorInterface {
 
 	/**
 	 * Get the current background data sync mode.
-	 *
-	 * @return string
 	 */
 	public function get_background_sync_mode(): string {
 		$default = $this->data_sync_is_enabled() ? self::BACKGROUND_SYNC_MODE_INTERVAL : self::BACKGROUND_SYNC_MODE_OFF;
@@ -242,8 +238,6 @@ class DataSynchronizer implements BatchProcessorInterface {
 
 	/**
 	 * Is the background data sync between old and new tables currently enabled?
-	 *
-	 * @return bool
 	 */
 	public function background_sync_is_enabled(): bool {
 		$enabled_modes = array( self::BACKGROUND_SYNC_MODE_INTERVAL, self::BACKGROUND_SYNC_MODE_CONTINUOUS );
@@ -334,8 +328,6 @@ class DataSynchronizer implements BatchProcessorInterface {
 
 	/**
 	 * Get the time interval, in seconds, between background syncs.
-	 *
-	 * @return int
 	 */
 	public function get_background_sync_interval(): int {
 		$interval = filter_var(
@@ -464,8 +456,6 @@ class DataSynchronizer implements BatchProcessorInterface {
 
 	/**
 	 * Get the total number of orders pending synchronization.
-	 *
-	 * @return int
 	 */
 	public function get_current_orders_pending_sync_count_cached(): int {
 		return $this->get_current_orders_pending_sync_count( true );

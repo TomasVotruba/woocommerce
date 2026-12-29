@@ -189,8 +189,6 @@ class Payments extends Task {
 
 	/**
 	 * Check if the WooPayments plugin is active.
-	 *
-	 * @return bool
 	 */
 	private function is_woopayments_active(): bool {
 		return class_exists( '\WC_Payments' );
@@ -198,8 +196,6 @@ class Payments extends Task {
 
 	/**
 	 * Check if the WooPayments plugin is installed.
-	 *
-	 * @return bool
 	 */
 	private function is_woopayments_installed(): bool {
 		if ( $this->is_woopayments_active() ) {
@@ -225,8 +221,6 @@ class Payments extends Task {
 
 	/**
 	 * Check if WooPayments is completely onboarded.
-	 *
-	 * @return bool
 	 */
 	private function is_woopayments_onboarded(): bool {
 		if ( ! $this->is_woopayments_active() ) {
@@ -278,8 +272,6 @@ class Payments extends Task {
 
 	/**
 	 * Check if WooPayments is onboarded and has a test [drive] account.
-	 *
-	 * @return bool
 	 */
 	private function has_woopayments_test_account(): bool {
 		if ( ! $this->is_woopayments_onboarded() ) {
@@ -320,8 +312,6 @@ class Payments extends Task {
 
 	/**
 	 * Check if the store has any enabled providers other than WooPayments.
-	 *
-	 * @return bool
 	 */
 	public function has_providers_enabled_other_than_woopayments(): bool {
 		$providers = $this->get_payments_providers();
@@ -342,8 +332,6 @@ class Payments extends Task {
 
 	/**
 	 * Check if any non-WooPayments providers need setup.
-	 *
-	 * @return bool
 	 */
 	private function has_providers_needing_setup_other_than_woopayments(): bool {
 		$providers = $this->get_payments_providers();
@@ -364,8 +352,6 @@ class Payments extends Task {
 
 	/**
 	 * Check if the store has any enabled online gateways.
-	 *
-	 * @return bool
 	 */
 	private function has_online_gateways(): bool {
 		$providers = $this->get_payments_providers();

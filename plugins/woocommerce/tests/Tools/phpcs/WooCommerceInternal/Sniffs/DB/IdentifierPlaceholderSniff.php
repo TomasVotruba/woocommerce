@@ -55,7 +55,6 @@ class IdentifierPlaceholderSniff implements Sniff {
 	 *
 	 * @param File $phpcs_file The file being scanned.
 	 * @param int  $stack_ptr  The position of the current token in the stack.
-	 * @return void
 	 */
 	public function process( File $phpcs_file, $stack_ptr ): void {
 		$tokens  = $phpcs_file->getTokens();
@@ -88,7 +87,6 @@ class IdentifierPlaceholderSniff implements Sniff {
 	 *
 	 * @param File $phpcs_file The file being scanned.
 	 * @param int  $stack_ptr  The position of the string token.
-	 * @return bool
 	 */
 	private function is_within_prepare_call( File $phpcs_file, int $stack_ptr ): bool {
 		$tokens = $phpcs_file->getTokens();
@@ -117,7 +115,6 @@ class IdentifierPlaceholderSniff implements Sniff {
 	 *
 	 * @param File $phpcs_file The file being scanned.
 	 * @param int  $stack_ptr  The position of the string token.
-	 * @return bool
 	 */
 	private function has_identifier_placeholder_guard( File $phpcs_file, int $stack_ptr ): bool {
 		$tokens = $phpcs_file->getTokens();

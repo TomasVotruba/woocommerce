@@ -90,8 +90,6 @@ class FileExporter {
 	 * Send HTTP headers at the beginning of a file.
 	 *
 	 * Modeled on WC_CSV_Exporter::send_headers().
-	 *
-	 * @return void
 	 */
 	private function send_headers(): void {
 		header( 'Content-Type: text/plain; charset=utf-8' );
@@ -102,8 +100,6 @@ class FileExporter {
 
 	/**
 	 * Send the contents of the file.
-	 *
-	 * @return void
 	 */
 	private function send_contents(): void {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- No suitable alternative.
@@ -125,8 +121,6 @@ class FileExporter {
 
 	/**
 	 * Get the name of the file that will be sent to the browser.
-	 *
-	 * @return string
 	 */
 	private function get_filename(): string {
 		if ( $this->alternate_filename ) {

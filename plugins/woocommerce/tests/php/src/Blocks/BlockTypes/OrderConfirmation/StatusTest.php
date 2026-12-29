@@ -238,7 +238,6 @@ class StatusTest extends WC_Unit_Test_Case {
 	 * Create a failed order for a block test.
 	 *
 	 * @param string $payment_method Payment method ID.
-	 * @return WC_Order
 	 */
 	private function create_failed_order( string $payment_method = '' ): WC_Order {
 		$order = new WC_Order();
@@ -256,7 +255,6 @@ class StatusTest extends WC_Unit_Test_Case {
 	 * Render a failed order with full permissions.
 	 *
 	 * @param WC_Order $order Order to render.
-	 * @return string
 	 */
 	private function render_failed_order( WC_Order $order ): string {
 		$sut = new class() extends StatusBlock {

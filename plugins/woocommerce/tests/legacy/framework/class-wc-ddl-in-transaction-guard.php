@@ -86,8 +86,6 @@ final class WC_DDL_In_Transaction_Guard {
 
 	/**
 	 * Whether undeclared commits fail the test, rather than only being reported.
-	 *
-	 * @return bool
 	 */
 	public static function is_enforcing(): bool {
 		return self::MODE_ENFORCE === self::$mode;
@@ -218,7 +216,6 @@ final class WC_DDL_In_Transaction_Guard {
 	 *
 	 * @param PHPUnit\Framework\TestCase $test The test about to run.
 	 * @param string                     $name 'Class::method'.
-	 * @return bool
 	 * @throws RuntimeException When the annotation has no reason.
 	 */
 	private static function declares_ddl( PHPUnit\Framework\TestCase $test, string $name ): bool {
@@ -239,7 +236,6 @@ final class WC_DDL_In_Transaction_Guard {
 	 * Whether a test is allowlisted, exactly or by class wildcard.
 	 *
 	 * @param string $test 'Class::method'.
-	 * @return bool
 	 */
 	private static function is_allowed( string $test ): bool {
 		if ( isset( self::$allowlist[ $test ] ) ) {

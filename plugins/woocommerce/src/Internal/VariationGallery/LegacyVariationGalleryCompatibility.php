@@ -26,8 +26,6 @@ class LegacyVariationGalleryCompatibility implements RegisterHooksInterface {
 
 	/**
 	 * Get the internal meta key used to mark legacy fallback as disabled.
-	 *
-	 * @return string
 	 */
 	public static function get_core_managed_meta_key(): string {
 		return self::LEGACY_FALLBACK_DISABLED_META_KEY;
@@ -37,7 +35,6 @@ class LegacyVariationGalleryCompatibility implements RegisterHooksInterface {
 	 * Mark a variation as managed by core so legacy fallback stops applying.
 	 *
 	 * @param WC_Product_Variation $variation Variation managed by core.
-	 * @return void
 	 */
 	public static function mark_core_managed( WC_Product_Variation $variation ): void {
 		if ( ! metadata_exists( 'post', $variation->get_id(), self::LEGACY_META_KEY ) ) {
@@ -51,7 +48,6 @@ class LegacyVariationGalleryCompatibility implements RegisterHooksInterface {
 	 * Mark a variation ID as managed by core so legacy fallback stops applying.
 	 *
 	 * @param int $variation_id Variation ID managed by core.
-	 * @return void
 	 */
 	public static function mark_variation_id_core_managed( int $variation_id ): void {
 		if ( ! metadata_exists( 'post', $variation_id, self::LEGACY_META_KEY ) ) {
@@ -65,7 +61,6 @@ class LegacyVariationGalleryCompatibility implements RegisterHooksInterface {
 	 * Determine whether a variation ID is already managed by core.
 	 *
 	 * @param int $variation_id Variation ID.
-	 * @return bool
 	 */
 	public static function is_variation_id_core_managed( int $variation_id ): bool {
 		return metadata_exists( 'post', $variation_id, self::LEGACY_FALLBACK_DISABLED_META_KEY );

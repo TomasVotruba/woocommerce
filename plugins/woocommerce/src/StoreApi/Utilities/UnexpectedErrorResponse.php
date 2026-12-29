@@ -25,7 +25,6 @@ final class UnexpectedErrorResponse {
 	 * @param \Throwable  $error           Unexpected engine failure.
 	 * @param string      $failure_context Context in which the failure occurred.
 	 * @param string|null $public_message  Message shown to clients without debug access.
-	 * @return WP_Error
 	 */
 	public static function create( \Throwable $error, string $failure_context, ?string $public_message = null ): WP_Error {
 		$log_message = sprintf(
@@ -99,8 +98,6 @@ final class UnexpectedErrorResponse {
 
 	/**
 	 * Whether the current request may receive the failure message and class.
-	 *
-	 * @return bool
 	 */
 	private static function can_expose_details(): bool {
 		/**

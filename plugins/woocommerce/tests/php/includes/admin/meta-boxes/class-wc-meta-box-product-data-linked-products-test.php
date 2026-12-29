@@ -251,7 +251,6 @@ class WC_Meta_Box_Product_Data_Linked_Products_Test extends WC_Unit_Test_Case {
 	 * Render the classic upsell template for a product.
 	 *
 	 * @param WC_Product $main Main product.
-	 * @return string
 	 */
 	private function render_upsells( WC_Product $main ): string {
 		$GLOBALS['post']    = get_post( $main->get_id() ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Classic template setup requires the product post global.
@@ -293,7 +292,6 @@ class WC_Meta_Box_Product_Data_Linked_Products_Test extends WC_Unit_Test_Case {
 	 * Capture output while restoring the caller's output-buffer depth on failure.
 	 *
 	 * @param callable(): void $callback Renderer.
-	 * @return string
 	 */
 	private function capture_output( callable $callback ): string {
 		$buffer_level = ob_get_level();

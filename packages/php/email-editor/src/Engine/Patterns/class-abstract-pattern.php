@@ -69,8 +69,6 @@ abstract class Abstract_Pattern {
 
 	/**
 	 * Get name of the pattern.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string {
 		return $this->name;
@@ -78,8 +76,6 @@ abstract class Abstract_Pattern {
 
 	/**
 	 * Get namespace of the pattern.
-	 *
-	 * @return string
 	 */
 	public function get_namespace(): string {
 		return $this->namespace;
@@ -87,8 +83,6 @@ abstract class Abstract_Pattern {
 
 	/**
 	 * Return properties of the pattern.
-	 *
-	 * @return array
 	 */
 	public function get_properties(): array {
 		return array(
@@ -107,22 +101,16 @@ abstract class Abstract_Pattern {
 
 	/**
 	 * Get content.
-	 *
-	 * @return string
 	 */
 	abstract protected function get_content(): string;
 
 	/**
 	 * Get title.
-	 *
-	 * @return string
 	 */
 	abstract protected function get_title(): string;
 
 	/**
 	 * Get description.
-	 *
-	 * @return string
 	 */
 	protected function get_description(): string {
 		return '';

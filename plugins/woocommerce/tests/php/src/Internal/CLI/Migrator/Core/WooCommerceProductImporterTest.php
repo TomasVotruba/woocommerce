@@ -133,7 +133,6 @@ class WooCommerceProductImporterTest extends \WC_Unit_Test_Case {
 	 * Build a unique importer-owned image URL.
 	 *
 	 * @param string $suffix Filename suffix.
-	 * @return string
 	 */
 	private function get_image_url( string $suffix ): string {
 		return 'https://example.com/' . $this->image_filename_prefix . '-' . $suffix . '.png';

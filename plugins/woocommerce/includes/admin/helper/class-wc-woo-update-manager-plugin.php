@@ -30,8 +30,6 @@ class WC_Woo_Update_Manager_Plugin {
 
 	/**
 	 * Loads the class, runs on init.
-	 *
-	 * @return void
 	 */
 	public static function load(): void {
 		add_action( 'admin_notices', array( __CLASS__, 'show_woo_update_manager_install_notice' ) );
@@ -39,8 +37,6 @@ class WC_Woo_Update_Manager_Plugin {
 
 	/**
 	 * Check if the Woo Update Manager plugin is active.
-	 *
-	 * @return bool
 	 */
 	public static function is_plugin_active(): bool {
 		return is_plugin_active_for_network( self::WOO_UPDATE_MANAGER_PLUGIN_MAIN_FILE ) || is_plugin_active( self::WOO_UPDATE_MANAGER_PLUGIN_MAIN_FILE );
@@ -48,8 +44,6 @@ class WC_Woo_Update_Manager_Plugin {
 
 	/**
 	 * Check if the Woo Update Manager plugin is installed.
-	 *
-	 * @return bool
 	 */
 	public static function is_plugin_installed(): bool {
 		return file_exists( WP_PLUGIN_DIR . '/' . self::WOO_UPDATE_MANAGER_PLUGIN_MAIN_FILE );
@@ -57,8 +51,6 @@ class WC_Woo_Update_Manager_Plugin {
 
 	/**
 	 * Generate the URL to install the Woo Update Manager plugin.
-	 *
-	 * @return string
 	 */
 	public static function generate_install_url(): string {
 		$install_url = WC_Helper::get_install_base_url() . self::WOO_UPDATE_MANAGER_SLUG . '/';
@@ -73,7 +65,6 @@ class WC_Woo_Update_Manager_Plugin {
 	 * @internal
 	 * @since 11.4.0
 	 * @param string $url URL to check, usually the home URL.
-	 * @return bool
 	 */
 	public static function is_local_url( string $url ): bool {
 		$host = rtrim( strtolower( trim( (string) wp_parse_url( $url, PHP_URL_HOST ), '[]' ) ), '.' );
@@ -110,7 +101,6 @@ class WC_Woo_Update_Manager_Plugin {
 	 *
 	 * @internal
 	 * @since 11.4.0
-	 * @return bool
 	 */
 	public static function needs_manual_install(): bool {
 		if ( ! self::is_local_url( home_url() ) ) {
@@ -137,8 +127,6 @@ class WC_Woo_Update_Manager_Plugin {
 
 	/**
 	 * Show a notice on the WC admin pages to install or activate the Woo Update Manager plugin.
-	 *
-	 * @return void
 	 */
 	public static function show_woo_update_manager_install_notice(): void {
 		if ( ! current_user_can( 'install_plugins' ) ) {
@@ -176,8 +164,6 @@ class WC_Woo_Update_Manager_Plugin {
 
 	/**
 	 * Check if the installation notice has been dismissed.
-	 *
-	 * @return bool
 	 */
 	protected static function install_admin_notice_dismissed(): bool {
 		return get_user_meta( get_current_user_id(), 'dismissed_woo_updater_not_installed_notice', true );
@@ -185,8 +171,6 @@ class WC_Woo_Update_Manager_Plugin {
 
 	/**
 	 * Check if the activation notice has been dismissed.
-	 *
-	 * @return bool
 	 */
 	protected static function activate_admin_notice_dismissed(): bool {
 		return get_user_meta( get_current_user_id(), 'dismissed_woo_updater_not_activated_notice', true );

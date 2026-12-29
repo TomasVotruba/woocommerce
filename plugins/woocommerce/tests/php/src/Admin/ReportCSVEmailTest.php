@@ -28,7 +28,6 @@ class ReportCSVEmailTest extends WC_Unit_Test_Case {
 	 * Build an email addressed at a generated export.
 	 *
 	 * @param string $date_range Optional. Date range the report covers, formatted for display.
-	 * @return ReportCSVEmail
 	 */
 	private function create_email( string $date_range = '' ): ReportCSVEmail {
 		$email = new ReportCSVEmail();
@@ -161,7 +160,6 @@ class ReportCSVEmailTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $date_range  Optional. Date range the report covers, formatted for display.
 	 * @param string $report_type Optional. Report type being exported.
-	 * @return string
 	 */
 	private function trigger_and_get_subject( string $date_range = '', string $report_type = 'orders' ): string {
 		$user_id = $this->factory->user->create( array( 'role' => 'administrator' ) );

@@ -20,8 +20,6 @@ class WC_Settings_Payment_Gateways_Test extends WC_Settings_Unit_Test_Case {
 
 	/**
 	 * Setup test case.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -200,7 +198,6 @@ class WC_Settings_Payment_Gateways_Test extends WC_Settings_Unit_Test_Case {
 	 * Build a registered payment settings section.
 	 *
 	 * @param string $section_id Section id.
-	 * @return SettingsSectionInterface
 	 */
 	private function get_registered_payment_section( string $section_id ): SettingsSectionInterface {
 		return new class( $section_id ) extends SettingsSection {
@@ -222,8 +219,6 @@ class WC_Settings_Payment_Gateways_Test extends WC_Settings_Unit_Test_Case {
 
 			/**
 			 * Get the parent page id.
-			 *
-			 * @return string
 			 */
 			public function get_parent_page_id(): string {
 				return WC_Settings_Payment_Gateways::TAB_NAME;
@@ -231,8 +226,6 @@ class WC_Settings_Payment_Gateways_Test extends WC_Settings_Unit_Test_Case {
 
 			/**
 			 * Get the section id.
-			 *
-			 * @return string
 			 */
 			public function get_id(): string {
 				return $this->section_id;
@@ -240,8 +233,6 @@ class WC_Settings_Payment_Gateways_Test extends WC_Settings_Unit_Test_Case {
 
 			/**
 			 * Get the section label.
-			 *
-			 * @return string
 			 */
 			public function get_label(): string {
 				return 'Registered payment section';
@@ -251,7 +242,6 @@ class WC_Settings_Payment_Gateways_Test extends WC_Settings_Unit_Test_Case {
 			 * Get legacy settings.
 			 *
 			 * @param WC_Settings_Page $parent_page Parent settings page.
-			 * @return array
 			 */
 			public function get_settings( WC_Settings_Page $parent_page ): array {
 				return array(

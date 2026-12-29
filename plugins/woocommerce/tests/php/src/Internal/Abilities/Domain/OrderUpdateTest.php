@@ -571,7 +571,6 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 	 * Run order-update and check it succeeded.
 	 *
 	 * @param array $input Ability input.
-	 * @return array
 	 */
 	private function execute( array $input ): array {
 		$result = wp_get_ability( 'woocommerce/order-update' )->execute( $input );
@@ -1213,7 +1212,6 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 	 * Run order-update and check it was refused.
 	 *
 	 * @param array $input Ability input.
-	 * @return \WP_Error
 	 */
 	private function execute_error( array $input ): \WP_Error {
 		$result = wp_get_ability( 'woocommerce/order-update' )->execute( $input );

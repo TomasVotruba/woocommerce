@@ -73,8 +73,6 @@ class FulfillmentOrderLockTest extends WC_Unit_Test_Case {
 
 	/**
 	 * The private static property that holds the retry delay of the lock class.
-	 *
-	 * @return \ReflectionProperty
 	 */
 	private function retry_delay_property(): \ReflectionProperty {
 		$property = new \ReflectionProperty( FulfillmentOrderLock::class, 'retry_delay' );
@@ -137,7 +135,6 @@ class FulfillmentOrderLockTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $query SQL query.
 	 * @param string $verb  First word of the statement.
-	 * @return bool
 	 */
 	private static function is_lock_statement( string $query, string $verb ): bool {
 		return 0 === strpos( $query, $verb ) && false !== strpos( $query, self::LOCK_NAME );

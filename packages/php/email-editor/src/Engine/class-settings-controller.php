@@ -51,8 +51,6 @@ class Settings_Controller {
 
 	/**
 	 * Get the settings for the email editor.
-	 *
-	 * @return array
 	 */
 	public function get_settings(): array {
 		$this->init_iframe_assets();
@@ -125,8 +123,6 @@ class Settings_Controller {
 
 	/**
 	 * Returns the width of the layout without padding.
-	 *
-	 * @return string
 	 */
 	public function get_layout_width_without_padding(): string {
 		$styles = $this->get_email_styles();
@@ -141,7 +137,6 @@ class Settings_Controller {
 	 * Parse styles string to array.
 	 *
 	 * @param string $styles Styles string.
-	 * @return array
 	 */
 	public function parse_styles_to_array( string $styles ): array {
 		$styles        = explode( ';', $styles );
@@ -159,7 +154,6 @@ class Settings_Controller {
 	 * Returns float number parsed from string with pixels.
 	 *
 	 * @param string $value Value with pixels.
-	 * @return float
 	 */
 	public function parse_number_from_string_with_pixels( string $value ): float {
 		return (float) str_replace( 'px', '', $value );
@@ -167,8 +161,6 @@ class Settings_Controller {
 
 	/**
 	 * Returns the theme.
-	 *
-	 * @return \WP_Theme_JSON
 	 */
 	public function get_theme(): \WP_Theme_JSON {
 		return $this->theme_controller->get_theme();
@@ -178,7 +170,6 @@ class Settings_Controller {
 	 * Translate slug to font size.
 	 *
 	 * @param string $font_size Font size slug.
-	 * @return string
 	 */
 	public function translate_slug_to_font_size( string $font_size ): string {
 		return $this->theme_controller->translate_slug_to_font_size( $font_size );
@@ -231,8 +222,6 @@ class Settings_Controller {
 
 	/**
 	 * Method to initialize iframe assets.
-	 *
-	 * @return void
 	 */
 	private function init_iframe_assets(): void {
 		if ( ! empty( $this->iframe_assets ) ) {

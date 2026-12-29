@@ -51,7 +51,6 @@ final class ProductFeed implements RegisterHooksInterface {
 	 *
 	 * @since 10.5.0
 	 * @param IntegrationInterface $integration The integration to register.
-	 * @return void
 	 */
 	public function register_integration( IntegrationInterface $integration ): void {
 		$this->integration_registry->register_integration( $integration );

@@ -43,8 +43,6 @@ class COTMigrationUtilTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Restore the COT state after the test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		OrderHelper::toggle_cot_feature_and_usage( $this->prev_cot_state );

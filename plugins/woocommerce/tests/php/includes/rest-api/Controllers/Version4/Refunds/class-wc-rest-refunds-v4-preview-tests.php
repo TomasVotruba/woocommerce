@@ -642,7 +642,6 @@ class WC_REST_Refunds_V4_Preview_Tests extends WC_REST_Unit_Test_Case {
 			 *
 			 * @param \WC_Order $order      Ignored.
 			 * @param array     $line_items Ignored.
-			 * @return array
 			 * @throws \InvalidArgumentException Always.
 			 */
 			public function build_refund_preview( \WC_Order $order, array $line_items ): array {
@@ -1911,7 +1910,6 @@ class WC_REST_Refunds_V4_Preview_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param float $unit_price Product price per unit.
 	 * @param int   $quantity   Quantity.
-	 * @return WC_Order
 	 */
 	private function create_order_with_product( float $unit_price, int $quantity ): WC_Order {
 		$product = WC_Helper_Product::create_simple_product();
@@ -1944,7 +1942,6 @@ class WC_REST_Refunds_V4_Preview_Tests extends WC_REST_Unit_Test_Case {
 	 * Create a completed order with a single shipping line.
 	 *
 	 * @param float $total Shipping total.
-	 * @return WC_Order
 	 */
 	private function create_order_with_shipping( float $total ): WC_Order {
 		$order    = wc_create_order();
@@ -1970,7 +1967,6 @@ class WC_REST_Refunds_V4_Preview_Tests extends WC_REST_Unit_Test_Case {
 	 * Create a completed order with a single fee line.
 	 *
 	 * @param float $total Fee total.
-	 * @return WC_Order
 	 */
 	private function create_order_with_fee( float $total ): WC_Order {
 		$order = wc_create_order();
@@ -1999,7 +1995,6 @@ class WC_REST_Refunds_V4_Preview_Tests extends WC_REST_Unit_Test_Case {
 	 * @param int   $quantity      Quantity.
 	 * @param int   $tax_rate_id   Tax rate ID.
 	 * @param float $tax_amount    Tax amount.
-	 * @return WC_Order
 	 */
 	private function create_order_with_product_and_tax( float $product_price, int $quantity, int $tax_rate_id, float $tax_amount ): WC_Order {
 		$product = WC_Helper_Product::create_simple_product();
@@ -2083,7 +2078,6 @@ class WC_REST_Refunds_V4_Preview_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param int   $order_id   Order ID.
 	 * @param array $line_items Line items array.
-	 * @return WP_REST_Response
 	 */
 	private function do_preview_request( int $order_id, array $line_items ): WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', '/wc/v4/refunds/preview' );

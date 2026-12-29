@@ -19,7 +19,6 @@ class SettingsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * Get the ability name.
 	 *
 	 * @since 11.4.0
-	 * @return string
 	 */
 	public static function get_name(): string {
 		return 'woocommerce/settings-query';
@@ -29,7 +28,6 @@ class SettingsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * Register the settings read.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -167,7 +165,6 @@ class SettingsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 *
 	 * @since 11.4.0
 	 * @param array $setting Field from get_group_fields().
-	 * @return bool
 	 */
 	public static function is_readable( array $setting ): bool {
 		return is_array( $setting['abilities'] ?? null ) && true === ( $setting['abilities']['read'] ?? false ) && 'password' !== $setting['type'];
@@ -178,7 +175,6 @@ class SettingsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 *
 	 * @since 11.4.0
 	 * @param array $setting Field from get_group_fields().
-	 * @return bool
 	 */
 	public static function has_supplied_value( array $setting ): bool {
 		return isset( $setting['fixed_value'] ) || isset( $setting['value'] );
@@ -189,7 +185,6 @@ class SettingsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 *
 	 * @since 11.4.0
 	 * @param array $setting Field from get_group_fields().
-	 * @return string|null
 	 */
 	public static function get_option_name( array $setting ): ?string {
 		$key = $setting['option_key'] ?? null;
@@ -231,8 +226,6 @@ class SettingsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get collection filters.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		return array(
@@ -272,7 +265,6 @@ class SettingsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * Permit scalar values, scalar lists and the closed retention-period shape.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_value_schema(): array {
 		$scalar = array(
@@ -310,8 +302,6 @@ class SettingsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the settings collection schema.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		$schema                          = self::get_collection_output_schema(

@@ -84,8 +84,6 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * The private static property that holds the retry delay of the order lock.
-	 *
-	 * @return \ReflectionProperty
 	 */
 	private function lock_retry_delay_property(): \ReflectionProperty {
 		$property = new \ReflectionProperty( FulfillmentOrderLock::class, 'retry_delay' );
@@ -143,7 +141,6 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 	 * Write the given CSV content to a temp file and return its path.
 	 *
 	 * @param string $content CSV content.
-	 * @return string
 	 */
 	private function make_csv( string $content ): string {
 		$path = wp_tempnam( 'wc-fulfillments-import-' );

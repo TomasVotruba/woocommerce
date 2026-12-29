@@ -159,7 +159,6 @@ class ModelCoverageTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param array|null    $model The model; the model file by default.
 	 * @param \WC_Cart|null $cart  The cart; the bootstrap cart by default.
-	 * @return array
 	 */
 	private function answer( ?array $model = null, ?\WC_Cart $cart = null ): array {
 		$service = new PredictableValues();
@@ -183,8 +182,6 @@ class ModelCoverageTest extends \WC_Unit_Test_Case {
 
 				/**
 				 * The model.
-				 *
-				 * @return array
 				 */
 				public function get(): array {
 					return null === $this->data ? parent::get() : $this->compile( $this->data );
@@ -251,7 +248,6 @@ class ModelCoverageTest extends \WC_Unit_Test_Case {
 	 * A member of a family of names, or the name itself.
 	 *
 	 * @param string $name Name.
-	 * @return string
 	 */
 	private function sample( string $name ): string {
 		return strtr( $name, self::SAMPLES );
@@ -277,7 +273,6 @@ class ModelCoverageTest extends \WC_Unit_Test_Case {
 	 * Sorts kind => values.
 	 *
 	 * @param array $per_kind Kind => values.
-	 * @return array
 	 */
 	private function normalize( array $per_kind ): array {
 		ksort( $per_kind );
@@ -288,7 +283,6 @@ class ModelCoverageTest extends \WC_Unit_Test_Case {
 	 * A sorted copy of a list.
 	 *
 	 * @param array $names List.
-	 * @return array
 	 */
 	private function sorted( array $names ): array {
 		sort( $names );

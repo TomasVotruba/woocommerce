@@ -77,8 +77,6 @@ class WC_Admin_Tests_Admin_Helper extends WC_Unit_Test_Case {
 
 	/**
 	 * Initialize environment for tests by creating a simple product.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -103,8 +101,6 @@ class WC_Admin_Tests_Admin_Helper extends WC_Unit_Test_Case {
 
 	/**
 	 * Clean up environment for tests by deleting the simple product.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		$direct_update_mode = get_option( 'woocommerce_attribute_lookup_direct_updates' );

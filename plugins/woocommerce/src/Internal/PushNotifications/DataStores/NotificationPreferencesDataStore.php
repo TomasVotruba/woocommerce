@@ -77,8 +77,6 @@ class NotificationPreferencesDataStore {
 	 * @param int   $user_id  The user ID.
 	 * @param array $envelope The envelope to persist (must have `schema_version` and `preferences` keys).
 	 *
-	 * @return void
-	 *
 	 * @throws WC_Data_Exception When the user meta write fails for a non-no-op reason.
 	 *
 	 * @since 10.8.0

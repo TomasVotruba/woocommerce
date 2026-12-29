@@ -29,7 +29,6 @@ class WC_REST_Orders_V4_Can_Be_Refunded_Test extends WC_REST_Unit_Test_Case {
 	 * Filter callback to add the rest-api-v4 feature.
 	 *
 	 * @param array $features Features array.
-	 * @return array
 	 */
 	public static function add_v4_feature( array $features ): array {
 		$features[] = 'rest-api-v4';
@@ -73,7 +72,6 @@ class WC_REST_Orders_V4_Can_Be_Refunded_Test extends WC_REST_Unit_Test_Case {
 	 * Helper to create an order with a product line item.
 	 *
 	 * @param string $status Order status.
-	 * @return WC_Order
 	 */
 	private function create_order_with_product( string $status = 'completed' ): WC_Order {
 		$product = WC_Helper_Product::create_simple_product( true, array( 'regular_price' => '10.00' ) );

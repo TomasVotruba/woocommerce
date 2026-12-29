@@ -312,7 +312,6 @@ class LegacySelect2UsageTrackerTest extends WC_Unit_Test_Case {
 			 *
 			 * @param string                $event_name Event name.
 			 * @param array<string, string> $properties Event properties.
-			 * @return void
 			 */
 			protected function record_frontend_event( string $event_name, array $properties ): void {
 				$this->recorded_frontend_events[] = array(
@@ -323,8 +322,6 @@ class LegacySelect2UsageTrackerTest extends WC_Unit_Test_Case {
 
 			/**
 			 * Make frontend analytics available for this test double.
-			 *
-			 * @return bool
 			 */
 			protected function is_frontend_tracking_available(): bool {
 				return true;
@@ -415,7 +412,6 @@ class LegacySelect2UsageTrackerTest extends WC_Unit_Test_Case {
 	 * Get a plugin fixture asset URL.
 	 *
 	 * @param string $asset Asset filename.
-	 * @return string
 	 */
 	private function get_my_extension_asset_url( string $asset ): string {
 		return plugins_url( 'my-extension/assets/' . $asset );
@@ -428,8 +424,6 @@ class LegacySelect2UsageTrackerTest extends WC_Unit_Test_Case {
 	 * WOOCOMMERCE_CHECKOUT. Since PHP constants cannot be undefined, this test must
 	 * accept the inherited page type when it runs later in the same process. The
 	 * checks follow the tracker's own order: cart before checkout.
-	 *
-	 * @return string
 	 */
 	private function get_expected_frontend_page_type(): string {
 		if ( Constants::is_defined( 'WOOCOMMERCE_CART' ) ) {
@@ -441,8 +435,6 @@ class LegacySelect2UsageTrackerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get the expected WooCommerce Select2 source path.
-	 *
-	 * @return string
 	 */
 	private function get_expected_wc_select2_source(): string {
 		$suffix = Constants::is_true( 'SCRIPT_DEBUG' ) ? '' : '.min';

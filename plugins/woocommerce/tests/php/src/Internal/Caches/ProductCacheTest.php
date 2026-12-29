@@ -197,8 +197,6 @@ class ProductCacheTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a color attribute with two options.
-	 *
-	 * @return \WC_Product_Attribute
 	 */
 	private function create_attribute(): \WC_Product_Attribute {
 		$attribute = new \WC_Product_Attribute();
@@ -209,8 +207,6 @@ class ProductCacheTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a download named Manual in an approved directory.
-	 *
-	 * @return \WC_Product_Download
 	 */
 	private function create_download(): \WC_Product_Download {
 		wc_get_container()->get( Download_Directories::class )->add_approved_directory( 'https://example.com/' );

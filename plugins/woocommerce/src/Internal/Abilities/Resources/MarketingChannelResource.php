@@ -34,7 +34,6 @@ final class MarketingChannelResource extends AbstractResource {
 	 * Always zero, because a channel has no ID.
 	 *
 	 * @param MarketingChannelInterface $subject The channel.
-	 * @return int
 	 */
 	public static function get_object_id( $subject ): int {
 		unset( $subject );
@@ -45,7 +44,6 @@ final class MarketingChannelResource extends AbstractResource {
 	 * The channel slug, so a field can apply to one channel.
 	 *
 	 * @param MarketingChannelInterface $subject The channel.
-	 * @return string
 	 */
 	public static function get_object_type( $subject ): string {
 		return $subject->get_slug();
@@ -56,7 +54,6 @@ final class MarketingChannelResource extends AbstractResource {
 	 *
 	 * @param MarketingChannelInterface $subject The channel.
 	 * @param int                       $id      Always zero.
-	 * @return void
 	 */
 	public static function clean_cache( $subject, int $id ): void {
 		unset( $subject, $id );

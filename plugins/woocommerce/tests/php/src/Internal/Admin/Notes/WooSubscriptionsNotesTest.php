@@ -111,7 +111,6 @@ class WooSubscriptionsNotesTest extends WC_Unit_Test_Case {
 	 * Builds an expired subscription record as returned by the WooCommerce.com API.
 	 *
 	 * @param int $product_id The product ID.
-	 * @return array
 	 */
 	private function get_expired_subscription( int $product_id ): array {
 		return array(
@@ -127,7 +126,6 @@ class WooSubscriptionsNotesTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int    $product_id  The product ID.
 	 * @param string $action_name The action name.
-	 * @return object
 	 */
 	private function get_note_action( int $product_id, string $action_name ): object {
 		$note = $this->sut->find_note_for_product_id( $product_id );

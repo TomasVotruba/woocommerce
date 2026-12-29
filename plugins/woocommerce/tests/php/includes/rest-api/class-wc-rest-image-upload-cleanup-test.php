@@ -81,8 +81,6 @@ class WC_REST_Image_Upload_Cleanup_Test extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * One request per image-setting implementation; inherited versions share these paths.
-	 *
-	 * @return array
 	 */
 	public static function provide_write_requests(): array {
 		return array(
@@ -103,7 +101,6 @@ class WC_REST_Image_Upload_Cleanup_Test extends WC_REST_Unit_Test_Case {
 	 * @param int    $version API version.
 	 * @param string $method HTTP method.
 	 * @param array  $image Image request data.
-	 * @return WP_REST_Request
 	 */
 	private function image_request( string $kind, int $version, string $method, array $image ): WP_REST_Request {
 		$route = "/wc/v$version/products";

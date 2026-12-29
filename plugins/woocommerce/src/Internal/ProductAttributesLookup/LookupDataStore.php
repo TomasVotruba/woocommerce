@@ -589,7 +589,6 @@ class LookupDataStore {
 	 * Check if a value is a published variation.
 	 *
 	 * @param mixed $product Product object, or false when the product couldn't be loaded.
-	 * @return bool
 	 */
 	private function is_published_variation( $product ): bool {
 		return $product instanceof \WC_Product_Variation && ProductStatus::PUBLISH === $product->get_status( 'edit' );
@@ -689,7 +688,6 @@ class LookupDataStore {
 	 *
 	 * @param \WP_Post         $product The post representing the created or updated product.
 	 * @param \WP_REST_Request $request The REST request that caused the hook to be fired.
-	 * @return void
 	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */

@@ -536,8 +536,6 @@ class WC_Admin_Log_Table_List extends WP_List_Table {
 
 	/**
 	 * Helper to get the default value for the per_page arg.
-	 *
-	 * @return int
 	 */
 	public function get_per_page_default(): int {
 		return 20;

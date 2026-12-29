@@ -286,8 +286,6 @@ class ProductRatingTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a published product that has one approved review.
-	 *
-	 * @return \WC_Product
 	 */
 	private function create_rated_product(): \WC_Product {
 		$fixtures = new FixtureData();

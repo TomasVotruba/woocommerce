@@ -126,7 +126,6 @@ trait ProductRequestPreparationTrait {
 	 * Build the invalid-product error used by product write endpoints.
 	 *
 	 * @param bool $is_variation Whether the target is a product variation.
-	 * @return \WP_Error
 	 */
 	private function get_invalid_product_id_error( bool $is_variation = false ): \WP_Error {
 		return new \WP_Error(

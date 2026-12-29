@@ -22,8 +22,6 @@ trait ScheduledActionAbilityTrait {
 	/**
 	 * Same check as the Scheduled Actions screen, which has no REST route.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.5.0
 	 */
 	public static function can_read_scheduled_actions(): bool {
@@ -33,8 +31,6 @@ trait ScheduledActionAbilityTrait {
 	/**
 	 * The screen lets everyone who can see it run and cancel actions, so this asks for the same capability.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.5.0
 	 */
 	public static function can_edit_scheduled_actions(): bool {
@@ -43,8 +39,6 @@ trait ScheduledActionAbilityTrait {
 
 	/**
 	 * Refuse the call while Action Scheduler cannot answer it.
-	 *
-	 * @return \WP_Error|null
 	 */
 	private static function get_unavailable_error(): ?\WP_Error {
 		if ( ActionSchedulerUtil::is_ready() ) {
@@ -136,7 +130,6 @@ trait ScheduledActionAbilityTrait {
 	 * Refuse a pending action that a queue run already picked up, so it does not run twice or get canceled midway.
 	 *
 	 * @param int $id Action ID.
-	 * @return \WP_Error|null
 	 */
 	private static function get_claimed_error( int $id ): ?\WP_Error {
 		if ( ! \ActionScheduler::store()->get_claim_id( $id ) ) {
@@ -155,7 +148,6 @@ trait ScheduledActionAbilityTrait {
 	 *
 	 * @param \ActionScheduler_Action $action Action to change.
 	 * @param string                  $effect What the call does.
-	 * @return \WP_Error
 	 */
 	private static function get_confirmation_error( \ActionScheduler_Action $action, string $effect ): \WP_Error {
 		return new \WP_Error(
@@ -175,7 +167,6 @@ trait ScheduledActionAbilityTrait {
 	 * Format an action without its arguments.
 	 *
 	 * @param array{id: int, status: string, action: \ActionScheduler_Action} $loaded Loaded action.
-	 * @return array
 	 */
 	private static function format_scheduled_action( array $loaded ): array {
 		$action   = $loaded['action'];
@@ -221,7 +212,6 @@ trait ScheduledActionAbilityTrait {
 	 * When the action is due, or null for one that runs as soon as the queue does.
 	 *
 	 * @param \ActionScheduler_Action $action Action to read.
-	 * @return string|null
 	 */
 	private static function get_scheduled_date( \ActionScheduler_Action $action ): ?string {
 		$schedule = $action->get_schedule();
@@ -233,7 +223,6 @@ trait ScheduledActionAbilityTrait {
 	 * Format a date in UTC. Action Scheduler stores a zero date for an action that was never attempted.
 	 *
 	 * @param mixed $date Date to format.
-	 * @return string|null
 	 */
 	private static function format_scheduler_date( $date ): ?string {
 		if ( ! $date instanceof \DateTimeInterface || $date->getTimestamp() <= 0 ) {
@@ -245,8 +234,6 @@ trait ScheduledActionAbilityTrait {
 
 	/**
 	 * Closed item shape, without the arguments of the action.
-	 *
-	 * @return array
 	 */
 	private static function get_scheduled_action_output_schema(): array {
 		return array(
@@ -285,8 +272,6 @@ trait ScheduledActionAbilityTrait {
 
 	/**
 	 * Input of the run and cancel abilities.
-	 *
-	 * @return array
 	 */
 	private static function get_scheduled_action_change_input_schema(): array {
 		return array(

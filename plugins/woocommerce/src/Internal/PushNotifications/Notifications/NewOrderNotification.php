@@ -38,8 +38,6 @@ class NewOrderNotification extends Notification {
 	 *
 	 * Returns null if the order no longer exists.
 	 *
-	 * @return array|null
-	 *
 	 * @since 10.7.0
 	 */
 	public function to_payload(): ?array {

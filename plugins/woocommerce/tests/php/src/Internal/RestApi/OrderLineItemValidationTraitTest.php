@@ -53,7 +53,6 @@ class OrderLineItemValidationTraitTest extends WC_Unit_Test_Case {
 			 * Public wrapper for is_custom_line_item().
 			 *
 			 * @param array $line_item Line item data.
-			 * @return bool
 			 */
 			public function call_is_custom_line_item( $line_item ): bool {
 				return $this->is_custom_line_item( $line_item );

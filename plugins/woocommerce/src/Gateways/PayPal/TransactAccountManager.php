@@ -106,8 +106,6 @@ final class TransactAccountManager {
 	 *
 	 * @param bool $force Whether the merchant asked to set up PayPal.
 	 *
-	 * @return void
-	 *
 	 * @since 10.5.0
 	 * @since 11.4.0 Added the `$force` parameter.
 	 */
@@ -360,8 +358,6 @@ final class TransactAccountManager {
 	 *
 	 * @param string|null $cache_key The cache key to update.
 	 * @param array|bool  $account_data The transact account data.
-	 *
-	 * @return void
 	 */
 	private function update_transact_account_cache( string $cache_key, $account_data ): void {
 		$expires = time() + self::TRANSACT_ACCOUNT_CACHE_EXPIRY;

@@ -28,8 +28,6 @@ class ShippingZoneCreate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_registration_args(): array {
@@ -83,8 +81,6 @@ class ShippingZoneCreate extends ActionableAbility {
 
 	/**
 	 * Zones carry no extension fields.
-	 *
-	 * @return bool
 	 */
 	protected function writes_extension_fields(): bool {
 		return false;

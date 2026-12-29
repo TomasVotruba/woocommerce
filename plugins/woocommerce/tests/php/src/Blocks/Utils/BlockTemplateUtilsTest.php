@@ -370,8 +370,6 @@ class BlockTemplateUtilsTest extends WP_UnitTestCase {
 
 	/**
 	 * Runs the migration that happen after a plugin update
-	 *
-	 * @return void
 	 */
 	public function update_plugin(): void {
 		update_option( Options::WC_BLOCK_VERSION, 1 );

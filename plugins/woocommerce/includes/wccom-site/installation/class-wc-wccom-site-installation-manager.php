@@ -51,7 +51,6 @@ class WC_WCCOM_Site_Installation_Manager {
 	/**
 	 * Get the installation status.
 	 *
-	 * @return WC_WCCOM_Site_Installation_State
 	 * @throws Installer_Error If installation status request failed.
 	 */
 	public function get_installation_status(): WC_WCCOM_Site_Installation_State {
@@ -68,7 +67,6 @@ class WC_WCCOM_Site_Installation_Manager {
 	 * Run the installation.
 	 *
 	 * @param string $run_until_step The step to run until.
-	 * @return bool
 	 * @throws Installer_Error If installation failed to run.
 	 */
 	public function run_installation( string $run_until_step ): bool {
@@ -100,7 +98,6 @@ class WC_WCCOM_Site_Installation_Manager {
 	/**
 	 * Get the next step to run.
 	 *
-	 * @return bool
 	 * @throws WC_REST_WCCOM_Site_Installer_Error If the installation cannot be rest.
 	 */
 	public function reset_installation(): bool {
@@ -161,7 +158,6 @@ class WC_WCCOM_Site_Installation_Manager {
 	 * Get the next step to run.
 	 *
 	 * @param WC_WCCOM_Site_Installation_State $state Installation state.
-	 * @return string
 	 */
 	protected function get_next_step( $state ): string {
 		$last_executed_step = $state->get_last_step_name();

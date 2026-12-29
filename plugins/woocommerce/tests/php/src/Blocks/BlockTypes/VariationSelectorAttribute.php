@@ -278,8 +278,6 @@ class VariationSelectorAttribute extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a variable product with color variations for rendering tests.
-	 *
-	 * @return \WC_Product_Variable
 	 */
 	private function create_variable_product_with_variations(): \WC_Product_Variable {
 		$fixtures = new FixtureData();
@@ -351,8 +349,6 @@ class VariationSelectorAttribute extends WC_Unit_Test_Case {
 
 	/**
 	 * Get block markup for the attribute name inner block.
-	 *
-	 * @return string
 	 */
 	private function get_attribute_name_block_markup(): string {
 		return '<!-- wp:woocommerce/add-to-cart-with-options-variation-selector-attribute-name /-->';
@@ -360,8 +356,6 @@ class VariationSelectorAttribute extends WC_Unit_Test_Case {
 
 	/**
 	 * Block markup for the Chips inner block (variation selector default).
-	 *
-	 * @return string
 	 */
 	private function get_chips_block_markup(): string {
 		return '<!-- wp:woocommerce/product-filter-chips /-->';
@@ -371,7 +365,6 @@ class VariationSelectorAttribute extends WC_Unit_Test_Case {
 	 * Get block markup for the legacy Attribute Options inner block.
 	 *
 	 * @param array $attrs Legacy options block attributes.
-	 * @return string
 	 */
 	private function get_legacy_options_block_markup( array $attrs ): string {
 		if ( empty( $attrs ) ) {

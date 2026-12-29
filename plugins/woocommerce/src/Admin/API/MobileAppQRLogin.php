@@ -475,7 +475,6 @@ class MobileAppQRLogin extends \WC_REST_Data_Controller {
 	 * Return a REST response carrying WordPress' no-cache headers.
 	 *
 	 * @param array<string, mixed> $data Response payload.
-	 * @return \WP_REST_Response
 	 */
 	private function rest_ensure_nocache_response( array $data ): \WP_REST_Response {
 		$response = rest_ensure_response( $data );
@@ -526,7 +525,6 @@ class MobileAppQRLogin extends \WC_REST_Data_Controller {
 	 * "unavailable" response for a site that just installed an HTTPS cert.
 	 *
 	 * @param \WP_REST_Request<array<string, mixed>> $request The REST request (unused).
-	 * @return \WP_REST_Response
 	 */
 	public function get_availability( $request ): \WP_REST_Response {
 		unset( $request );
@@ -1475,7 +1473,6 @@ class MobileAppQRLogin extends \WC_REST_Data_Controller {
 	 * not contain anything that would only make sense to an engineer.
 	 *
 	 * @param array<string, string> $device Sanitized device payload.
-	 * @return string
 	 */
 	private function format_application_password_name( array $device ): string {
 		$model = isset( $device['model'] ) ? trim( $device['model'] ) : '';
@@ -2018,7 +2015,6 @@ class MobileAppQRLogin extends \WC_REST_Data_Controller {
 	 * @param \WP_User             $user                 The user who minted the token (recipient).
 	 * @param array<string, mixed> $consumed_record      The record persisted to the consumed transient (keys: consumed_at, user_id, ap_uuid, ap_name, device).
 	 * @param array<string, mixed> $application_password The created application password's details, as returned by WP_Application_Passwords::create_new_application_password().
-	 * @return void
 	 */
 	private function maybe_send_sign_in_notification_email( \WP_User $user, array $consumed_record, array $application_password ): void {
 		/**

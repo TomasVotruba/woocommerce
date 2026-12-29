@@ -133,8 +133,6 @@ final class ImportPlaceholders {
 	/**
 	 * Count placeholder products an import left behind, whether still pending deletion
 	 * or claimed by a cleanup pass that did not finish.
-	 *
-	 * @return int
 	 */
 	public function count_pending_placeholders(): int {
 		global $wpdb;

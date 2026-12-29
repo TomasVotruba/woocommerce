@@ -34,8 +34,6 @@ class StockNotificationRecoveryHandler {
 	 * fires for variations too, so without the variation hook a variable
 	 * product's sent-meta would never clear.
 	 *
-	 * @return void
-	 *
 	 * @since 10.9.0
 	 */
 	public function register(): void {
@@ -48,7 +46,6 @@ class StockNotificationRecoveryHandler {
 	 * the corresponding sent-meta when the new stock level has recovered.
 	 *
 	 * @param WC_Product $product The product whose stock changed.
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -85,7 +82,6 @@ class StockNotificationRecoveryHandler {
 	 *
 	 * @param int    $product_id The product ID.
 	 * @param string $event_type One of the StockNotification::EVENT_* constants.
-	 * @return void
 	 */
 	private function clear_meta( int $product_id, string $event_type ): void {
 		( new StockNotification( $product_id, $event_type ) )->delete_meta( NotificationProcessor::SENT_META_KEY );

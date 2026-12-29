@@ -20,8 +20,6 @@ final class CustomerLookup extends CustomersDataStore {
 
 	/**
 	 * Analytics keeps the lookup table in sync only while it is on, so the customer abilities refuse to run without it.
-	 *
-	 * @return \WP_Error|null
 	 */
 	public static function get_unavailable_error(): ?\WP_Error {
 		if ( FeaturesUtil::feature_is_enabled( 'analytics' ) ) {

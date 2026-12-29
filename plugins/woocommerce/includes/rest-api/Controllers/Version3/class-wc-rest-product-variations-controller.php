@@ -500,7 +500,6 @@ class WC_REST_Product_Variations_Controller extends WC_REST_Product_Variations_V
 	 *
 	 * @param mixed $posted_term_id Requested term ID.
 	 * @param mixed $taxonomy       Global attribute taxonomy.
-	 * @return WP_Term
 	 * @throws WC_REST_Exception When the term ID or taxonomy is invalid.
 	 */
 	private function get_attribute_term( $posted_term_id, $taxonomy ): WP_Term {

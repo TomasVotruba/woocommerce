@@ -83,8 +83,6 @@ class ProductPageIntegrationTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get the Interactivity API's private state property.
-	 *
-	 * @return \ReflectionProperty
 	 */
 	private function interactivity_state_data(): \ReflectionProperty {
 		$property = new \ReflectionProperty( \WP_Interactivity_API::class, 'state_data' );

@@ -23,8 +23,6 @@ class OrderAddNote extends AbstractDomainAbility implements AbilityDefinition {
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 10.9.0
 	 */
 	public static function get_name(): string {
@@ -33,8 +31,6 @@ class OrderAddNote extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 10.9.0
 	 */
@@ -117,8 +113,6 @@ class OrderAddNote extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		return array(

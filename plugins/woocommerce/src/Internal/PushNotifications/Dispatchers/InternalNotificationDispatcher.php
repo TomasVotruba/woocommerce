@@ -67,7 +67,6 @@ class InternalNotificationDispatcher {
 	 * REST endpoint.
 	 *
 	 * @param Notification[] $notifications The notifications to dispatch.
-	 * @return void
 	 *
 	 * @since 10.7.0
 	 */

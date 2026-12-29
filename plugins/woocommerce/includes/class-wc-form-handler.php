@@ -429,7 +429,6 @@ class WC_Form_Handler {
 	 *
 	 * @param string $target_type Address type being filled.
 	 * @param string $country     Country code of the copied address.
-	 * @return bool
 	 */
 	private static function is_copy_address_country_allowed( string $target_type, string $country ): bool {
 		$countries = 'shipping' === $target_type ? WC()->countries->get_shipping_countries() : WC()->countries->get_allowed_countries();
@@ -458,7 +457,6 @@ class WC_Form_Handler {
 	 * @param string $target_type Address type being filled.
 	 * @param string $source_type Address type being copied.
 	 * @param int    $user_id     Customer ID.
-	 * @return bool
 	 */
 	private static function can_copy_address( string $target_type, string $source_type, int $user_id ): bool {
 		return ! wc_get_account_formatted_address( $target_type, $user_id ) && wc_get_account_formatted_address( $source_type, $user_id );
@@ -1189,8 +1187,6 @@ class WC_Form_Handler {
 	 * Callers strip the action arguments from it. The requested page can be a cart shortcode page other than the configured cart page.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return string
 	 */
 	private static function get_cart_action_redirect_base(): string {
 		$referer = wp_get_referer();
@@ -1204,8 +1200,6 @@ class WC_Form_Handler {
 	 * A request path such as //example.com/cart/ would otherwise read as a URL on another host. wp_safe_redirect() would reject it, but send the shopper to the admin URL instead of the page they asked for.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return string
 	 */
 	private static function get_requested_path(): string {
 		return '/' . ltrim( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ), '/\\' );
@@ -1561,7 +1555,6 @@ class WC_Form_Handler {
 	 *
 	 * @since 11.5.0
 	 * @param int $product_id Product ID.
-	 * @return bool
 	 */
 	private static function is_request_for_product_page( $product_id ): bool {
 		$request_url = wp_parse_url( self::get_requested_path() );

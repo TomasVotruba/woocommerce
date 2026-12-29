@@ -91,7 +91,6 @@ class WC_Admin_Product_Export_View_Test extends WC_Unit_Test_Case {
 	 * Get the hidden selected product IDs from rendered markup.
 	 *
 	 * @param string $output Rendered view output.
-	 * @return string|null
 	 */
 	private function get_hidden_product_ids( string $output ): ?string {
 		$processor = new WP_HTML_Tag_Processor( $output );
@@ -110,7 +109,6 @@ class WC_Admin_Product_Export_View_Test extends WC_Unit_Test_Case {
 	 * Render the Product Export view with an isolated admin request.
 	 *
 	 * @param int[] $product_ids Selected product IDs.
-	 * @return string
 	 */
 	private function render_export_view( array $product_ids ): string {
 		global $wp_scripts;

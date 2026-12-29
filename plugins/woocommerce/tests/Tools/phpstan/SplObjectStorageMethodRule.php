@@ -33,8 +33,6 @@ final class SplObjectStorageMethodRule implements Rule {
 
 	/**
 	 * Node type this rule checks.
-	 *
-	 * @return string
 	 */
 	public function getNodeType(): string {
 		return MethodCall::class;
@@ -45,7 +43,6 @@ final class SplObjectStorageMethodRule implements Rule {
 	 *
 	 * @param Node  $node  Method call node.
 	 * @param Scope $scope Scope of the call.
-	 * @return array
 	 */
 	public function processNode( Node $node, Scope $scope ): array {
 		if ( ! $node->name instanceof Identifier ) {

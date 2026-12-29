@@ -163,8 +163,6 @@ abstract class WC_Session {
 	 * Get the session data as loaded from storage.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return array
 	 */
 	protected function get_loaded_session_snapshot(): array {
 		return $this->loaded_session_snapshot;
@@ -183,8 +181,6 @@ abstract class WC_Session {
 	 * Whether the next save should overwrite the stored session instead of merging into it.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return bool
 	 */
 	protected function should_replace_session_on_save(): bool {
 		return $this->replace_session_on_save;

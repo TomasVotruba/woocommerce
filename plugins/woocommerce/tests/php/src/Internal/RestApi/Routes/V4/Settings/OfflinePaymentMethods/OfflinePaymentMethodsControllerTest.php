@@ -335,8 +335,6 @@ class OfflinePaymentMethodsControllerTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Get mock offline payment methods data.
-	 *
-	 * @return array
 	 */
 	private function get_mock_offline_payment_methods(): array {
 		return array(

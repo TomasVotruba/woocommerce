@@ -151,7 +151,6 @@ class VisualAttributeTermMeta {
 	 * Check whether a taxonomy is a wc-visual product attribute taxonomy.
 	 *
 	 * @param string $taxonomy Taxonomy name.
-	 * @return bool
 	 *
 	 * @since 10.9.0
 	 */
@@ -180,7 +179,6 @@ class VisualAttributeTermMeta {
 	 * @param int    $term_id Term ID.
 	 * @param string $taxonomy Taxonomy slug.
 	 * @param array  $request_data Request data.
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -204,7 +202,6 @@ class VisualAttributeTermMeta {
 	 * Check whether request data contains visual fields.
 	 *
 	 * @param array $request_data Request data.
-	 * @return bool
 	 */
 	private static function has_visual_request_data( array $request_data ): bool {
 		return isset( $request_data['wc_visual_attribute_type'] ) || isset( $request_data['term_color'] ) || isset( $request_data['term_image'] );
@@ -214,7 +211,6 @@ class VisualAttributeTermMeta {
 	 * Sanitize a request value to a string.
 	 *
 	 * @param mixed $value Request value.
-	 * @return string
 	 */
 	private static function sanitize_request_string( $value ): string {
 		$value = wp_unslash( $value );
@@ -226,7 +222,6 @@ class VisualAttributeTermMeta {
 	 * Sanitize the visual type request value.
 	 *
 	 * @param mixed $type Visual type value.
-	 * @return string
 	 */
 	private static function sanitize_visual_type( $type ): string {
 		$type = self::sanitize_request_string( $type );
@@ -240,7 +235,6 @@ class VisualAttributeTermMeta {
 	 * @param int    $term_id Term ID.
 	 * @param string $color Hex color value.
 	 * @param int    $image_id Attachment ID for the term image.
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -269,7 +263,6 @@ class VisualAttributeTermMeta {
 	 * @param string $type Selected visual type.
 	 * @param string $color Hex color value.
 	 * @param int    $image_id Attachment ID for the term image.
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -286,7 +279,6 @@ class VisualAttributeTermMeta {
 	 * Build an inline swatch style from a normalized visual value.
 	 *
 	 * @param array{type?: string, value?: string} $visual Normalized visual value.
-	 * @return string
 	 *
 	 * @since 10.9.0
 	 */

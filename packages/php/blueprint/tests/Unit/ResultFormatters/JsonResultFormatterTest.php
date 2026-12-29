@@ -13,8 +13,6 @@ use Mockery;
 class JsonResultFormatterTest extends TestCase {
 	/**
 	 * Tear down the test.
-	 *
-	 * @return void
 	 */
 	protected function tearDown(): void {
 		Mockery::close();

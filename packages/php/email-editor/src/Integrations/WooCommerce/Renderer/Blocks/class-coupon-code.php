@@ -29,7 +29,6 @@ class Coupon_Code extends Abstract_Block_Renderer {
 	 * @param string            $block_content Block content from the standard WP render.
 	 * @param array             $parsed_block Parsed block data.
 	 * @param Rendering_Context $rendering_context Rendering context with email-specific data.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$attrs  = $parsed_block['attrs'] ?? array();

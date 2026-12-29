@@ -497,8 +497,6 @@ abstract class FeaturedItem extends AbstractDynamicBlock {
 	 * Returns whether the focal point is defined for the block.
 	 *
 	 * @param array $attributes Block attributes. Default empty array.
-	 *
-	 * @return bool
 	 */
 	private function hasFocalPoint( $attributes ): bool {
 		return is_array( $attributes['focalPoint'] ) && 2 === count( $attributes['focalPoint'] );

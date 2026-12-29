@@ -118,8 +118,6 @@ class ExcludedOrderStatusesTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Call the protected static get_excluded_report_order_statuses method via reflection.
-	 *
-	 * @return array
 	 */
 	private function invoke_get_excluded_report_order_statuses(): array {
 		$method = new \ReflectionMethod( CustomersDataStore::class, 'get_excluded_report_order_statuses' );

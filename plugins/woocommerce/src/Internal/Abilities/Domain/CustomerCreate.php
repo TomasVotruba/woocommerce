@@ -52,8 +52,6 @@ class CustomerCreate extends ActionableAbility {
 	/**
 	 * Get the ability registration arguments.
 	 *
-	 * @return array
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_registration_args(): array {
@@ -97,8 +95,6 @@ class CustomerCreate extends ActionableAbility {
 
 	/**
 	 * Check customer create access, with the same capability as the customers REST API.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.5.0
 	 */
@@ -236,7 +232,6 @@ class CustomerCreate extends ActionableAbility {
 	 * The error for a refused registration. The email can get an account between the check in change() and the save.
 	 *
 	 * @param \WC_Data_Exception $exception Refusal.
-	 * @return \WP_Error
 	 */
 	private static function registration_error( \WC_Data_Exception $exception ): \WP_Error {
 		if ( in_array( $exception->getErrorCode(), array( 'registration-error-email-exists', 'existing_user_email' ), true ) ) {
@@ -279,8 +274,6 @@ class CustomerCreate extends ActionableAbility {
 
 	/**
 	 * The error for an email that already has an account, which may belong to a user who is no customer.
-	 *
-	 * @return \WP_Error
 	 */
 	private static function email_exists_error(): \WP_Error {
 		return new \WP_Error(
@@ -292,8 +285,6 @@ class CustomerCreate extends ActionableAbility {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(
@@ -327,7 +318,6 @@ class CustomerCreate extends ActionableAbility {
 	 * Add length limits to the shared address schema, which has none.
 	 *
 	 * @param array<int, string> $fields Address fields.
-	 * @return array
 	 */
 	private static function build_address_schema( array $fields ): array {
 		$schema                = self::get_address_input_schema( $fields );

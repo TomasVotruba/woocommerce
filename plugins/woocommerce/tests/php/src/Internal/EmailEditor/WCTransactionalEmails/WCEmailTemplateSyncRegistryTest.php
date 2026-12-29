@@ -393,7 +393,6 @@ class WCEmailTemplateSyncRegistryTest extends \WC_Unit_Test_Case {
 			 *
 			 * @param string $message Log message.
 			 * @param array  $context Log context.
-			 * @return void
 			 */
 			public function emergency( string $message, array $context = array() ): void {
 				$this->log( 'emergency', $message, $context );
@@ -404,7 +403,6 @@ class WCEmailTemplateSyncRegistryTest extends \WC_Unit_Test_Case {
 			 *
 			 * @param string $message Log message.
 			 * @param array  $context Log context.
-			 * @return void
 			 */
 			public function alert( string $message, array $context = array() ): void {
 				$this->log( 'alert', $message, $context );
@@ -415,7 +413,6 @@ class WCEmailTemplateSyncRegistryTest extends \WC_Unit_Test_Case {
 			 *
 			 * @param string $message Log message.
 			 * @param array  $context Log context.
-			 * @return void
 			 */
 			public function critical( string $message, array $context = array() ): void {
 				$this->log( 'critical', $message, $context );
@@ -426,7 +423,6 @@ class WCEmailTemplateSyncRegistryTest extends \WC_Unit_Test_Case {
 			 *
 			 * @param string $message Log message.
 			 * @param array  $context Log context.
-			 * @return void
 			 */
 			public function error( string $message, array $context = array() ): void {
 				$this->log( 'error', $message, $context );
@@ -437,7 +433,6 @@ class WCEmailTemplateSyncRegistryTest extends \WC_Unit_Test_Case {
 			 *
 			 * @param string $message Log message.
 			 * @param array  $context Log context.
-			 * @return void
 			 */
 			public function warning( string $message, array $context = array() ): void {
 				$this->log( 'warning', $message, $context );
@@ -448,7 +443,6 @@ class WCEmailTemplateSyncRegistryTest extends \WC_Unit_Test_Case {
 			 *
 			 * @param string $message Log message.
 			 * @param array  $context Log context.
-			 * @return void
 			 */
 			public function notice( string $message, array $context = array() ): void {
 				$this->log( 'notice', $message, $context );
@@ -459,7 +453,6 @@ class WCEmailTemplateSyncRegistryTest extends \WC_Unit_Test_Case {
 			 *
 			 * @param string $message Log message.
 			 * @param array  $context Log context.
-			 * @return void
 			 */
 			public function info( string $message, array $context = array() ): void {
 				$this->log( 'info', $message, $context );
@@ -470,7 +463,6 @@ class WCEmailTemplateSyncRegistryTest extends \WC_Unit_Test_Case {
 			 *
 			 * @param string $message Log message.
 			 * @param array  $context Log context.
-			 * @return void
 			 */
 			public function debug( string $message, array $context = array() ): void {
 				$this->log( 'debug', $message, $context );
@@ -482,7 +474,6 @@ class WCEmailTemplateSyncRegistryTest extends \WC_Unit_Test_Case {
 			 * @param string $level   Log level.
 			 * @param string $message Log message.
 			 * @param array  $context Log context.
-			 * @return void
 			 */
 			public function log( string $level, string $message, array $context = array() ): void {
 				$this->records[] = array(

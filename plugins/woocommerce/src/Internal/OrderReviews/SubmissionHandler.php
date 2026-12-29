@@ -614,7 +614,6 @@ class SubmissionHandler {
 	 * @param WC_Order $order        Order being reviewed.
 	 * @param int      $product_id   Parent product id.
 	 * @param int      $variation_id Variation id (0 for simple products).
-	 * @return bool
 	 */
 	private static function has_rejected_review( WC_Order $order, int $product_id, int $variation_id ): bool {
 		$comments = get_comments(
@@ -661,7 +660,6 @@ class SubmissionHandler {
 	 * @param WC_Order $order        Order being reviewed.
 	 * @param int      $product_id   Parent product id.
 	 * @param int      $variation_id Variation id (0 for simple products).
-	 * @return \WP_Comment|null
 	 */
 	private static function find_auto_rejected_review( WC_Order $order, int $product_id, int $variation_id ): ?\WP_Comment {
 		$comments = get_comments(

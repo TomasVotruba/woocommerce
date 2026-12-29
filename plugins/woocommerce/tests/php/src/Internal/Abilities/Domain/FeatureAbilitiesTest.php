@@ -236,8 +236,6 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Opt-ins as an extension could register them.
-	 *
-	 * @return array
 	 */
 	public function provider_opt_ins(): array {
 		return array(
@@ -422,7 +420,6 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 	 * Query one feature.
 	 *
 	 * @param string $id Feature ID.
-	 * @return array
 	 */
 	private function query_feature( string $id ): array {
 		return $this->query->execute( array( 'include' => array( $id ) ) )['features'][0];

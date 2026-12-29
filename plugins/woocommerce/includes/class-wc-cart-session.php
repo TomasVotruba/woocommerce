@@ -343,7 +343,6 @@ final class WC_Cart_Session {
 	 * @since 11.2.0
 	 *
 	 * @param WC_Cart $cart Cart object.
-	 * @return bool
 	 */
 	public static function are_updates_enabled_for_cart( WC_Cart $cart ): bool {
 		$cart_id = spl_object_id( $cart );

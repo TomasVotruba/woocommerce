@@ -110,7 +110,6 @@ class SourceScanner {
 	 * Whether a file is one of WooCommerce's own: in the plugin, outside its tests and third-party libraries.
 	 *
 	 * @param string $file Absolute path.
-	 * @return bool
 	 */
 	public function is_woocommerce_file( string $file ): bool {
 		if ( 0 !== strpos( $file, $this->root ) ) {
@@ -129,7 +128,6 @@ class SourceScanner {
 	 * A path relative to the WooCommerce plugin folder, or the path itself outside it.
 	 *
 	 * @param string $file Absolute path.
-	 * @return string
 	 */
 	public function relative( string $file ): string {
 		return 0 === strpos( $file, $this->root ) ? substr( $file, strlen( $this->root ) ) : $file;
@@ -168,7 +166,6 @@ class SourceScanner {
 	 * @param string $file   File.
 	 * @param int    $line   Line the backtrace gives.
 	 * @param string $callee Name of the called function.
-	 * @return int|null
 	 */
 	public function call_line( string $file, int $line, string $callee ): ?int {
 		$start = PHP_VERSION_ID >= 80200 ? $line : $this->only_call_holding( $file, $line, $callee );
@@ -189,7 +186,6 @@ class SourceScanner {
 	 * @param string $file   File.
 	 * @param int    $line   Line inside a call.
 	 * @param string $callee Name of the called function.
-	 * @return int|null
 	 */
 	public function only_call_holding( string $file, int $line, string $callee ): ?int {
 		$starts = array();
@@ -433,7 +429,6 @@ class SourceScanner {
 	 * @param string                $written The name as written.
 	 * @param string                $prefix  The file's namespace, with a trailing separator, or ''.
 	 * @param array<string, string> $imports The file's imports, as imports() reads them.
-	 * @return string
 	 */
 	private function resolve_class( string $written, string $prefix, array $imports ): string {
 		if ( '\\' === $written[0] ) {
@@ -453,7 +448,6 @@ class SourceScanner {
 	 *
 	 * @param array $tokens Tokens.
 	 * @param int   $index  Index of the class keyword.
-	 * @return bool
 	 */
 	private function is_abstract( array $tokens, int $index ): bool {
 		for ( $i = $index - 1; $i >= 0; $i-- ) {
@@ -643,7 +637,6 @@ class SourceScanner {
 	 * Tokenizes a file.
 	 *
 	 * @param string $file Absolute path.
-	 * @return array
 	 */
 	private function tokens( string $file ): array {
 		// The test suite's code hacker rewrites calls in WooCommerce's files as they are read; read them as written.
@@ -665,7 +658,6 @@ class SourceScanner {
 	 *
 	 * @param array $tokens Tokens.
 	 * @param int   $index  Index of the function token.
-	 * @return int|null
 	 */
 	private function body_end( array $tokens, int $index ): ?int {
 		$count = count( $tokens );
@@ -720,7 +712,6 @@ class SourceScanner {
 	 *
 	 * @param array $tokens Tokens.
 	 * @param int   $index  Index of the name token.
-	 * @return bool
 	 */
 	private function is_function_call( array $tokens, int $index ): bool {
 		$next = $this->next_code_index( $tokens, $index );
@@ -818,7 +809,6 @@ class SourceScanner {
 	 * Whether a token opens a bracket, a brace or an interpolation.
 	 *
 	 * @param array|string $token Token.
-	 * @return bool
 	 */
 	private function opens( $token ): bool {
 		return in_array( $token, array( '(', '[', '{' ), true ) || ( is_array( $token ) && in_array( $token[0], array( T_CURLY_OPEN, T_DOLLAR_OPEN_CURLY_BRACES ), true ) );
@@ -829,7 +819,6 @@ class SourceScanner {
 	 * inside quotes stays as written.
 	 *
 	 * @param array $argument The argument's tokens.
-	 * @return string
 	 */
 	private function expression( array $argument ): string {
 		$text = '';
@@ -904,7 +893,6 @@ class SourceScanner {
 	 * check does not read, gives null.
 	 *
 	 * @param string $text Text as written between double quotes.
-	 * @return string|null
 	 */
 	private function unescape( string $text ): ?string {
 		if ( false !== strpos( $text, '\\u{' ) ) {
@@ -951,7 +939,6 @@ class SourceScanner {
 	 *
 	 * @param array $tokens Tokens.
 	 * @param int   $index  Index to start after.
-	 * @return int|null
 	 */
 	private function next_code_index( array $tokens, int $index ): ?int {
 		$count = count( $tokens );
@@ -968,7 +955,6 @@ class SourceScanner {
 	 *
 	 * @param array $tokens Tokens.
 	 * @param int   $index  Index to start before.
-	 * @return string
 	 */
 	private function previous_code( array $tokens, int $index ): string {
 		for ( $i = $index - 1; $i >= 0; $i-- ) {
@@ -987,7 +973,6 @@ class SourceScanner {
 	 *
 	 * @param array $tokens Tokens.
 	 * @param int   $index  Token index.
-	 * @return int
 	 */
 	private function line_of( array $tokens, int $index ): int {
 		for ( $i = $index; $i >= 0; $i-- ) {

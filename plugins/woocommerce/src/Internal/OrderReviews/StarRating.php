@@ -38,7 +38,6 @@ class StarRating {
 	 * @since 10.8.0
 	 *
 	 * @param array $args Render arguments. See description for required and optional keys.
-	 * @return string
 	 */
 	public static function render( array $args ): string {
 		$name      = (string) ( $args['name'] ?? '' );

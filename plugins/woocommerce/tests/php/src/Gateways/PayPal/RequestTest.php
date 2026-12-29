@@ -24,8 +24,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Set up the test environment.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -39,8 +37,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test create_paypal_order when API returns error.
-	 *
-	 * @return void
 	 */
 	public function test_create_paypal_order_error(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -58,8 +54,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test create_paypal_order when API returns success.
-	 *
-	 * @return void
 	 */
 	public function test_create_paypal_order_success(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -80,8 +74,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test that the create_paypal_order params are correct.
-	 *
-	 * @return void
 	 */
 	public function test_create_paypal_order_params_are_correct(): void {
 		update_option( 'woocommerce_prices_include_tax', 'no' );
@@ -105,8 +97,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 	/**
 	 * Test create_paypal_order returns null when shipping preference is SET_PROVIDED_ADDRESS but order has no shipping address.
 	 * No create order request is sent to PayPal in this case.
-	 *
-	 * @return void
 	 */
 	public function test_create_paypal_order_returns_null_when_set_provided_address_but_shipping_country_is_unsupported(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -356,8 +346,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 	 * Helper method to return valid site ID for Jetpack options.
 	 *
 	 * @param mixed $value The option value.
-	 *
-	 * @return array
 	 */
 	public function return_valid_site_id( $value ): array {
 		return array( 'id' => 12345 );
@@ -367,8 +355,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 	 * Helper method to return valid blog token for Jetpack options.
 	 *
 	 * @param mixed $value The option value.
-	 *
-	 * @return array
 	 */
 	public function return_blog_token( $value ): array {
 		return array( 'blog_token' => 'IAM.AJETPACKBLOGTOKEN' );
@@ -376,8 +362,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for normalize_url_for_paypal test scenarios.
-	 *
-	 * @return array
 	 */
 	public function provider_normalize_url_scenarios(): array {
 		return array(
@@ -447,8 +431,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $input    The input URL to normalize.
 	 * @param string $expected The expected normalized URL.
-	 *
-	 * @return void
 	 */
 	public function test_normalize_url_for_paypal( string $input, string $expected ): void {
 		$gateway = new \WC_Gateway_Paypal();
@@ -493,8 +475,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param string      $input    Country code to normalize.
 	 * @param string|null $expected Expected normalized alpha-2 code or null.
-	 *
-	 * @return void
 	 */
 	public function test_normalize_paypal_order_shipping_country_code( string $input, ?string $expected ): void {
 		$gateway = new \WC_Gateway_Paypal();
@@ -515,8 +495,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture is not attempted when order is null.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_not_attempted_when_order_is_null(): void {
 		$capture_api_call_count = 0;
@@ -544,8 +522,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture is not attempted when PayPal Order ID is missing.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_not_attempted_when_paypal_order_id_missing(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -578,8 +554,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test that 404 from get order details sets authorization_checked flag and prevents repeated requests.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_not_attempted_when_order_details_404(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -623,8 +597,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture is skipped when payment is already captured (via capture_id).
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_skipped_when_already_captured_via_capture_id(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -661,8 +633,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for already captured status scenarios.
-	 *
-	 * @return array
 	 */
 	public function provider_already_captured_statuses(): array {
 		return array(
@@ -677,8 +647,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 	 * @dataProvider provider_already_captured_statuses
 	 *
 	 * @param string $status The payment status.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_skipped_when_status_already_captured( string $status ): void {
 		$order = \WC_Helper_Order::create_order();
@@ -715,8 +683,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture succeeds with HTTP 200 response.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_succeeds_with_http_200(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -757,8 +723,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture fails with various HTTP error codes.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_fails(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -811,8 +775,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture handles 404 error and sets authorization_checked flag.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_handles_404_error_and_sets_authorization_checked_flag(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -864,8 +826,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture handles WP_Error response.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_handles_wp_error_response(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -911,8 +871,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture request includes correct parameters.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_request_includes_correct_parameters(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -958,8 +916,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test authorization ID is retrieved from API when not in meta.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_retrieves_authorization_id_from_api(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1029,8 +985,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture is skipped when API returns capture data in order details.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_skipped_when_api_returns_capture_data(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1106,8 +1060,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture is skipped when authorization status is already CAPTURED.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_skipped_when_authorization_status_is_captured(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1170,8 +1122,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test authorization checked flag prevents repeated API calls.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_authorization_checked_flag_prevents_repeated_calls(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1208,8 +1158,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture handles API exception during authorization ID retrieval.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_handles_api_exception_during_retrieval(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1254,8 +1202,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test get_latest_transaction_data selects most recent authorization.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_selects_most_recent_authorization(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1324,8 +1270,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture in test mode vs production mode.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_respects_test_mode_setting(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1368,8 +1312,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture handles empty authorization array from API.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_handles_empty_authorization_array(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1422,8 +1364,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture handles authorization with invalid update_time.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_handles_invalid_update_time(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1487,8 +1427,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture handles missing purchase_units in API response.
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_handles_missing_purchase_units(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1534,8 +1472,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test capture handles already captured authorization errors (from the PayPal side).
-	 *
-	 * @return void
 	 */
 	public function test_capture_authorized_payment_handles_auth_already_captured_errors(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1596,8 +1532,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test that duplicate invoice ID triggers patch and retry, and retry success completes without throwing.
-	 *
-	 * @return void
 	 */
 	public function test_authorize_or_capture_payment_handles_duplicate_invoice_id_patch_and_retry(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1695,8 +1629,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test that when retry also returns duplicate invoice ID, we do not loop and order is marked failed.
-	 *
-	 * @return void
 	 */
 	public function test_authorize_or_capture_payment_duplicate_invoice_id_on_retry_does_not_loop(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1748,8 +1680,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Test generate_paypal_invoice_id_with_unique_suffix format and max length.
-	 *
-	 * @return void
 	 */
 	public function test_generate_paypal_invoice_id_with_unique_suffix(): void {
 		$order = \WC_Helper_Order::create_order();
@@ -1777,8 +1707,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param mixed $value      Original value.
 	 * @param array $parsed_args Parsed arguments.
-	 *
-	 * @return array
 	 */
 	public function return_capture_success_200( $value, $parsed_args ): array {
 		return array(
@@ -1797,8 +1725,6 @@ class RequestTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param int   $http_code HTTP error code.
 	 * @param array $body_data Additional body data.
-	 *
-	 * @return array
 	 */
 	public function return_capture_error( int $http_code, array $body_data = array() ): array {
 		$default_body = array(

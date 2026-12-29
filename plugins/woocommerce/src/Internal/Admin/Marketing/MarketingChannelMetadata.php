@@ -20,7 +20,6 @@ final class MarketingChannelMetadata {
 	 * @since 11.5.0
 	 *
 	 * @param mixed $section Section identifier.
-	 * @return string
 	 */
 	public static function normalize_section( $section ): string {
 		return in_array( $section, array( MarketingChannelSection::CHANNELS, MarketingChannelSection::CROSS_CHANNELS ), true )
@@ -34,7 +33,6 @@ final class MarketingChannelMetadata {
 	 * @since 11.5.0
 	 *
 	 * @param MarketingChannelInterface $channel Registered channel.
-	 * @return string
 	 */
 	public static function get_section( MarketingChannelInterface $channel ): string {
 		if ( ! method_exists( $channel, 'get_section' ) || ! is_callable( array( $channel, 'get_section' ) ) ) {
@@ -61,7 +59,6 @@ final class MarketingChannelMetadata {
 	 * @since 11.5.0
 	 *
 	 * @param mixed $url Optional URL.
-	 * @return string
 	 */
 	public static function normalize_learn_more_url( $url ): string {
 		return is_string( $url ) ? sanitize_url( $url, array( 'http', 'https' ) ) : '';
@@ -73,7 +70,6 @@ final class MarketingChannelMetadata {
 	 * @since 11.5.0
 	 *
 	 * @param MarketingChannelInterface $channel Registered channel.
-	 * @return string
 	 */
 	public static function get_learn_more_url( MarketingChannelInterface $channel ): string {
 		if ( ! method_exists( $channel, 'get_learn_more_url' ) || ! is_callable( array( $channel, 'get_learn_more_url' ) ) ) {

@@ -116,7 +116,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * Whether a price in minor units passes the response's price filter.
 	 *
 	 * @param int $amount Price in minor units.
-	 * @return bool
 	 */
 	private function in_price_range( int $amount ): bool {
 		return ( ! isset( $this->price_bounds['min'] ) || $amount >= $this->price_bounds['min'] )
@@ -130,7 +129,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 *
 	 * @param \WC_Product_Variable $product The variable product.
 	 * @param array                $variation_ids Variation ids, in the order to keep.
-	 * @return array
 	 */
 	private function filter_by_price( \WC_Product_Variable $product, array $variation_ids ): array {
 		if ( empty( $this->price_bounds ) ) {
@@ -168,7 +166,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * Map a page of products, skipping those with no catalog variant.
 	 *
 	 * @param array $products WooCommerce products.
-	 * @return array
 	 */
 	public function map_products( array $products ): array {
 		$this->begin_response();
@@ -220,7 +217,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * @param array       $inputs Identifiers from the lookup request that resolved to this product,
 	 *                            each `{ id, variant_id }` with the variant it named, or '' for
 	 *                            the product itself.
-	 * @return array
 	 */
 	public function map_lookup_product( \WC_Product $product, array $inputs ): array {
 		// A variation named by id must survive the per-product cap.
@@ -292,7 +288,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * @param \WC_Product $product WooCommerce product.
 	 * @param array       $selected Selected option values, each `{ name, label, id? }`.
 	 * @param string|int  $variant_id Variant the request named, or '' when it named the product.
-	 * @return array
 	 */
 	public function map_detail_product( \WC_Product $product, array $selected = array(), $variant_id = '' ): array {
 		// The parameter was an integer variation id before, 0 when the request named the product.
@@ -388,7 +383,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * through the data store's cached children list.
 	 *
 	 * @param \WC_Product $product WooCommerce product.
-	 * @return bool
 	 */
 	public function has_catalog_variants( \WC_Product $product ): bool {
 		if ( ! $product instanceof \WC_Product_Variable ) {
@@ -400,8 +394,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 
 	/**
 	 * Get the product schema, resolving the UCP one from the Store API container on first use.
-	 *
-	 * @return ProductSchema
 	 */
 	private function schema(): ProductSchema {
 		if ( null === $this->schema ) {
@@ -422,7 +414,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * @param array                $item Its Store API item response.
 	 * @param array                $axes Variation attributes, from variation_data().
 	 * @param array                $attributes Values by attribute key for each variation id, from variation_data().
-	 * @return array
 	 */
 	private function map_featured_selection( \WC_Product_Variable $product, array $item, array $axes, array $attributes ): array {
 		$defaults = $this->default_values( $product, $axes );
@@ -460,7 +451,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 *
 	 * @param \WC_Product_Variable $product The variable product.
 	 * @param array                $axes Variation attributes, from variation_data().
-	 * @return array
 	 */
 	private function default_values( \WC_Product_Variable $product, array $axes ): array {
 		$attributes = $product->get_attributes();
@@ -485,7 +475,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * Build the Store API item response for a product or variation, as nested arrays.
 	 *
 	 * @param \WC_Product $product WooCommerce product.
-	 * @return array
 	 */
 	private function item( \WC_Product $product ): array {
 		// Nested values are stdClass; decode through JSON for uniform array access.
@@ -501,7 +490,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * @param bool        $only_required Build only the named variations.
 	 * @param array|null  $candidates Variation ids to build from, or null for every visible one.
 	 * @param array       $selected Selected values by attribute key, narrowing "Any" attributes.
-	 * @return array
 	 */
 	private function map_item( \WC_Product $product, array $item, array $required_variation_ids, bool $only_required, ?array $candidates = null, array $selected = array() ): array {
 		$currency = $this->get_currency();
@@ -560,8 +548,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 
 	/**
 	 * Resolve the currency code used to label amounts.
-	 *
-	 * @return string
 	 */
 	private function get_currency(): string {
 		return '' !== $this->currency ? $this->currency : (string) get_woocommerce_currency();
@@ -572,7 +558,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 *
 	 * @param mixed  $amount Amount in minor units, as the Store API formats it.
 	 * @param string $currency ISO 4217 currency code.
-	 * @return array
 	 */
 	private function price( $amount, string $currency ): array {
 		return array(
@@ -585,7 +570,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * Build the description object, preferring the short description.
 	 *
 	 * @param array $item Store API item response.
-	 * @return array
 	 */
 	private function build_description( array $item ): array {
 		$html = trim( (string) $item['short_description'] );
@@ -617,7 +601,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 *
 	 * @param array  $prices Store API `prices` data.
 	 * @param string $currency ISO 4217 currency code.
-	 * @return array
 	 */
 	private function build_price_range( $prices, string $currency ): array {
 		$range = $prices['price_range'] ?? null;
@@ -684,7 +667,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * @param bool        $only_required Build nothing beyond what the request named.
 	 * @param array|null  $candidates Variation ids to build from, or null for every visible one.
 	 * @param array       $selected Selected values by attribute key, narrowing "Any" attributes.
-	 * @return array
 	 */
 	private function build_variants( \WC_Product $product, array $item, string $currency, array $required_variant_ids, bool $only_required, ?array $candidates, array $selected = array() ): array {
 		if ( ! $product instanceof \WC_Product_Variable ) {
@@ -1102,7 +1084,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * @param \WC_Product $product The product.
 	 * @param array       $item Store API item response.
 	 * @param string      $currency ISO 4217 currency code.
-	 * @return array
 	 */
 	private function build_simple_variant( \WC_Product $product, array $item, string $currency ): array {
 		$variant = array(
@@ -1138,7 +1119,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * @param array                 $item Store API item response of the variation.
 	 * @param array                 $options Selected options, each `{ name, label }`.
 	 * @param string                $currency ISO 4217 currency code.
-	 * @return array
 	 */
 	private function build_variation_variant( \WC_Product_Variation $variation, array $item, array $options, string $currency ): array {
 		$labels = array_column( $options, 'label' );
@@ -1264,7 +1244,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * own term order; an "Any" variation offers every term.
 	 *
 	 * @param array $item Store API item response.
-	 * @return array
 	 */
 	private function build_options( array $item ): array {
 		$variations = (array) $item['variations'];
@@ -1317,7 +1296,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * Build media entries from Store API images.
 	 *
 	 * @param array $images Store API image objects.
-	 * @return array
 	 */
 	private function build_media( array $images ): array {
 		$media = array();
@@ -1347,7 +1325,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * Build product categories from Store API terms.
 	 *
 	 * @param array $terms Store API category objects.
-	 * @return array
 	 */
 	private function build_categories( array $terms ): array {
 		$categories = array();
@@ -1393,7 +1370,6 @@ class UcpProductMapper implements ProductShapeMapperInterface {
 	 * Build product tags from Store API terms.
 	 *
 	 * @param array $terms Store API tag objects.
-	 * @return array
 	 */
 	private function build_tags( array $terms ): array {
 		$tags = array();

@@ -807,7 +807,6 @@ class DataUtils {
 	 *
 	 * @param WC_Order_Item_Product $item         The original order line.
 	 * @param array                 $line_refunds Prior refund lines as list<array{qty: int, gross: float}> (positive magnitudes).
-	 * @return bool
 	 */
 	private function line_refund_history_matches_quantities( WC_Order_Item_Product $item, array $line_refunds ): bool {
 		$price_decimals = wc_get_price_decimals();
@@ -1286,7 +1285,6 @@ class DataUtils {
 	 * a zero-total order that was never refunded gets a neutral message.
 	 *
 	 * @param WC_Order $order The order being refunded.
-	 * @return WP_Error
 	 */
 	private function get_nothing_left_to_refund_error( $order ): WP_Error {
 		$message = $order->get_refunds()
@@ -1525,8 +1523,6 @@ class DataUtils {
 	 *
 	 * Shared by the wc/v3 and wc/v4 preview endpoints so the accepted payload
 	 * cannot drift between versions.
-	 *
-	 * @return array
 	 *
 	 * @since 11.1.0
 	 */

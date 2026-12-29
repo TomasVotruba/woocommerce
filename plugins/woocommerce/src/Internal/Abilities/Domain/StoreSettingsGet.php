@@ -24,7 +24,6 @@ class StoreSettingsGet implements AbilityDefinition {
 	 * Get the ability name.
 	 *
 	 * @since 11.4.0
-	 * @return string
 	 */
 	public static function get_name(): string {
 		return 'woocommerce/store-settings-get';
@@ -34,7 +33,6 @@ class StoreSettingsGet implements AbilityDefinition {
 	 * Register the store configuration read.
 	 *
 	 * @since 11.4.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -68,7 +66,6 @@ class StoreSettingsGet implements AbilityDefinition {
 	 * Check access to store settings.
 	 *
 	 * @since 11.4.0
-	 * @return bool
 	 */
 	public static function can_read_settings(): bool {
 		return (bool) wc_rest_check_manager_permissions( 'settings', 'read' );
@@ -167,7 +164,6 @@ class StoreSettingsGet implements AbilityDefinition {
 	 * Combine only address lines permitted by their settings definitions.
 	 *
 	 * @param array<string, bool> $readable Readable setting IDs.
-	 * @return string|null
 	 */
 	private static function get_street( array $readable ): ?string {
 		$lines = array();
@@ -259,8 +255,6 @@ class StoreSettingsGet implements AbilityDefinition {
 
 	/**
 	 * Get the reviewed onboarding field schema.
-	 *
-	 * @return array
 	 */
 	private static function get_onboarding_schema(): array {
 		return array(
@@ -312,8 +306,6 @@ class StoreSettingsGet implements AbilityDefinition {
 
 	/**
 	 * Exclude unknown fields and values that do not match the reviewed shape.
-	 *
-	 * @return array
 	 */
 	private static function get_onboarding_profile(): array {
 		$profile = get_option( 'woocommerce_onboarding_profile', array() );
@@ -328,8 +320,6 @@ class StoreSettingsGet implements AbilityDefinition {
 
 	/**
 	 * Get the closed store configuration schema.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		$schema                                     = array(

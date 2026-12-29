@@ -60,8 +60,6 @@ abstract class ObjectCache {
 	 * Gets an identifier for the types of objects cached by this class.
 	 * This identifier will be used to compose the keys passed to the cache engine.
 	 * It must be unique for each class inheriting from ObjectCache.
-	 *
-	 * @return string
 	 */
 	abstract public function get_object_type(): string;
 
@@ -79,8 +77,6 @@ abstract class ObjectCache {
 
 	/**
 	 * Get the default expiration time for cached objects, in seconds.
-	 *
-	 * @return int
 	 */
 	public function get_default_expiration_value(): int {
 		return $this->default_expiration;
@@ -88,8 +84,6 @@ abstract class ObjectCache {
 
 	/**
 	 * Get the cache engine to use and cache it internally.
-	 *
-	 * @return CacheEngine
 	 */
 	private function get_cache_engine(): CacheEngine {
 		if ( null === $this->cache_engine ) {
@@ -203,7 +197,6 @@ abstract class ObjectCache {
 	 * Check if the given expiration time value is valid, throw an exception if not.
 	 *
 	 * @param int $expiration Expiration time to check.
-	 * @return void
 	 * @throws CacheException Expiration time is negative or higher than MAX_EXPIRATION.
 	 */
 	private function verify_expiration_value( int $expiration ): void {
@@ -297,8 +290,6 @@ abstract class ObjectCache {
 
 	/**
 	 * Get the instance of the cache engine to use.
-	 *
-	 * @return CacheEngine
 	 */
 	protected function get_cache_engine_instance(): CacheEngine {
 		return wc_get_container()->get( WPCacheEngine::class );
@@ -307,8 +298,6 @@ abstract class ObjectCache {
 	/**
 	 * Get a random string to be used to compose the cache key prefix.
 	 * It should return a different string each time.
-	 *
-	 * @return string
 	 */
 	protected function get_random_string(): string {
 		return dechex( microtime( true ) * 1000 ) . bin2hex( random_bytes( 8 ) );

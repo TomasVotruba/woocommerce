@@ -31,8 +31,6 @@ class POSProductVisibilitySync {
 	 * Register hooks for syncing POS visibility.
 	 *
 	 * @since 10.5.0
-	 *
-	 * @return void
 	 */
 	public function register_hooks(): void {
 		add_action( 'woocommerce_new_product_variation', array( $this, 'inherit_parent_pos_visibility' ), 10, 2 );
@@ -64,7 +62,6 @@ class POSProductVisibilitySync {
 	 *
 	 * @param int  $product_id     The product ID.
 	 * @param bool $visible_in_pos Whether the product should be visible in POS.
-	 * @return void
 	 */
 	public function set_product_pos_visibility( int $product_id, bool $visible_in_pos ): void {
 		$is_currently_visible = ! has_term( 'pos-hidden', 'pos_product_visibility', $product_id );
@@ -92,7 +89,6 @@ class POSProductVisibilitySync {
 	 *
 	 * @param \WC_Product $product        The variable product.
 	 * @param bool        $visible_in_pos Whether the product should be visible in POS.
-	 * @return void
 	 */
 	private function sync_pos_visibility_to_variations( \WC_Product $product, bool $visible_in_pos ): void {
 		$variation_ids = $product->get_children();
@@ -121,7 +117,6 @@ class POSProductVisibilitySync {
 	 *
 	 * @param int                        $variation_id The variation ID.
 	 * @param \WC_Product_Variation|null $variation    The variation object.
-	 * @return void
 	 */
 	public function inherit_parent_pos_visibility( $variation_id, $variation ): void {
 		if ( ! $variation instanceof \WC_Product_Variation ) {

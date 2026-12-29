@@ -208,8 +208,6 @@ class Bootstrap {
 	 * Check whether unified block editor assets are enabled during plugin bootstrap.
 	 *
 	 * Feature definitions contain translated presentation strings and are not safe to use before init.
-	 *
-	 * @return bool
 	 */
 	private function is_block_editor_unified_assets_enabled_during_bootstrap(): bool {
 		// Keep this fallback aligned with `enabled_by_default` for unified block editor assets in FeaturesController.

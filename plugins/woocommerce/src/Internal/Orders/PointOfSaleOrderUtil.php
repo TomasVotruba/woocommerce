@@ -37,7 +37,6 @@ class PointOfSaleOrderUtil {
 	 * - It was paid via cash at POS.
 	 *
 	 * @param WC_Abstract_Order $order Order instance.
-	 * @return bool
 	 *
 	 * @since 10.6.0
 	 */

@@ -43,7 +43,6 @@ class ProductAttributeUpdate extends ActionableAbility {
 	 * Get the ability registration arguments.
 	 *
 	 * @since 11.5.0
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(
@@ -72,7 +71,6 @@ class ProductAttributeUpdate extends ActionableAbility {
 	 * Check product attribute edit access.
 	 *
 	 * @since 11.5.0
-	 * @return bool
 	 */
 	public static function can_update_attribute(): bool {
 		return self::can_manage_product_attributes( 'edit' );
@@ -197,8 +195,6 @@ class ProductAttributeUpdate extends ActionableAbility {
 
 	/**
 	 * Get the input schema.
-	 *
-	 * @return array
 	 */
 	private static function build_input_schema(): array {
 		return array(
@@ -246,8 +242,6 @@ class ProductAttributeUpdate extends ActionableAbility {
 
 	/**
 	 * Get the output schema.
-	 *
-	 * @return array
 	 */
 	private static function build_output_schema(): array {
 		return array(

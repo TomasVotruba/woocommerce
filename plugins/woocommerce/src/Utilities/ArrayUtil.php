@@ -106,8 +106,6 @@ class ArrayUtil {
 	 * @param string    $item_separator  The string that separates sequential range groups.  Defaults to ', '.
 	 * @param string    $range_separator The string that separates ranges.  Defaults to '-'.  A plausible example otherwise would be ' to '.
 	 * @param bool|true $sort     Sort the array prior to iterating?  You'll likely always want to sort, but if not, you can set this to false.
-	 *
-	 * @return string
 	 */
 	public static function to_ranges_string( array $items, string $item_separator = ', ', string $range_separator = '-', bool $sort = true ): string {
 		if ( $sort ) {
@@ -374,7 +372,6 @@ class ArrayUtil {
 	 * @since 11.3.1
 	 *
 	 * @param mixed $value Value to check.
-	 * @return bool
 	 */
 	public static function is_flat_scalar_array( $value ): bool {
 		return is_array( $value ) && self::array_all( $value, static fn( $item ) => is_scalar( $item ) );

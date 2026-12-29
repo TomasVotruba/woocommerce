@@ -282,8 +282,6 @@ class DataSynchronizerTests extends \HposTestCase {
 
 	/**
 	 * Provide full-count fixtures for each authority and overlapping predicates.
-	 *
-	 * @return array
 	 */
 	public function data_provider_test_full_pending_count(): array {
 		return array(
@@ -757,8 +755,6 @@ class DataSynchronizerTests extends \HposTestCase {
 	/**
 	 * When sync is enabled, changes to meta data should propagate from the Custom Orders Table to
 	 * the post meta table whenever the order object's save_meta_data() method is called.
-	 *
-	 * @return void
 	 */
 	public function test_meta_data_changes_propagate_from_cot_to_cpt(): void {
 		// Sync enabled and COT authoritative.
@@ -792,8 +788,6 @@ class DataSynchronizerTests extends \HposTestCase {
 	/**
 	 * When sync is enabled, changes to meta data should propagate from the post meta table to
 	 * the Custom Orders Table whenever the order object's save_meta_data() method is called.
-	 *
-	 * @return void
 	 */
 	public function test_meta_data_changes_propagate_from_cpt_to_cot(): void {
 		// Sync enabled and CPT authoritative.
@@ -828,8 +822,6 @@ class DataSynchronizerTests extends \HposTestCase {
 	/**
 	 * @testdox When an order sync is performed, changes to meta data should propagate from the CPT to the HPOS datastore
 	 * preserving number of values in metadata as well as handling values deleted at the source.
-	 *
-	 * @return void
 	 */
 	public function test_sync_propagates_meta_data_to_hpos(): void {
 		$legacy_handler = wc_get_container()->get( \Automattic\WooCommerce\Internal\DataStores\Orders\LegacyDataHandler::class );
@@ -924,8 +916,6 @@ class DataSynchronizerTests extends \HposTestCase {
 
 	/**
 	 * Tests that auto-draft orders older than 1 week are automatically deleted when WP does the same for posts.
-	 *
-	 * @return void
 	 */
 	public function test_auto_draft_deletion(): void {
 		OrderHelper::toggle_cot_feature_and_usage( true );

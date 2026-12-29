@@ -104,8 +104,6 @@ class StepLogTableReaderTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Returns an ID above every row in the log table, for rows placed by ID.
-	 *
-	 * @return int
 	 */
 	private function next_free_log_id(): int {
 		global $wpdb;
@@ -119,7 +117,6 @@ class StepLogTableReaderTest extends WC_Unit_Test_Case {
 	 * @param int    $log_id    The row ID.
 	 * @param int    $timestamp The row's timestamp.
 	 * @param string $message   The message.
-	 * @return void
 	 */
 	private function insert_row( int $log_id, int $timestamp, string $message ): void {
 		global $wpdb;
@@ -143,7 +140,6 @@ class StepLogTableReaderTest extends WC_Unit_Test_Case {
 	 * @param string $source  The log source.
 	 * @param string $step    The step.
 	 * @param string $outcome The outcome.
-	 * @return array
 	 */
 	private function context( string $source, string $step, string $outcome ): array {
 		return array(

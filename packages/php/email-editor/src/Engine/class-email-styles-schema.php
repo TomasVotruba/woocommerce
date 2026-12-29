@@ -16,8 +16,6 @@ use Automattic\WooCommerce\EmailEditor\Validator\Builder;
 class Email_Styles_Schema {
 	/**
 	 * Returns the schema for email styles.
-	 *
-	 * @return array
 	 */
 	public function get_schema(): array {
 		$typography_props = Builder::object(

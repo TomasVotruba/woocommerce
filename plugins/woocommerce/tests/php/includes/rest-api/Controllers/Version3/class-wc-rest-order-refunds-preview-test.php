@@ -1077,7 +1077,6 @@ class WC_REST_Order_Refunds_Preview_Test extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param float $unit_price Unit price.
 	 * @param int   $quantity   Quantity.
-	 * @return WC_Order
 	 */
 	private function create_order_with_product( float $unit_price, int $quantity ): WC_Order {
 		$product = WC_Helper_Product::create_simple_product();
@@ -1110,7 +1109,6 @@ class WC_REST_Order_Refunds_Preview_Test extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param float $price_a Price of the first product.
 	 * @param float $price_b Price of the second product.
-	 * @return WC_Order
 	 */
 	private function create_order_with_two_products( float $price_a, float $price_b ): WC_Order {
 		$order = wc_create_order();
@@ -1146,7 +1144,6 @@ class WC_REST_Order_Refunds_Preview_Test extends WC_REST_Unit_Test_Case {
 	 * Create a completed order with a single shipping line.
 	 *
 	 * @param float $total Shipping total.
-	 * @return WC_Order
 	 */
 	private function create_order_with_shipping( float $total ): WC_Order {
 		$order    = wc_create_order();
@@ -1170,7 +1167,6 @@ class WC_REST_Order_Refunds_Preview_Test extends WC_REST_Unit_Test_Case {
 	 * Create a completed order with a single fee line.
 	 *
 	 * @param float $total Fee total.
-	 * @return WC_Order
 	 */
 	private function create_order_with_fee( float $total ): WC_Order {
 		$order = wc_create_order();
@@ -1196,7 +1192,6 @@ class WC_REST_Order_Refunds_Preview_Test extends WC_REST_Unit_Test_Case {
 	 * @param float $unit_price Product unit price.
 	 * @param int   $quantity   Product quantity.
 	 * @param float $discount   Negative fee total representing the discount.
-	 * @return WC_Order
 	 */
 	private function create_order_with_product_and_discount( float $unit_price, int $quantity, float $discount ): WC_Order {
 		$product = WC_Helper_Product::create_simple_product();
@@ -1230,7 +1225,6 @@ class WC_REST_Order_Refunds_Preview_Test extends WC_REST_Unit_Test_Case {
 	 * @param int   $quantity      Quantity.
 	 * @param int   $tax_rate_id   Tax rate ID.
 	 * @param float $tax_amount    Tax amount.
-	 * @return WC_Order
 	 */
 	private function create_order_with_product_and_tax( float $product_price, int $quantity, int $tax_rate_id, float $tax_amount ): WC_Order {
 		$product = WC_Helper_Product::create_simple_product();
@@ -1313,7 +1307,6 @@ class WC_REST_Order_Refunds_Preview_Test extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param int   $order_id   Order ID.
 	 * @param array $line_items Line items array.
-	 * @return WP_REST_Response
 	 */
 	private function do_preview_request( int $order_id, array $line_items ): WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', '/wc/v3/orders/' . $order_id . '/refunds/preview' );

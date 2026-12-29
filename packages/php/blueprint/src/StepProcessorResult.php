@@ -57,8 +57,6 @@ class StepProcessorResult {
 	 * Create a new instance with $success = true.
 	 *
 	 * @param string $stp_name The name of the step.
-	 *
-	 * @return StepProcessorResult
 	 */
 	public static function success( string $stp_name ): self {
 		return ( new self( true, $stp_name ) );
@@ -143,8 +141,6 @@ class StepProcessorResult {
 	 * Filter messages.
 	 *
 	 * @param string $type one of all, error, and info.
-	 *
-	 * @return array
 	 */
 	public function get_messages( string $type = 'all' ): array {
 		if ( 'all' === $type ) {
@@ -161,8 +157,6 @@ class StepProcessorResult {
 
 	/**
 	 * Check to see if the result was success.
-	 *
-	 * @return bool
 	 */
 	public function is_success(): bool {
 		return true === $this->success && 0 === count( $this->get_messages( 'error' ) );

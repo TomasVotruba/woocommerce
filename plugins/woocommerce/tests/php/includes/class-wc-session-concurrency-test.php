@@ -237,7 +237,6 @@ class WC_Session_Concurrency_Test extends WC_Unit_Test_Case {
 	 * Starts a request: a new session handler that has loaded the session.
 	 *
 	 * @param string $handler_class Session handler class.
-	 * @return WC_Session
 	 */
 	private function start_request( string $handler_class ): WC_Session {
 		$handler = new $handler_class();
@@ -262,7 +261,6 @@ class WC_Session_Concurrency_Test extends WC_Unit_Test_Case {
 	 * Reads the stored session straight from the database, bypassing the object cache.
 	 *
 	 * @param string $customer_id Session key.
-	 * @return array
 	 */
 	private function get_stored_session( string $customer_id ): array {
 		global $wpdb;

@@ -90,7 +90,6 @@ class WC_WCCOM_Site_Installation_Step_Move_Product implements WC_WCCOM_Site_Inst
 	 *
 	 * @since 11.4.0
 	 * @param string $destination The plugins or themes directory the package installs into.
-	 * @return void
 	 * @throws WC_REST_WCCOM_Site_Installer_Error If the site doesn't meet the package's requirements.
 	 */
 	protected function check_package_requirements( string $destination ): void {
@@ -144,7 +143,6 @@ class WC_WCCOM_Site_Installation_Step_Move_Product implements WC_WCCOM_Site_Inst
 	 *
 	 * @since 11.4.0
 	 * @param string $path Where the package would be installed, as a local path.
-	 * @return bool
 	 */
 	private function is_installed_copy( string $path ): bool {
 		return file_exists( $path ) && ( ! is_dir( $path ) || array() !== array_diff( (array) scandir( $path ), array( '.', '..' ) ) );
@@ -158,7 +156,6 @@ class WC_WCCOM_Site_Installation_Step_Move_Product implements WC_WCCOM_Site_Inst
 	 *
 	 * @since 11.4.0
 	 * @param string $path A path from WP_Filesystem, such as the unpacked package's.
-	 * @return string
 	 */
 	private function get_local_path( string $path ): string {
 		global $wp_filesystem;
@@ -232,7 +229,6 @@ class WC_WCCOM_Site_Installation_Step_Move_Product implements WC_WCCOM_Site_Inst
 	 * Removes the unpacked package, as install_package() would after installing it.
 	 *
 	 * @since 11.4.0
-	 * @return void
 	 */
 	private function delete_unpacked_package(): void {
 		global $wp_filesystem;

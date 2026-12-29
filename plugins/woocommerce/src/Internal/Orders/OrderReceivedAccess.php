@@ -27,7 +27,6 @@ class OrderReceivedAccess {
 	 *
 	 * @param \WC_Order $order     Order object.
 	 * @param string    $order_key Order key from the request.
-	 * @return bool
 	 */
 	public function current_user_can_view_order( \WC_Order $order, string $order_key ): bool {
 		if ( ! $this->key_matches( $order, $order_key ) ) {
@@ -71,7 +70,6 @@ class OrderReceivedAccess {
 	 *
 	 * @param \WC_Order $order     Order object.
 	 * @param string    $order_key Order key from the request.
-	 * @return bool
 	 */
 	public function guest_can_unlock_order( \WC_Order $order, string $order_key ): bool {
 		return $this->key_matches( $order, $order_key )
@@ -89,7 +87,6 @@ class OrderReceivedAccess {
 	 *
 	 * @param \WC_Order $order Order object.
 	 * @param string    $email Email address the guest entered.
-	 * @return bool
 	 */
 	public function email_unlocks_order( \WC_Order $order, string $email ): bool {
 		$billing_email = (string) $order->get_billing_email();
@@ -103,7 +100,6 @@ class OrderReceivedAccess {
 	 * @since 11.5.0
 	 *
 	 * @param \WC_Order $order Order object.
-	 * @return bool
 	 */
 	public function is_within_grace_period( \WC_Order $order ): bool {
 		/**
@@ -129,7 +125,6 @@ class OrderReceivedAccess {
 	 *
 	 * @param \WC_Order $order     Order object.
 	 * @param string    $order_key Order key from the request.
-	 * @return bool
 	 */
 	private function key_matches( \WC_Order $order, string $order_key ): bool {
 		return '' !== $order_key && $order->key_is_valid( $order_key );
@@ -137,8 +132,6 @@ class OrderReceivedAccess {
 
 	/**
 	 * Whether customers must log in to see their orders.
-	 *
-	 * @return bool
 	 */
 	private function verify_known_shoppers(): bool {
 		/**
@@ -156,7 +149,6 @@ class OrderReceivedAccess {
 	 * Whether the current session still holds the order as its checkout draft.
 	 *
 	 * @param \WC_Order $order Order object.
-	 * @return bool
 	 */
 	private function is_session_order( \WC_Order $order ): bool {
 		$session  = WC()->session;

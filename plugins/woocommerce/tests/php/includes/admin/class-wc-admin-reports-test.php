@@ -125,8 +125,6 @@ final class WC_Admin_Reports_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * The status widget data the dashboard passes to the reports filter when Analytics is disabled.
-	 *
-	 * @return array
 	 */
 	private function get_default_status_widget_reports(): array {
 		return array(

@@ -68,8 +68,6 @@ class WC_Analytics_Tracking_Proxy_Test extends BaseTestCase {
 	/**
 	 * Read the queued pixel URLs via reflection, as
 	 * WC_Analytics_Tracking_Reserved_Props_Test does.
-	 *
-	 * @return array
 	 */
 	private function get_pixel_batch_queue(): array {
 		$reflection = new \ReflectionClass( WC_Analytics_Tracking::class );
@@ -106,8 +104,6 @@ class WC_Analytics_Tracking_Proxy_Test extends BaseTestCase {
 
 	/**
 	 * Parse the query string of the single queued pixel into an array.
-	 *
-	 * @return array
 	 */
 	private function get_queued_pixel_props(): array {
 		$queue = $this->get_pixel_batch_queue();
@@ -251,8 +247,6 @@ class WC_Analytics_Tracking_Proxy_Test extends BaseTestCase {
 
 	/**
 	 * A single valid event, for the tests that only care about the response.
-	 *
-	 * @return \WP_REST_Request
 	 */
 	private function build_track_request(): \WP_REST_Request {
 		$request = new \WP_REST_Request( 'POST', self::ROUTE );

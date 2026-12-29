@@ -34,7 +34,6 @@ trait AddressInputTrait {
 	 * @param string                 $resource_name Resource in the error codes: order or customer.
 	 * @param string                 $type          Address type: billing or shipping.
 	 * @param array                  $address       Address fields to change.
-	 * @return null|\WP_Error
 	 */
 	private static function set_address( $subject, string $resource_name, string $type, array $address ): ?\WP_Error {
 		$address = wc_clean( $address );
@@ -121,7 +120,6 @@ trait AddressInputTrait {
 	 * @param string             $state        State code.
 	 * @param string             $country      Country code.
 	 * @param array<int, string> $state_codes  State codes of the country.
-	 * @return string
 	 */
 	private static function get_state_message( bool $state_sent, bool $country_sent, string $state, string $country, array $state_codes ): string {
 		if ( $state_sent && $country_sent ) {
@@ -143,7 +141,6 @@ trait AddressInputTrait {
 	 * @param bool   $country_sent  Whether the client sent the country.
 	 * @param string $postcode      Postcode.
 	 * @param string $country       Country code.
-	 * @return string
 	 */
 	private static function get_postcode_message( bool $postcode_sent, bool $country_sent, string $postcode, string $country ): string {
 		if ( $postcode_sent && $country_sent ) {
@@ -165,7 +162,6 @@ trait AddressInputTrait {
 	 * @param string $type          Address type: billing or shipping.
 	 * @param string $field         Address field.
 	 * @param string $message       What is wrong and what to send.
-	 * @return \WP_Error
 	 */
 	private static function address_error( string $resource_name, string $type, string $field, string $message ): \WP_Error {
 		return new \WP_Error( "woocommerce_{$resource_name}_{$type}_{$field}_invalid", $message, array( 'status' => 400 ) );
@@ -175,7 +171,6 @@ trait AddressInputTrait {
 	 * Get the input schema of an address.
 	 *
 	 * @param array<int, string> $fields Address fields.
-	 * @return array
 	 */
 	private static function get_address_input_schema( array $fields ): array {
 		return array(

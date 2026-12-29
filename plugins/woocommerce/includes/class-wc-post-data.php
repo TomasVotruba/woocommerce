@@ -209,8 +209,6 @@ class WC_Post_Data {
 	 *
 	 * @internal
 	 * @since 10.7.0
-	 *
-	 * @return void
 	 */
 	public static function invalidate_db_block_templates_cache( $post_id, $post ): void {
 		if ( $post instanceof \WP_Post && in_array( $post->post_type, array( 'wp_template_part', 'wp_template' ), true ) ) {

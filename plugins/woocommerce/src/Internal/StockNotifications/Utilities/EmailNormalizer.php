@@ -21,7 +21,6 @@ final class EmailNormalizer {
 	 * Trims and lowercases. No validation is performed.
 	 *
 	 * @param string $email The email address.
-	 * @return string
 	 */
 	public static function normalize( string $email ): string {
 		return strtolower( trim( $email ) );

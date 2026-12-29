@@ -21,7 +21,6 @@ class Social_Link extends Abstract_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		// We are not using this because the blocks are rendered in the Social_Links block class.

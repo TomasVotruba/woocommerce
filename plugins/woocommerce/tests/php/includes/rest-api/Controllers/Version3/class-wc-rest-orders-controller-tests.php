@@ -200,8 +200,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Tests getting all orders with the REST API.
-	 *
-	 * @return void
 	 */
 	public function test_orders_get_all(): void {
 		// Create a few orders.
@@ -218,8 +216,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Tests filtering with the 'before' and 'after' params.
-	 *
-	 * @return void
 	 */
 	public function test_orders_date_filtering(): void {
 		$time_before_orders = time();
@@ -300,8 +296,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_orders_gmt_date_filters_respect_explicit_offsets.
-	 *
-	 * @return array
 	 */
 	public function data_provider_gmt_date_filters_with_offset(): array {
 		$cases = array(
@@ -502,8 +496,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Cases for the non-base location price test. Billing is NL (9%), the store base is BE (6%).
-	 *
-	 * @return array
 	 */
 	public function orders_create_non_base_location_cases(): array {
 		return array(
@@ -1249,8 +1241,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 	/**
 	 * Describes the behavior of order creation (and updates) when the provided customer ID is valid
 	 * as well as when it is invalid (ie, the customer does not belong to the current blog).
-	 *
-	 * @return void
 	 */
 	public function test_valid_and_invalid_customer_ids(): void {
 		$customer_a = WC_Helper_Customer::create_customer( 'bob', 'staysafe', 'bob@rest-orders-controller.email' );
@@ -2103,7 +2093,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param int   $order_id Order ID.
 	 * @param array $line_item Line-item payload.
-	 * @return WP_REST_Response
 	 */
 	private function dispatch_line_item_update( int $order_id, array $line_item ): WP_REST_Response {
 		$request = new WP_REST_Request( 'PUT', '/wc/v3/orders/' . $order_id );
@@ -2120,7 +2109,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 * @param int                       $item_id Line item ID.
 	 * @param WC_Product_Variation      $variation Variation to delete.
 	 * @param array<string, int|string> $line_item Line-item payload.
-	 * @return WP_REST_Response
 	 */
 	private function dispatch_line_item_update_after_deleting_variation( int $order_id, int $item_id, WC_Product_Variation $variation, array $line_item ): WP_REST_Response {
 		$delete_variation = static function ( $product, $order_item ) use ( $item_id, $variation ) {
@@ -2597,7 +2585,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param string $billing_email Billing email (the order stays a guest order).
 	 * @param float  $edited_total  Manually edited line total, 0 to keep the original price.
-	 * @return WC_Order
 	 */
 	private function create_guest_order_with_product( string $billing_email, float $edited_total = 0 ): WC_Order {
 		$product = WC_Helper_Product::create_simple_product();
@@ -2626,7 +2613,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param int      $order_id Order ID.
 	 * @param string[] $codes    Coupon codes for the request's coupon_lines.
-	 * @return WP_REST_Response
 	 */
 	private function put_coupon_lines( int $order_id, array $codes ): WP_REST_Response {
 		$request = new \WP_REST_Request( 'PUT', '/wc/v3/orders/' . $order_id );
@@ -2782,8 +2768,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * Reading an item adds `_taxes` to its internal meta keys, so the setter resolves from the
 	 * underscore-prefixed key as well as the bare one.
-	 *
-	 * @return array
 	 */
 	public function provide_reserved_meta_key_line_types(): array {
 		$line_types = array(
@@ -2967,7 +2951,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 *
 	 * @param int    $item_id  Order item ID to target.
 	 * @param string $meta_key Meta key to post the serialized value under.
-	 * @return array
 	 */
 	private function get_order_line_with_serialized_taxes( int $item_id, string $meta_key = '_taxes' ): array {
 		return array(
@@ -3064,7 +3047,6 @@ class WC_REST_Orders_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 * Create an order with values saved for the test additional checkout fields.
 	 *
 	 * @param bool $gift_wrap The value saved for the checkbox field.
-	 * @return WC_Order
 	 */
 	private function create_order_with_additional_checkout_fields( bool $gift_wrap ): WC_Order {
 		$checkout_fields = Package::container()->get( CheckoutFields::class );

@@ -38,7 +38,6 @@ class WC_Admin_Addons_Test extends WC_Unit_Test_Case {
 	 * Intercepts redirects so the tested handler's trailing exit does not run.
 	 *
 	 * @param string $location Redirect target.
-	 * @return void
 	 * @throws RuntimeException Always.
 	 */
 	public function intercept_redirect( string $location ): void {
@@ -50,7 +49,6 @@ class WC_Admin_Addons_Test extends WC_Unit_Test_Case {
 	 * Runs the legacy redirect handler for a section and returns the redirect target.
 	 *
 	 * @param string $section Requested legacy section.
-	 * @return string
 	 */
 	private function get_redirect_for_section( string $section ): string {
 		$_GET['section']         = $section; // phpcs:ignore WordPress.Security.NonceVerification.Recommended

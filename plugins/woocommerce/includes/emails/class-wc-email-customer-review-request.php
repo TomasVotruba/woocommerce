@@ -118,7 +118,6 @@ if ( ! class_exists( 'WC_Email_Customer_Review_Request', false ) ) :
 		 * three entry points consistent.
 		 *
 		 * @since 10.8.0
-		 * @return bool
 		 */
 		protected function is_order_eligible_for_send(): bool {
 			if ( ! $this->object instanceof WC_Order ) {

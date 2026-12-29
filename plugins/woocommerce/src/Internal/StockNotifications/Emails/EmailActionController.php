@@ -85,7 +85,6 @@ class EmailActionController {
 	 * @param int    $notification_id       The ID of the notification to process.
 	 * @param string $email_link_action_key The action key from the email link.
 	 * @param string $action                The action to perform: 'verify' or 'unsubscribe'.
-	 * @return void
 	 */
 	public function validate_and_maybe_process_request( int $notification_id, string $email_link_action_key, string $action = '' ): void {
 		if ( empty( $email_link_action_key ) || empty( $notification_id ) ) {
@@ -144,7 +143,6 @@ class EmailActionController {
 	 *
 	 * @param Notification $notification The notification to process.
 	 * @param string       $action_key The action key to verify.
-	 * @return void
 	 */
 	private function process_verification_action( Notification $notification, string $action_key ): void {
 		// A mismatched key gets the generic notice regardless of status, so the
@@ -200,7 +198,6 @@ class EmailActionController {
 	 *
 	 * @param Notification $notification The Notification to process.
 	 * @param string       $action_key The action key to verify.
-	 * @return void
 	 */
 	private function process_unsubscribe_action( Notification $notification, string $action_key ): void {
 		if ( ! $notification->check_unsubscribe_key( $action_key ) ) {
@@ -235,7 +232,6 @@ class EmailActionController {
 	 * @since 11.3.0
 	 *
 	 * @param string $action The email action: 'verify' or 'unsubscribe'.
-	 * @return string
 	 */
 	private function get_invalid_link_notice_text( string $action ): string {
 		return self::ACTION_VERIFY === $action

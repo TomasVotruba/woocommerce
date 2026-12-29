@@ -28,8 +28,6 @@ class TaxClassCreate extends AbstractDomainAbility implements AbilityDefinition 
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -38,8 +36,6 @@ class TaxClassCreate extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -119,7 +115,6 @@ class TaxClassCreate extends AbstractDomainAbility implements AbilityDefinition 
 	 * Get the ability error for a class that WC_Tax refused.
 	 *
 	 * @param \WP_Error $error Error from WC_Tax.
-	 * @return \WP_Error
 	 */
 	private static function get_create_error( \WP_Error $error ): \WP_Error {
 		switch ( $error->get_error_code() ) {
@@ -136,8 +131,6 @@ class TaxClassCreate extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Check tax settings create access, as the REST tax classes endpoint does.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.5.0
 	 */

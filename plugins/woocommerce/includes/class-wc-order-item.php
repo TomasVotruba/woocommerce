@@ -600,8 +600,6 @@ class WC_Order_Item extends WC_Data implements ArrayAccess {
 
 	/**
 	 * Returns the Cost of Goods Sold value in html format.
-	 *
-	 * @return string
 	 */
 	public function get_cogs_value_html(): string {
 		if ( ! $this->cogs_is_enabled( __METHOD__ ) ) {
@@ -684,8 +682,6 @@ class WC_Order_Item extends WC_Data implements ArrayAccess {
 	 * @param float         $refunded_cost The refunded value.
 	 * @param array|null    $wc_price_arg Arguments to be passed to wc_price, defaults to an array containing only the currency symbol.
 	 * @param WC_Order|null $order Order that contains this line item, if null, get_order will be invoked.
-	 *
-	 * @return string
 	 */
 	public function get_cogs_refund_value_html( float $refunded_cost, ?array $wc_price_arg = null, ?WC_Order $order = null ): string {
 		if ( ! $this->cogs_is_enabled( __METHOD__ ) || ! $this->has_cogs() ) {

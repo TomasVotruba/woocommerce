@@ -60,8 +60,6 @@ class FulfillmentsTracker {
 	 *
 	 * @param string $source  Where the modal was opened from ("orders_list" or "order_detail_page").
 	 * @param int    $order_id The ID of the order being viewed.
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_modal_opened( string $source, int $order_id ): void {
 		WC_Tracks::record_event(
@@ -87,7 +85,6 @@ class FulfillmentsTracker {
 	 * @param int    $item_count       Total quantity of items in the fulfillment (sum of item quantities).
 	 * @param int    $total_quantity   Total quantity of all items in the order.
 	 * @param bool   $notification_sent Whether the customer notification was requested.
-	 * @return void
 	 */
 	public static function track_fulfillment_creation( string $source, string $initial_status, string $fulfillment_type, int $item_count, int $total_quantity, bool $notification_sent ): void {
 		WC_Tracks::record_event(
@@ -118,8 +115,6 @@ class FulfillmentsTracker {
 	 *                                  props (e.g. 'status') at top level, meta changes under 'meta_data'.
 	 *                                  Serialized as JSON by WC_Tracks.
 	 * @param bool   $notification_sent Whether a customer re-notification was requested.
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_update( string $source, int $fulfillment_id, string $original_status, array $changed_fields, bool $notification_sent ): void {
 		WC_Tracks::record_event(
@@ -146,8 +141,6 @@ class FulfillmentsTracker {
 	 * @param int    $fulfillment_id      The ID of the fulfillment being deleted.
 	 * @param string $status_at_deletion  The status at the time of deletion ("draft" or "fulfilled").
 	 * @param bool   $notification_sent   Whether a deletion notification was requested.
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_deletion( string $source, int $fulfillment_id, string $status_at_deletion, bool $notification_sent ): void {
 		WC_Tracks::record_event(
@@ -180,8 +173,6 @@ class FulfillmentsTracker {
 	 * @param string $entry_method      How the tracking was added ("ui_auto_lookup", "ui_manual_select", "ui_manual_custom", or "api").
 	 * @param string $provider_name     The name/key of the shipping provider (e.g., "usps", "fedex").
 	 * @param bool   $is_custom_provider Whether the provider is a custom (non-native) provider.
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_tracking_added( int $fulfillment_id, string $entry_method, string $provider_name, bool $is_custom_provider ): void {
 		WC_Tracks::record_event(
@@ -208,8 +199,6 @@ class FulfillmentsTracker {
 	 * @param string $lookup_status       The lookup result ("success" or "not_found").
 	 * @param string $provider_identified The standardized carrier name identified (e.g., "usps"). Empty if not found.
 	 * @param bool   $url_generated       Whether the system successfully constructed a tracking URL.
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_tracking_lookup_attempt( string $lookup_status, string $provider_identified, bool $url_generated = false ): void {
 		WC_Tracks::record_event(
@@ -236,8 +225,6 @@ class FulfillmentsTracker {
 	 *
 	 * @param string $action      The action performed ("fulfill_orders" or "unfulfill_orders").
 	 * @param int    $order_count The number of orders selected for the bulk action.
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_bulk_action_used( string $action, int $order_count ): void {
 		WC_Tracks::record_event(
@@ -259,8 +246,6 @@ class FulfillmentsTracker {
 	 *
 	 * @param string $filter_by    The filter field ("fulfillment_status" or "shipping_provider").
 	 * @param string $filter_value The specific value selected (e.g., "partially_fulfilled", "usps").
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_filter_used( string $filter_by, string $filter_value ): void {
 		WC_Tracks::record_event(
@@ -287,8 +272,6 @@ class FulfillmentsTracker {
 	 * @param string $trigger_action The action that triggered the notification ("fulfillment_created", "fulfillment_updated", or "fulfillment_deleted").
 	 * @param int    $fulfillment_id The ID of the fulfillment.
 	 * @param int    $order_id       The ID of the associated order.
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_notification_sent( string $trigger_action, int $fulfillment_id, int $order_id ): void {
 		WC_Tracks::record_event(
@@ -310,8 +293,6 @@ class FulfillmentsTracker {
 	 * @since 10.7.0
 	 *
 	 * @param string $template_name The email template ID that was customized (e.g., "customer_fulfillment_created").
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_email_template_customized( string $template_name ): void {
 		WC_Tracks::record_event(
@@ -337,8 +318,6 @@ class FulfillmentsTracker {
 	 * @param string $action_attempted The action that was attempted ("create", "update", "delete", or "fulfill").
 	 * @param string $error_code       The error code from the exception.
 	 * @param string $source           The source of the error ("fulfillments_modal", "bulk_action", or "api").
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_validation_error( string $action_attempted, string $error_code, string $source ): void {
 		WC_Tracks::record_event(
@@ -368,8 +347,6 @@ class FulfillmentsTracker {
 	 * @param int    $column_count          Number of columns in the header row.
 	 * @param bool   $all_required_detected Whether the auto-detection mapped every required column.
 	 * @param bool   $is_default_delimiter  Whether the file uses the default comma delimiter.
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_import_prepared( string $source, int $total_rows, int $column_count, bool $all_required_detected, bool $is_default_delimiter ): void {
 		WC_Tracks::record_event(
@@ -399,8 +376,6 @@ class FulfillmentsTracker {
 	 * @param int    $total_rows      Number of data rows in the file.
 	 * @param bool   $notify_customer Whether customers were notified about imported fulfillments.
 	 * @param bool   $update_existing Whether a fulfillment with the same tracking number was updated.
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_import_completed( string $source, array $counts, int $total_rows, bool $notify_customer, bool $update_existing ): void {
 		WC_Tracks::record_event(
@@ -432,8 +407,6 @@ class FulfillmentsTracker {
 	 * @param string $step       The request that failed ("prepare" or "run").
 	 * @param string $error_code The code of the REST error (e.g. "woocommerce_fulfillments_csv_parse_error").
 	 * @param string $reason     The importer's code in the error data (e.g. "utf16_encoding"), or empty when there is none.
-	 *
-	 * @return void
 	 */
 	public static function track_fulfillment_import_failed( string $source, string $step, string $error_code, string $reason ): void {
 		WC_Tracks::record_event(

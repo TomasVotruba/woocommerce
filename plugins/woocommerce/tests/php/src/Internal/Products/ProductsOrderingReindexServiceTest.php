@@ -56,8 +56,6 @@ final class ProductsOrderingReindexServiceTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_reindex_products.
-	 *
-	 * @return array
 	 */
 	public function reindex_products_data_provider(): array {
 		return array(

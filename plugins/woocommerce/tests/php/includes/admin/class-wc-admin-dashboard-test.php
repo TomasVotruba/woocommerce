@@ -90,7 +90,6 @@ class WC_Admin_Dashboard_Test extends WC_Unit_Test_Case {
 	 * Invoke the private should_display_widget method via reflection.
 	 *
 	 * @param WC_Admin_Dashboard $dashboard Dashboard instance.
-	 * @return bool
 	 */
 	private function invoke_should_display_widget( WC_Admin_Dashboard $dashboard ): bool {
 		$method = new ReflectionMethod( WC_Admin_Dashboard::class, 'should_display_widget' );
@@ -100,8 +99,6 @@ class WC_Admin_Dashboard_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Invoke the private status_widget_stock_rows method and return its output.
-	 *
-	 * @return string
 	 */
 	private function capture_status_widget_stock_rows(): string {
 		delete_transient( 'wc_low_stock_count' );
@@ -525,7 +522,6 @@ class WC_Admin_Dashboard_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param array $subscriptions Subscription records.
 	 * @param bool  $active        Whether the extension is active.
-	 * @return void
 	 */
 	private function mock_woo_extension_with_subscriptions( array $subscriptions, bool $active = true ): void {
 		wp_cache_set(
@@ -549,8 +545,6 @@ class WC_Admin_Dashboard_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Invoke the private status_widget_extensions_without_subscription_row method and return its output.
-	 *
-	 * @return string
 	 */
 	private function capture_extensions_without_subscription_row(): string {
 		$method = new ReflectionMethod( WC_Admin_Dashboard::class, 'status_widget_extensions_without_subscription_row' );

@@ -151,7 +151,6 @@ class WC_REST_Customers_V2_Controller extends WC_REST_Customers_V1_Controller {
 	 * The key is trimmed and compared case-insensitively as a precaution, since MySQL's default collation matches keys that way.
 	 *
 	 * @param mixed $meta_key Meta key from the request.
-	 * @return bool
 	 */
 	private function is_sensitive_meta_key( $meta_key ): bool {
 		global $wpdb;

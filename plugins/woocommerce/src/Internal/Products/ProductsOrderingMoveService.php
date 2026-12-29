@@ -126,8 +126,6 @@ final class ProductsOrderingMoveService {
 	 * @param int            $previous_id      ID of the product before the target position, or 0 for start.
 	 * @param int            $product_id       ID of the product being repositioned.
 	 * @param int            $next_id          ID of the product after the target position, or 0 for end.
-	 *
-	 * @return bool
 	 */
 	private function has_moved( array $anchor_positions, int $previous_id, int $product_id, int $next_id ): bool {
 		// Compare DB ordering (array keys sorted by menu_order) against the requested ordering (filtering out 0 pseudo-IDs).

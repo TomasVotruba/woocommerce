@@ -82,7 +82,6 @@ class FulfillmentsPrivacyTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int $order_id       The order ID.
 	 * @param int $fulfillment_id The fulfillment ID.
-	 * @return Fulfillment|null
 	 */
 	private function reload_fulfillment( int $order_id, int $fulfillment_id ): ?Fulfillment {
 		$datastore    = WC_Data_Store::load( 'order-fulfillment' );
@@ -132,7 +131,6 @@ class FulfillmentsPrivacyTest extends WC_Unit_Test_Case {
 					 * @param string $entity_type  The entity type.
 					 * @param string $entity_id    The entity ID.
 					 * @param bool   $with_deleted Whether to include deleted fulfillments.
-					 * @return array
 					 * @throws \Exception When deleted records are requested, as the exporter does.
 					 */
 					public function read_fulfillments( string $entity_type, string $entity_id, bool $with_deleted = false ): array {
@@ -177,7 +175,6 @@ class FulfillmentsPrivacyTest extends WC_Unit_Test_Case {
 					 * @param string $entity_type  The entity type.
 					 * @param string $entity_id    The entity ID.
 					 * @param bool   $with_deleted Whether to include deleted fulfillments.
-					 * @return array
 					 */
 					public function read_fulfillments( string $entity_type, string $entity_id, bool $with_deleted = false ): array {
 						global $wpdb;

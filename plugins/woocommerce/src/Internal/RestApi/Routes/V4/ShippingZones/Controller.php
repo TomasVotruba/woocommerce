@@ -176,7 +176,6 @@ class Controller extends AbstractController {
 	 *
 	 * @param WC_Shipping_Zone $zone Shipping zone object.
 	 * @param WP_REST_Request  $request Request object.
-	 * @return array
 	 */
 	protected function get_item_response( $zone, WP_REST_Request $request ): array {
 		return $this->item_schema->get_item_response( $zone, $request, $this->get_fields_for_response( $request ) );

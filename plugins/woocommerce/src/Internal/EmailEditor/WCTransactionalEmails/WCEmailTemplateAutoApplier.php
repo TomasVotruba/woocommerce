@@ -368,8 +368,6 @@ class WCEmailTemplateAutoApplier {
 	 * Future `save_post` listeners (RSM-143, RSM-145) should consult this flag
 	 * to differentiate merchant edits from system-initiated writes.
 	 *
-	 * @return bool
-	 *
 	 * @since 10.8.0
 	 */
 	public static function is_auto_applying(): bool {
@@ -389,8 +387,6 @@ class WCEmailTemplateAutoApplier {
 
 	/**
 	 * Return the logger instance, lazily creating it the first time.
-	 *
-	 * @return Email_Editor_Logger_Interface
 	 */
 	private static function get_logger(): Email_Editor_Logger_Interface {
 		if ( null === self::$logger ) {

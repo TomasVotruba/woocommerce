@@ -203,7 +203,6 @@ class CollectionPresetsTest extends \WP_UnitTestCase {
 	 *
 	 * @param WC_Product[] $products Tracked products.
 	 * @param array        $props    Product properties.
-	 * @return WC_Product
 	 */
 	private function create_product( array &$products, array $props ): WC_Product {
 		$product    = $this->fixtures->get_simple_product(

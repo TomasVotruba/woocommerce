@@ -31,7 +31,6 @@ trait ShippingZoneAbilityTrait {
 	 * Whether the method is one of Core's own. Extensions keep credentials in method settings under any name, so only these get settings.
 	 *
 	 * @param \WC_Shipping_Method $method Method.
-	 * @return bool
 	 */
 	private static function is_core_method( \WC_Shipping_Method $method ): bool {
 		return in_array( get_class( $method ), array( \WC_Shipping_Flat_Rate::class, \WC_Shipping_Free_Shipping::class, \WC_Shipping_Local_Pickup::class ), true );
@@ -39,8 +38,6 @@ trait ShippingZoneAbilityTrait {
 
 	/**
 	 * Check shipping settings edit access.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.4.0
 	 */
@@ -50,8 +47,6 @@ trait ShippingZoneAbilityTrait {
 
 	/**
 	 * Check shipping settings delete access, as the REST shipping zone endpoints do.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.5.0
 	 */
@@ -164,7 +159,6 @@ trait ShippingZoneAbilityTrait {
 	 * Get the input schema of zone locations.
 	 *
 	 * @param string $description What the locations mean for the ability.
-	 * @return array
 	 */
 	private static function get_locations_input_schema( string $description ): array {
 		return array(
@@ -196,7 +190,6 @@ trait ShippingZoneAbilityTrait {
 	 * Get the error for a write while shipping is turned off, as the REST shipping endpoints refuse then too.
 	 *
 	 * @param string|null $message Message for a write whose purpose the default, which suggests turning shipping on, does not fit.
-	 * @return \WP_Error|null
 	 */
 	private static function get_shipping_disabled_error( ?string $message = null ): ?\WP_Error {
 		if ( wc_shipping_enabled() ) {
@@ -377,7 +370,6 @@ trait ShippingZoneAbilityTrait {
 	 * Get the error for settings sent for a method that is not a Core method.
 	 *
 	 * @param string $method_id Shipping method ID.
-	 * @return \WP_Error
 	 */
 	private static function get_unsupported_settings_error( string $method_id ): \WP_Error {
 		return new \WP_Error(
@@ -393,7 +385,6 @@ trait ShippingZoneAbilityTrait {
 	 *
 	 * @param string   $method_id Shipping method ID.
 	 * @param string[] $available IDs of the methods that can be added.
-	 * @return \WP_Error
 	 */
 	private static function get_unsupported_method_error( string $method_id, array $available ): \WP_Error {
 		return new \WP_Error(
@@ -418,8 +409,6 @@ trait ShippingZoneAbilityTrait {
 
 	/**
 	 * Get the input schema of the method writes.
-	 *
-	 * @return array
 	 */
 	private static function get_method_write_input_properties(): array {
 		return array(
@@ -469,8 +458,6 @@ trait ShippingZoneAbilityTrait {
 
 	/**
 	 * Get the schema of a zone in a response.
-	 *
-	 * @return array
 	 */
 	private static function get_zone_output_schema(): array {
 		return array(
@@ -507,8 +494,6 @@ trait ShippingZoneAbilityTrait {
 
 	/**
 	 * Get the schema of a shipping method in a response.
-	 *
-	 * @return array
 	 */
 	private static function get_method_output_schema(): array {
 		$schema = array(

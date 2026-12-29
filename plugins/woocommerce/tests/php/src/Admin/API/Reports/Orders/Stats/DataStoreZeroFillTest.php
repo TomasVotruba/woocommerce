@@ -220,8 +220,6 @@ class DataStoreZeroFillTest extends OrdersStatsTestCase {
 
 	/**
 	 * The orderby variants under test.
-	 *
-	 * @return array
 	 */
 	public function orderby_variants(): array {
 		return array(
@@ -264,7 +262,6 @@ class DataStoreZeroFillTest extends OrdersStatsTestCase {
 	 * The start of an N-hours-before-window-end query window.
 	 *
 	 * @param int $hour_offset Hours before the current hour's end the window starts at.
-	 * @return DateTime
 	 */
 	private function window_start( int $hour_offset ): DateTime {
 		$window_start = new DateTime();
@@ -283,7 +280,6 @@ class DataStoreZeroFillTest extends OrdersStatsTestCase {
 	 * @param int    $hour_offset Hours before the current hour's end the window starts at.
 	 * @param string $orderby     Report orderby argument.
 	 * @param string $order       'asc' or 'desc'.
-	 * @return array
 	 */
 	private function build_expected_intervals( int $hour_offset, string $orderby, string $order ): array {
 		$now_timestamp = (int) self::$current_hour_end->format( 'U' );
@@ -335,7 +331,6 @@ class DataStoreZeroFillTest extends OrdersStatsTestCase {
 	 * @param DateTime $date_start   Interval start.
 	 * @param DateTime $date_end     Interval end.
 	 * @param int      $orders_count Orders inside the interval.
-	 * @return array
 	 */
 	private function build_interval( DateTime $date_start, DateTime $date_end, int $orders_count ): array {
 		return array(
@@ -353,7 +348,6 @@ class DataStoreZeroFillTest extends OrdersStatsTestCase {
 	 *
 	 * @param int  $orders_count     Orders included.
 	 * @param bool $include_products Whether to include the totals-only 'products' key.
-	 * @return array
 	 */
 	private function build_totals( int $orders_count, bool $include_products ): array {
 		$num_items_sold = $orders_count * self::QTY_PER_PRODUCT;

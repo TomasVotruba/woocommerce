@@ -715,7 +715,6 @@ class WC_Shortcode_My_Account_Password_Reset_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param WP_User $user       Token owner.
 	 * @param int     $expiration Unix expiry timestamp.
-	 * @return string
 	 */
 	private function create_signed_token( WP_User $user, int $expiration ): string {
 		$user      = new WP_User( $user->ID );

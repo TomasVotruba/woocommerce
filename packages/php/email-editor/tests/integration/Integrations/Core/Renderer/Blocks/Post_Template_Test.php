@@ -51,7 +51,6 @@ class Post_Template_Test extends \Email_Editor_Integration_Test_Case {
 	 * @param array<int, string> $items       Inner HTML for each `<li>`.
 	 * @param int                $columns     Column count (drives the `columns-N` class core stamps).
 	 * @param bool               $is_grid     Whether to mark the list as a grid layout.
-	 * @return string
 	 */
 	private function build_list( array $items, int $columns, bool $is_grid = true ): string {
 		$layout_class = $is_grid ? 'is-layout-grid wp-block-post-template-is-layout-grid' : 'is-layout-flow wp-block-post-template-is-layout-flow';
@@ -71,7 +70,6 @@ class Post_Template_Test extends \Email_Editor_Integration_Test_Case {
 	 * A featured-image `<li>` like the WordCamp sponsor grids use.
 	 *
 	 * @param string $src Image URL.
-	 * @return string
 	 */
 	private function featured_image( string $src ): string {
 		return '<figure class="wp-block-post-featured-image"><a href="https://example.com/sponsor"><img src="' . esc_url( $src ) . '" alt="Sponsor"/></a></figure>';
@@ -86,7 +84,6 @@ class Post_Template_Test extends \Email_Editor_Integration_Test_Case {
 	 * @param string $src    Image URL.
 	 * @param int    $width  Intrinsic image width.
 	 * @param int    $height Intrinsic image height.
-	 * @return string
 	 */
 	private function nested_featured_image( string $src, int $width, int $height ): string {
 		return '<div><table width="100%" style="border-collapse:separate"><tbody><tr>'
@@ -104,7 +101,6 @@ class Post_Template_Test extends \Email_Editor_Integration_Test_Case {
 	 * item content that happens to contain a centered element can't inflate the count.
 	 *
 	 * @param string $rendered Rendered HTML.
-	 * @return int
 	 */
 	private function count_cells( string $rendered ): int {
 		return substr_count( $rendered, 'padding: 8px; vertical-align: top; text-align: center;' );
@@ -118,7 +114,6 @@ class Post_Template_Test extends \Email_Editor_Integration_Test_Case {
 	 * can't inflate the count.
 	 *
 	 * @param string $rendered Rendered HTML.
-	 * @return int
 	 */
 	private function count_rows( string $rendered ): int {
 		return substr_count( $rendered, 'border-collapse: collapse; table-layout: fixed;' );

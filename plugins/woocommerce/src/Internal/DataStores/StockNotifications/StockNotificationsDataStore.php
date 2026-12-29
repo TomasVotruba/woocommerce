@@ -103,8 +103,6 @@ class StockNotificationsDataStore implements \WC_Object_Data_Store_Interface {
 
 	/**
 	 * Get the stock notifications table name.
-	 *
-	 * @return string
 	 */
 	public function get_table_name(): string {
 		global $wpdb;
@@ -113,8 +111,6 @@ class StockNotificationsDataStore implements \WC_Object_Data_Store_Interface {
 
 	/**
 	 * Get the stock notifications meta table name.
-	 *
-	 * @return string
 	 */
 	public function get_meta_table_name(): string {
 		return $this->data_store_meta->get_table_name();
@@ -122,8 +118,6 @@ class StockNotificationsDataStore implements \WC_Object_Data_Store_Interface {
 
 	/**
 	 * Get the database schema.
-	 *
-	 * @return string
 	 */
 	public function get_database_schema(): string {
 		global $wpdb;
@@ -179,7 +173,6 @@ CREATE TABLE $meta_table_name (
 	 *
 	 * @param Notification $notification  The data object to filter.
 	 * @param array        $raw_meta_data The raw meta data to filter.
-	 * @return array
 	 */
 	public function filter_raw_meta_data( &$notification, $raw_meta_data ): array {
 		return $raw_meta_data;
@@ -190,8 +183,6 @@ CREATE TABLE $meta_table_name (
 	 *
 	 * Required for the use of the WC_Data::is_internal_meta_key() method.
 	 * It's a no-op for custom tables.
-	 *
-	 * @return array
 	 */
 	public function get_internal_meta_keys(): array {
 		return array();
@@ -317,7 +308,6 @@ CREATE TABLE $meta_table_name (
 	 * @param Notification $notification The data object to initialize.
 	 * @param array        $data         A row of notification data from the database.
 	 * @param array        $meta_data    The notification's raw meta data rows.
-	 * @return void
 	 */
 	private function init_notification_record( Notification $notification, array $data, array $meta_data ): void {
 		$notification->set_defaults();
@@ -331,7 +321,6 @@ CREATE TABLE $meta_table_name (
 	 *
 	 * @param Notification $notification The data object to populate.
 	 * @param array        $data         A row of notification data from the database.
-	 * @return void
 	 */
 	private function set_notification_props_from_data( Notification $notification, array $data ): void {
 		$notification->set_props(
@@ -474,7 +463,6 @@ CREATE TABLE $meta_table_name (
 	 * Read meta.
 	 *
 	 * @param Notification $notification The data object to read.
-	 * @return array
 	 */
 	public function read_meta( &$notification ): array {
 		$raw_meta_data = $this->data_store_meta->read_meta( $notification );
@@ -486,7 +474,6 @@ CREATE TABLE $meta_table_name (
 	 *
 	 * @param Notification $notification The data object to update.
 	 * @param \stdClass    $meta         The meta object to update (containing ->id, ->key and ->value).
-	 * @return bool
 	 */
 	public function update_meta( &$notification, $meta ): bool {
 		return $this->data_store_meta->update_meta( $notification, $meta );
@@ -497,7 +484,6 @@ CREATE TABLE $meta_table_name (
 	 *
 	 * @param Notification $notification The data object to delete.
 	 * @param \stdClass    $meta         The meta object to delete (containing at least ->id).
-	 * @return bool
 	 */
 	public function delete_meta( &$notification, $meta ): bool {
 		return $this->data_store_meta->delete_meta( $notification, $meta );

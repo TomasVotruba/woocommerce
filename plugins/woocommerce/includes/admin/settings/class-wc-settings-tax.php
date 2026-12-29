@@ -373,8 +373,6 @@ class WC_Settings_Tax extends WC_Settings_Page {
 	 *
 	 * @since 10.5.0
 	 * @internal This method is public only because it is used as a hook callback.
-	 *
-	 * @return void
 	 */
 	public function tax_configuration_validation_notice(): void {
 		// Only show on WooCommerce settings pages.

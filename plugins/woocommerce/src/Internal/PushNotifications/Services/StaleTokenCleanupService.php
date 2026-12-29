@@ -137,8 +137,6 @@ class StaleTokenCleanupService {
 	 * follows the store's state and an action left pending never lacks a callback.
 	 *
 	 * @since 11.4.0
-	 *
-	 * @return void
 	 */
 	public function register(): void {
 		add_action( self::CLEANUP_HOOK, array( $this, 'handle_stale_token_cleanup' ) );
@@ -158,8 +156,6 @@ class StaleTokenCleanupService {
 	 * @since 11.4.0
 	 *
 	 * @internal
-	 *
-	 * @return void
 	 */
 	public function handle_ensure_recurring_actions(): void {
 		if ( ! $this->push_notifications->should_be_enabled() ) {
@@ -187,8 +183,6 @@ class StaleTokenCleanupService {
 	 * @since 11.4.0
 	 *
 	 * @internal
-	 *
-	 * @return void
 	 */
 	public function handle_plugin_deactivation(): void {
 		$this->pause();
@@ -200,8 +194,6 @@ class StaleTokenCleanupService {
 	 * @since 11.4.0
 	 *
 	 * @internal
-	 *
-	 * @return void
 	 */
 	public function handle_stale_token_cleanup(): void {
 		try {
@@ -315,7 +307,6 @@ class StaleTokenCleanupService {
 	 * @param int      $now        Unix timestamp.
 	 * @param int      $days       The rule's retention in days.
 	 * @param int|null $resumed_at When push notifications came back on, if that still matters.
-	 * @return string|null
 	 */
 	private function get_cutoff( int $now, int $days, ?int $resumed_at ): ?string {
 		$cutoff = $now - $days * DAY_IN_SECONDS;
@@ -369,7 +360,6 @@ class StaleTokenCleanupService {
 	 * `25.8-rc-1` below `25.8`. A missing or unrecognised version counts as old.
 	 *
 	 * @param int $id The token's post ID.
-	 * @return bool
 	 */
 	private function checks_in_daily( int $id ): bool {
 		if ( ! in_array( get_post_meta( $id, 'origin', true ), self::CHECK_IN_ORIGINS, true ) ) {
@@ -391,8 +381,6 @@ class StaleTokenCleanupService {
 
 	/**
 	 * Removes the cleanup and records that push notifications are off.
-	 *
-	 * @return void
 	 */
 	private function pause(): void {
 		as_unschedule_all_actions( self::CLEANUP_HOOK, array(), NotificationProcessor::ACTION_SCHEDULER_GROUP );
@@ -403,7 +391,6 @@ class StaleTokenCleanupService {
 	 * Records that push notifications are off, keeping the first time it was seen.
 	 *
 	 * @param int $now Unix timestamp.
-	 * @return void
 	 */
 	private function mark_paused( int $now ): void {
 		add_option( self::PAUSED_AT_OPTION, $now, '', false );
@@ -439,8 +426,6 @@ class StaleTokenCleanupService {
 	/**
 	 * Whether the cleanup filter allows this run. A callback that throws or
 	 * returns something unrecognised turns the cleanup off.
-	 *
-	 * @return bool
 	 */
 	private function is_enabled_by_filter(): bool {
 		try {

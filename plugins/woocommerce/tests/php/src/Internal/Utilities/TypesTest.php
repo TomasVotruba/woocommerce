@@ -17,8 +17,6 @@ use WP_Error;
 class TypesTest extends WC_Unit_Test_Case {
 	/**
 	 * Describe basic behaviors of the `Types::ensure_instance_of()` utility method.
-	 *
-	 * @return void
 	 */
 	public function test_ensure_instance_of(): void {
 		$datetime = new WC_DateTime( 'now' );

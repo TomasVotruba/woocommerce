@@ -41,7 +41,6 @@ class ShowLocalPickupDetailsTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $method_id Shipping method id, e.g. 'pickup_location' or 'flat_rate'.
 	 * @param array  $meta      Meta keys and values to set on the shipping line.
-	 * @return \WC_Order
 	 */
 	private function order_shipped_by( string $method_id, array $meta = array() ): \WC_Order {
 		$order = new \WC_Order();

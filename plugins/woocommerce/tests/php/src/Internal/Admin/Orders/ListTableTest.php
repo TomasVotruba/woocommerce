@@ -254,8 +254,6 @@ class ListTableTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param \DateTime $start The start of the date range.
 	 * @param \DateTime $end   The end of the date range.
-	 *
-	 * @return int
 	 */
 	private function get_months_count( \DateTime $start, \DateTime $end ): int {
 		$start_year  = (int) $start->format( 'Y' );
@@ -555,8 +553,6 @@ class ListTableTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Helper to read the order query args prepared by the list table.
-	 *
-	 * @return array
 	 */
 	private function get_order_query_args(): array {
 		$getter = function () {

@@ -902,8 +902,6 @@ class PushTokenValidatorTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for valid locale formats.
-	 *
-	 * @return array
 	 */
 	public function valid_locales_provider(): array {
 		return array(
@@ -919,8 +917,6 @@ class PushTokenValidatorTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for invalid locale formats.
-	 *
-	 * @return array
 	 */
 	public function invalid_locales_provider(): array {
 		return array(
@@ -936,8 +932,6 @@ class PushTokenValidatorTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for valid platforms.
-	 *
-	 * @return array
 	 */
 	public function valid_platforms_provider(): array {
 		return array_map( fn ( $value ) => array( $value ), PushToken::PLATFORMS );
@@ -945,8 +939,6 @@ class PushTokenValidatorTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for valid origins.
-	 *
-	 * @return array
 	 */
 	public function valid_origins_provider(): array {
 		return array_map( fn ( $value ) => array( $value ), PushToken::ORIGINS );
@@ -954,8 +946,6 @@ class PushTokenValidatorTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for validatable fields.
-	 *
-	 * @return array
 	 */
 	public function validatable_fields_provider(): array {
 		return array_map( fn ( $value ) => array( $value ), PushTokenValidator::VALIDATABLE_FIELDS );

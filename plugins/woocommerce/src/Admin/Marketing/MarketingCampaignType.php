@@ -76,8 +76,6 @@ class MarketingCampaignType {
 
 	/**
 	 * Returns the marketing campaign's unique identifier.
-	 *
-	 * @return string
 	 */
 	public function get_id(): string {
 		return $this->id;
@@ -85,8 +83,6 @@ class MarketingCampaignType {
 
 	/**
 	 * Returns the marketing channel that this campaign type belongs to.
-	 *
-	 * @return MarketingChannelInterface
 	 */
 	public function get_channel(): MarketingChannelInterface {
 		return $this->channel;
@@ -94,8 +90,6 @@ class MarketingCampaignType {
 
 	/**
 	 * Returns the name of the marketing campaign type.
-	 *
-	 * @return string
 	 */
 	public function get_name(): string {
 		return $this->name;
@@ -103,8 +97,6 @@ class MarketingCampaignType {
 
 	/**
 	 * Returns the description of the marketing campaign type.
-	 *
-	 * @return string
 	 */
 	public function get_description(): string {
 		return $this->description;
@@ -112,8 +104,6 @@ class MarketingCampaignType {
 
 	/**
 	 * Returns the URL to the create campaign page.
-	 *
-	 * @return string
 	 */
 	public function get_create_url(): string {
 		return $this->create_url;
@@ -121,8 +111,6 @@ class MarketingCampaignType {
 
 	/**
 	 * Returns the URL to an image/icon for the campaign type.
-	 *
-	 * @return string
 	 */
 	public function get_icon_url(): string {
 		return $this->icon_url;

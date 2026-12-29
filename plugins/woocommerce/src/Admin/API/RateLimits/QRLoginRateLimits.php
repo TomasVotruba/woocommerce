@@ -90,7 +90,6 @@ class QRLoginRateLimits extends WC_Rate_Limiter {
 	 *
 	 * @param string $bucket Bucket name.
 	 * @param string $identifier Bucket identifier.
-	 * @return string
 	 */
 	public static function get_action_id( string $bucket, string $identifier ): string {
 		$normalized_identifier = preg_replace( '/[^A-Za-z0-9:._-]/', '_', trim( $identifier ) );

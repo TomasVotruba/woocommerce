@@ -28,7 +28,6 @@ final class CsvImporterController extends WC_Product_CSV_Importer_Controller {
 	 *
 	 * @param array $raw_headers Raw header columns.
 	 * @param bool  $num_indexes If should use numbers or raw header columns as indexes.
-	 * @return array
 	 */
 	public function get_auto_mapped_columns( array $raw_headers, bool $num_indexes = true ): array {
 		$columns = $this->auto_map_columns( $raw_headers, $num_indexes );
@@ -40,7 +39,6 @@ final class CsvImporterController extends WC_Product_CSV_Importer_Controller {
 	 * Get the available column mapping options.
 	 *
 	 * @param string $item Item name.
-	 * @return array
 	 */
 	public function get_column_mapping_options( string $item = '' ): array {
 		$options = $this->get_mapping_options( $item );

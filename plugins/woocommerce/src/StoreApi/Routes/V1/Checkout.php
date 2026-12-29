@@ -533,8 +533,6 @@ class Checkout extends AbstractCartRoute {
 
 	/**
 	 * Whether another request changed the persisted session after this request loaded it.
-	 *
-	 * @return bool
 	 */
 	private function has_persisted_session_changed(): bool {
 		return WC()->session && SessionConcurrencyGuard::has_changed( WC()->session );

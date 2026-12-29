@@ -67,8 +67,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Returns a new instance of the {@see \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable} class.
-	 *
-	 * @return ReviewsListTable
 	 */
 	private function get_reviews_list_table(): ReviewsListTable {
 		return new ReviewsListTable( array( 'screen' => 'product_page_product-reviews' ) );
@@ -78,8 +76,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @testdox `display` outputs the overall HTML content of product reviews list table.
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::display()
-	 *
-	 * @return void
 	 */
 	public function test_display(): void {
 		$this->factory()->comment->create_many( 2 );
@@ -98,8 +94,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @testdox `single_row` will process the row output content for an individual review or reply in the product reviews page table.
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::single_row()
-	 *
-	 * @return void
 	 */
 	public function test_single_row(): void {
 		$product = WC_Helper_Product::create_simple_product();
@@ -191,7 +185,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string $primary_column The primary column name.
 	 * @param bool   $user_can_edit  Whether the current user can edit reviews.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_handle_row_actions_in_a_status_filtered_view( string $review_status, string $column_name, string $primary_column, bool $user_can_edit ): void {
@@ -327,8 +320,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @testdox `get_columns` returns the product reviews page table column names and labels.
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_columns()
-	 *
-	 * @return void
 	 */
 	public function test_get_columns(): void {
 		$this->assertSame(
@@ -349,8 +340,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @testdox `get_columns` returns columns for the product reviews page that can be filtered.
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_columns()
-	 *
-	 * @return void
 	 */
 	public function test_get_columns_filtered(): void {
 		$filter_callback = function ( $columns ) {
@@ -374,7 +363,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_primary_column_name()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_get_primary_column_name(): void {
@@ -394,7 +382,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param bool   $current_user_can_edit Whether the current user has the capability to edit this review.
 	 * @param string $expected_output The expected output.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_column_cb( bool $current_user_can_edit, string $expected_output ): void {
@@ -443,7 +430,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string $comment_type The comment type (usually review or comment).
 	 * @param string $expected_output The expected output.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_column_type( string $comment_type, string $expected_output ): void {
@@ -482,7 +468,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string $meta_value The comment meta value for rating.
 	 * @param string $expected_output The expected output.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_column_rating( string $meta_value, string $expected_output ): void {
@@ -523,7 +508,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::column_rating()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_column_rating_clamps_rating_above_maximum(): void {
@@ -550,7 +534,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param bool $show_avatars          Value for the `show_avatars` option.
 	 * @param bool $should_contain_avatar If the HTML should contain an avatar.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_column_author( bool $show_avatars, bool $should_contain_avatar ): void {
@@ -611,7 +594,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string $comment_author_url The comment author URL.
 	 * @param string $expected_author_url The expected author URL.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_get_item_author_url( string $comment_author_url, string $expected_author_url ): void {
@@ -651,7 +633,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string $author_url The author URL.
 	 * @param string $author_url_for_display The author URL for display.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_get_item_author_url_for_display( string $author_url, string $author_url_for_display ): void {
@@ -684,7 +665,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param bool $has_product   Whether the review is for a valid product object.
 	 * @param int  $approved_flag The review (comment) approved flag.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_column_date( bool $has_product, int $approved_flag ): void {
@@ -735,7 +715,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::column_response()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_column_response(): void {
@@ -768,7 +747,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::column_comment()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_column_comment(): void {
@@ -830,7 +808,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_in_reply_to_review_text()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method does not exist.
 	 */
 	public function test_get_in_reply_to_review_text(): void {
@@ -868,7 +845,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string $current_comment_status Currently set status.
 	 * @param array  $expected_actions       Keys of the expected actions.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_bulk_actions( string $current_comment_status, array $expected_actions ): void {
@@ -938,7 +914,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::set_review_product()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method or the property do not exist.
 	 */
 	public function test_set_review_product(): void {
@@ -976,7 +951,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string|null $request_status          Status that's in the request.
 	 * @param string      $expected_comment_status Expected value for the global variable.
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_set_review_status( ?string $request_status, string $expected_comment_status ): void {
@@ -1013,7 +987,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string|null $review_type          Review type.
 	 * @param string|null $expected_review_type Expected review type to be set.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_set_review_type( ?string $review_type, ?string $expected_review_type ): void {
@@ -1048,7 +1021,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_sortable_columns()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_sortable_columns(): void {
@@ -1078,7 +1050,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string|null $order         The order value that's set in the request.
 	 * @param array       $expected_args Expected arguments.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_sort_arguments( ?string $orderby, ?string $order, array $expected_args ): void {
@@ -1177,7 +1148,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string|null $review_type  The requested review type.
 	 * @param string|null $comment_type The resulting comment type.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_filter_type_arguments( ?string $review_type, ?string $comment_type ): void {
@@ -1210,7 +1180,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_filter_rating_arguments()
 	 *
-	 * @return void
 	 * @throws ReflectionException If reflected method or property don't exist.
 	 */
 	public function test_get_filter_rating_arguments(): void {
@@ -1251,7 +1220,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_filter_product_arguments()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method or the property don't exist.
 	 */
 	public function test_get_filter_product_arguments(): void {
@@ -1282,7 +1250,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string $status        Current status for the request.
 	 * @param array  $expected_args Expected result of the method.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_status_arguments( string $status, array $expected_args ): void {
@@ -1315,7 +1282,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param mixed $search_value  Current search value in the request.
 	 * @param array $expected_args Expected result of the method.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_search_arguments( $search_value, array $expected_args ): void {
@@ -1342,8 +1308,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $status   Filtered status.
 	 * @param string $expected Expected text.
-	 *
-	 * @return void
 	 */
 	public function test_no_items( string $status, string $expected ): void {
 		global $comment_status;
@@ -1378,7 +1342,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string   $expected_end              Output should end with this string.
 	 * @param string[] $not_expected_elements     Output should not contain these elements.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_extra_tablenav( string $position, bool $has_items, bool $current_user_can_moderate, string $status, string $expected_start, array $expected_elements, string $expected_end, array $not_expected_elements ): void {
@@ -1589,7 +1552,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @dataProvider data_provider_test_review_type_dropdown
 	 *
 	 * @param string $chosen_type The chosen review type to filter for.
-	 * @return void
 	 * @throws ReflectionException If the method is not defined.
 	 */
 	public function test_review_type_dropdown( string $chosen_type ): void {
@@ -1629,7 +1591,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @param int $chosen_rating The rating to filter reviews for.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method is not defined.
 	 */
 	public function test_review_rating_dropdown( int $chosen_rating ): void {
@@ -1663,7 +1624,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::column_default()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_column_default(): void {
@@ -1690,7 +1650,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::filter_column_output()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_filter_column_output(): void {
@@ -1715,7 +1674,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::product_search()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method is not defined.
 	 */
 	public function test_product_search(): void {
@@ -1740,7 +1698,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_status_filters()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_status_filters(): void {
@@ -1810,7 +1767,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param int    $post_id      Current post ID filter.
 	 * @param string $expected     Expected URL from the method.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_view_url( string $comment_type, int $post_id, string $expected ): void {
@@ -1860,7 +1816,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string $status              Status to pass in to the method.
 	 * @param string $expected_conversion Expected result.
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_convert_status_string_to_comment_approved( string $status, string $expected_conversion ): void {
@@ -1886,7 +1841,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_review_count()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_review_count(): void {
@@ -1964,7 +1918,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_views()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_views(): void {
@@ -1997,7 +1950,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param mixed    $request_start_value `$_REQUEST['start']` value.
 	 * @param int|null $current_page_number Current page number (used if `$_REQUEST['start']` isn't set).
 	 * @param array    $expected_args       Expected result of the method.
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_offset_arguments( $request_start_value, ?int $current_page_number, array $expected_args ): void {
@@ -2029,7 +1981,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_total_comments_arguments()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_total_comments_arguments(): void {
@@ -2077,7 +2028,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 *
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_per_page()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_per_page_uses_dedicated_user_option(): void {
@@ -2100,7 +2050,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\ReviewsListTable::get_per_page()
 	 * @covers \Automattic\WooCommerce\Internal\Admin\ProductReviews\Reviews::apply_legacy_reviews_per_page_filter()
 	 *
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_get_per_page_bridges_legacy_comments_filter(): void {
@@ -2134,7 +2083,6 @@ class ReviewsListTableTest extends WC_Unit_Test_Case {
 	 * @param string $expected_html         Expected result of the method. If a product ID is expected then that will be
 	 *                                      in this string as `PRODUCT_ID` and we'll replace it after creating the
 	 *                                      product object.
-	 * @return void
 	 * @throws ReflectionException If the method doesn't exist.
 	 */
 	public function test_comments_bubble( int $approved_review_count, int $pending_review_count, bool $product_is_trashed, string $expected_html ): void {

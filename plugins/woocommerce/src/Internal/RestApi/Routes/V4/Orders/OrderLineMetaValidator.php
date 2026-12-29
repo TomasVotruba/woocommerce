@@ -87,7 +87,6 @@ class OrderLineMetaValidator {
 	 * Checks whether a `meta_data` payload carries a serialized value under the guarded meta key.
 	 *
 	 * @param mixed $meta_data Raw `meta_data` value from the request.
-	 * @return bool
 	 */
 	private static function has_serialized_meta_value( $meta_data ): bool {
 		if ( ! is_array( $meta_data ) ) {
@@ -111,8 +110,6 @@ class OrderLineMetaValidator {
 
 	/**
 	 * Gets the error message for a rejected payload.
-	 *
-	 * @return string
 	 */
 	private static function get_serialized_meta_value_error_message(): string {
 		return sprintf(

@@ -122,8 +122,6 @@ class WC_Email_Cancelled_Order_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Cases for the trigger test.
-	 *
-	 * @return array
 	 */
 	public function provide_trigger_cases(): array {
 		return array(
@@ -176,8 +174,6 @@ class WC_Email_Cancelled_Order_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Intermediate statuses.
-	 *
-	 * @return array
 	 */
 	public function provide_intermediate_statuses(): array {
 		return array(
@@ -236,8 +232,6 @@ class WC_Email_Cancelled_Order_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Deferred cases.
-	 *
-	 * @return array
 	 */
 	public function provide_deferred_cases(): array {
 		return array(
@@ -261,7 +255,6 @@ class WC_Email_Cancelled_Order_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $send_on_timeout Value of send_on_unpaid_timeout.
 	 * @param string $enabled         Value of enabled.
-	 * @return WC_Email_Cancelled_Order
 	 */
 	private function make_email( string $send_on_timeout, string $enabled = 'yes' ): WC_Email_Cancelled_Order {
 		update_option(
@@ -279,7 +272,6 @@ class WC_Email_Cancelled_Order_Test extends \WC_Unit_Test_Case {
 	 * Cancel a pending order, through the timer when $by_timer is true, with the email listeners detached.
 	 *
 	 * @param bool $by_timer Whether the unpaid order timer cancels it.
-	 * @return WC_Order
 	 */
 	private function create_cancelled_order( bool $by_timer ): WC_Order {
 		$order = WC_Helper_Order::create_order();
@@ -302,7 +294,6 @@ class WC_Email_Cancelled_Order_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param WC_Order                 $order Order.
 	 * @param WC_Email_Cancelled_Order $email Email.
-	 * @return int
 	 */
 	private function count_sent_notes( WC_Order $order, WC_Email_Cancelled_Order $email ): int {
 		$expected = sprintf( 'Email "%s" sent.', $email->get_title() );

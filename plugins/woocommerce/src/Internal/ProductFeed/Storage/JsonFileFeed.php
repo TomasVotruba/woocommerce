@@ -102,7 +102,6 @@ class JsonFileFeed implements ResumableFeedInterface {
 	 * resumable {@see open()}: it starts a fresh feed and discards the returned identifier. It exists
 	 * to honor the base {@see FeedInterface} contract; chunked callers use {@see open()} directly.
 	 *
-	 * @return void
 	 * @throws Exception If the feed directory or file cannot be created/opened.
 	 */
 	public function start(): void {
@@ -199,7 +198,6 @@ class JsonFileFeed implements ResumableFeedInterface {
 	 * Add an entry to the feed.
 	 *
 	 * @param array $entry The entry to add.
-	 * @return void
 	 */
 	public function add_entry( array $entry ): void {
 		if ( ! is_resource( $this->file_handle ) ) {
@@ -254,7 +252,6 @@ class JsonFileFeed implements ResumableFeedInterface {
 	 * {@inheritDoc}
 	 *
 	 * @param string $identifier The identifier returned by open().
-	 * @return void
 	 */
 	public function delete( string $identifier ): void {
 		// Never turn an identifier that is actually a path into a delete outside the feed directory.
@@ -339,7 +336,6 @@ class JsonFileFeed implements ResumableFeedInterface {
 	 * by the heartbeat-based stuck-job recovery instead.
 	 *
 	 * @param resource $handle The open feed file handle.
-	 * @return void
 	 * @throws FeedLockException If the lock is already held by another process.
 	 */
 	private function acquire_lock( $handle ): void {
@@ -526,7 +522,6 @@ class JsonFileFeed implements ResumableFeedInterface {
 	 * interrupt feed generation.
 	 *
 	 * @param string $directory_path The feed directory path (trailing-slashed).
-	 * @return void
 	 */
 	private function ensure_feed_dir_file_access( string $directory_path ): void {
 		$htaccess_path = $directory_path . '.htaccess';

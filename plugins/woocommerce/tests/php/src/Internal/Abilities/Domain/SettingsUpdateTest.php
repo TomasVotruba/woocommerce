@@ -74,7 +74,6 @@ class SettingsUpdateTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $group  Settings group.
 	 * @param array  $values Setting IDs mapped to new values.
-	 * @return array
 	 */
 	private function input( string $group, array $values ): array {
 		$settings = array();

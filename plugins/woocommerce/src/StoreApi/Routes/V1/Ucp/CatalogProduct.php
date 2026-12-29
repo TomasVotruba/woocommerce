@@ -43,8 +43,6 @@ class CatalogProduct extends AbstractCatalogRoute {
 
 	/**
 	 * The UCP capability this route serves.
-	 *
-	 * @return string
 	 */
 	protected function get_capability(): string {
 		return Utils::CAPABILITY_CATALOG_LOOKUP;
@@ -55,8 +53,6 @@ class CatalogProduct extends AbstractCatalogRoute {
 	 *
 	 * `id` is deliberately not marked required: a missing id answers with the UCP
 	 * `VALIDATION_ERROR` envelope rather than `rest_missing_callback_param`.
-	 *
-	 * @return array
 	 */
 	protected function get_request_args(): array {
 		return array_merge(
@@ -191,7 +187,6 @@ class CatalogProduct extends AbstractCatalogRoute {
 	 * Normalize selected options from the request payload.
 	 *
 	 * @param array $selected Raw selected options.
-	 * @return array
 	 */
 	private function normalize_selected( array $selected ): array {
 		$normalized = array();

@@ -80,8 +80,6 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Third-party callbacks on hooks of the model, with the values and kinds each takes out.
-	 *
-	 * @return array
 	 */
 	public function provide_third_party_callbacks(): array {
 		$all       = array( 'items', 'items.*.quantity', 'items_count', 'items.*.parent_item_key' );
@@ -248,8 +246,6 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 		$model   = new class() extends Model {
 			/**
 			 * The model, with WooCommerce's definition of wc_tax_enabled in another file, as on a site that defines its own.
-			 *
-			 * @return array
 			 */
 			public function get(): array {
 				$model                                        = parent::get();
@@ -305,8 +301,6 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Lines that a user who can edit products keeps in their cart although the product is not published.
-	 *
-	 * @return array
 	 */
 	public function provide_unpublished_lines(): array {
 		return array(
@@ -380,7 +374,6 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 	 * Serves a cart read and works out the answer at its end.
 	 *
 	 * @param PredictableValues|null $service The answer service; the container's by default.
-	 * @return array
 	 */
 	private function answer( ?PredictableValues $service = null ): array {
 		$service = $service ?? wc_get_container()->get( PredictableValues::class );
@@ -404,7 +397,6 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 	 * other's kinds.
 	 *
 	 * @param array $answer The answer.
-	 * @return array
 	 */
 	private function simple_product_lists( array $answer ): array {
 		$lists = array();
@@ -420,8 +412,6 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * The cart of the last response.
-	 *
-	 * @return array
 	 */
 	private function harness_cart(): array {
 		return $this->harness->request( 'GET', '/cart' )['body'];
@@ -433,7 +423,6 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 	 * @param string[] $kinds         Kinds.
 	 * @param string[] $without       Values to take out.
 	 * @param string[] $without_kinds Kinds to take them out of.
-	 * @return array
 	 */
 	private function formula_values( array $kinds = self::ALL_KINDS, array $without = array(), array $without_kinds = array() ): array {
 		$formulas = ( new Model() )->get()['formulas'];
@@ -452,7 +441,6 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 	 * Sorts value => kinds so answers compare regardless of order.
 	 *
 	 * @param array $by_value Value => kinds.
-	 * @return array
 	 */
 	private function normalize( array $by_value ): array {
 		ksort( $by_value );

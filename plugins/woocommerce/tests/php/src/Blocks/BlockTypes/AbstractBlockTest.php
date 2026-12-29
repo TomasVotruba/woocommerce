@@ -20,7 +20,6 @@ class AbstractBlockTest extends WC_Unit_Test_Case {
 	 *
 	 * @param Api  $asset_api Mocked asset API.
 	 * @param bool $with_script_handle Whether the block has a front-end script handle.
-	 * @return AbstractBlock
 	 */
 	private function create_block( Api $asset_api, bool $with_script_handle ): AbstractBlock {
 		$asset_data_registry = Package::container()->get( AssetDataRegistry::class );

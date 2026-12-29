@@ -525,7 +525,6 @@ class WC_Post_Types_Test extends WC_Unit_Test_Case {
 	 * Count persisted rewrite rules whose query string contains the given needle.
 	 *
 	 * @param string $needle Query string fragment to match.
-	 * @return int
 	 */
 	private function count_rules_matching( string $needle ): int {
 		$rules = (array) get_option( 'rewrite_rules' );

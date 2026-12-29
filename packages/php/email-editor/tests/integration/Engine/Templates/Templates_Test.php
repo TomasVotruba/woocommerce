@@ -30,8 +30,6 @@ class Templates_Test extends \Email_Editor_Integration_Test_Case {
 
 	/**
 	 * Test it can fetch block template
-	 *
-	 * @return void
 	 */
 	public function testItCanFetchBlockTemplate(): void {
 		$this->templates->initialize( array( 'woocommerce_email' ) );
@@ -46,8 +44,6 @@ class Templates_Test extends \Email_Editor_Integration_Test_Case {
 
 	/**
 	 * Test that action for registering templates is triggered
-	 *
-	 * @return void
 	 */
 	public function testItTriggersActionForRegisteringTemplates(): void {
 		$trigger_check = false;

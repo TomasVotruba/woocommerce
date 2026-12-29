@@ -64,8 +64,6 @@ class VisualAttributeTermAdminTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get a unique suffix for test attribute slugs.
-	 *
-	 * @return string
 	 */
 	private static function get_unique_suffix(): string {
 		return (string) ++self::$attribute_counter;

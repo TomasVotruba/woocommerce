@@ -704,8 +704,6 @@ class ListTable extends \WP_List_Table {
 
 	/**
 	 * Process delete action.
-	 *
-	 * @return void
 	 */
 	public function process_delete_action(): void {
 

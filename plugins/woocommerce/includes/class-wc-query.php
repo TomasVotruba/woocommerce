@@ -697,8 +697,6 @@ class WC_Query {
 	 * This method delegates tokenization to WP_Query so it correctly handles WordPress's search
 	 * term parsing (splitting on spaces, commas, and +) and respects the
 	 * wp_query_search_exclusion_prefix filter.
-	 *
-	 * @return bool
 	 */
 	private function has_positive_search_terms(): bool {
 		$search_string = get_query_var( 's' );

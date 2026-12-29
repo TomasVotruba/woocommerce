@@ -57,7 +57,6 @@ class ProductReviewsQueryTest extends \WC_Unit_Test_Case {
 	 * @param int   $product Product ID.
 	 * @param int   $rating Star rating, or zero to omit it.
 	 * @param array $args Comment overrides.
-	 * @return int
 	 */
 	private function review( int $product, int $rating, array $args = array() ): int {
 		$id = self::factory()->comment->create(

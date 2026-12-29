@@ -55,7 +55,6 @@ class CustomerEmailVerification {
 	 * @internal
 	 *
 	 * @param array $emails Registered email classes.
-	 * @return array
 	 */
 	public function register_email_classes( array $emails ): array {
 		$emails['WC_Email_Customer_Verify_Email'] = new CustomerVerifyEmail();

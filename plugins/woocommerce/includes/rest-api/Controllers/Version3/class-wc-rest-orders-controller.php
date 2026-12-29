@@ -220,7 +220,6 @@ class WC_REST_Orders_Controller extends WC_REST_Orders_V2_Controller {
 	 * @param string   $item_type The item type (from the request, not from the item, e.g. 'line_items' rather than 'line_item').
 	 * @param int      $item_id   The ID of the item to remove.
 	 *
-	 * @return void
 	 * @throws WC_REST_Exception If item ID is not associated with order.
 	 */
 	protected function remove_item( WC_Order $order, string $item_type, int $item_id ): void {

@@ -442,8 +442,6 @@ class SettingsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get the resolved wc_admin group settings via the REST settings controller.
-	 *
-	 * @return array
 	 */
 	private function get_wc_admin_group_settings(): array {
 		$settings = ( new WC_REST_Setting_Options_Controller() )->get_group_settings( 'wc_admin' );

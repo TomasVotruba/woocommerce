@@ -129,7 +129,6 @@ class MarketingRecommendations extends WC_REST_Controller {
 	 * Fill missing optional fields and normalize their values.
 	 *
 	 * @param array $item Recommendation data.
-	 * @return array
 	 */
 	private static function normalize_optional_fields( array $item ): array {
 		$item['section']        = MarketingChannelMetadata::normalize_section( $item['section'] ?? null );

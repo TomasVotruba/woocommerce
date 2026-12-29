@@ -66,8 +66,6 @@ class UserDataCleanupService {
 	 * `wpmu_delete_user` needs no handling of its own because it calls
 	 * `remove_user_from_blog()` for every site the user belongs to.
 	 *
-	 * @return void
-	 *
 	 * @since 11.2.0
 	 */
 	public function register(): void {
@@ -81,7 +79,6 @@ class UserDataCleanupService {
 	 * @internal
 	 *
 	 * @param int $user_id The ID of the user being deleted.
-	 * @return void
 	 *
 	 * @since 11.2.0
 	 */
@@ -98,7 +95,6 @@ class UserDataCleanupService {
 	 * @internal
 	 *
 	 * @param int $user_id The ID of the user being removed from the site.
-	 * @return void
 	 *
 	 * @since 11.2.0
 	 */
@@ -110,7 +106,6 @@ class UserDataCleanupService {
 	 * Deletes both kinds of stored push notification data for a user.
 	 *
 	 * @param int $user_id The user ID.
-	 * @return void
 	 */
 	private function delete_data_for_user( int $user_id ): void {
 		$this->push_tokens_data_store->delete_for_user( $user_id );

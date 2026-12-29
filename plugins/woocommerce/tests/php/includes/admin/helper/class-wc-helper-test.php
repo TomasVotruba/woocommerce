@@ -53,8 +53,6 @@ class WC_Helper_Test extends \WC_Unit_Test_Case {
 	/**
 	 * Stand in a plugin list, which get_plugins() reads from the 'plugins' cache group, and log in
 	 * a user who may update plugins.
-	 *
-	 * @return void
 	 */
 	private function prepare_auto_update_env(): void {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -103,8 +101,6 @@ class WC_Helper_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Get subscription data containing valid and malformed entries.
-	 *
-	 * @return array
 	 */
 	private function get_mixed_subscription_data(): array {
 		return array(
@@ -140,8 +136,6 @@ class WC_Helper_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Get the valid entries from the mixed subscription fixture.
-	 *
-	 * @return array
 	 */
 	private function get_valid_subscription_data(): array {
 		$data = $this->get_mixed_subscription_data();
@@ -458,8 +452,6 @@ class WC_Helper_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * A rate-limited Helper API response.
-	 *
-	 * @return array
 	 */
 	private function get_rate_limited_response(): array {
 		return array(
@@ -927,8 +919,6 @@ class WC_Helper_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Invoke the private static WC_Helper::get_subscriptions_url().
-	 *
-	 * @return string
 	 */
 	private function get_subscriptions_url(): string {
 		$method = new ReflectionMethod( WC_Helper::class, 'get_subscriptions_url' );
@@ -1467,7 +1457,6 @@ class WC_Helper_Test extends \WC_Unit_Test_Case {
 	 * Stand in a subscription whose product is the active theme.
 	 *
 	 * @param string $stylesheet Directory name of the theme.
-	 * @return void
 	 */
 	private function set_subscription_for_local_theme( string $stylesheet ): void {
 		set_transient(
@@ -1504,8 +1493,6 @@ class WC_Helper_Test extends \WC_Unit_Test_Case {
 
 	/**
 	 * Stand in a subscription whose product is the plugin prepare_auto_update_env() installs.
-	 *
-	 * @return void
 	 */
 	private function set_subscription_for_local_plugin(): void {
 		set_transient(

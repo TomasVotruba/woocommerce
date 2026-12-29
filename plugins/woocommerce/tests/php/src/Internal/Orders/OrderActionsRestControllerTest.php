@@ -89,7 +89,6 @@ class OrderActionsRestControllerTest extends WC_Unit_Test_Case {
 	 *
 	 * @param \WC_Order $order The order to create a refund for.
 	 *
-	 * @return void
 	 * @throws \Exception Throws Exception if refund creation fails.
 	 */
 	private function do_partial_refund( \WC_Order $order ): void {
@@ -113,7 +112,6 @@ class OrderActionsRestControllerTest extends WC_Unit_Test_Case {
 	 *
 	 * @param \WC_Order $order The order to create a refund for.
 	 *
-	 * @return void
 	 * @throws \Exception Throws Exception if refund creation fails.
 	 */
 	private function do_full_refund( \WC_Order $order ): void {

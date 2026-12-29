@@ -52,8 +52,6 @@ class VersionStringGenerator {
 	 *
 	 * This will return true only if an external object cache is configured in WordPress,
 	 * since otherwise the cached entries will only persist for the current request.
-	 *
-	 * @return bool
 	 */
 	public function can_use(): bool {
 		if ( ! is_null( $this->can_use ) ) {
@@ -202,7 +200,6 @@ class VersionStringGenerator {
 	 * @param string $id           The ID the invalid value was cached for.
 	 * @param mixed  $value        The invalid cached value.
 	 * @param bool   $regenerating Whether a replacement version is being generated.
-	 * @return void
 	 */
 	private function log_invalid_cached_value( string $id, $value, bool $regenerating ): void {
 		$this->legacy_proxy->call_function( 'wc_get_logger' )->warning(
@@ -252,7 +249,6 @@ class VersionStringGenerator {
 	 * Validate ID input.
 	 *
 	 * @param string $id The ID to validate.
-	 * @return void
 	 * @throws \InvalidArgumentException If id is invalid.
 	 */
 	private function validate_input( string $id ): void {

@@ -18,8 +18,6 @@ class FakeIncentive extends Incentive {
 
 	/**
 	 * Check if the extension is active.
-	 *
-	 * @return bool
 	 */
 	protected function is_extension_active(): bool {
 		return $this->extension_active;

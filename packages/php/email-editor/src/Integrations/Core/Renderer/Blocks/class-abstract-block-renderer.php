@@ -42,7 +42,6 @@ abstract class Abstract_Block_Renderer implements Block_Renderer {
 	 * Compile objects containing CSS properties to a string.
 	 *
 	 * @param array ...$styles Style arrays to compile.
-	 * @return string
 	 */
 	protected function compile_css( ...$styles ): string {
 		return WP_Style_Engine::compile_css( array_merge( ...$styles ), '' );
@@ -74,7 +73,6 @@ abstract class Abstract_Block_Renderer implements Block_Renderer {
 	 *
 	 * @param string $content The block content.
 	 * @param array  $email_attrs The email attributes.
-	 * @return string
 	 */
 	protected function add_spacer( $content, $email_attrs ): string {
 		// Filter out empty margin-top values to prevent malformed CSS output.
@@ -106,7 +104,6 @@ abstract class Abstract_Block_Renderer implements Block_Renderer {
 	 * @param string                 $content The block content.
 	 * @param array                  $email_attrs The email attributes.
 	 * @param Rendering_Context|null $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function add_spacer_with_context( $content, $email_attrs, ?Rendering_Context $rendering_context = null ): string {
 		$previous_context                = $this->current_rendering_context;
@@ -128,7 +125,6 @@ abstract class Abstract_Block_Renderer implements Block_Renderer {
 	 * @param string            $block_content The block content.
 	 * @param array             $parsed_block The parsed block.
 	 * @param Rendering_Context $rendering_context The rendering context.
-	 * @return string
 	 */
 	public function render( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$content = $this->render_content( $block_content, $parsed_block, $rendering_context );
@@ -149,7 +145,6 @@ abstract class Abstract_Block_Renderer implements Block_Renderer {
 	 * @param string            $block_content The block content.
 	 * @param array             $parsed_block The parsed block.
 	 * @param Rendering_Context $rendering_context The rendering context.
-	 * @return string
 	 */
 	abstract protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string;
 }

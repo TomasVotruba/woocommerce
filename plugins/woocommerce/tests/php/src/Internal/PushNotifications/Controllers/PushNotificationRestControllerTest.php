@@ -177,7 +177,6 @@ class PushNotificationRestControllerTest extends WC_Unit_Test_Case {
 	 * @param string $body       The request body.
 	 * @param string $token      The credential, or an empty string to omit it.
 	 * @param string $auth_token Authorization header credential, or an empty string to omit the header.
-	 * @return WP_REST_Request
 	 */
 	private function build_request( string $body, string $token = '', string $auth_token = '' ): WP_REST_Request {
 		$request = new WP_REST_Request( 'POST', '/wc-push-notifications/send' );
@@ -199,7 +198,6 @@ class PushNotificationRestControllerTest extends WC_Unit_Test_Case {
 	 * Builds a token valid for the given body.
 	 *
 	 * @param string $body The body the token is signed over.
-	 * @return string
 	 */
 	private function build_token( string $body ): string {
 		return JsonWebToken::create(

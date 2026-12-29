@@ -601,7 +601,6 @@ class PaymentGatewayUpdateTest extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $id    Gateway ID.
 	 * @param int    $order Target position.
-	 * @return array
 	 */
 	private function move_gateway( string $id, int $order ): array {
 		$result = $this->run_ability(

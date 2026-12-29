@@ -197,8 +197,6 @@ class PrivacyEraser extends \WC_Abstract_Privacy {
 	 *
 	 * @param Notification      $notification The sign-up.
 	 * @param array<int|string> $customer     The `customer` query values from `get_customer()`.
-	 *
-	 * @return bool
 	 */
 	private static function belongs_to_customer( Notification $notification, array $customer ): bool {
 		return in_array( (int) $notification->get_user_id(), $customer, true )

@@ -30,7 +30,6 @@ class Spacing_Preprocessor implements Context_Aware_Preprocessor {
 	 * @param array $parsed_blocks Parsed blocks.
 	 * @param array $layout Layout.
 	 * @param array $styles Styles.
-	 * @return array
 	 */
 	public function preprocess( array $parsed_blocks, array $layout, array $styles ): array {
 		return $this->preprocess_with_context( $parsed_blocks, $layout, $styles );
@@ -43,7 +42,6 @@ class Spacing_Preprocessor implements Context_Aware_Preprocessor {
 	 * @param array                  $layout Layout.
 	 * @param array                  $styles Styles.
 	 * @param Rendering_Context|null $rendering_context Rendering context.
-	 * @return array
 	 */
 	public function preprocess_with_context( array $parsed_blocks, array $layout, array $styles, ?Rendering_Context $rendering_context = null ): array {
 		$root_padding      = $this->get_root_padding( $styles );
@@ -134,7 +132,6 @@ class Spacing_Preprocessor implements Context_Aware_Preprocessor {
 	 * @param array      $container_padding Container horizontal padding with 'left' and 'right' keys.
 	 * @param array      $variables_map Map of CSS variable names to resolved values for preset resolution.
 	 * @param string     $gap_padding_side Physical padding side for generated column gaps.
-	 * @return array
 	 */
 	private function add_block_gaps( array $parsed_blocks, string $gap = '', $parent_block = null, array $root_padding = array(), bool $apply_root_padding = false, array $container_padding = array(), array $variables_map = array(), string $gap_padding_side = 'padding-left' ): array {
 		$follows_visible_block = false;
@@ -233,7 +230,6 @@ class Spacing_Preprocessor implements Context_Aware_Preprocessor {
 	 * block with visible HTML leaves the next block without its gap.
 	 *
 	 * @param array $block Parsed block.
-	 * @return bool
 	 */
 	private function is_html_without_visible_content( array $block ): bool {
 		return in_array( $block['blockName'] ?? null, array( null, 'core/html' ), true )

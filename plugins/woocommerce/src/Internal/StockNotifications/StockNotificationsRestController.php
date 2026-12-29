@@ -50,8 +50,6 @@ class StockNotificationsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the WooCommerce REST API namespace for the class.
-	 *
-	 * @return string
 	 */
 	protected function get_rest_api_namespace(): string {
 		return 'stock_notifications';
@@ -100,7 +98,6 @@ class StockNotificationsRestController extends RestApiControllerBase {
 	 * Get a collection of notifications.
 	 *
 	 * @param WP_REST_Request $request The request.
-	 * @return WP_REST_Response
 	 *
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
 	 */
@@ -197,7 +194,6 @@ class StockNotificationsRestController extends RestApiControllerBase {
 	 *
 	 * @param Notification    $notification The notification.
 	 * @param WP_REST_Request $request      The request.
-	 * @return WP_REST_Response
 	 *
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
 	 */
@@ -253,7 +249,6 @@ class StockNotificationsRestController extends RestApiControllerBase {
 	 *
 	 * @param Notification      $notification The notification.
 	 * @param \WC_Product|false $product      The notification's product, or false when it no longer exists.
-	 * @return array
 	 */
 	private function prepare_links( Notification $notification, $product ): array {
 		$links = array(
@@ -314,7 +309,6 @@ class StockNotificationsRestController extends RestApiControllerBase {
 	 * Get the `context` argument definition.
 	 *
 	 * @param array $args Overrides.
-	 * @return array
 	 */
 	private function get_context_param( array $args = array() ): array {
 		return array_merge(
@@ -330,8 +324,6 @@ class StockNotificationsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the query parameters for the collection.
-	 *
-	 * @return array
 	 */
 	public function get_collection_params(): array {
 		return array(
@@ -424,8 +416,6 @@ class StockNotificationsRestController extends RestApiControllerBase {
 
 	/**
 	 * Get the item schema.
-	 *
-	 * @return array
 	 */
 	public function get_item_schema(): array {
 		$date_props = array();

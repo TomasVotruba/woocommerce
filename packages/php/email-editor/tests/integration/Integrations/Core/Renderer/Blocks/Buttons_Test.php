@@ -102,7 +102,6 @@ class Buttons_Test extends \Email_Editor_Integration_Test_Case {
 	 *
 	 * @param string $block_content Block content.
 	 * @param array  $parsed_block Parsed block data.
-	 * @return string
 	 */
 	public function renderDummyBlock( $block_content, $parsed_block ): string {
 		$dummy_renderer = new Dummy_Block_Renderer();

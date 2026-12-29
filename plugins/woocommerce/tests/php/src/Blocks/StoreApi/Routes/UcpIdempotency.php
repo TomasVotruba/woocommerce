@@ -85,7 +85,6 @@ class UcpIdempotency extends UcpCartTestCase {
 	 *
 	 * @param int $index Fixture index.
 	 * @param int $quantity Quantity.
-	 * @return array
 	 */
 	private function cart_body( int $index, int $quantity = 1 ): array {
 		return array(
@@ -117,8 +116,6 @@ class UcpIdempotency extends UcpCartTestCase {
 
 	/**
 	 * How many records the store holds.
-	 *
-	 * @return int
 	 */
 	private function stored_record_count(): int {
 		global $wpdb;

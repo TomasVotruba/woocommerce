@@ -627,8 +627,6 @@ class WC_Tracker {
 
 	/**
 	 * Count current customers with at least one stored Application Password.
-	 *
-	 * @return int
 	 */
 	private static function get_customer_application_password_user_count(): int {
 		global $wpdb;

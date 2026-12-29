@@ -307,7 +307,6 @@ class UpdateUtils {
 	 * @param string   $line_items_type The item type.
 	 * @param int      $item_id   The ID of the item to remove.
 	 *
-	 * @return void
 	 * @throws WC_REST_Exception If item ID is not associated with order.
 	 */
 	protected function remove_item_from_order( WC_Order $order, string $line_items_type, int $item_id ): void {

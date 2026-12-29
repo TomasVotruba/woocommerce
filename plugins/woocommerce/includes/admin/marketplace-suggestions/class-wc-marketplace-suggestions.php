@@ -124,7 +124,6 @@ class WC_Marketplace_Suggestions {
 	 * @internal
 	 *
 	 * @since 11.5.0
-	 * @return bool
 	 */
 	public static function is_product_tab_test(): bool {
 		return in_array( self::get_product_tab_variation(), self::PRODUCT_TAB_TREATMENTS, true );
@@ -134,7 +133,6 @@ class WC_Marketplace_Suggestions {
 	 * Request the product tab test variation from ExPlat for English admins on English sites who allow tracking, on the product edit screen, before the end date.
 	 *
 	 * @param int $now Current Unix timestamp.
-	 * @return string
 	 */
 	private static function resolve_product_tab_variation( int $now ): string {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;

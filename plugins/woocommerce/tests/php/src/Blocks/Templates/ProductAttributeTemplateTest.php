@@ -217,7 +217,6 @@ class ProductAttributeTemplateTest extends WC_Unit_Test_Case {
 	 *
 	 * @param \WP_Block_Template[] $templates Templates to search.
 	 * @param string               $slug      Template slug.
-	 * @return \WP_Block_Template|null
 	 */
 	private function find_block_template( array $templates, string $slug ): ?\WP_Block_Template {
 		foreach ( $templates as $template ) {

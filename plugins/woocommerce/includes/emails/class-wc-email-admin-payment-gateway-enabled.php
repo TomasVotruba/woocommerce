@@ -272,7 +272,6 @@ if ( ! class_exists( 'WC_Email_Admin_Payment_Gateway_Enabled', false ) ) :
 		 * @param bool     $sent_to_admin Whether the email is being sent to admin.
 		 * @param bool     $plain_text    Whether the email is being sent as plain text.
 		 * @param WC_Email $email         The email object.
-		 * @return void
 		 */
 		public function block_content( $sent_to_admin, $plain_text, $email ): void {
 			if ( $this->id !== $email->id ) {

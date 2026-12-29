@@ -164,7 +164,6 @@ class WC_Meta_Box_Product_Data_Customs_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param WC_Product      $product Product being edited.
 	 * @param WC_Product|null $parent_product Parent product.
-	 * @return string
 	 */
 	private function render_customs_fields( WC_Product $product, ?WC_Product $parent_product = null ): string {
 		ob_start();
@@ -176,7 +175,6 @@ class WC_Meta_Box_Product_Data_Customs_Test extends WC_Unit_Test_Case {
 	 * Creates a persisted product or variation.
 	 *
 	 * @param bool $variation Whether to create a variation.
-	 * @return WC_Product
 	 */
 	private function create_product( bool $variation ): WC_Product {
 		if ( $variation ) {

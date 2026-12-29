@@ -101,8 +101,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 
 	/**
 	 * Set up the test subject and dependencies.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -157,7 +155,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 	 * @param callable $callback      Callback.
 	 * @param int      $priority      Priority.
 	 * @param int      $accepted_args Accepted arguments.
-	 * @return void
 	 */
 	private function register_filter( string $hook, callable $callback, int $priority = 10, int $accepted_args = 1 ): void {
 		add_filter( $hook, $callback, $priority, $accepted_args );
@@ -167,7 +164,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 	 * Convenience wrapper for invoking the private canonical URL helper.
 	 *
 	 * @param array $filter_params Filter parameters.
-	 * @return string
 	 */
 	private function invoke_canonical_url_helper( array $filter_params ): string {
 		return (string) $this->canonical_method->invoke( $this->product_filters, $filter_params );
@@ -207,8 +203,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox All participating filters being empty marks the wrapper as empty.
-	 *
-	 * @return void
 	 */
 	public function test_wrapper_has_empty_class_when_all_filters_are_empty(): void {
 		$output = $this->render_with_filter_states( array( true, true ) );
@@ -220,7 +214,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 	 * @testdox One visible filter keeps the wrapper out of the empty state in either order.
 	 *
 	 * @param bool[] $empty_states Empty-state value for each test filter.
-	 * @return void
 	 *
 	 * @testWith [[true, false]]
 	 *           [[false, true]]
@@ -233,8 +226,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox Empty state is scoped independently for identical and different Product Filters wrappers.
-	 *
-	 * @return void
 	 */
 	public function test_empty_state_is_scoped_per_wrapper(): void {
 		$previous_states        = wp_interactivity_state( 'woocommerce/product-filters' )['filterEmptyStates'] ?? array();
@@ -256,8 +247,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox A wrapper with no participating filters is not marked empty.
-	 *
-	 * @return void
 	 */
 	public function test_wrapper_without_participating_filters_is_not_empty(): void {
 		$output = $this->render_with_filter_states( array() );
@@ -267,8 +256,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox Block gap falls back to global styles, and an instance gap takes priority.
-	 *
-	 * @return void
 	 */
 	public function test_block_gap_falls_back_to_global_styles(): void {
 		$original_theme = get_stylesheet();
@@ -320,7 +307,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 	 * @param mixed $link    Base URL from WordPress.
 	 * @param mixed $pagenum Requested page number.
 	 * @param mixed $escape  Escape flag passed by WordPress.
-	 * @return void
 	 */
 	private function assert_get_pagenum_link_signature( $link, $pagenum, $escape ): void {
 		$this->assertTrue(
@@ -339,8 +325,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 
 	/**
 	 * Ensures canonical URL strips recognised filter parameters while keeping other arguments in place.
-	 *
-	 * @return void
 	 */
 	public function test_canonical_url_strips_registered_filter_params(): void {
 		$is_singular_filter      = function ( $is_singular ) {
@@ -370,8 +354,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 
 	/**
 	 * Ensures canonical URL is returned unchanged when no query string exists.
-	 *
-	 * @return void
 	 */
 	public function test_canonical_url_returns_original_when_query_is_empty(): void {
 		$is_singular_filter      = function ( $is_singular ) {
@@ -403,8 +385,6 @@ class ProductFilters extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $encoded_url  URL containing HTML entities.
 	 * @param string $expected_url Decoded URL expected from helper.
-	 *
-	 * @return void
 	 *
 	 * @dataProvider entity_encoded_url_provider
 	 */

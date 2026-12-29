@@ -32,7 +32,6 @@ class SettingsUISchema {
 	 * @param string $title Page title.
 	 * @param array  $settings Legacy settings definitions.
 	 * @param string $default_save_adapter Default save adapter.
-	 * @return array
 	 */
 	public static function from_legacy_settings( string $page_id, string $section, string $title, array $settings, string $default_save_adapter = 'form_post' ): array {
 		wc_deprecated_function( __METHOD__, '11.5.0' );
@@ -58,7 +57,6 @@ class SettingsUISchema {
 	 * @deprecated 11.5.0 Returns the schema unchanged.
 	 *
 	 * @param array $schema Settings UI schema.
-	 * @return array
 	 */
 	public static function canonicalize_option_values( array $schema ): array {
 		wc_deprecated_function( __METHOD__, '11.5.0' );
@@ -72,7 +70,6 @@ class SettingsUISchema {
 	 * @deprecated 11.5.0 Returns the schema unchanged.
 	 *
 	 * @param array $schema Settings UI schema.
-	 * @return array
 	 */
 	public static function canonicalize_schema_values( array $schema ): array {
 		wc_deprecated_function( __METHOD__, '11.5.0' );

@@ -462,8 +462,6 @@ class NewOrderNotificationTriggerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Creates an order in a custom, non-notifiable status registered for the test.
-	 *
-	 * @return WC_Order
 	 */
 	private function create_order_in_custom_status(): WC_Order {
 		add_filter(

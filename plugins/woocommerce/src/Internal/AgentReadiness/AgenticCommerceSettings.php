@@ -177,7 +177,6 @@ class AgenticCommerceSettings implements RegisterHooksInterface {
 	 * @since 11.4.0
 	 *
 	 * @param string $url Candidate redirect.
-	 * @return string
 	 */
 	public static function wordpress_com_https_url( string $url ): string {
 		// Browsers read a backslash as a slash, so a host PHP parses as on wordpress.com could lead elsewhere.

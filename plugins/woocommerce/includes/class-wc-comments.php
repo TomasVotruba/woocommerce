@@ -408,8 +408,6 @@ class WC_Comments {
 
 	/**
 	 * Fetches (and populates if needed) the counter.
-	 *
-	 * @return int
 	 */
 	public static function get_products_reviews_pending_moderation_counter(): int {
 		$count = wp_cache_get( self::PRODUCT_REVIEWS_PENDING_COUNT_CACHE_KEY, self::COMMENT_COUNT_CACHE_GROUP );
@@ -433,7 +431,6 @@ class WC_Comments {
 	 *
 	 * @param int         $comment_id Comment ID.
 	 * @param \WP_Comment $comment    Comment object.
-	 * @return void
 	 */
 	public static function maybe_bump_products_reviews_pending_moderation_counter( $comment_id, $comment ): void {
 		$needs_bump = '0' === $comment->comment_approved;
@@ -451,7 +448,6 @@ class WC_Comments {
 	 * @param int|string  $new_status New status.
 	 * @param int|string  $old_status Old status.
 	 * @param \WP_Comment $comment    Comment object.
-	 * @return void
 	 */
 	public static function maybe_adjust_products_reviews_pending_moderation_counter( $new_status, $old_status, $comment ): void {
 		$needs_adjustments = 'unapproved' === $new_status || 'unapproved' === $old_status;
@@ -541,8 +537,6 @@ class WC_Comments {
 	 * @since 6.0.0
 	 *
 	 * @param array $comment_types Array of comment type labels keyed by their name.
-	 *
-	 * @return array
 	 */
 	public static function add_review_comment_filter( array $comment_types ): array {
 		$comment_types['review'] = __( 'Product Reviews', 'woocommerce' );
@@ -759,7 +753,6 @@ class WC_Comments {
 	 * Checks the logged-in user, never the author name or email sent with the comment.
 	 *
 	 * @param int $post_id Post ID.
-	 * @return bool
 	 */
 	private static function is_review_blocked_for_current_user( int $post_id ): bool {
 		return 'yes' === get_option( 'woocommerce_review_rating_verification_required' )

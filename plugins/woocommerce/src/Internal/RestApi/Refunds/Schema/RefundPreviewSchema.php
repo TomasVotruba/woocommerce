@@ -51,8 +51,6 @@ class RefundPreviewSchema {
 	/**
 	 * Return all properties for the item schema.
 	 *
-	 * @return array
-	 *
 	 * @since 10.9.0
 	 */
 	public function get_item_schema_properties(): array {
@@ -99,7 +97,6 @@ class RefundPreviewSchema {
 	 * Schema for one section of the breakdown (products, shipping, or fees).
 	 *
 	 * @param string $section_key One of 'products', 'shipping', 'fees'. Determines which item schema variant is used.
-	 * @return array
 	 */
 	private function get_section_schema( string $section_key ): array {
 		return array(
@@ -136,8 +133,6 @@ class RefundPreviewSchema {
 
 	/**
 	 * Schema for an item entry in the shipping or fees sections.
-	 *
-	 * @return array
 	 */
 	private function get_base_item_schema(): array {
 		return array(
@@ -185,8 +180,6 @@ class RefundPreviewSchema {
 
 	/**
 	 * Schema for an item entry in the products section (extends the base with product_id).
-	 *
-	 * @return array
 	 */
 	private function get_product_item_schema(): array {
 		$schema                             = $this->get_base_item_schema();

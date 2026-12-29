@@ -114,7 +114,6 @@ class PickupLocationsRestController extends \WP_REST_Controller {
 	 *
 	 * @param array $settings  Sanitized method settings.
 	 * @param array $locations Sanitized list of pickup locations.
-	 * @return void
 	 */
 	private function record_save_event( array $settings, array $locations ): void {
 		$cost = $settings['cost'] ?? '';

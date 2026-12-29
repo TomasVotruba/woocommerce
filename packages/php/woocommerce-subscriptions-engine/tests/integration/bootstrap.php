@@ -118,8 +118,6 @@ class SubscriptionsEngineTestsBootstrap {
 
 	/**
 	 * Get the singleton instance.
-	 *
-	 * @return SubscriptionsEngineTestsBootstrap
 	 */
 	public static function instance(): self {
 		if ( null === self::$instance ) {

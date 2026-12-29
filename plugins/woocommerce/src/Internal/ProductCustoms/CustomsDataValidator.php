@@ -41,7 +41,6 @@ final class CustomsDataValidator {
 	 * @since 11.3.0
 	 *
 	 * @param mixed $value Commodity code, or null to clear it.
-	 * @return string|null
 	 * @throws WC_Data_Exception When the code does not contain six to fourteen ASCII digits.
 	 */
 	public static function normalize_commodity_code( $value ): ?string {
@@ -69,7 +68,6 @@ final class CustomsDataValidator {
 	 * @since 11.3.0
 	 *
 	 * @param mixed $value Country code, or null to clear it.
-	 * @return string|null
 	 * @throws WC_Data_Exception When the country code is not recognized.
 	 */
 	public static function normalize_country_of_origin( $value ): ?string {
@@ -106,7 +104,6 @@ final class CustomsDataValidator {
 	 * @since 11.3.0
 	 *
 	 * @param mixed $value Plain text description, or null to clear it.
-	 * @return string|null
 	 * @throws WC_Data_Exception When the description is not a string, has disallowed characters, or exceeds the length limit.
 	 */
 	public static function normalize_description( $value ): ?string {
@@ -138,7 +135,6 @@ final class CustomsDataValidator {
 	 *
 	 * @param string $prop  Customs prop name, such as customs_country_of_origin.
 	 * @param mixed  $value Stored value.
-	 * @return string|null
 	 */
 	public static function normalize_stored_value( string $prop, $value ): ?string {
 		if ( ! is_string( $value ) ) {

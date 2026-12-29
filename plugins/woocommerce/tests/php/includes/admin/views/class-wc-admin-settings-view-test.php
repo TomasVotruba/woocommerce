@@ -178,7 +178,6 @@ class WC_Admin_Settings_View_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $current_tab The current settings tab.
 	 * @param string $current_section The current settings section.
-	 * @return string
 	 */
 	private function render_settings_view( string $current_tab, string $current_section = '' ): string {
 		$tabs = array(

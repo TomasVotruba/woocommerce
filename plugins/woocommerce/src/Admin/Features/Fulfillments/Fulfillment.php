@@ -97,8 +97,6 @@ class Fulfillment extends \WC_Data {
 	 * by comparing current meta values against the snapshot taken on read.
 	 *
 	 * @since 10.7.0
-	 *
-	 * @return array
 	 */
 	public function get_changes(): array {
 		$changes = parent::get_changes();
@@ -135,8 +133,6 @@ class Fulfillment extends \WC_Data {
 	 * Merge changes with data, clear changes, and refresh the meta snapshot.
 	 *
 	 * @since 10.7.0
-	 *
-	 * @return void
 	 */
 	public function apply_changes(): void {
 		parent::apply_changes();
@@ -202,8 +198,6 @@ class Fulfillment extends \WC_Data {
 	 * Set fulfillment status.
 	 *
 	 * @param string|null $status Fulfillment status.
-	 *
-	 * @return void
 	 *
 	 * @throws \InvalidArgumentException If the status is invalid.
 	 */
@@ -271,8 +265,6 @@ class Fulfillment extends \WC_Data {
 	 * @param bool   $locked  Whether the fulfillment is locked.
 	 * @param string $message Optional. The lock message.
 	 *                        Defaults to an empty string.
-	 *
-	 * @return void
 	 */
 	public function set_locked( bool $locked, string $message = '' ): void {
 		$this->update_meta_data( '_is_locked', $locked );
@@ -346,7 +338,6 @@ class Fulfillment extends \WC_Data {
 	 * @since 10.8.0 Input is normalized to UTC before storage.
 	 *
 	 * @param string|null $date_deleted Date deleted. See set_date_updated() for accepted formats.
-	 * @return void
 	 */
 	public function set_date_deleted( ?string $date_deleted ): void {
 		$this->set_prop( 'date_deleted', $this->normalize_date_to_utc( $date_deleted ) );
@@ -394,7 +385,6 @@ class Fulfillment extends \WC_Data {
 	 * @internal For use by the fulfillment data store only.
 	 * @since 10.8.0
 	 * @param array<string, mixed> $props Prop values keyed by prop name.
-	 * @return void
 	 */
 	public function set_props_from_storage( array $props ): void {
 		foreach ( $props as $key => $value ) {

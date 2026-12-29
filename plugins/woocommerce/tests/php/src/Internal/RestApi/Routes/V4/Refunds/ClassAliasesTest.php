@@ -58,8 +58,6 @@ class ClassAliasesTest extends WC_Unit_Test_Case {
 		$sut = new class() extends \Automattic\WooCommerce\Internal\RestApi\Routes\V4\Refunds\Schema\RefundPreviewSchema {
 			/**
 			 * Adds one property to the inherited ones.
-			 *
-			 * @return array
 			 */
 			public function get_item_schema_properties(): array {
 				return parent::get_item_schema_properties() + array( 'extra' => array( 'type' => 'string' ) );

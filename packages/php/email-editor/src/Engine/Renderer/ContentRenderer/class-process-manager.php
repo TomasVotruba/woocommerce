@@ -87,7 +87,6 @@ class Process_Manager {
 	 * @param array{contentSize: string, wideSize?: string, allowEditing?: bool, allowCustomContentAndWideSize?: bool}            $layout Layout.
 	 * @param array{spacing: array{padding: array{bottom: string, left?: string, right?: string, top: string}, blockGap: string}} $styles Styles.
 	 * @param Rendering_Context|null                                                                                              $rendering_context Rendering context.
-	 * @return array
 	 */
 	public function preprocess( array $parsed_blocks, array $layout, array $styles, ?Rendering_Context $rendering_context = null ): array {
 		foreach ( $this->preprocessors as $preprocessor ) {
@@ -102,7 +101,6 @@ class Process_Manager {
 	 * Method to postprocess the content
 	 *
 	 * @param string $html HTML content.
-	 * @return string
 	 */
 	public function postprocess( string $html ): string {
 		foreach ( $this->postprocessors as $postprocessor ) {

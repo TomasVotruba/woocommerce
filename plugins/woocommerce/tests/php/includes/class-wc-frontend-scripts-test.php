@@ -34,8 +34,6 @@ class WC_Frontend_Scripts_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a mock gateway with custom place order button support.
-	 *
-	 * @return WC_Payment_Gateway
 	 */
 	private function create_gateway_with_custom_button(): WC_Payment_Gateway {
 		return new class() extends WC_Payment_Gateway {
@@ -53,8 +51,6 @@ class WC_Frontend_Scripts_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a mock gateway without custom place order button.
-	 *
-	 * @return WC_Payment_Gateway
 	 */
 	private function create_gateway_without_custom_button(): WC_Payment_Gateway {
 		return new class() extends WC_Payment_Gateway {
@@ -71,8 +67,6 @@ class WC_Frontend_Scripts_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Create a mock gateway with truthy but non-boolean value.
-	 *
-	 * @return WC_Payment_Gateway
 	 */
 	private function create_gateway_with_truthy_value(): WC_Payment_Gateway {
 		return new class() extends WC_Payment_Gateway {

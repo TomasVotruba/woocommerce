@@ -132,8 +132,6 @@ class UnexpectedErrorResponseTest extends WC_Unit_Test_Case {
 		$thrower = new class() {
 			/**
 			 * Create a failure from inside an anonymous class method.
-			 *
-			 * @return \TypeError
 			 */
 			public function fail(): \TypeError {
 				return new \TypeError( 'Fixture anonymous failure.' );
@@ -162,8 +160,6 @@ class UnexpectedErrorResponseTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Error types reported by PHP for uncaught throwables.
-	 *
-	 * @return array
 	 */
 	public function uncaught_error_type_provider(): array {
 		return array(

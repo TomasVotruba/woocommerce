@@ -139,8 +139,6 @@ class NotificationProcessor {
 	/**
 	 * Registers the ActionScheduler hook for the safety net job.
 	 *
-	 * @return void
-	 *
 	 * @since 10.7.0
 	 */
 	public function register(): void {
@@ -304,7 +302,6 @@ class NotificationProcessor {
 	 * @param PushToken[]        $recipients          The tokens the notification will be sent to.
 	 * @param array<int, string> $suppression_reasons The reason each dropped token was excluded, as token ID => reason.
 	 * @param array              $step_context        Fields shared by every line of this attempt.
-	 * @return void
 	 */
 	private function log_recipients(
 		Notification $notification,
@@ -352,7 +349,6 @@ class NotificationProcessor {
 	 * @param Notification       $notification        The notification being processed.
 	 * @param array<int, string> $suppression_reasons The reason each dropped token was excluded, as token ID => reason.
 	 * @param array              $step_context        Fields shared by every line of this attempt.
-	 * @return void
 	 */
 	private function log_excluded_tokens( Notification $notification, array $suppression_reasons, array $step_context ): void {
 		if ( empty( $suppression_reasons ) ) {
@@ -387,7 +383,6 @@ class NotificationProcessor {
 	 * @param PushToken[]  $recipients   The tokens the notification was sent to.
 	 * @param array        $result       The dispatcher's return value.
 	 * @param array        $step_context Fields shared by every line of this attempt.
-	 * @return void
 	 */
 	private function log_send_outcome( Notification $notification, array $recipients, array $result, array $step_context ): void {
 		if ( ! $this->step_logger->is_active() ) {
@@ -422,7 +417,6 @@ class NotificationProcessor {
 	 * failure with retry scheduled) so the safety net doesn't fire redundantly.
 	 *
 	 * @param Notification $notification The notification whose safety net to cancel.
-	 * @return void
 	 *
 	 * @since 10.9.0
 	 */
@@ -449,7 +443,6 @@ class NotificationProcessor {
 	 * @param int    $resource_id The resource ID.
 	 * @param array  $extra       Identity fields from {@see Notification::get_identity_data()}.
 	 *                            Empty for notification types whose state is fully described by type + resource_id.
-	 * @return void
 	 *
 	 * @since 10.7.0
 	 */

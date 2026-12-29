@@ -73,7 +73,6 @@ class AddToWishlistButtonTests extends WP_UnitTestCase {
 	 * sufficient because the renderer only ever reads via property access.
 	 *
 	 * @param int|null $post_id Post ID to seed (or null for the "no context" case).
-	 * @return stdClass
 	 */
 	private function build_block_stub( ?int $post_id ): stdClass {
 		$block          = new stdClass();

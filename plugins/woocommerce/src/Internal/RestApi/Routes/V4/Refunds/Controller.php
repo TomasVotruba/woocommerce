@@ -100,8 +100,6 @@ class Controller extends AbstractController {
 
 	/**
 	 * Get the collection args schema.
-	 *
-	 * @return array
 	 */
 	protected function get_query_schema(): array {
 		return $this->collection_query->get_query_schema();
@@ -109,8 +107,6 @@ class Controller extends AbstractController {
 
 	/**
 	 * List of args for endpoints. These may alter how data is returned or formatted. Extended by routes.
-	 *
-	 * @return array
 	 */
 	protected function get_endpoint_args(): array {
 		return array(
@@ -233,7 +229,6 @@ class Controller extends AbstractController {
 	 * @param mixed            $item WordPress representation of the item.
 	 * @param WP_REST_Request  $request Request object.
 	 * @param WP_REST_Response $response Response object.
-	 * @return array
 	 */
 	protected function prepare_links( $item, WP_REST_Request $request, WP_REST_Response $response ): array {
 		$links = array(
@@ -263,7 +258,6 @@ class Controller extends AbstractController {
 	 *
 	 * @param WC_Order_Refund $refund Refund object.
 	 * @param WP_REST_Request $request Request object.
-	 * @return array
 	 */
 	protected function get_item_response( $refund, WP_REST_Request $request ): array {
 		return $this->item_schema->get_item_response( $refund, $request, $this->get_fields_for_response( $request ) );
@@ -464,8 +458,6 @@ class Controller extends AbstractController {
 	 * Get the public schema for the preview endpoint.
 	 *
 	 * @since 10.9.0
-	 *
-	 * @return array
 	 */
 	public function get_public_preview_schema(): array {
 		return $this->preview_schema->get_item_schema();

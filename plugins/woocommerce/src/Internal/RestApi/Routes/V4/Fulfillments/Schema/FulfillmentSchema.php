@@ -32,8 +32,6 @@ class FulfillmentSchema extends AbstractSchema {
 	 * Note that context determines under which context data should be visible. For example, edit would be the context
 	 * used when getting records with the intent of editing them. embed context allows the data to be visible when the
 	 * item is being embedded in another response.
-	 *
-	 * @return array
 	 */
 	public function get_item_schema_properties(): array {
 		return array(
@@ -154,7 +152,6 @@ class FulfillmentSchema extends AbstractSchema {
 	 *
 	 * @since 10.8.0
 	 * @param string|null $date UTC datetime string.
-	 * @return string|null
 	 */
 	private function format_utc_iso8601( ?string $date ): ?string {
 		if ( null === $date || '' === $date ) {

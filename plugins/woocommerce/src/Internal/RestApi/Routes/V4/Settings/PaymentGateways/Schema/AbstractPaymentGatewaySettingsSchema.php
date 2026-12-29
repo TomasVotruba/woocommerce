@@ -48,8 +48,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * Note that context determines under which context data should be visible. For example, edit would be the context
 	 * used when getting records with the intent of editing them. embed context allows the data to be visible when the
 	 * item is being embedded in another response.
-	 *
-	 * @return array
 	 */
 	public function get_item_schema_properties(): array {
 		return array(
@@ -150,8 +148,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 
 	/**
 	 * Get the schema for individual setting fields.
-	 *
-	 * @return array
 	 */
 	private function get_field_schema(): array {
 		return array(
@@ -191,7 +187,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * Get flat key-value mapping of all setting values.
 	 *
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
-	 * @return array
 	 */
 	private function get_values( WC_Payment_Gateway $gateway ): array {
 		$values = array();
@@ -222,7 +217,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * Override this method in gateway-specific schema classes to provide special field values.
 	 *
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
-	 * @return array
 	 */
 	protected function get_special_field_values( WC_Payment_Gateway $gateway ): array {
 		return array();
@@ -232,7 +226,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * Get grouped settings structure with field metadata.
 	 *
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
-	 * @return array
 	 */
 	private function get_groups( WC_Payment_Gateway $gateway ): array {
 		$gateway->init_form_fields();
@@ -253,7 +246,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * Override this method in gateway-specific schema classes to provide custom groupings.
 	 *
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
-	 * @return array
 	 */
 	protected function get_custom_groups_for_gateway( WC_Payment_Gateway $gateway ): array {
 		return array();
@@ -263,7 +255,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * Get default single group with all gateway fields.
 	 *
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
-	 * @return array
 	 */
 	private function get_default_group( WC_Payment_Gateway $gateway ): array {
 		$group = array(
@@ -332,7 +323,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * Override this method in gateway-specific schema classes to provide special field schemas.
 	 *
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
-	 * @return array
 	 */
 	protected function get_special_field_schemas( WC_Payment_Gateway $gateway ): array {
 		return array();
@@ -344,7 +334,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * @param string             $id      Field ID.
 	 * @param array              $field   Field definition.
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
-	 * @return array
 	 */
 	private function transform_field_to_schema( string $id, array $field, WC_Payment_Gateway $gateway ): array {
 		$field_type = $field['type'] ?? 'text';
@@ -481,7 +470,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * Normalize WooCommerce field types to standard REST API types.
 	 *
 	 * @param string $wc_type WooCommerce field type.
-	 * @return string
 	 */
 	private function normalize_field_type( string $wc_type ): string {
 		$type_map = array(
@@ -507,8 +495,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * accessed via the REST API, even though the field type is multiselect.
 	 *
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
-	 *
-	 * @return array
 	 */
 	public function get_settings( WC_Payment_Gateway $gateway ): array {
 		$settings = array();
@@ -572,7 +558,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 * Override this method in gateway-specific schema classes to identify special fields.
 	 *
 	 * @param string $field_id Field ID.
-	 * @return bool
 	 */
 	public function is_special_field( string $field_id ): bool {
 		return false;
@@ -738,7 +723,6 @@ abstract class AbstractPaymentGatewaySettingsSchema extends AbstractSchema {
 	 *
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
 	 * @param array              $values  Validated special field values.
-	 * @return void
 	 */
 	public function update_special_fields( WC_Payment_Gateway $gateway, array $values ): void {
 		// Base implementation does nothing.

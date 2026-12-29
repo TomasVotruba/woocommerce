@@ -110,8 +110,6 @@ class AdditionalPayments extends Payments {
 
 	/**
 	 * Action URL.
-	 *
-	 * @return string
 	 */
 	public function get_action_url(): string {
 		// We auto-expand the "Other" section to show the additional payment methods.

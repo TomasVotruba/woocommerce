@@ -32,7 +32,6 @@ class VariationMatcher {
 	 *
 	 * @param WC_Product_Variation $variation           Variation being added to the cart.
 	 * @param array<string, mixed> $selected_attributes Selected add-to-cart attribute values.
-	 * @return bool
 	 */
 	public function has_earlier_match( WC_Product_Variation $variation, array $selected_attributes ): bool {
 		$current_any_count = count( array_keys( $variation->get_attributes( 'edit' ), '', true ) );
@@ -97,7 +96,6 @@ class VariationMatcher {
 	 *
 	 * @param int                  $variation_id Variation ID.
 	 * @param array<string, mixed> $selected     Selected attribute values, keyed by attribute meta key.
-	 * @return bool
 	 */
 	private function attributes_match( int $variation_id, array $selected ): bool {
 		foreach ( wc_get_product_variation_attributes( $variation_id ) as $name => $value ) {
@@ -121,7 +119,6 @@ class VariationMatcher {
 	 *
 	 * @param WC_Product_Variation $variation      Variation to check.
 	 * @param WC_Product_Variable  $parent_product Parent variable product.
-	 * @return bool
 	 */
 	public function is_available( WC_Product_Variation $variation, WC_Product_Variable $parent_product ): bool {
 		if ( ! $variation->exists() ) {

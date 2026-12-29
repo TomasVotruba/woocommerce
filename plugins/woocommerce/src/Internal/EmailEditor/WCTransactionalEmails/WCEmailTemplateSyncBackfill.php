@@ -169,8 +169,6 @@ class WCEmailTemplateSyncBackfill {
 	 * Future save_post listeners that differentiate merchant edits from
 	 * system-initiated writes should consult this flag.
 	 *
-	 * @return bool
-	 *
 	 * @since 10.8.0
 	 */
 	public static function is_backfilling(): bool {
@@ -406,8 +404,6 @@ class WCEmailTemplateSyncBackfill {
 
 	/**
 	 * Return the logger instance, lazily creating it the first time.
-	 *
-	 * @return Email_Editor_Logger_Interface
 	 */
 	private static function get_logger(): Email_Editor_Logger_Interface {
 		if ( null === self::$logger ) {

@@ -277,7 +277,6 @@ class HposOrderExportHandlerTest extends WC_Unit_Test_Case {
 	 * Create a fixture order.
 	 *
 	 * @param string $status The order status.
-	 * @return WC_Order
 	 */
 	private function create_order( string $status = OrderStatus::PROCESSING ): WC_Order {
 		$order = new WC_Order();
@@ -289,8 +288,6 @@ class HposOrderExportHandlerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Parse the stream without sending HTTP headers or ending the test process.
-	 *
-	 * @return DOMXPath
 	 */
 	private function export(): DOMXPath {
 		$stream = new ReflectionMethod( $this->sut, 'stream_export' );

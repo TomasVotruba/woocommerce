@@ -63,7 +63,6 @@ class TransactionalEmailPersonalizer {
 	 * Configure personalization context based on WooCommerce email object.
 	 *
 	 * @param \WC_Email $email The WooCommerce email object.
-	 * @return void
 	 */
 	public function configure_context_by_email( \WC_Email $email ): void {
 		$prepared_context = $this->prepare_context_data( $this->personalizer->get_context(), $email );

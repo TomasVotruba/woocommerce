@@ -20,8 +20,6 @@ class ReportAbility implements AbilityDefinition {
 
 	/**
 	 * Ability name.
-	 *
-	 * @return string
 	 */
 	public static function get_name(): string {
 		return self::NAME;

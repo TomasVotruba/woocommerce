@@ -384,7 +384,6 @@ class Media_Text_Test extends \Email_Editor_Integration_Test_Case {
 	 * @param int $width Saved image width.
 	 * @param int $height Saved image height.
 	 * @param int $media_width Media width share in percent.
-	 * @return array
 	 */
 	private function get_block_with_image( int $width, int $height, int $media_width ): array {
 		$parsed_block                        = $this->parsed_media;

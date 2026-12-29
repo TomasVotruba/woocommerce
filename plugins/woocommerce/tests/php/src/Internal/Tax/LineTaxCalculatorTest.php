@@ -137,8 +137,6 @@ class LineTaxCalculatorTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Customers for test_split_for_customer().
-	 *
-	 * @return array
 	 */
 	public function customer_provider(): array {
 		return array(
@@ -193,8 +191,6 @@ class LineTaxCalculatorTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Rate sets and rounding modes for the exhaustive test.
-	 *
-	 * @return array
 	 */
 	public function exhaustive_provider(): array {
 		$cases = array();
@@ -254,7 +250,6 @@ class LineTaxCalculatorTest extends WC_Unit_Test_Case {
 	 * @param int    $tax   Rounded tax.
 	 * @param array  $exact Exact tax: numerator and denominator.
 	 * @param string $mode  `up` or `down`.
-	 * @return bool
 	 */
 	private function is_rounded( int $tax, array $exact, string $mode ): bool {
 		list( $numerator, $denominator ) = $exact;
@@ -297,7 +292,6 @@ class LineTaxCalculatorTest extends WC_Unit_Test_Case {
 	 *
 	 * @param array $set   Rate set: percentage and whether the rate is compound.
 	 * @param int   $first First rate ID.
-	 * @return array
 	 */
 	private function make_rates( array $set, int $first = 1 ): array {
 		$rates = array();

@@ -129,7 +129,6 @@ class Templates {
 	 * This is a callback function for adding post_types property to templates rest api response.
 	 *
 	 * @param array $response_object The rest API response object.
-	 * @return array
 	 */
 	public function get_post_types( $response_object ): array {
 		$template = $this->templates_registry->get_by_slug( $response_object['slug'] ?? '' );

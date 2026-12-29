@@ -176,7 +176,6 @@ class ProductWalker {
 	 * @since 10.5.0
 	 *
 	 * @param int $batch_size The number of products to iterate through per batch.
-	 * @return self
 	 */
 	public function set_batch_size( int $batch_size ): self {
 		if ( $batch_size < 1 ) {
@@ -193,7 +192,6 @@ class ProductWalker {
 	 * @since 10.5.0
 	 *
 	 * @param int $time_limit Time limit in seconds.
-	 * @return self
 	 */
 	public function add_time_limit( int $time_limit ): self {
 		if ( $time_limit < 0 ) {
@@ -308,7 +306,6 @@ class ProductWalker {
 	 * @param callable|null $callback    The callback to call after each batch of products is processed.
 	 * @param int           $start_page  Ignored.
 	 * @param int           $max_batches The maximum number of batches to process in this call.
-	 * @return WalkerProgress
 	 */
 	public function walk_batches( ?callable $callback = null, int $start_page = 1, int $max_batches = PHP_INT_MAX ): WalkerProgress {
 		wc_deprecated_function( __METHOD__, '11.3.0', __CLASS__ . '::walk_chunk' );

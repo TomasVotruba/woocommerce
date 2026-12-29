@@ -46,7 +46,6 @@ class Summary extends AbstractOrderConfirmationBlock {
 	 * Render the email row. The value is an `<address>`, which wptexturize() skips on order pages.
 	 *
 	 * @param string $email Billing email.
-	 * @return string
 	 */
 	private function render_email_row( string $email ): string {
 		if ( '' === $email ) {

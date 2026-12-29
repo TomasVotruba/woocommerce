@@ -23,8 +23,6 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -33,8 +31,6 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -124,8 +120,6 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 	/**
 	 * Check the same permission as changing settings through the REST API.
 	 *
-	 * @return bool
-	 *
 	 * @since 11.5.0
 	 */
 	public static function can_update_features(): bool {
@@ -137,7 +131,6 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 	 *
 	 * @param string $id      Feature ID.
 	 * @param array  $feature Feature definition.
-	 * @return \WP_Error
 	 */
 	private static function refuse_not_allowed( string $id, array $feature ): \WP_Error {
 		/* translators: %s: feature ID. */
@@ -154,7 +147,6 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 	 *
 	 * @param string   $id      Feature ID.
 	 * @param string[] $plugins Names of the incompatible plugins.
-	 * @return \WP_Error
 	 */
 	private static function refuse_incompatible_plugins( string $id, array $plugins ): \WP_Error {
 		$message = sprintf(
@@ -173,8 +165,6 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Tell the caller where the merchant can make a refused change.
-	 *
-	 * @return string
 	 */
 	private static function get_features_screen_hint(): string {
 		return sprintf(

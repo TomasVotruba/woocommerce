@@ -43,8 +43,6 @@ class AttributeSlugLengthTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for the per-locale estimate test.
-	 *
-	 * @return array
 	 */
 	public function locale_estimate_provider(): array {
 		return array(

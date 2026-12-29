@@ -777,7 +777,6 @@ class WC_Admin_Settings_Test extends WC_Unit_Test_Case {
 	 * Render settings fields and return the output.
 	 *
 	 * @param array $options Field definitions.
-	 * @return string
 	 */
 	private function render_fields( array $options ): string {
 		ob_start();
@@ -829,7 +828,6 @@ class WC_Admin_Settings_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param WC_Settings_Page $settings_page Settings page holding the section.
 	 * @param string           $section_id    Section to render, an empty string for the default section.
-	 * @return string
 	 */
 	private function render_settings_section( WC_Settings_Page $settings_page, string $section_id ): string {
 		ob_start();
@@ -868,7 +866,6 @@ class WC_Admin_Settings_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param string $html      Rendered settings markup.
 	 * @param string $select_id ID of the select to read.
-	 * @return string|null
 	 */
 	private function get_selected_option( string $html, string $select_id ): ?string {
 		$tags = new WP_HTML_Tag_Processor( $html );

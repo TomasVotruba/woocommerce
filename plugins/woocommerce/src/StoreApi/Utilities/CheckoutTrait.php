@@ -48,7 +48,6 @@ trait CheckoutTrait {
 	 * the rest of the calling method.
 	 *
 	 * @throws RouteException If `$this->order` is null.
-	 * @return \WC_Order
 	 */
 	private function get_order_or_throw(): \WC_Order {
 		if ( ! $this->order instanceof \WC_Order ) {

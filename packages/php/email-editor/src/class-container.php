@@ -32,7 +32,6 @@ class Container {
 	 * Prevents deserialization of this class to avoid callback replacement attacks.
 	 *
 	 * @param array $data The serialized data.
-	 * @return void
 	 * @throws \Exception Always throws an exception to prevent deserialization.
 	 */
 	public function __unserialize( array $data ): void {
@@ -44,7 +43,6 @@ class Container {
 	 *
 	 * @param string   $name     The name of the service.
 	 * @param callable $callback The callable that will be used to create the service.
-	 * @return void
 	 * @phpstan-template T of object
 	 * @phpstan-param class-string<T> $name
 	 */

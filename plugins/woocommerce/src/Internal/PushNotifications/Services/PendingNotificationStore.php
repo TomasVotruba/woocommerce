@@ -107,8 +107,6 @@ class PendingNotificationStore {
 	 *
 	 * Called from PushNotifications::on_init() after enablement checks pass.
 	 *
-	 * @return void
-	 *
 	 * @since 10.7.0
 	 */
 	public function register(): void {
@@ -126,7 +124,6 @@ class PendingNotificationStore {
 	 * Notifications are dropped when no push token is registered, so neither the safety net job nor the loopback request is created for a send that has no recipient.
 	 *
 	 * @param Notification $notification The notification to add.
-	 * @return void
 	 *
 	 * @since 10.7.0
 	 */
@@ -213,8 +210,6 @@ class PendingNotificationStore {
 	 * pending notifications through the InternalNotificationDispatcher, then
 	 * clears the store.
 	 *
-	 * @return void
-	 *
 	 * @since 10.7.0
 	 */
 	public function dispatch_all(): void {
@@ -249,8 +244,6 @@ class PendingNotificationStore {
 	 *
 	 * Failures are caught so that a third-party handler on the resource's save
 	 * hooks cannot stop the dispatch below from running.
-	 *
-	 * @return void
 	 *
 	 * @since 11.2.0
 	 */
@@ -309,8 +302,6 @@ class PendingNotificationStore {
 
 	/**
 	 * Returns the number of pending notifications.
-	 *
-	 * @return int
 	 *
 	 * @since 10.7.0
 	 */

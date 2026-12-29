@@ -583,7 +583,6 @@ class WC_Webhook_Test extends WC_Unit_Test_Case {
 	 * Create an active webhook for integration tests.
 	 *
 	 * @param string $topic Webhook topic.
-	 * @return WC_Webhook
 	 */
 	private function create_active_webhook( string $topic ): WC_Webhook {
 		$webhook = new WC_Webhook();
@@ -839,8 +838,6 @@ class WC_Webhook_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Provide the checkout hooks that receive a password in their first argument.
-	 *
-	 * @return array
 	 */
 	public function checkout_form_arguments(): array {
 		$posted = array(
@@ -885,8 +882,6 @@ class WC_Webhook_Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Email objects with public internal properties.
-	 *
-	 * @return array
 	 */
 	public function email_footer_internal_properties(): array {
 		return array(
@@ -1020,7 +1015,6 @@ class WC_Webhook_Test extends WC_Unit_Test_Case {
 	 *
 	 * @param WC_Webhook $webhook Scheduled webhook.
 	 * @param string     $hidden_value Value that the stored and sent copies should leave out.
-	 * @return string
 	 */
 	private function run_scheduled_webhook_delivery( WC_Webhook $webhook, string $hidden_value ): string {
 		global $wc_queued_webhooks;
@@ -1243,7 +1237,6 @@ class WC_Webhook_Test extends WC_Unit_Test_Case {
 	 * Build a pre_http_request response with the given status code.
 	 *
 	 * @param int $response_code HTTP status code.
-	 * @return array
 	 */
 	private function mock_http_response( int $response_code ): array {
 		return array(

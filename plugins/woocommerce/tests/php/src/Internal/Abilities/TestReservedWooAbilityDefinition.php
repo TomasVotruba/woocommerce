@@ -18,8 +18,6 @@ class TestReservedWooAbilityDefinition implements AbilityDefinition {
 
 	/**
 	 * Get the ability name.
-	 *
-	 * @return string
 	 */
 	public static function get_name(): string {
 		return self::ABILITY_ID;
@@ -27,8 +25,6 @@ class TestReservedWooAbilityDefinition implements AbilityDefinition {
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 */
 	public static function get_registration_args(): array {
 		return array(

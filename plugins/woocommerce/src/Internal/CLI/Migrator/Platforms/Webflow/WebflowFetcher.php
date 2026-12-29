@@ -172,7 +172,6 @@ class WebflowFetcher implements PlatformFetcherInterface {
 	 * fetcher or making its own API calls. Missing/archived ids are silently dropped.
 	 *
 	 * @param array<int,object> $items Items array (mutated in place).
-	 * @return void
 	 */
 	private function decorate_items_with_categories( array &$items ): void {
 		if ( null === $this->category_cache || empty( $this->category_cache ) ) {
@@ -212,7 +211,6 @@ class WebflowFetcher implements PlatformFetcherInterface {
 	 * Ensures the category cache has been resolved at most once per fetcher instance.
 	 *
 	 * @param string $site_id Webflow site ID.
-	 * @return void
 	 */
 	private function ensure_category_cache_loaded( string $site_id ): void {
 		if ( null !== $this->category_cache ) {

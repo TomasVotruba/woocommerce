@@ -39,8 +39,6 @@ class ImportActivatePlugin implements StepProcessor {
 
 	/**
 	 * Get the step class.
-	 *
-	 * @return string
 	 */
 	public function get_step_class(): string {
 		return ActivatePlugin::class;

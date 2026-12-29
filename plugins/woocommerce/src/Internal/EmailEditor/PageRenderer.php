@@ -97,7 +97,6 @@ class PageRenderer {
 	 * Update localized script data.
 	 *
 	 * @param array $localized_data Original localized data.
-	 * @return array
 	 */
 	public function update_localized_data( array $localized_data ): array {
 		// Fetch all email types from WooCommerce including those added by other plugins.

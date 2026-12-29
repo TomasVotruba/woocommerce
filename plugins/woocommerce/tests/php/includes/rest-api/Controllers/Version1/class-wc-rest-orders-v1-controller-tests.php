@@ -74,7 +74,6 @@ class WC_REST_Orders_V1_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 * @param WC_Order_Item_Product     $item Line item to update.
 	 * @param WC_Product_Variation      $variation Variation to delete.
 	 * @param array<string, int|string> $line_item Line-item payload.
-	 * @return WP_REST_Response
 	 */
 	private function dispatch_line_item_update_after_deleting_variation( WC_Order $order, WC_Order_Item_Product $item, WC_Product_Variation $variation, array $line_item ): WP_REST_Response {
 		$delete_variation = static function ( $product, $order_item ) use ( $item, $variation ) {
@@ -103,8 +102,6 @@ class WC_REST_Orders_V1_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 * Test that an order can be fetched via REST API V1 without triggering a deprecation notice.
 	 *
 	 * @see https://github.com/woocommerce/woocommerce/issues/39006
-	 *
-	 * @return void
 	 */
 	public function test_orders_with_coupons_can_be_fetched(): void {
 		// Create an order and apply a coupon.
@@ -130,8 +127,6 @@ class WC_REST_Orders_V1_Controller_Tests extends WC_REST_Unit_Test_Case {
 	/**
 	 * Describes the behavior of order creation (and updates) when the provided customer ID is valid
 	 * as well as when it is invalid (ie, the customer does not belong to the current blog).
-	 *
-	 * @return void
 	 */
 	public function test_valid_and_invalid_customer_ids(): void {
 		$customer_a = WC_Helper_Customer::create_customer( 'bob', 'staysafe', 'bob@rest-orders-controller.email' );

@@ -22,7 +22,6 @@ class Product_Price extends Abstract_Product_Block_Renderer {
 	 * @param string            $block_content Block content.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	protected function render_content( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$product = $this->get_product_from_context( $parsed_block );
@@ -43,7 +42,6 @@ class Product_Price extends Abstract_Product_Block_Renderer {
 	 * @param \WC_Product       $product Product object.
 	 * @param array             $attributes Block attributes.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function generate_price_html( \WC_Product $product, array $attributes, Rendering_Context $rendering_context ): string {
 		$price_html = $this->build_price_from_scratch( $product );
@@ -77,7 +75,6 @@ class Product_Price extends Abstract_Product_Block_Renderer {
 	 * Build price HTML completely from scratch based on product type.
 	 *
 	 * @param \WC_Product $product Product object.
-	 * @return string
 	 */
 	private function build_price_from_scratch( \WC_Product $product ): string {
 		$product_type = $product->get_type();
@@ -110,7 +107,6 @@ class Product_Price extends Abstract_Product_Block_Renderer {
 	 * Build price HTML for simple products.
 	 *
 	 * @param \WC_Product $product Product object.
-	 * @return string
 	 */
 	private function build_simple_product_price( \WC_Product $product ): string {
 		$regular_price = wc_get_price_to_display( $product, array( 'price' => (float) $product->get_regular_price() ) );
@@ -131,7 +127,6 @@ class Product_Price extends Abstract_Product_Block_Renderer {
 	 * Uses the same logic as the editor: get_variation_price() methods.
 	 *
 	 * @param \WC_Product_Variable $product Variable product object.
-	 * @return string
 	 */
 	private function build_variable_product_price( \WC_Product_Variable $product ): string {
 		$min_price = $product->get_variation_price( 'min', true );
@@ -156,7 +151,6 @@ class Product_Price extends Abstract_Product_Block_Renderer {
 	 * Build price HTML for grouped products.
 	 *
 	 * @param \WC_Product_Grouped $product Grouped product object.
-	 * @return string
 	 */
 	private function build_grouped_product_price( \WC_Product_Grouped $product ): string {
 		$prices = array();
@@ -179,7 +173,6 @@ class Product_Price extends Abstract_Product_Block_Renderer {
 	 *
 	 * @param float $regular_price Regular price.
 	 * @param float $sale_price    Sale price.
-	 * @return string
 	 */
 	private function format_sale_price( float $regular_price, float $sale_price ): string {
 		return sprintf(
@@ -193,7 +186,6 @@ class Product_Price extends Abstract_Product_Block_Renderer {
 	 * Format a single price.
 	 *
 	 * @param float $price Price.
-	 * @return string
 	 */
 	private function format_price( float $price ): string {
 		return sprintf( '<span>%s</span>', wc_price( $price, array( 'in_span' => false ) ) );
@@ -204,7 +196,6 @@ class Product_Price extends Abstract_Product_Block_Renderer {
 	 *
 	 * @param float $min_price Lowest price.
 	 * @param float $max_price Highest price.
-	 * @return string
 	 */
 	private function format_price_range( float $min_price, float $max_price ): string {
 		if ( $min_price === $max_price ) {
@@ -224,7 +215,6 @@ class Product_Price extends Abstract_Product_Block_Renderer {
 	 * @param string            $price_html Price HTML.
 	 * @param array             $parsed_block Parsed block.
 	 * @param Rendering_Context $rendering_context Rendering context.
-	 * @return string
 	 */
 	private function apply_email_wrapper( string $price_html, array $parsed_block, Rendering_Context $rendering_context ): string {
 		$align = $rendering_context->resolve_text_align( $parsed_block['attrs']['textAlign'] ?? null );

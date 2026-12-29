@@ -120,8 +120,6 @@ class Synchronize {
 
 	/**
 	 * Starts the synchronization process.
-	 *
-	 * @return bool
 	 */
 	public function start(): bool {
 		if ( $this->has_scheduled_task() ) {
@@ -244,8 +242,6 @@ class Synchronize {
 	 * Queries for the next batch of downloadable products, applying logic to ensure we only fetch those that actually
 	 * have downloadable files (a downloadable product can be created that does not have downloadable files and/or
 	 * downloadable files can be removed from existing downloadable products).
-	 *
-	 * @return array
 	 */
 	private function get_next_set_of_downloadable_products(): array {
 		$query_filter = function ( array $query ): array {
@@ -321,8 +317,6 @@ class Synchronize {
 
 	/**
 	 * Indicates if a synchronization of product download directories is in progress.
-	 *
-	 * @return bool
 	 */
 	public function in_progress(): bool {
 		return (bool) get_option( self::SYNC_TASK_PAGE, false );
@@ -330,8 +324,6 @@ class Synchronize {
 
 	/**
 	 * Returns a value between 0 and 100 representing the percentage complete of the current sync.
-	 *
-	 * @return int
 	 */
 	public function get_progress(): int {
 		return min( 100, max( 0, (int) get_option( self::SYNC_TASK_PROGRESS, 0 ) ) );

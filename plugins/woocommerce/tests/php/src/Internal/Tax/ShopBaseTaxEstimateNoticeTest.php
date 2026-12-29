@@ -41,7 +41,6 @@ class ShopBaseTaxEstimateNoticeTest extends WC_Unit_Test_Case {
 	 * @param array    $overrides Rate field overrides.
 	 * @param string[] $postcodes Postcodes to scope the rate to.
 	 * @param string[] $cities    Cities to scope the rate to.
-	 * @return int
 	 */
 	private function add_standard_rate( array $overrides = array(), array $postcodes = array(), array $cities = array() ): int {
 		$rate_id = WC_Tax::_insert_tax_rate(

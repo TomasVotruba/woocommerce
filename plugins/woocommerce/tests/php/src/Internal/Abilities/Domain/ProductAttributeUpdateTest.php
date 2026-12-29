@@ -455,7 +455,6 @@ class ProductAttributeUpdateTest extends WC_Unit_Test_Case {
 	 * Add a swatch type, as Variation Swatches does.
 	 *
 	 * @param array $types Attribute types.
-	 * @return array
 	 */
 	public function add_color_type( $types ): array {
 		return array_merge( (array) $types, array( 'color' => 'Color' ) );
@@ -498,7 +497,6 @@ class ProductAttributeUpdateTest extends WC_Unit_Test_Case {
 	 * @param string $name Attribute name.
 	 * @param string $slug Slug without the pa_ prefix.
 	 * @param string $type Attribute type.
-	 * @return int
 	 */
 	private function create_attribute( string $name, string $slug, string $type = 'select' ): int {
 		$id = wc_create_attribute(

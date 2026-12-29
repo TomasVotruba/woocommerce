@@ -98,7 +98,6 @@ class MigrationHelper {
 	 *
 	 * @param string $country_code The country that has the states for which the migration is needed.
 	 * @param array  $old_to_new_states_mapping An associative array where keys are the old state codes and values are the new state codes.
-	 * @return void
 	 */
 	private static function migrate_country_states_for_misc_data( string $country_code, array $old_to_new_states_mapping ): void {
 		self::migrate_country_states_for_shipping_locations( $country_code, $old_to_new_states_mapping );
@@ -111,7 +110,6 @@ class MigrationHelper {
 	 *
 	 * @param string $country_code The country that has the states for which the migration is needed.
 	 * @param array  $old_to_new_states_mapping An associative array where keys are the old state codes and values are the new state codes.
-	 * @return void
 	 */
 	private static function migrate_country_states_for_shipping_locations( string $country_code, array $old_to_new_states_mapping ): void {
 		global $wpdb;
@@ -142,7 +140,6 @@ class MigrationHelper {
 	 *
 	 * @param string $country_code The country that has the states for which the migration is needed.
 	 * @param array  $old_to_new_states_mapping An associative array where keys are the old state codes and values are the new state codes.
-	 * @return void
 	 */
 	private static function migrate_country_states_for_store_location( string $country_code, array $old_to_new_states_mapping ): void {
 		$store_location = get_option( 'woocommerce_default_country', '' );
@@ -269,7 +266,6 @@ class MigrationHelper {
 	 *
 	 * @param string $country_code The country that has the states for which the migration is needed.
 	 * @param array  $old_to_new_states_mapping An associative array where keys are the old state codes and values are the new state codes.
-	 * @return void
 	 */
 	private static function migrate_country_states_for_tax_rates( string $country_code, array $old_to_new_states_mapping ): void {
 		global $wpdb;

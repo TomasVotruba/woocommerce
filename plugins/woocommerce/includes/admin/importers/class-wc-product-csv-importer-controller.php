@@ -369,7 +369,6 @@ class WC_Product_CSV_Importer_Controller {
 	 * Resume the import lock the first batch of this run took, so a run that lost it stops.
 	 *
 	 * @throws \Exception When another import has taken the lock over.
-	 * @return ProductImportLock
 	 */
 	private static function resume_import_lock(): ProductImportLock {
 		$import_lock = wc_get_container()->get( ProductImportLock::class );
@@ -384,8 +383,6 @@ class WC_Product_CSV_Importer_Controller {
 
 	/**
 	 * Get the error a run reports once another import has taken its lock over.
-	 *
-	 * @return \Exception
 	 */
 	private static function get_lock_lost_exception(): \Exception {
 		return new \Exception( esc_html__( 'This import was stopped because another product import took over. Please start the import again.', 'woocommerce' ) );

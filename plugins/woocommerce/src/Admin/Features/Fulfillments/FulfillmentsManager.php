@@ -351,8 +351,6 @@ class FulfillmentsManager {
 	 * and items are correctly adjusted based on the refund deletion.
 	 *
 	 * @param int $refund_id The ID of the refund being deleted.
-	 *
-	 * @return void
 	 */
 	public function update_fulfillment_status_after_refund_deleted( int $refund_id ): void {
 		$refund = wc_get_order( $refund_id );
@@ -393,8 +391,6 @@ class FulfillmentsManager {
 	 * Update fulfillments after a refund is created.
 	 *
 	 * @param int $refund_id The ID of the refund created.
-	 *
-	 * @return void
 	 */
 	public function update_fulfillments_after_refund( int $refund_id ): void {
 		// Get the order object.

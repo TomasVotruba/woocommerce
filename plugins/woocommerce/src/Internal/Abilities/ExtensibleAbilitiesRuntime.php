@@ -82,8 +82,6 @@ class ExtensibleAbilitiesRuntime {
 	 * Whether the store turned on the experimental `extensible_abilities` feature.
 	 *
 	 * @since 11.5.0
-	 *
-	 * @return bool
 	 */
 	public static function is_enabled(): bool {
 		return FeaturesUtil::feature_is_enabled( self::FEATURE_ID );
@@ -285,7 +283,6 @@ class ExtensibleAbilitiesRuntime {
 	 * needs a known type for every branch that a value can match.
 	 *
 	 * @param array<string, mixed> $schema Field input schema.
-	 * @return bool
 	 */
 	private static function input_schema_has_type( array $schema ): bool {
 		if ( isset( $schema['type'] ) ) {
@@ -544,7 +541,6 @@ class ExtensibleAbilitiesRuntime {
 	 * The error of a query filter that failed. The log names the cause for the extension developer.
 	 *
 	 * @param string $filter Filter name, such as `subscriptions.related_to`.
-	 * @return \WP_Error
 	 */
 	private static function get_filter_failed_error( string $filter ): \WP_Error {
 		return new \WP_Error(
@@ -566,7 +562,6 @@ class ExtensibleAbilitiesRuntime {
 	 * @param string $resource_name Resource.
 	 * @param array  $input         Input of the list ability.
 	 * @param string $reason        Cause, for the log.
-	 * @return \WP_Error
 	 */
 	public static function query_clauses_failed_error( string $resource_name, array $input, string $reason ): \WP_Error {
 		$names = array();
@@ -800,7 +795,6 @@ class ExtensibleAbilitiesRuntime {
 	 *
 	 * @param array<string, mixed> $args    Field arguments from `register_field()`.
 	 * @param mixed                $subject The object.
-	 * @return bool
 	 */
 	public static function field_applies_to( array $args, $subject ): bool {
 		if ( empty( $args['object_types'] ) ) {
@@ -820,7 +814,6 @@ class ExtensibleAbilitiesRuntime {
 	 *
 	 * @param array<string, mixed> $args        Field arguments from `register_field()`.
 	 * @param string               $object_type Object type, as the `object_type_callback` of the resource returns it.
-	 * @return bool
 	 */
 	public static function field_applies_to_type( array $args, string $object_type ): bool {
 		return empty( $args['object_types'] ) || self::object_types_match( $args, array( $object_type ) );
@@ -831,7 +824,6 @@ class ExtensibleAbilitiesRuntime {
 	 *
 	 * @param array<string, mixed> $args  Field arguments from `register_field()`, with `object_types`.
 	 * @param string[]             $types Types of one object.
-	 * @return bool
 	 */
 	private static function object_types_match( array $args, array $types ): bool {
 		if ( isset( $args['object_types']['exclude'] ) ) {
@@ -860,7 +852,6 @@ class ExtensibleAbilitiesRuntime {
 	 * @since 11.5.0
 	 *
 	 * @param array<string, mixed> $args Field arguments from `register_field()`.
-	 * @return string
 	 */
 	public static function describe_object_types( array $args ): string {
 		if ( isset( $args['object_types']['exclude'] ) ) {
@@ -881,7 +872,6 @@ class ExtensibleAbilitiesRuntime {
 	 *
 	 * @param mixed  $subject       The object.
 	 * @param string $resource_name Resource of the object.
-	 * @return string
 	 * @throws \LogicException When the resource is not registered.
 	 */
 	public static function get_object_type( $subject, string $resource_name ): string {
@@ -1058,7 +1048,6 @@ class ExtensibleAbilitiesRuntime {
 	 * @since 11.5.0
 	 *
 	 * @param string $resource_name Resource.
-	 * @return bool
 	 */
 	public static function is_resource_registered( string $resource_name ): bool {
 		return isset( self::$resources[ $resource_name ] );
@@ -1097,7 +1086,6 @@ class ExtensibleAbilitiesRuntime {
 	 * @param string               $resource_name Resource, such as product.
 	 * @param int                  $id            ID of the saved object.
 	 * @param array<string, mixed> $data          More data to add.
-	 * @return \WP_Error
 	 */
 	public static function saved_write_error( \WP_Error $error, string $resource_name, int $id, array $data = array() ): \WP_Error {
 		$current = $error->get_error_data();
@@ -1128,7 +1116,6 @@ class ExtensibleAbilitiesRuntime {
 	 *
 	 * @param array<string, mixed> $args  Field arguments.
 	 * @param \WP_Error            $error Error of the schema check.
-	 * @return \WP_Error
 	 */
 	private static function field_output_invalid_error( array $args, \WP_Error $error ): \WP_Error {
 		$message = sprintf(
@@ -1158,7 +1145,6 @@ class ExtensibleAbilitiesRuntime {
 	 *
 	 * @param array<string, mixed> $args      Field arguments.
 	 * @param \Throwable           $exception Exception that the get_callback threw.
-	 * @return \WP_Error
 	 */
 	private static function field_callback_failed_error( array $args, \Throwable $exception ): \WP_Error {
 		$message = sprintf(

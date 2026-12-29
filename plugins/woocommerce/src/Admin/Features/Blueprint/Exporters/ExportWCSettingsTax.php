@@ -74,8 +74,6 @@ class ExportWCSettingsTax extends ExportWCSettings {
 
 	/**
 	 * Get the page ID for the settings page.
-	 *
-	 * @return string
 	 */
 	protected function get_page_id(): string {
 		return 'tax';

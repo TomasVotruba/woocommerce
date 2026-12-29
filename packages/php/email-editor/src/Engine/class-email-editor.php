@@ -111,8 +111,6 @@ class Email_Editor {
 
 	/**
 	 * Initialize the email editor.
-	 *
-	 * @return void
 	 */
 	public function initialize(): void {
 		$this->logger->info( 'Initializing email editor' );
@@ -139,8 +137,6 @@ class Email_Editor {
 
 	/**
 	 * Register block templates.
-	 *
-	 * @return void
 	 */
 	private function register_block_templates(): void {
 		// Since we cannot currently disable blocks in the editor for specific templates, disable templates when viewing site editor. @see https://github.com/WordPress/gutenberg/issues/41062.
@@ -156,8 +152,6 @@ class Email_Editor {
 
 	/**
 	 * Register block patterns.
-	 *
-	 * @return void
 	 */
 	private function register_block_patterns(): void {
 		$this->patterns->initialize();
@@ -166,8 +160,6 @@ class Email_Editor {
 	/**
 	 * Register all custom post types that should be edited via the email editor
 	 * The post types are added via woocommerce_email_editor_post_types filter.
-	 *
-	 * @return void
 	 */
 	private function register_email_post_types(): void {
 		foreach ( self::get_post_types() as $post_type ) {
@@ -181,8 +173,6 @@ class Email_Editor {
 	/**
 	 * From WordPress 7.2 the editor reads post actions from a server-side registry,
 	 * so register the script module of the email editor's actions and the actions themselves there.
-	 *
-	 * @return void
 	 */
 	private function register_entity_actions_script_module(): void {
 		if ( ! function_exists( 'wp_register_entity_actions' ) ) {
@@ -202,8 +192,6 @@ class Email_Editor {
 	 * Replace core's "Trash" action of the email post types that opt in with the email editor's own,
 	 * which can permanently delete the email (see the `woocommerce_email_editor_trash_modal_should_permanently_delete` JS filter).
 	 * The label is replaced by the script module.
-	 *
-	 * @return void
 	 */
 	public function register_entity_actions(): void {
 		if ( ! function_exists( 'wp_register_entity_actions' ) || ! function_exists( 'wp_unregister_entity_actions' ) ) {
@@ -245,8 +233,6 @@ class Email_Editor {
 	/**
 	 * Register all personalization tags registered via
 	 * the woocommerce_email_editor_register_personalization_tags filter.
-	 *
-	 * @return void
 	 */
 	private function register_personalization_tags(): void {
 		$this->personalization_tags_registry->initialize();
@@ -255,7 +241,6 @@ class Email_Editor {
 	/**
 	 * Returns the email post types.
 	 *
-	 * @return array
 	 * @phpstan-return EmailPostType[]
 	 */
 	private static function get_post_types(): array {
@@ -271,8 +256,6 @@ class Email_Editor {
 
 	/**
 	 * Returns the default arguments for email post types.
-	 *
-	 * @return array
 	 */
 	private function get_default_email_post_args(): array {
 		return array(
@@ -298,8 +281,6 @@ class Email_Editor {
 
 	/**
 	 * Register the 'sent' post status for emails.
-	 *
-	 * @return void
 	 */
 	private function register_email_post_sent_status(): void {
 		$default_args = array(
@@ -411,7 +392,6 @@ class Email_Editor {
 	 *
 	 * @param WP_Theme_JSON $theme Email theme styles.
 	 * @param WP_Post       $post Email post object.
-	 * @return WP_Theme_JSON
 	 */
 	public function extend_email_theme_styles( WP_Theme_JSON $theme, WP_Post $post ): WP_Theme_JSON {
 		_deprecated_function( __METHOD__, '3.0.0' );
@@ -444,7 +424,6 @@ class Email_Editor {
 	 * Check if the post type is registered for the email editor.
 	 *
 	 * @param string|false $post_type The post type to check.
-	 * @return bool
 	 */
 	public static function is_email_post_type( $post_type ): bool {
 		if ( ! $post_type ) {

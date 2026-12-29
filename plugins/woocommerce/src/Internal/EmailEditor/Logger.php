@@ -58,7 +58,6 @@ class Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function emergency( string $message, array $context = array() ): void {
 		$this->log( WC_Log_Levels::EMERGENCY, $message, $context );
@@ -69,7 +68,6 @@ class Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function alert( string $message, array $context = array() ): void {
 		$this->log( WC_Log_Levels::ALERT, $message, $context );
@@ -80,7 +78,6 @@ class Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function critical( string $message, array $context = array() ): void {
 		$this->log( WC_Log_Levels::CRITICAL, $message, $context );
@@ -91,7 +88,6 @@ class Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function error( string $message, array $context = array() ): void {
 		$this->log( WC_Log_Levels::ERROR, $message, $context );
@@ -102,7 +98,6 @@ class Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function warning( string $message, array $context = array() ): void {
 		$this->log( WC_Log_Levels::WARNING, $message, $context );
@@ -113,7 +108,6 @@ class Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function notice( string $message, array $context = array() ): void {
 		$this->log( WC_Log_Levels::NOTICE, $message, $context );
@@ -124,7 +118,6 @@ class Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function info( string $message, array $context = array() ): void {
 		$this->log( WC_Log_Levels::INFO, $message, $context );
@@ -135,7 +128,6 @@ class Logger implements Email_Editor_Logger_Interface {
 	 *
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function debug( string $message, array $context = array() ): void {
 		$this->log( WC_Log_Levels::DEBUG, $message, $context );
@@ -147,7 +139,6 @@ class Logger implements Email_Editor_Logger_Interface {
 	 * @param string $level   The log level.
 	 * @param string $message The log message.
 	 * @param array  $context The log context.
-	 * @return void
 	 */
 	public function log( string $level, string $message, array $context = array() ): void {
 		if ( $this->should_handle( $level ) ) {

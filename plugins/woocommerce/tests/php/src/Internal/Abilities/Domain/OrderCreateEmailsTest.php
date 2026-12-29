@@ -287,8 +287,6 @@ class OrderCreateEmailsTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Input of a paid order for a customer with a billing email.
-	 *
-	 * @return array
 	 */
 	private function get_input(): array {
 		return array(

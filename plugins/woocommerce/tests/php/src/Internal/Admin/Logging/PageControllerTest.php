@@ -26,8 +26,6 @@ class PageControllerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up before each test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -38,8 +36,6 @@ class PageControllerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Tear down after each test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		$files = glob( Settings::get_log_directory() . '*.log' );
@@ -80,8 +76,6 @@ class PageControllerTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $line        The unformatted log file line.
 	 * @param int    $line_number The line number.
-	 *
-	 * @return string
 	 */
 	private function format_line( string $line, int $line_number ): string {
 		$method = new \ReflectionMethod( $this->sut, 'format_line' );
@@ -92,8 +86,6 @@ class PageControllerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_format_line_context_renders_as_valid_json.
-	 *
-	 * @return array
 	 */
 	public function provide_context_values(): array {
 		return array(

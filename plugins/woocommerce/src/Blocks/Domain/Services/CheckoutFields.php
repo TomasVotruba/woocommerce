@@ -180,7 +180,6 @@ class CheckoutFields {
 	 * Returns the field type handling a field, falling back to text for core and unknown types.
 	 *
 	 * @param array $field The field, or the options supplied during field registration.
-	 * @return AbstractFieldType
 	 */
 	private function get_field_type( array $field ): AbstractFieldType {
 		return $this->field_types[ $field['type'] ?? '' ] ?? $this->field_types['text'];

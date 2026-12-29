@@ -85,7 +85,6 @@ class WCEmailTemplateSyncRegistry {
 	 * Whether the given email ID participates in template sync.
 	 *
 	 * @param string $email_id The email ID.
-	 * @return bool
 	 *
 	 * @since 10.8.0
 	 */
@@ -272,8 +271,6 @@ class WCEmailTemplateSyncRegistry {
 
 	/**
 	 * Return the logger instance, lazily creating it the first time.
-	 *
-	 * @return Email_Editor_Logger_Interface
 	 */
 	private static function get_logger(): Email_Editor_Logger_Interface {
 		if ( null === self::$logger ) {

@@ -53,8 +53,6 @@ class SearchListTable extends WP_List_Table {
 
 	/**
 	 * Render message when there are no items.
-	 *
-	 * @return void
 	 */
 	public function no_items(): void {
 		esc_html_e( 'No search results.', 'woocommerce' );
@@ -62,8 +60,6 @@ class SearchListTable extends WP_List_Table {
 
 	/**
 	 * Set up the column header info.
-	 *
-	 * @return void
 	 */
 	public function prepare_column_headers(): void {
 		$this->_column_headers = array(
@@ -76,8 +72,6 @@ class SearchListTable extends WP_List_Table {
 
 	/**
 	 * Prepares the list of items for displaying.
-	 *
-	 * @return void
 	 */
 	public function prepare_items(): void {
 		$per_page = $this->get_items_per_page(
@@ -132,8 +126,6 @@ class SearchListTable extends WP_List_Table {
 
 	/**
 	 * Gets a list of columns.
-	 *
-	 * @return array
 	 */
 	public function get_columns(): array {
 		$columns = array(
@@ -149,8 +141,6 @@ class SearchListTable extends WP_List_Table {
 	 * Render the file_id column.
 	 *
 	 * @param array $item The current search result being rendered.
-	 *
-	 * @return string
 	 */
 	public function column_file_id( array $item ): string {
 		// Add a word break after the rotation number, if it exists.
@@ -163,8 +153,6 @@ class SearchListTable extends WP_List_Table {
 	 * Render the line_number column.
 	 *
 	 * @param array $item The current search result being rendered.
-	 *
-	 * @return string
 	 */
 	public function column_line_number( array $item ): string {
 		$match_url = add_query_arg(
@@ -190,8 +178,6 @@ class SearchListTable extends WP_List_Table {
 	 * Render the line column.
 	 *
 	 * @param array $item The current search result being rendered.
-	 *
-	 * @return string
 	 */
 	public function column_line( array $item ): string {
 		$params = $this->page_controller->get_query_params( array( 'search' ) );
@@ -220,8 +206,6 @@ class SearchListTable extends WP_List_Table {
 
 	/**
 	 * Helper to get the default value for the per_page arg.
-	 *
-	 * @return int
 	 */
 	public function get_per_page_default(): int {
 		return $this->file_controller::DEFAULTS_SEARCH_WITHIN_FILES['per_page'];

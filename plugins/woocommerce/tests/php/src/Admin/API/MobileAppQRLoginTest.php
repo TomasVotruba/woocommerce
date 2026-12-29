@@ -302,7 +302,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $bucket Bucket name.
 	 * @param string $identifier Bucket identifier.
-	 * @return object|null
 	 */
 	private function get_qr_login_rate_limit_row( string $bucket, string $identifier ): ?object {
 		global $wpdb;
@@ -319,8 +318,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Count legacy transient-backed QR login rate-limit rows.
-	 *
-	 * @return int
 	 */
 	private function get_qr_login_rate_limit_transient_count(): int {
 		global $wpdb;
@@ -347,7 +344,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 * Build the sha256 token hash used by controller storage keys.
 	 *
 	 * @param string $token Plaintext token.
-	 * @return string
 	 */
 	private function token_hash( string $token ): string {
 		return hash( 'sha256', $token );
@@ -357,7 +353,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 * Build the transient key for a plaintext token.
 	 *
 	 * @param string $token Plaintext token.
-	 * @return string
 	 */
 	private function token_transient_key( string $token ): string {
 		return MobileAppQRLogin::TOKEN_TRANSIENT_PREFIX . $this->token_hash( $token );
@@ -367,7 +362,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 * Build the database claim option key for a plaintext token.
 	 *
 	 * @param string $token Plaintext token.
-	 * @return string
 	 */
 	private function token_claim_key( string $token ): string {
 		return MobileAppQRLogin::CLAIM_OPTION_PREFIX . $this->token_hash( $token );
@@ -377,7 +371,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 * Build the database scan-claim option key for a plaintext token.
 	 *
 	 * @param string $token Plaintext token.
-	 * @return string
 	 */
 	private function token_scan_claim_key( string $token ): string {
 		return MobileAppQRLogin::SCAN_CLAIM_OPTION_PREFIX . $this->token_hash( $token );
@@ -387,7 +380,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 * Build the database approval-claim option key for a plaintext token.
 	 *
 	 * @param string $token Plaintext token.
-	 * @return string
 	 */
 	private function token_approve_claim_key( string $token ): string {
 		return MobileAppQRLogin::APPROVE_CLAIM_OPTION_PREFIX . $this->token_hash( $token );
@@ -400,7 +392,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 * interactive session.
 	 *
 	 * @param WP_REST_Request $request Request to authenticate.
-	 * @return void
 	 */
 	private function add_rest_nonce( WP_REST_Request $request ): void {
 		$this->set_logged_in_cookie();
@@ -410,8 +401,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	/**
 	 * Set a valid `logged_in` cookie for the current user, so the endpoints'
 	 * interactive-session check passes. No-op for logged-out requests.
-	 *
-	 * @return void
 	 */
 	private function set_logged_in_cookie(): void {
 		$user_id = get_current_user_id();
@@ -425,8 +414,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Issue a POST to the token-generation endpoint.
-	 *
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_generate(): \WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', self::TOKEN_ENDPOINT );
@@ -439,7 +426,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string|null $token Token to exchange. Null omits the parameter.
 	 * @param string|null $grant Optional `exchange_grant` nonce returned by /qr-login-approve.
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_exchange( ?string $token, ?string $grant = null ): \WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', self::EXCHANGE_ENDPOINT );
@@ -458,7 +444,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 * @param string|null                $token                     Token to scan.
 	 * @param array<string, string>|null $device                    Optional device payload.
 	 * @param bool                       $supports_number_matching  Capability flag (defaults true so happy-path tests don't have to set it).
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_scan( ?string $token, ?array $device = null, bool $supports_number_matching = true ): \WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', self::SCAN_ENDPOINT );
@@ -487,7 +472,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string|null $token  Token to approve.
 	 * @param string|null $choice Number the merchant tapped on wc-admin.
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_approve( ?string $token, ?string $choice ): \WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', self::APPROVE_ENDPOINT );
@@ -512,7 +496,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string|null $session_id      The session id from /qr-login-scan.
 	 * @param string|null $token_plaintext Plaintext token. SHA-256'd before sending. `null` omits the parameter.
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_session_status( ?string $session_id, ?string $token_plaintext = null ): \WP_REST_Response {
 		$request = new WP_REST_Request( 'GET', self::SESSION_STATUS_ENDPOINT );
@@ -578,7 +561,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 * Issue a POST to the status endpoint.
 	 *
 	 * @param string|null $token Token to query. Null omits the parameter.
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_status( ?string $token ): \WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', self::STATUS_ENDPOINT );
@@ -593,7 +575,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 	 * Issue a DELETE to the revoke endpoint.
 	 *
 	 * @param string|null $uuid The Application Password UUID to revoke. Null omits the parameter.
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_revoke( ?string $uuid ): \WP_REST_Response {
 		$request = new WP_REST_Request( 'DELETE', self::REVOKE_ENDPOINT );
@@ -2533,8 +2514,6 @@ class MobileAppQRLoginTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Issue a GET to the availability endpoint.
-	 *
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_availability(): \WP_REST_Response {
 		$request = new WP_REST_Request( 'GET', self::AVAILABILITY_ENDPOINT );

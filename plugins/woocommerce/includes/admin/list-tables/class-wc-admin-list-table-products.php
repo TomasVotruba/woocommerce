@@ -80,8 +80,6 @@ class WC_Admin_List_Table_Products extends WC_Admin_List_Table {
 	 *
 	 * @internal
 	 * @since 11.0.0
-	 *
-	 * @return void
 	 */
 	public function prime_status_counts_cache(): void {
 		$screen = get_current_screen();
@@ -619,8 +617,6 @@ class WC_Admin_List_Table_Products extends WC_Admin_List_Table {
 	 * Get the catalog visibility the merchant picked in the filter.
 	 *
 	 * Returns an empty string when the request has no value or an unknown value. The list then shows all products.
-	 *
-	 * @return string
 	 */
 	private function get_requested_catalog_visibility(): string {
 		$value = wp_unslash( $_GET['catalog_visibility'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only filter. The code below checks the value against a fixed list.

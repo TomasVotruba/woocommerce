@@ -22,8 +22,6 @@ class LogHandlerFileV2Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up to do before running any of these tests.
-	 *
-	 * @return void
 	 */
 	public static function setUpBeforeClass(): void {
 		parent::setUpBeforeClass();
@@ -32,8 +30,6 @@ class LogHandlerFileV2Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Set up before each test.
-	 *
-	 * @return void
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -43,8 +39,6 @@ class LogHandlerFileV2Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Tear down after each test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		self::delete_all_log_files();
@@ -53,8 +47,6 @@ class LogHandlerFileV2Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Delete all existing log files.
-	 *
-	 * @return void
 	 */
 	private static function delete_all_log_files(): void {
 		$files = glob( Settings::get_log_directory() . '*.log' );
@@ -65,8 +57,6 @@ class LogHandlerFileV2Test extends WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for test_handle_created_filenames.
-	 *
-	 * @return iterable
 	 */
 	public function provide_created_filenames_data(): iterable {
 		$current_time = time();
@@ -166,8 +156,6 @@ MESSAGE;
 
 	/**
 	 * Data provider for test_handle_context_output.
-	 *
-	 * @return iterable
 	 */
 	public function provide_context(): iterable {
 		$context_delineator = ' CONTEXT: ';
@@ -262,8 +250,6 @@ MESSAGE;
 	 *
 	 * Only values whose types survive a JSON round trip belong here: a zero-fraction
 	 * float like 1.0 encodes to 1 and decodes back as an integer, failing assertSame().
-	 *
-	 * @return array
 	 */
 	public function provide_context_values(): array {
 		return array(

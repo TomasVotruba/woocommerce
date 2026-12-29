@@ -27,8 +27,6 @@ namespace Automattic\WooCommerce\Tests\Internal\Logging {
 
 		/**
 		 * Set up test
-		 *
-		 * @return void
 		 */
 		public function setUp(): void {
 			parent::setUp();
@@ -43,8 +41,6 @@ namespace Automattic\WooCommerce\Tests\Internal\Logging {
 
 		/**
 		 * Tear down.
-		 *
-		 * @return void
 		 */
 		public function tearDown(): void {
 			try {

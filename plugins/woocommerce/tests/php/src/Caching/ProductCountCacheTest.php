@@ -96,8 +96,6 @@ final class ProductCountCacheTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for corrupted statuses values scenarios.
-	 *
-	 * @return array
 	 */
 	public function provider_corrupted_statuses_values(): array {
 		return array(
@@ -126,8 +124,6 @@ final class ProductCountCacheTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Data provider for corrupted count value scenarios.
-	 *
-	 * @return array
 	 */
 	public function provider_corrupted_count_values(): array {
 		return array(

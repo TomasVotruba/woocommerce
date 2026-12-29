@@ -260,7 +260,6 @@ class PredictableValues {
 	 * Whether a product is published, and so is the product it belongs to, as WC_Product::is_viewable() reads them.
 	 *
 	 * @param \WC_Product $product Product.
-	 * @return bool
 	 */
 	private function is_published( \WC_Product $product ): bool {
 		if ( ProductStatus::PUBLISH !== $product->get_status( 'edit' ) ) {

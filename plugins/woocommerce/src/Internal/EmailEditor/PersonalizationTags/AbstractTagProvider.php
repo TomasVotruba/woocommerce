@@ -16,7 +16,6 @@ abstract class AbstractTagProvider {
 	 * Register tags with the registry.
 	 *
 	 * @param Personalization_Tags_Registry $registry The personalization tags registry.
-	 * @return void
 	 */
 	abstract public function register_tags( Personalization_Tags_Registry $registry ): void;
 }

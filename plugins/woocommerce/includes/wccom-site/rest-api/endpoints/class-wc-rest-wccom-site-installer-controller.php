@@ -106,7 +106,6 @@ class WC_REST_WCCOM_Site_Installer_Controller extends WC_REST_WCCOM_Site_Control
 	 *
 	 * @since 8.6.0
 	 * @param WP_USER $user User object.
-	 * @return bool
 	 */
 	public function user_has_permission( $user ): bool {
 		return user_can( $user, 'install_plugins' ) && user_can( $user, 'install_themes' );

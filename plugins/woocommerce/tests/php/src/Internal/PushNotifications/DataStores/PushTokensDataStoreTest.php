@@ -818,7 +818,6 @@ class PushTokensDataStoreTest extends WC_Unit_Test_Case {
 	 * Builds valid creation data for a token owned by the given user.
 	 *
 	 * @param int $user_id The owning user.
-	 * @return array
 	 */
 	private function token_data_for( int $user_id ): array {
 		return array(

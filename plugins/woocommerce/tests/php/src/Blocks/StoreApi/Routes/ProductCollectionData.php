@@ -933,8 +933,6 @@ class ProductCollectionData extends ControllerTestCase {
 
 	/**
 	 * Get collection params for the product collection data route.
-	 *
-	 * @return array
 	 */
 	private function get_collection_params(): array {
 		$routes     = new \Automattic\WooCommerce\StoreApi\RoutesController( new \Automattic\WooCommerce\StoreApi\SchemaController( $this->mock_extend ) );
@@ -947,7 +945,6 @@ class ProductCollectionData extends ControllerTestCase {
 	 * Dispatch a product collection data request.
 	 *
 	 * @param array $params Request params.
-	 * @return \WP_REST_Response
 	 */
 	private function dispatch_collection_data_request( array $params ): \WP_REST_Response {
 		$request = new \WP_REST_Request( 'GET', '/wc/store/v1/products/collection-data' );
@@ -1011,8 +1008,6 @@ class ProductCollectionData extends ControllerTestCase {
 
 	/**
 	 * Create the size product attribute taxonomy.
-	 *
-	 * @return int
 	 */
 	private function create_size_attribute(): int {
 		$attribute = $this->create_product_attribute( 'size', array( 'small', 'medium', 'large' ) );
@@ -1025,7 +1020,6 @@ class ProductCollectionData extends ControllerTestCase {
 	 *
 	 * @param array $calls Captured filter-data calls.
 	 * @param array $results_by_call Count results keyed by call index.
-	 * @return callable
 	 */
 	private function register_filter_data_spy( array &$calls, array $results_by_call = array() ): callable {
 		$filter = function ( $pre_filter_counts, $type, $_query_vars, $context ) use ( &$calls, $results_by_call ) {

@@ -17,8 +17,6 @@ class PatternRegistryTest extends \WP_UnitTestCase {
 
 	/**
 	 * Initialize the registry instance.
-	 *
-	 * @return void
 	 */
 	protected function setUp(): void {
 		parent::setUp();

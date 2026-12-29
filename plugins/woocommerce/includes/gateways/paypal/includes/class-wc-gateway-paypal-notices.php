@@ -90,7 +90,6 @@ class WC_Gateway_Paypal_Notices {
 	 * Check if the installation notice has been dismissed.
 	 *
 	 * @deprecated 10.4.0 No longer used. Functionality is now handled by is_notice_dismissed().
-	 * @return bool
 	 */
 	protected static function paypal_migration_notice_dismissed(): bool {
 		wc_deprecated_function( __METHOD__, '10.4.0', 'WC_Gateway_Paypal_Notices::is_notice_dismissed' );
@@ -102,7 +101,6 @@ class WC_Gateway_Paypal_Notices {
 	 *
 	 * @deprecated 10.5.0 Use Automattic\WooCommerce\Gateways\PayPal\Notices::set_account_restriction_flag() instead.
 	 * @since 10.4.0
-	 * @return void
 	 */
 	public static function set_account_restriction_flag(): void {
 		wc_deprecated_function( __METHOD__, '10.5.0', 'Automattic\WooCommerce\Gateways\PayPal\Notices::set_account_restriction_flag()' );
@@ -114,7 +112,6 @@ class WC_Gateway_Paypal_Notices {
 	 *
 	 * @deprecated 10.5.0 Use Automattic\WooCommerce\Gateways\PayPal\Notices::clear_account_restriction_flag() instead.
 	 * @since 10.4.0
-	 * @return void
 	 */
 	public static function clear_account_restriction_flag(): void {
 		wc_deprecated_function( __METHOD__, '10.5.0', 'Automattic\WooCommerce\Gateways\PayPal\Notices::clear_account_restriction_flag()' );
@@ -129,7 +126,6 @@ class WC_Gateway_Paypal_Notices {
 	 * @param int|string $http_code     The HTTP status code from the PayPal API response.
 	 * @param array      $response_data The decoded response data from the PayPal API.
 	 * @param WC_Order   $order         The WooCommerce order object.
-	 * @return void
 	 */
 	public static function manage_account_restriction_flag_for_notice( $http_code, array $response_data, WC_Order $order ): void {
 		wc_deprecated_function( __METHOD__, '10.5.0', 'Automattic\WooCommerce\Gateways\PayPal\Notices::manage_account_restriction_flag_for_notice()' );

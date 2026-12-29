@@ -40,7 +40,6 @@ REGEX;
 	 *
 	 * @since 2.20.0
 	 * @param string $css Collected stylesheet.
-	 * @return string
 	 */
 	public static function normalize( string $css ): string {
 		if ( false === stripos( $css, ':where(' ) && false === strpos( $css, ':not(.wp-element-button)' ) ) {
@@ -72,7 +71,6 @@ REGEX;
 	 * Normalize the selector list before a declaration block.
 	 *
 	 * @param string $prelude Rule selector or at-rule condition.
-	 * @return string
 	 */
 	private static function normalize_rule( string $prelude ): string {
 		$selector = ltrim( (string) preg_replace( '~/\*.*?\*/~s', '', $prelude ) );
@@ -137,7 +135,6 @@ REGEX;
 	 *
 	 * @param string   $prefix Selector text before `:where()`, without comments and strings.
 	 * @param string[] $parts  The `:where()` arguments.
-	 * @return bool
 	 */
 	private static function can_follow( string $prefix, array $parts ): bool {
 		$joined = ! preg_match( '/[\s>+~(]$/', $prefix );

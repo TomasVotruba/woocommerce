@@ -82,8 +82,6 @@ class Theme_Controller {
 
 	/**
 	 * Gets combined theme data from the core and base theme, merged with the user .
-	 *
-	 * @return WP_Theme_JSON
 	 */
 	public function get_theme(): WP_Theme_JSON {
 		if ( 0 === $this->render_depth ) {
@@ -131,8 +129,6 @@ class Theme_Controller {
 
 	/**
 	 * Builds the base theme merged with the user theme.
-	 *
-	 * @return WP_Theme_JSON
 	 */
 	private function build_theme(): WP_Theme_JSON {
 		$theme = $this->get_base_theme();
@@ -143,8 +139,6 @@ class Theme_Controller {
 
 	/**
 	 * Gets combined theme data from the core and base theme and some handpicked settings from the site theme.
-	 *
-	 * @return WP_Theme_JSON
 	 */
 	public function get_base_theme(): WP_Theme_JSON {
 		$theme = new WP_Theme_JSON();
@@ -237,8 +231,6 @@ class Theme_Controller {
 
 	/**
 	 * Get settings from the theme.
-	 *
-	 * @return array
 	 */
 	public function get_settings(): array {
 		return $this->get_theme()->get_settings();
@@ -258,7 +250,6 @@ class Theme_Controller {
 	 *
 	 * @param string $context Context.
 	 * @param array  $options Options.
-	 * @return string
 	 */
 	public function get_stylesheet_from_context( $context, $options = array() ): string {
 		return function_exists( 'gutenberg_style_engine_get_stylesheet_from_context' ) ? gutenberg_style_engine_get_stylesheet_from_context( $context, $options ) : wp_style_engine_get_stylesheet_from_context( $context, $options );
@@ -269,7 +260,6 @@ class Theme_Controller {
 	 *
 	 * @param WP_Post|null           $post Unused. Kept for backward compatibility.
 	 * @param WP_Block_Template|null $template Unused. Kept for backward compatibility.
-	 * @return string
 	 */
 	public function get_stylesheet_for_rendering( ?WP_Post $post = null, $template = null ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Unused parameters kept for backward compatibility.
 		$email_theme_settings = $this->get_settings();
@@ -343,7 +333,6 @@ class Theme_Controller {
 	 * Translate font family slug to font family name.
 	 *
 	 * @param string $font_size Font size slug.
-	 * @return string
 	 */
 	public function translate_slug_to_font_size( string $font_size ): string {
 		$settings = $this->get_settings();
@@ -370,8 +359,6 @@ class Theme_Controller {
 
 	/**
 	 * Returns the map of CSS variables and their values from the theme.
-	 *
-	 * @return array
 	 */
 	public function get_variables_values_map(): array {
 		if ( 0 === $this->render_depth ) {

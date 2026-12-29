@@ -28,7 +28,6 @@ class WebhookHandler {
 	 * @since 10.5.0
 	 *
 	 * @param \WP_REST_Request $request The request object.
-	 * @return void
 	 */
 	public function process_webhook( \WP_REST_Request $request ): void {
 		$data = $request->get_json_params();
@@ -64,7 +63,6 @@ class WebhookHandler {
 	 * @since 10.5.0
 	 *
 	 * @param array $event The webhook event data.
-	 * @return void
 	 */
 	private function process_checkout_order_approved( array $event ): void {
 		$custom_id = $event['resource']['purchase_units'][0]['custom_id'] ?? '';
@@ -145,7 +143,6 @@ class WebhookHandler {
 	 * @since 10.5.0
 	 *
 	 * @param array $event The webhook event data.
-	 * @return void
 	 */
 	private function process_payment_capture_completed( array $event ): void {
 		$custom_id = $event['resource']['custom_id'] ?? '';
@@ -191,7 +188,6 @@ class WebhookHandler {
 	 * @since 10.5.0
 	 *
 	 * @param array $event The webhook event data.
-	 * @return void
 	 */
 	private function process_payment_capture_pending( array $event ): void {
 		$custom_id = $event['resource']['custom_id'] ?? '';
@@ -223,7 +219,6 @@ class WebhookHandler {
 	 * @since 10.5.0
 	 *
 	 * @param array $event The webhook event data.
-	 * @return void
 	 */
 	private function process_payment_authorization_created( array $event ): void {
 		$custom_id = $event['resource']['custom_id'] ?? '';
@@ -261,7 +256,6 @@ class WebhookHandler {
 	 * @param \WC_Order $order The order object.
 	 * @param array     $links The links from the webhook event.
 	 * @param string    $action The action to perform (capture or authorize).
-	 * @return void
 	 */
 	private function authorize_or_capture_payment( \WC_Order $order, array $links, string $action ): void {
 		$action_url = $this->get_action_url( $links, $action );
@@ -283,7 +277,6 @@ class WebhookHandler {
 	 *
 	 * @param array  $links The links from the webhook event.
 	 * @param string $action The action to perform (capture or authorize).
-	 * @return string|null
 	 */
 	private function get_action_url( array $links, string $action ): ?string {
 		$action_url = null;

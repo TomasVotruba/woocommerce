@@ -331,8 +331,6 @@ class RemoteLogger extends \WC_Log_Handler {
 	 *
 	 * @param string $message The error message.
 	 * @param array  $context The error context.
-	 *
-	 * @return bool
 	 */
 	protected function is_third_party_error( string $message, array $context ): bool {
 		if ( ! isset( $context['source'] ) || ! in_array( $context['source'], self::THIRD_PARTY_CHECK_SOURCES, true ) ) {

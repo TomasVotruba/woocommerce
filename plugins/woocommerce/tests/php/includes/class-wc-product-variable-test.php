@@ -580,7 +580,6 @@ class WC_Product_Variable_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $title         Post title.
 	 * @param string $attached_file Synthetic file path.
-	 * @return int
 	 */
 	private function create_image_attachment( string $title, string $attached_file ): int {
 		$attachment_id = wp_insert_attachment(

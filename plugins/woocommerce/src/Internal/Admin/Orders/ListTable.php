@@ -101,8 +101,6 @@ class ListTable extends WP_List_Table {
 	 * Performs setup work required before rendering the table.
 	 *
 	 * @param array $args Args to initialize this list table.
-	 *
-	 * @return void
 	 */
 	public function setup( $args = array() ): void {
 		$this->order_type   = $args['order_type'] ?? 'shop_order';
@@ -287,8 +285,6 @@ class ListTable extends WP_List_Table {
 
 	/**
 	 * Renders advice in the event that no orders exist yet.
-	 *
-	 * @return void
 	 */
 	public function render_blank_state(): void {
 		?>
@@ -365,8 +361,6 @@ class ListTable extends WP_List_Table {
 	 * because that is what per-order `delete_post` checks resolve to: orders have no
 	 * meaningful author, so they are treated as belonging to someone else for every
 	 * user but ID 1.
-	 *
-	 * @return bool
 	 */
 	private function current_user_can_delete_orders(): bool {
 		return $this->wp_post_type && current_user_can( $this->wp_post_type->cap->delete_others_posts );
@@ -727,8 +721,6 @@ class ListTable extends WP_List_Table {
 	 * Count orders by status.
 	 *
 	 * @param string|string[] $status The order status we are interested in.
-	 *
-	 * @return int
 	 */
 	private function count_orders_by_status( $status ): int {
 		$status = (array) $status;
@@ -803,8 +795,6 @@ class ListTable extends WP_List_Table {
 	 * @param string $name    Human-readable name of the view (usually the order status label).
 	 * @param int    $count   Number of items in this view.
 	 * @param bool   $current If this is the current view.
-	 *
-	 * @return string
 	 */
 	private function get_view_link( string $slug, string $name, int $count, bool $current ): string {
 		$base_url = get_admin_url( null, 'admin.php?page=wc-orders' . ( 'shop_order' === $this->order_type ? '' : '--' . $this->order_type ) );
@@ -1158,8 +1148,6 @@ class ListTable extends WP_List_Table {
 	 * Renders the order number, customer name and provides a preview link.
 	 *
 	 * @param WC_Order $order The order object for the current row.
-	 *
-	 * @return void
 	 */
 	public function render_order_number_column( WC_Order $order ): void {
 		$buyer = '';
@@ -1215,8 +1203,6 @@ class ListTable extends WP_List_Table {
 	 * Renders the order date.
 	 *
 	 * @param WC_Order $order The order object for the current row.
-	 *
-	 * @return void
 	 */
 	public function render_order_date_column( WC_Order $order ): void {
 		$order_timestamp = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : '';
@@ -1248,8 +1234,6 @@ class ListTable extends WP_List_Table {
 	 * Renders the order status.
 	 *
 	 * @param WC_Order $order The order object for the current row.
-	 *
-	 * @return void
 	 */
 	public function render_order_status_column( WC_Order $order ): void {
 		/* translators: %s: order status label */
@@ -1273,8 +1257,6 @@ class ListTable extends WP_List_Table {
 	 * Gets the order status label for an order.
 	 *
 	 * @param WC_Order $order The order object.
-	 *
-	 * @return string
 	 */
 	private function get_order_status_label( WC_Order $order ): string {
 		$status_names = array(
@@ -1306,8 +1288,6 @@ class ListTable extends WP_List_Table {
 	 * Renders order billing information.
 	 *
 	 * @param WC_Order $order The order object for the current row.
-	 *
-	 * @return void
 	 */
 	public function render_billing_address_column( WC_Order $order ): void {
 		$address = $order->get_formatted_billing_address();
@@ -1328,8 +1308,6 @@ class ListTable extends WP_List_Table {
 	 * Renders order shipping information.
 	 *
 	 * @param WC_Order $order The order object for the current row.
-	 *
-	 * @return void
 	 */
 	public function render_shipping_address_column( WC_Order $order ): void {
 		$address = $order->get_formatted_shipping_address();
@@ -1349,8 +1327,6 @@ class ListTable extends WP_List_Table {
 	 * Renders the order total.
 	 *
 	 * @param WC_Order $order The order object for the current row.
-	 *
-	 * @return void
 	 */
 	public function render_order_total_column( WC_Order $order ): void {
 		if ( $order->get_payment_method_title() ) {
@@ -1365,8 +1341,6 @@ class ListTable extends WP_List_Table {
 	 * Renders order actions.
 	 *
 	 * @param WC_Order $order The order object for the current row.
-	 *
-	 * @return void
 	 */
 	public function render_wc_actions_column( WC_Order $order ): void {
 		echo '<p>';
@@ -1424,8 +1398,6 @@ class ListTable extends WP_List_Table {
 
 	/**
 	 * Outputs hidden fields used to retain state when filtering.
-	 *
-	 * @return void
 	 */
 	private function print_hidden_form_fields(): void {
 		echo '<input type="hidden" name="page" value="wc-orders' . ( 'shop_order' === $this->order_type ? '' : '--' . $this->order_type ) . '" >'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -1736,8 +1708,6 @@ class ListTable extends WP_List_Table {
 
 	/**
 	 * Enqueue list table scripts.
-	 *
-	 * @return void
 	 */
 	public function enqueue_scripts(): void {
 		echo $this->get_order_preview_template(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

@@ -164,8 +164,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange coupon-create.
-	 *
-	 * @return array
 	 */
 	private function arrange_coupon_create(): array {
 		return array(
@@ -178,8 +176,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange coupon-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_coupon_update(): array {
 		$coupon = \WC_Helper_Coupon::create_coupon( 'storage-test' );
@@ -208,8 +204,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange customer-update. The callback changes a field the call did not send, so it is listed too.
-	 *
-	 * @return array
 	 */
 	private function arrange_customer_update(): array {
 		$user_id  = self::factory()->user->create( array( 'role' => 'customer' ) );
@@ -235,8 +229,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange order-add-note.
-	 *
-	 * @return array
 	 */
 	private function arrange_order_add_note(): array {
 		$order = wc_create_order();
@@ -258,8 +250,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange order-create.
-	 *
-	 * @return array
 	 */
 	private function arrange_order_create(): array {
 		$product = \WC_Helper_Product::create_simple_product();
@@ -275,8 +265,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange order-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_order_update(): array {
 		$order = wc_create_order();
@@ -295,8 +283,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange order-update-status.
-	 *
-	 * @return array
 	 */
 	private function arrange_order_update_status(): array {
 		$order = wc_create_order();
@@ -326,8 +312,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange order-refund-create.
-	 *
-	 * @return array
 	 */
 	private function arrange_order_refund_create(): array {
 		$order = \WC_Helper_Order::create_order();
@@ -354,8 +338,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange payment-gateway-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_payment_gateway_update(): array {
 		update_option( 'woocommerce_bacs_settings', array( 'title' => 'Old' ) );
@@ -377,8 +359,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange product-attribute-create.
-	 *
-	 * @return array
 	 */
 	private function arrange_product_attribute_create(): array {
 		return array(
@@ -394,8 +374,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange product-attribute-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_product_attribute_update(): array {
 		$id = wc_create_attribute( array( 'name' => 'Old' ) );
@@ -415,8 +393,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange product-create.
-	 *
-	 * @return array
 	 */
 	private function arrange_product_create(): array {
 		return array(
@@ -429,8 +405,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange product-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_product_update(): array {
 		$product = \WC_Helper_Product::create_simple_product();
@@ -490,8 +464,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange product-review-reply.
-	 *
-	 * @return array
 	 */
 	private function arrange_product_review_reply(): array {
 		return array(
@@ -507,8 +479,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange product-review-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_product_review_update(): array {
 		return array(
@@ -524,8 +494,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange product-term-create.
-	 *
-	 * @return array
 	 */
 	private function arrange_product_term_create(): array {
 		return array(
@@ -541,8 +509,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange product-term-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_product_term_update(): array {
 		$term = wp_insert_term( 'Old', 'product_cat' );
@@ -570,8 +536,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange settings-update. Saving the address changes the city, which the call saved before.
-	 *
-	 * @return array
 	 */
 	private function arrange_settings_update(): array {
 		update_option( 'woocommerce_store_city', 'Old' );
@@ -602,8 +566,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange feature-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_feature_update(): array {
 		update_option( 'woocommerce_feature_blueprint_enabled', 'no' );
@@ -624,8 +586,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange setup-task-dismiss. Marketing counts as complete once actioned, and complete wins over dismissed.
-	 *
-	 * @return array
 	 */
 	private function arrange_setup_task_dismiss(): array {
 		TaskLists::clear_lists();
@@ -648,8 +608,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange scheduled-action-run. The empty column makes the job return early.
-	 *
-	 * @return array
 	 */
 	private function arrange_scheduled_action_run(): array {
 		return array(
@@ -666,8 +624,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange scheduled-action-cancel.
-	 *
-	 * @return array
 	 */
 	private function arrange_scheduled_action_cancel(): array {
 		return array(
@@ -694,8 +650,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange shipping-zone-create.
-	 *
-	 * @return array
 	 */
 	private function arrange_shipping_zone_create(): array {
 		return array(
@@ -721,8 +675,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange shipping-zone-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_shipping_zone_update(): array {
 		return array(
@@ -742,8 +694,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Create a shipping zone.
-	 *
-	 * @return \WC_Shipping_Zone
 	 */
 	private function create_zone(): \WC_Shipping_Zone {
 		$zone = new \WC_Shipping_Zone();
@@ -754,8 +704,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange shipping-zone-method-create.
-	 *
-	 * @return array
 	 */
 	private function arrange_shipping_zone_method_create(): array {
 		return array(
@@ -771,8 +719,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange shipping-zone-method-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_shipping_zone_method_update(): array {
 		return array(
@@ -799,8 +745,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange tax-rate-create.
-	 *
-	 * @return array
 	 */
 	private function arrange_tax_rate_create(): array {
 		return array(
@@ -817,8 +761,6 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Arrange tax-rate-update.
-	 *
-	 * @return array
 	 */
 	private function arrange_tax_rate_update(): array {
 		$rate_id = \WC_Tax::_insert_tax_rate(

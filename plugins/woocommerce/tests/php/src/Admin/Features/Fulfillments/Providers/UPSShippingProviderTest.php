@@ -20,8 +20,6 @@ class UPSShippingProviderTest extends \WP_UnitTestCase {
 
 	/**
 	 * Data provider for tracking number parsing tests.
-	 *
-	 * @return array
 	 */
 	public function trackingNumberProvider(): array {
 		return array(

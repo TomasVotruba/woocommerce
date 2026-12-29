@@ -264,7 +264,6 @@ final class ProductFilterChips extends AbstractBlock {
 	 * Check whether any item has visual swatch data.
 	 *
 	 * @param array $items Selectable items.
-	 * @return bool
 	 */
 	private static function has_visual_swatches( array $items ): bool {
 		foreach ( $items as $item ) {
@@ -280,7 +279,6 @@ final class ProductFilterChips extends AbstractBlock {
 	 * Build inline swatch style from item visual data.
 	 *
 	 * @param array $item Selectable item data.
-	 * @return string
 	 */
 	private function get_item_swatch_style( array $item ): string {
 		$visual = isset( $item['visual'] ) && is_array( $item['visual'] ) ? $item['visual'] : array();

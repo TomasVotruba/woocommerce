@@ -28,8 +28,6 @@ class DataRetentionController {
 
 	/**
 	 * Tasks to run when WooCommerce is installed or updated.
-	 *
-	 * @return void
 	 */
 	public function on_woo_install_or_update(): void {
 		$this->schedule_or_unschedule_daily_task( null, Config::get_unverified_deletion_days_threshold() );
@@ -42,7 +40,6 @@ class DataRetentionController {
 	 *
 	 * @param mixed $unused The old option value or option name (not used in this function).
 	 * @param mixed $new_option_value The new value of the option.
-	 * @return void
 	 */
 	public function schedule_or_unschedule_daily_task( $unused, $new_option_value ): void {
 		if ( ! StockNotifications::is_enabled_before_init() || ! is_numeric( $new_option_value ) || (int) $new_option_value <= 0 ) {

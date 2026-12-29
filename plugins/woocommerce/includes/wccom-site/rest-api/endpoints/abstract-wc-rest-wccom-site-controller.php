@@ -34,7 +34,6 @@ abstract class WC_REST_WCCOM_Site_Controller extends WC_REST_Controller {
 	 *
 	 * @since 8.6.0
 	 * @param WP_USER $user User object.
-	 * @return bool
 	 */
 	abstract protected function user_has_permission( $user ): bool;
 

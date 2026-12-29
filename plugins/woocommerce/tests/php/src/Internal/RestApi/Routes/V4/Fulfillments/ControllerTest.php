@@ -577,8 +577,6 @@ class ControllerTest extends WC_Unit_Test_Case {
 	 * Helper to get test fulfillment data
 	 *
 	 * @param array $overrides Key-value pairs to override default data.
-	 *
-	 * @return array
 	 */
 	private function get_test_fulfillment_data( array $overrides = array() ): array {
 		$items = $this->test_order->get_items();

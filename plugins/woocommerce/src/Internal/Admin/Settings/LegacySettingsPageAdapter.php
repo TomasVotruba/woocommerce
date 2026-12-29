@@ -55,7 +55,6 @@ class LegacySettingsPageAdapter implements PublicSettingsUIPageInterface {
 	 * @deprecated 11.5.0 Returns an empty schema.
 	 *
 	 * @param string $section Section id. Empty string means the default section.
-	 * @return array
 	 */
 	public function get_schema( string $section ): array {
 		wc_deprecated_function( __METHOD__, '11.5.0' );
@@ -81,7 +80,6 @@ class LegacySettingsPageAdapter implements PublicSettingsUIPageInterface {
 	 * @deprecated 11.5.0 Always returns `form_post`.
 	 *
 	 * @param string $section Section id. Empty string means the default section.
-	 * @return string
 	 */
 	public function get_save_adapter( string $section ): string {
 		wc_deprecated_function( __METHOD__, '11.5.0' );

@@ -25,8 +25,6 @@ class OrderRefundsQuery extends AbstractDomainAbility implements AbilityDefiniti
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
@@ -35,8 +33,6 @@ class OrderRefundsQuery extends AbstractDomainAbility implements AbilityDefiniti
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -141,8 +137,6 @@ class OrderRefundsQuery extends AbstractDomainAbility implements AbilityDefiniti
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		$schema = array(
@@ -173,8 +167,6 @@ class OrderRefundsQuery extends AbstractDomainAbility implements AbilityDefiniti
 
 	/**
 	 * Get the ability output schema.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		return array(

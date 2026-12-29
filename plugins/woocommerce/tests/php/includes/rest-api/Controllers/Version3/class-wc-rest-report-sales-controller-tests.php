@@ -63,7 +63,6 @@ class WC_REST_Report_Sales_Controller_Tests extends WC_REST_Unit_Test_Case {
 	 * Helper: invoke the v3 controller and return the response body as an array.
 	 *
 	 * @param string $period Period to request.
-	 * @return array
 	 */
 	private function get_report( string $period = 'month' ): array {
 		$request = new WP_REST_Request( 'GET', '/wc/v3/reports/sales' );

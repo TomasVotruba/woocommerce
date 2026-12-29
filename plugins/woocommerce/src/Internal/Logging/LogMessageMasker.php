@@ -60,7 +60,6 @@ class LogMessageMasker {
 	 * and a quote that is never closed masks the rest of the message.
 	 *
 	 * @param string $message Log entry text, as the handler wrote it.
-	 * @return string
 	 *
 	 * @since 11.5.0
 	 */
@@ -72,7 +71,6 @@ class LogMessageMasker {
 	 * Like mask(), but an uncaught exception that PHP did not raise itself keeps only its class and location.
 	 *
 	 * @param string $message Fatal error entry text, as the shutdown handler wrote it.
-	 * @return string
 	 *
 	 * @since 11.5.0
 	 */
@@ -85,7 +83,6 @@ class LogMessageMasker {
 	 *
 	 * @param string $message        Log entry text.
 	 * @param bool   $is_fatal_error Whether to summarize an uncaught exception.
-	 * @return string
 	 */
 	private function mask_entry( string $message, bool $is_fatal_error ): string {
 		$context_at = strpos( $message, ' CONTEXT: ' );
@@ -135,7 +132,6 @@ class LogMessageMasker {
 	 * only its type and location. Extensions can forge any of these shapes, so this guards against careless logging only.
 	 *
 	 * @param string $message Fatal error message, with server paths not yet shortened.
-	 * @return string
 	 */
 	private function summarize_fatal_error( string $message ): string {
 		// The greedy start finds the last " in ", and the path may contain spaces, as in Local's "Local Sites".
@@ -170,7 +166,6 @@ class LogMessageMasker {
 	 * Whether a file belongs to WooCommerce or to WordPress outside wp-content.
 	 *
 	 * @param string $file Absolute file path.
-	 * @return bool
 	 */
 	private function is_core_file( string $file ): bool {
 		if ( '' === $file ) {

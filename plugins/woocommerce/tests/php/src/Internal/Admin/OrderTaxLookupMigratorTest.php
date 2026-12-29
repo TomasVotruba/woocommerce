@@ -73,7 +73,6 @@ class OrderTaxLookupMigratorTest extends WC_Unit_Test_Case {
 	 * Create an order carrying the given tax lines and let the analytics sync record it.
 	 *
 	 * @param array $lines Tax lines, each with a `code`, a `rate_id` and a `tax_total`.
-	 * @return WC_Order
 	 */
 	private function seed_order_with_tax_lines( array $lines ): WC_Order {
 		$product = new WC_Product_Simple();
@@ -114,7 +113,6 @@ class OrderTaxLookupMigratorTest extends WC_Unit_Test_Case {
 	 * registered rate, and let the analytics sync record it.
 	 *
 	 * @param string $fee_total Fee total, negative for a discount.
-	 * @return WC_Order
 	 */
 	private function seed_taxed_order( string $fee_total = '10' ): WC_Order {
 		update_option( 'woocommerce_tax_based_on', 'billing' );
@@ -168,8 +166,6 @@ class OrderTaxLookupMigratorTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Two tax lines that share a rate id, the shape an automated tax plugin produces.
-	 *
-	 * @return array
 	 */
 	private function tax_lines_sharing_a_rate_id(): array {
 		return array(
@@ -240,7 +236,6 @@ class OrderTaxLookupMigratorTest extends WC_Unit_Test_Case {
 	 * Read an order's lookup rows.
 	 *
 	 * @param int $order_id Order id.
-	 * @return array
 	 */
 	private function lookup_rows( int $order_id ): array {
 		global $wpdb;

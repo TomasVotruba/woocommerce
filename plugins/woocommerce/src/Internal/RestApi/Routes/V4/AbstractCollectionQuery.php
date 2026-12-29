@@ -47,8 +47,6 @@ abstract class AbstractCollectionQuery {
 
 	/**
 	 * Get query schema for collection.
-	 *
-	 * @return array
 	 */
 	abstract public function get_query_schema(): array;
 
@@ -56,7 +54,6 @@ abstract class AbstractCollectionQuery {
 	 * Prepares query args.
 	 *
 	 * @param WP_REST_Request $request The request object.
-	 * @return array
 	 */
 	abstract public function get_query_args( WP_REST_Request $request ): array;
 
@@ -65,7 +62,6 @@ abstract class AbstractCollectionQuery {
 	 *
 	 * @param array           $query_args The query arguments.
 	 * @param WP_REST_Request $request The request object.
-	 * @return array
 	 */
 	abstract public function get_query_results( array $query_args, WP_REST_Request $request ): array;
 

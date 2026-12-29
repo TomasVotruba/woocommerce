@@ -19,7 +19,6 @@ class WC_Email_Section_Divider_Test extends \WC_Unit_Test_Case {
 	 *
 	 * @param string   $template Template name.
 	 * @param WC_Order $order    Order.
-	 * @return string
 	 */
 	private function render_template( string $template, WC_Order $order ): string {
 		return wc_get_template_html(
@@ -37,7 +36,6 @@ class WC_Email_Section_Divider_Test extends \WC_Unit_Test_Case {
 	 * Creates an order with an optional customer note.
 	 *
 	 * @param string $note Customer note.
-	 * @return WC_Order
 	 */
 	private function create_order( string $note = '' ): WC_Order {
 		$order = wc_create_order();

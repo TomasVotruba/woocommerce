@@ -58,7 +58,6 @@ class StockNotificationRecoveryHandlerTest extends WC_Unit_Test_Case {
 	 * Creates a managed-stock product with the given quantity.
 	 *
 	 * @param int|null $stock_quantity Stock quantity, or null for unmanaged stock.
-	 * @return WC_Product_Simple
 	 */
 	private function create_product( ?int $stock_quantity ): WC_Product_Simple {
 		$props = null === $stock_quantity
@@ -87,7 +86,6 @@ class StockNotificationRecoveryHandlerTest extends WC_Unit_Test_Case {
 	 * Returns the namespaced sent-meta key for a given event subtype.
 	 *
 	 * @param string $event_type The event subtype.
-	 * @return string
 	 */
 	private function meta_key( string $event_type ): string {
 		return NotificationProcessor::SENT_META_KEY . '_' . $event_type;

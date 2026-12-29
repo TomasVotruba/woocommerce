@@ -38,7 +38,6 @@ class Border_Style_Postprocessor implements Postprocessor {
 	 * Postprocess the HTML.
 	 *
 	 * @param string $html HTML to postprocess.
-	 * @return string
 	 */
 	public function postprocess( string $html ): string {
 		$processor = new \WP_HTML_Tag_Processor( $html );
@@ -62,7 +61,6 @@ class Border_Style_Postprocessor implements Postprocessor {
 	 * Processes a style string to ensure border-style is set for borders with width > 0 and removes extra border-style properties.
 	 *
 	 * @param string $style The style attribute value.
-	 * @return string
 	 */
 	private function process_style( string $style ): string {
 		// Parse style into associative array.
@@ -267,7 +265,6 @@ class Border_Style_Postprocessor implements Postprocessor {
 	 * Checks if a border width is nonzero.
 	 *
 	 * @param string $width The width value.
-	 * @return bool
 	 */
 	private function is_nonzero_width( string $width ): bool {
 		return preg_match( '/^0([a-z%]+)?$/', trim( $width ) ) ? false : true;

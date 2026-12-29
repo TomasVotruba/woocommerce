@@ -94,8 +94,6 @@ class AnalyticsImportsTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Test status endpoint returns correct mode for immediate import.
-	 *
-	 * @return void
 	 */
 	public function test_status_returns_immediate_mode(): void {
 		wp_set_current_user( $this->admin_user );
@@ -120,8 +118,6 @@ class AnalyticsImportsTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Test status endpoint returns correct mode for scheduled import.
-	 *
-	 * @return void
 	 */
 	public function test_status_returns_scheduled_mode(): void {
 		wp_set_current_user( $this->admin_user );
@@ -145,8 +141,6 @@ class AnalyticsImportsTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Test status endpoint converts datetime to site timezone.
-	 *
-	 * @return void
 	 */
 	public function test_status_converts_datetime_to_site_timezone(): void {
 		wp_set_current_user( $this->admin_user );
@@ -171,8 +165,6 @@ class AnalyticsImportsTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Test status endpoint requires manage_woocommerce capability.
-	 *
-	 * @return void
 	 */
 	public function test_status_requires_permission(): void {
 		wp_set_current_user( $this->customer_user );
@@ -185,8 +177,6 @@ class AnalyticsImportsTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Test shop manager can access status endpoint.
-	 *
-	 * @return void
 	 */
 	public function test_shop_manager_can_access_status(): void {
 		wp_set_current_user( $this->shop_manager_user );
@@ -199,8 +189,6 @@ class AnalyticsImportsTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Test trigger endpoint successfully triggers batch import.
-	 *
-	 * @return void
 	 */
 	public function test_trigger_successfully_triggers_import(): void {
 		wp_set_current_user( $this->admin_user );
@@ -223,8 +211,6 @@ class AnalyticsImportsTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Test trigger endpoint returns error in immediate mode.
-	 *
-	 * @return void
 	 */
 	public function test_trigger_fails_in_immediate_mode(): void {
 		wp_set_current_user( $this->admin_user );
@@ -244,8 +230,6 @@ class AnalyticsImportsTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Test trigger endpoint requires manage_woocommerce capability.
-	 *
-	 * @return void
 	 */
 	public function test_trigger_requires_permission(): void {
 		wp_set_current_user( $this->customer_user );
@@ -258,8 +242,6 @@ class AnalyticsImportsTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * Test shop manager can trigger import.
-	 *
-	 * @return void
 	 */
 	public function test_shop_manager_can_trigger_import(): void {
 		wp_set_current_user( $this->shop_manager_user );

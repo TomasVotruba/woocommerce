@@ -69,7 +69,6 @@ class NotificationsProcessor {
 	 * @param JobManager         $job_manager The job manager.
 	 * @param CycleStateService  $cycle_state_service The cycle state service.
 	 * @param EmailManager       $email_manager The email manager.
-	 * @return void
 	 */
 	final public function init(
 		EligibilityService $eligibility_service,
@@ -93,8 +92,6 @@ class NotificationsProcessor {
 
 	/**
 	 * Get the batch size for processing notifications.
-	 *
-	 * @return int
 	 */
 	private function get_batch_size(): int {
 		/**
@@ -114,7 +111,6 @@ class NotificationsProcessor {
 	 * Parse the product ID from the arguments.
 	 *
 	 * @param int $product_id The product ID.
-	 * @return int
 	 * @throws \Exception If the product is not found.
 	 */
 	private function parse_args( $product_id ): int {
@@ -134,7 +130,6 @@ class NotificationsProcessor {
 	 * Parse the product.
 	 *
 	 * @param int $product_id The product ID.
-	 * @return \WC_Product
 	 * @throws \Exception If the product is not found.
 	 * @throws ExpectedSkipException If the product or its stock status is no longer eligible, which is an expected outcome.
 	 */

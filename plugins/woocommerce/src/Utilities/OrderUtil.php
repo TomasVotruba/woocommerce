@@ -25,8 +25,6 @@ final class OrderUtil {
 
 	/**
 	 * Helper function to get screen name of orders page in wp-admin.
-	 *
-	 * @return string
 	 */
 	public static function get_order_admin_screen(): string {
 		return wc_get_container()->get( COTMigrationUtil::class )->get_order_admin_screen();
@@ -35,8 +33,6 @@ final class OrderUtil {
 
 	/**
 	 * Helper function to get whether custom order tables are enabled or not.
-	 *
-	 * @return bool
 	 */
 	public static function custom_orders_table_usage_is_enabled(): bool {
 		return wc_get_container()->get( CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled();
@@ -44,8 +40,6 @@ final class OrderUtil {
 
 	/**
 	 * Helper function to get whether custom order tables are enabled or not.
-	 *
-	 * @return bool
 	 */
 	public static function custom_orders_table_datastore_cache_enabled(): bool {
 		return wc_get_container()->get( CustomOrdersTableController::class )->hpos_data_caching_is_enabled();
@@ -62,8 +56,6 @@ final class OrderUtil {
 
 	/**
 	 * Checks if posts and order custom table sync is enabled and there are no pending orders.
-	 *
-	 * @return bool
 	 */
 	public static function is_custom_order_tables_in_sync(): bool {
 		return wc_get_container()->get( COTMigrationUtil::class )->is_custom_order_tables_in_sync();
@@ -168,8 +160,6 @@ final class OrderUtil {
 	 * Check if the current admin screen is an order list table.
 	 *
 	 * @param string $order_type Optional. The order type to check for. Default shop_order.
-	 *
-	 * @return bool
 	 */
 	public static function is_order_list_table_screen( $order_type = 'shop_order' ): bool {
 		return wc_get_container()->get( PageController::class )->is_order_screen( $order_type, 'list' );
@@ -179,8 +169,6 @@ final class OrderUtil {
 	 * Check if the current admin screen is for editing an order.
 	 *
 	 * @param string $order_type Optional. The order type to check for. Default shop_order.
-	 *
-	 * @return bool
 	 */
 	public static function is_order_edit_screen( $order_type = 'shop_order' ): bool {
 		return wc_get_container()->get( PageController::class )->is_order_screen( $order_type, 'edit' );
@@ -190,8 +178,6 @@ final class OrderUtil {
 	 * Check if the current admin screen is adding a new order.
 	 *
 	 * @param string $order_type Optional. The order type to check for. Default shop_order.
-	 *
-	 * @return bool
 	 */
 	public static function is_new_order_screen( $order_type = 'shop_order' ): bool {
 		return wc_get_container()->get( PageController::class )->is_order_screen( $order_type, 'new' );
@@ -306,7 +292,6 @@ final class OrderUtil {
 	 *
 	 * @since 11.5.0
 	 * @param WC_Order_Item $item Order item.
-	 * @return string
 	 */
 	public static function get_legacy_backorder_meta_key( $item ): string {
 		$default_label = __( 'Backordered', 'woocommerce' );
@@ -341,7 +326,6 @@ final class OrderUtil {
 	 *
 	 * @param WC_Order $order     Order object.
 	 * @param string   $order_key Order key from the request.
-	 * @return bool
 	 */
 	public static function current_user_can_view_order( WC_Order $order, string $order_key ): bool {
 		return wc_get_container()->get( OrderReceivedAccess::class )->current_user_can_view_order( $order, $order_key );
@@ -359,7 +343,6 @@ final class OrderUtil {
 	 *
 	 * @param WC_Order $order     Order object.
 	 * @param string   $order_key Order key from the request.
-	 * @return bool
 	 */
 	public static function guest_can_unlock_order( WC_Order $order, string $order_key ): bool {
 		return wc_get_container()->get( OrderReceivedAccess::class )->guest_can_unlock_order( $order, $order_key );

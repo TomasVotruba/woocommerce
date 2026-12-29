@@ -29,8 +29,6 @@ final class AbilityRegistrationRule implements Rule {
 
 	/**
 	 * Node type this rule checks.
-	 *
-	 * @return string
 	 */
 	public function getNodeType(): string {
 		return FuncCall::class;
@@ -41,7 +39,6 @@ final class AbilityRegistrationRule implements Rule {
 	 *
 	 * @param Node  $node  Function call node.
 	 * @param Scope $scope Scope of the call.
-	 * @return array
 	 */
 	public function processNode( Node $node, Scope $scope ): array {
 		if ( ! $node->name instanceof Name || 'wp_register_ability' !== $node->name->toLowerString() ) {

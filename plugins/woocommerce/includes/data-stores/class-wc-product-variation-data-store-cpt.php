@@ -335,7 +335,6 @@ class WC_Product_Variation_Data_Store_CPT extends WC_Product_Data_Store_CPT impl
 	 *
 	 * @since 11.2.0
 	 * @param WC_Product $product Variation product object.
-	 * @return bool
 	 */
 	public function should_include_attributes_in_title( $product ): bool {
 		$attributes = (array) $product->get_attributes();

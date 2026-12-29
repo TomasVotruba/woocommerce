@@ -119,8 +119,6 @@ class Ability extends \WP_Ability {
 
 	/**
 	 * Check whether WordPress prepares the ability input itself, as WordPress 7.2 and later do.
-	 *
-	 * @return bool
 	 */
 	private static function core_prepares_input(): bool {
 		return method_exists( \WP_Ability::class, 'prepare_input' );
@@ -130,7 +128,6 @@ class Ability extends \WP_Ability {
 	 * Get the first WP_Error in a converted value.
 	 *
 	 * @param mixed $value Converted value.
-	 * @return \WP_Error|null
 	 */
 	private static function get_input_error( $value ): ?\WP_Error {
 		if ( is_wp_error( $value ) ) {

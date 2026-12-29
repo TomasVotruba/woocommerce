@@ -345,8 +345,6 @@ class ComingSoonRequestHandlerTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * Unusable values from the template path filters. Both filters feed the same check, so the theme override path gets one case.
-	 *
-	 * @return array
 	 */
 	public function unusable_template_cases(): array {
 		return array(

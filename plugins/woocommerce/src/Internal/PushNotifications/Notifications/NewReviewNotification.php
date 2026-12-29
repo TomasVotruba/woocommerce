@@ -69,8 +69,6 @@ class NewReviewNotification extends Notification {
 	 *
 	 * Returns null if the comment no longer exists.
 	 *
-	 * @return array|null
-	 *
 	 * @since 10.7.0
 	 */
 	public function to_payload(): ?array {

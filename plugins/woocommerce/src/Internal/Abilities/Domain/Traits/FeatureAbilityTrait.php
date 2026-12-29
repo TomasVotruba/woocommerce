@@ -36,7 +36,6 @@ trait FeatureAbilityTrait {
 	 *
 	 * @param string $id      Feature ID.
 	 * @param array  $feature Feature definition with its state.
-	 * @return array
 	 */
 	private static function prepare_feature( string $id, array $feature ): array {
 		$item = array(
@@ -73,7 +72,6 @@ trait FeatureAbilityTrait {
 	 * the definition supplies takes precedence over the stored one, so the feature cannot be changed.
 	 *
 	 * @param array $feature Feature definition.
-	 * @return bool
 	 */
 	private static function is_updatable( array $feature ): bool {
 		return is_array( $feature['abilities'] ?? null )
@@ -86,7 +84,6 @@ trait FeatureAbilityTrait {
 	 * A fixed "no" means the feature cannot work now, whatever is stored, such as remote logging without usage tracking.
 	 *
 	 * @param array $feature Feature definition.
-	 * @return bool
 	 */
 	private static function is_fixed_off( array $feature ): bool {
 		return 'no' === ( $feature['setting']['value'] ?? null );
@@ -129,7 +126,6 @@ trait FeatureAbilityTrait {
 	 * Remove the links and entities that feature and plugin texts carry for the admin screens.
 	 *
 	 * @param mixed $text Text that can hold HTML, or a callback that returns it.
-	 * @return string
 	 */
 	private static function to_plain_text( $text ): string {
 		// A plain name such as "Date" is also the name of a PHP function, so never call a string.
@@ -142,8 +138,6 @@ trait FeatureAbilityTrait {
 
 	/**
 	 * Get the output schema of one feature.
-	 *
-	 * @return array
 	 */
 	private static function get_feature_output_schema(): array {
 		return array(

@@ -25,7 +25,6 @@ final class EmailHeaders {
 	 *
 	 * @since 11.3.0
 	 * @param string $name Name to clean.
-	 * @return string
 	 */
 	public static function sanitize_reply_to_name( string $name ): string {
 		$name = str_replace( array( "\r", "\n" ), ' ', sanitize_text_field( $name ) );

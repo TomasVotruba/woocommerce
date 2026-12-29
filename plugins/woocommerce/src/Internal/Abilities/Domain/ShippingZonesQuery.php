@@ -23,8 +23,6 @@ class ShippingZonesQuery extends AbstractDomainAbility implements AbilityDefinit
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
@@ -33,8 +31,6 @@ class ShippingZonesQuery extends AbstractDomainAbility implements AbilityDefinit
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -133,8 +129,6 @@ class ShippingZonesQuery extends AbstractDomainAbility implements AbilityDefinit
 
 	/**
 	 * Check shipping settings read access.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.4.0
 	 */

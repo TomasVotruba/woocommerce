@@ -461,7 +461,6 @@ class StepLogQueryTest extends WC_Unit_Test_Case {
 	 * @param callable        $rows_for_source   Called with a source, returning its rows.
 	 * @param MockObject|null $reader            The reader to stub, defaulting to the file reader.
 	 * @param string[]        $sources_with_more Sources whose reader reports it stopped at the limit.
-	 * @return void
 	 */
 	private function reader_rows_from( callable $rows_for_source, $reader = null, array $sources_with_more = array() ): void {
 		$reader = $reader ?? $this->file_reader;
@@ -496,7 +495,6 @@ class StepLogQueryTest extends WC_Unit_Test_Case {
 	 * returns, since the filtering happens as each line is read.
 	 *
 	 * @param array<int, array{0: string, 1: int, 2: int, 3: array}> $map Source, from, to and the rows to return.
-	 * @return void
 	 */
 	private function file_reader_returns( array $map ): void {
 		$by_source = array();
@@ -539,7 +537,6 @@ class StepLogQueryTest extends WC_Unit_Test_Case {
 	 * @param string $step        The step name.
 	 * @param string $outcome     The outcome.
 	 * @param array  $extra       Context fields naming the tokens.
-	 * @return array
 	 */
 	private function aggregate_row( int $timestamp, string $type, int $resource_id, string $step, string $outcome, array $extra ): array {
 		$row            = $this->row( $timestamp, $type, $resource_id, $step, $outcome );
@@ -559,7 +556,6 @@ class StepLogQueryTest extends WC_Unit_Test_Case {
 	 * @param string   $level       The log level.
 	 * @param int|null $token_id    The push token post ID, for a per-token row.
 	 * @param int|null $user_id     The user who owns the token.
-	 * @return array
 	 */
 	private function row( int $timestamp, string $type, int $resource_id, string $step, string $outcome, string $level = 'info', ?int $token_id = null, ?int $user_id = null ): array {
 		$context = array(

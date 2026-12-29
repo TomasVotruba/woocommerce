@@ -262,8 +262,6 @@ class OrdersTableQuery {
 
 	/**
 	 * Remaps some legacy and `WP_Query` specific query vars to vars available in the customer order table scheme.
-	 *
-	 * @return void
 	 */
 	private function maybe_remap_args(): void {
 		$mapping = array(
@@ -457,7 +455,6 @@ class OrdersTableQuery {
 	/**
 	 * Processes date-related query args and merges the result into 'date_query'.
 	 *
-	 * @return void
 	 * @throws \Exception When date args are invalid.
 	 */
 	private function process_date_args(): void {
@@ -696,8 +693,6 @@ class OrdersTableQuery {
 
 	/**
 	 * Sanitizes the 'status' query var.
-	 *
-	 * @return void
 	 */
 	private function sanitize_status(): void {
 		$valid_statuses = array_keys( wc_get_order_statuses() );
@@ -805,8 +800,6 @@ class OrdersTableQuery {
 
 	/**
 	 * Builds the final SQL query to be run.
-	 *
-	 * @return void
 	 */
 	private function build_query(): void {
 		$this->maybe_remap_args();
@@ -1173,8 +1166,6 @@ class OrdersTableQuery {
 
 	/**
 	 * Processes fields related to the orders table.
-	 *
-	 * @return void
 	 */
 	private function process_orders_table_query_args(): void {
 		$this->sanitize_status();
@@ -1325,8 +1316,6 @@ class OrdersTableQuery {
 
 	/**
 	 * Processes fields related to the operational data table.
-	 *
-	 * @return void
 	 */
 	private function process_operational_data_table_query_args(): void {
 		$fields = array_filter(
@@ -1362,8 +1351,6 @@ class OrdersTableQuery {
 
 	/**
 	 * Processes fields related to the addresses table.
-	 *
-	 * @return void
 	 */
 	private function process_addresses_table_query_args(): void {
 		global $wpdb;
@@ -1413,8 +1400,6 @@ class OrdersTableQuery {
 
 	/**
 	 * Generates the ORDER BY clause.
-	 *
-	 * @return void
 	 */
 	private function process_orderby(): void {
 		// 'order' and 'orderby' vars.
@@ -1452,8 +1437,6 @@ class OrdersTableQuery {
 
 	/**
 	 * Generates the limits to be used in the LIMIT clause.
-	 *
-	 * @return void
 	 */
 	private function process_limit(): void {
 		$row_count = ( $this->arg_isset( 'limit' ) ? (int) $this->args['limit'] : false );
@@ -1484,8 +1467,6 @@ class OrdersTableQuery {
 
 	/**
 	 * Runs the SQL query.
-	 *
-	 * @return void
 	 */
 	private function run_query(): void {
 		global $wpdb;

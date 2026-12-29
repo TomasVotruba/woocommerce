@@ -46,8 +46,6 @@ class CatalogLookup extends AbstractCatalogRoute {
 
 	/**
 	 * The UCP capability this route serves.
-	 *
-	 * @return string
 	 */
 	protected function get_capability(): string {
 		return Utils::CAPABILITY_CATALOG_LOOKUP;
@@ -58,8 +56,6 @@ class CatalogLookup extends AbstractCatalogRoute {
 	 *
 	 * `ids` is deliberately not marked required: a missing list answers with the
 	 * UCP `VALIDATION_ERROR` envelope rather than `rest_missing_callback_param`.
-	 *
-	 * @return array
 	 */
 	protected function get_request_args(): array {
 		return array_merge(

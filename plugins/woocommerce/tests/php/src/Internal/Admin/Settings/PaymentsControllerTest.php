@@ -250,8 +250,6 @@ class PaymentsControllerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Get the Checkout block payment method registry.
-	 *
-	 * @return PaymentMethodRegistry
 	 */
 	private function get_payment_method_registry(): PaymentMethodRegistry {
 		return BlocksPackage::container()->get( PaymentMethodRegistry::class );

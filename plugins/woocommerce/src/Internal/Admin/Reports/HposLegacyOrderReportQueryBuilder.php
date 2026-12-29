@@ -300,8 +300,6 @@ class HposLegacyOrderReportQueryBuilder {
 	 *
 	 * @param string $type    Row type.
 	 * @param string $raw_key Original meta key.
-	 *
-	 * @return bool
 	 */
 	private function is_money_meta_key( $type, $raw_key ): bool {
 		if ( 'meta' !== $type && 'parent_meta' !== $type ) {

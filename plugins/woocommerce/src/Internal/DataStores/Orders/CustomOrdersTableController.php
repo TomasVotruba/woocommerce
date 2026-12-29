@@ -569,8 +569,6 @@ class CustomOrdersTableController {
 	 * Handler for the woocommerce_after_register_post_type post,
 	 * registers the post type for placeholder orders.
 	 *
-	 * @return void
-	 *
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 */
 	public function register_post_type_for_order_placeholders(): void {
@@ -792,8 +790,6 @@ class CustomOrdersTableController {
 
 	/**
 	 * Returns a value indicating if changing the authoritative data source for orders while there are orders pending synchronization is allowed.
-	 *
-	 * @return bool
 	 */
 	private function changing_data_source_with_sync_pending_is_allowed(): bool {
 		/**

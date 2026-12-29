@@ -39,8 +39,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 	/**
 	 * Ability ID, stable once released.
 	 *
-	 * @return string
-	 *
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
@@ -49,8 +47,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Read-only registration for users who can open WooCommerce › Status › Logs.
-	 *
-	 * @return array
 	 *
 	 * @since 11.5.0
 	 */
@@ -183,7 +179,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 	 *
 	 * @param LogMessageMasker $masker Masker.
 	 * @param array            $entry  Parsed entry.
-	 * @return string
 	 */
 	private static function mask_message( LogMessageMasker $masker, array $entry ): string {
 		return 'fatal-errors' === $entry['source'] ? $masker->mask_fatal_error( $entry['message'] ) : $masker->mask( $entry['message'] );
@@ -191,8 +186,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Logs have no REST route; the system status check matches the Logs screen and lets extensions change access.
-	 *
-	 * @return bool
 	 *
 	 * @since 11.5.0
 	 */
@@ -225,7 +218,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 	 * A value without a UTC offset is in the store timezone, as in the other query abilities.
 	 *
 	 * @param string $time A date-time string.
-	 * @return \DateTimeImmutable|null
 	 */
 	private static function parse_time( string $time ): ?\DateTimeImmutable {
 		try {
@@ -239,7 +231,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 	 * Log times have whole seconds, so a fractional lower bound rounds up to keep earlier entries out.
 	 *
 	 * @param string $time A date-time string.
-	 * @return int
 	 */
 	private static function get_lower_bound( string $time ): int {
 		$date = self::parse_time( $time );
@@ -254,7 +245,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 	 * Unix timestamp of a date-time string, or 0 when it does not parse.
 	 *
 	 * @param string $time A date-time string.
-	 * @return int
 	 */
 	private static function get_upper_bound( string $time ): int {
 		$date = self::parse_time( $time );
@@ -267,7 +257,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 	 *
 	 * @param array $entries Parsed entries with their position in the log.
 	 * @param int   $limit   Number of entries to keep.
-	 * @return array
 	 */
 	private static function newest( array $entries, int $limit ): array {
 		array_multisort( array_column( $entries, 'timestamp' ), SORT_DESC, array_column( $entries, 'position' ), SORT_DESC, $entries );
@@ -276,8 +265,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Error for a store log that cannot be read.
-	 *
-	 * @return \WP_Error
 	 */
 	private static function get_unavailable_error(): \WP_Error {
 		return new \WP_Error(
@@ -289,8 +276,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		return array(
@@ -341,8 +326,6 @@ class StoreLogsQuery extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Get the ability output schema.
-	 *
-	 * @return array
 	 */
 	private static function get_output_schema(): array {
 		$levels = array();

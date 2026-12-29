@@ -99,7 +99,6 @@ class CartShippingRateSchemaTest extends WC_Unit_Test_Case {
 	 * Invoke the protected get_rate_response method.
 	 *
 	 * @param WC_Shipping_Rate $rate Rate object.
-	 * @return array
 	 */
 	private function invoke_get_rate_response( WC_Shipping_Rate $rate ): array {
 		$reflection = new ReflectionClass( $this->sut );

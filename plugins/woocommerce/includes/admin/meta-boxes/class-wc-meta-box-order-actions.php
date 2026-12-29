@@ -95,8 +95,6 @@ class WC_Meta_Box_Order_Actions {
 	 * Forms a trash/delete order URL.
 	 *
 	 * @param int $order_id The order ID for which we want a trash/delete URL.
-	 *
-	 * @return string
 	 */
 	private static function get_trash_or_delete_order_link( int $order_id ): string {
 		if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {

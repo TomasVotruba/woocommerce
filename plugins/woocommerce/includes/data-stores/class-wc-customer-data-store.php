@@ -355,8 +355,6 @@ class WC_Customer_Data_Store extends WC_Data_Store_WP implements WC_Customer_Dat
 
 	/**
 	 * Check if the usage of the custom orders table is enabled.
-	 *
-	 * @return bool
 	 */
 	private function is_cot_in_use(): bool {
 		return wc_get_container()->get( CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled();

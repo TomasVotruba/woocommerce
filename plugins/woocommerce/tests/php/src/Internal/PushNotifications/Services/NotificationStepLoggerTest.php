@@ -454,7 +454,6 @@ class NotificationStepLoggerTest extends WC_Unit_Test_Case {
 	 * Creates a mock NewOrderNotification that avoids database calls.
 	 *
 	 * @param int $resource_id The resource ID.
-	 * @return NewOrderNotification
 	 */
 	private function create_order_mock( int $resource_id ): NewOrderNotification {
 		return $this->getMockBuilder( NewOrderNotification::class )
@@ -465,8 +464,6 @@ class NotificationStepLoggerTest extends WC_Unit_Test_Case {
 
 	/**
 	 * Creates a fake logger that records info and log calls.
-	 *
-	 * @return object
 	 */
 	private function create_fake_logger(): object {
 		return new class() implements WC_Logger_Interface {

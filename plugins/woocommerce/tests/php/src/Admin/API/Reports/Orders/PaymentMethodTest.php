@@ -282,7 +282,6 @@ class PaymentMethodTest extends WC_REST_Unit_Test_Case {
 	 * Request a report endpoint as an administrator, with rules that leave only the bacs order.
 	 *
 	 * @param string $endpoint REST route of the report.
-	 * @return array
 	 */
 	private function get_rest_report( string $endpoint ): array {
 		wp_set_current_user( $this->factory->user->create( array( 'role' => 'administrator' ) ) );
@@ -327,7 +326,6 @@ class PaymentMethodTest extends WC_REST_Unit_Test_Case {
 	 * Run the Orders report and return the order ids it holds.
 	 *
 	 * @param array $args Query arguments on top of the reporting period.
-	 * @return array
 	 */
 	private function get_report_order_ids( array $args ): array {
 		$query = new OrdersQuery( array_merge( $this->get_period_args(), $args ) );
@@ -339,7 +337,6 @@ class PaymentMethodTest extends WC_REST_Unit_Test_Case {
 	 * Run the Orders stats report and return its order count.
 	 *
 	 * @param array $args Query arguments on top of the reporting period.
-	 * @return int
 	 */
 	private function get_stats_orders_count( array $args ): int {
 		$query = new OrdersStatsQuery( array_merge( $this->get_period_args(), $args ) );
@@ -349,8 +346,6 @@ class PaymentMethodTest extends WC_REST_Unit_Test_Case {
 
 	/**
 	 * The reporting period and cache settings shared by every query in this test.
-	 *
-	 * @return array
 	 */
 	private function get_period_args(): array {
 		return array(

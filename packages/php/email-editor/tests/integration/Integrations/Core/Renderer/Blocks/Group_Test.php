@@ -44,7 +44,6 @@ class Group_Test extends \Email_Editor_Integration_Test_Case {
 	 * Renders a group with an optional background image size.
 	 *
 	 * @param string|null $size Background size saved on the block, or null for none.
-	 * @return string
 	 */
 	private function render_group_with_background_image( ?string $size ): string {
 		$background = array( 'backgroundImage' => array( 'url' => 'https://example.com/image.jpg' ) );

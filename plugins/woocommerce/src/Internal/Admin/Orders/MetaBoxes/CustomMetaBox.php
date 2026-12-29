@@ -137,8 +137,6 @@ class CustomMetaBox {
 	 * Reimplementation of WP core's `meta_form` function. Renders meta form box.
 	 *
 	 * @param \WC_Order $order WC_Order object.
-	 *
-	 * @return void
 	 */
 	public function render_meta_form( \WC_Order $order ) : void {
 		?>
@@ -210,8 +208,6 @@ class CustomMetaBox {
 
 	/**
 	 * WP Ajax handler to render the list of unique meta keys asynchronously.
-	 *
-	 * @return void
 	 */
 	public function search_metakeys_ajax(): void {
 		check_ajax_referer( 'search-order-metakeys', 'security' );
@@ -363,7 +359,6 @@ class CustomMetaBox {
 	 *
 	 * @param array $entry Meta entry.
 	 * @param int   $count Sequence number of meta entries.
-	 * @return string
 	 */
 	private function list_meta_row( array $entry, int &$count ) : string {
 		if ( is_protected_meta( $entry['meta_key'], 'post' ) ) {

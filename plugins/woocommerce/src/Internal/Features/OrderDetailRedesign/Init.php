@@ -45,7 +45,6 @@ class Init {
 	 * @internal
 	 *
 	 * @param string $classes Existing space-separated body classes.
-	 * @return string
 	 */
 	public function handle_admin_body_class( string $classes ): string {
 		return $classes . ' woocommerce-feature-enabled-' . self::FEATURE_ID;

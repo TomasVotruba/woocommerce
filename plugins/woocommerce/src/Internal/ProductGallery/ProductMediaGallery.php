@@ -36,8 +36,6 @@ class ProductMediaGallery {
 
 	/**
 	 * Check if product gallery videos are enabled.
-	 *
-	 * @return bool
 	 */
 	public static function is_feature_enabled(): bool {
 		return FeaturesUtil::feature_is_enabled( self::FEATURE_ID );
@@ -48,7 +46,6 @@ class ProductMediaGallery {
 	 *
 	 * @param WC_Product $product Product object.
 	 * @param array      $args    Optional arguments.
-	 * @return array
 	 */
 	public static function get_product_media_gallery_items( WC_Product $product, array $args = array() ): array {
 		$args = wp_parse_args(
@@ -105,7 +102,6 @@ class ProductMediaGallery {
 	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
 	 *
 	 * @param WC_Product $product Product object.
-	 * @return array
 	 *
 	 * @since 11.0.0
 	 */
@@ -127,7 +123,6 @@ class ProductMediaGallery {
 	 * Get video gallery items stored for a product.
 	 *
 	 * @param WC_Product $product Product object.
-	 * @return array
 	 */
 	public static function get_stored_video_gallery_items( WC_Product $product ): array {
 		$value = $product->get_id()
@@ -173,7 +168,6 @@ class ProductMediaGallery {
 	 * Normalize media gallery items.
 	 *
 	 * @param array $media_gallery Media gallery data.
-	 * @return array
 	 */
 	public static function normalize_media_gallery_items( array $media_gallery ): array {
 		$items = array();
@@ -226,7 +220,6 @@ class ProductMediaGallery {
 	 * composed media gallery includes the featured image.
 	 *
 	 * @param array $media_gallery Media gallery items.
-	 * @return array
 	 */
 	public static function get_positioned_video_gallery_items_from_media_gallery( array $media_gallery ): array {
 		$video_gallery = array();
@@ -247,7 +240,6 @@ class ProductMediaGallery {
 	 * Normalize video gallery items.
 	 *
 	 * @param array $video_gallery Video gallery data.
-	 * @return array
 	 */
 	public static function normalize_video_gallery_items( array $video_gallery ): array {
 		$items = array();
@@ -273,7 +265,6 @@ class ProductMediaGallery {
 	 * @param WC_Product $product               Product object.
 	 * @param bool       $include_product_image Whether to include the product image.
 	 * @param string     $context               Product read context.
-	 * @return array
 	 */
 	public static function get_product_image_media_items( WC_Product $product, bool $include_product_image = true, string $context = 'view' ): array {
 		$attachment_ids = array();
@@ -300,7 +291,6 @@ class ProductMediaGallery {
 	 * Get image IDs from media gallery items.
 	 *
 	 * @param array $media_gallery Media gallery items.
-	 * @return array
 	 */
 	public static function get_image_ids( array $media_gallery ): array {
 		$image_ids = array();
@@ -323,7 +313,6 @@ class ProductMediaGallery {
 	 * Get the poster attachment ID for a gallery video item.
 	 *
 	 * @param array $media_item Product media gallery item.
-	 * @return int
 	 */
 	public static function get_video_poster_id( array $media_item ): int {
 		$poster_id = isset( $media_item['poster_id'] ) ? absint( $media_item['poster_id'] ) : 0;
@@ -344,7 +333,6 @@ class ProductMediaGallery {
 	 *
 	 * @param array $media_item Product media gallery item.
 	 * @param bool  $main_video Whether this is the main gallery item.
-	 * @return string
 	 *
 	 * @since 11.0.0
 	 */
@@ -497,7 +485,6 @@ class ProductMediaGallery {
 	 * @param array $media_items     Product image media items.
 	 * @param array $video_gallery   Stored video gallery items.
 	 * @param int   $position_offset Offset applied when featured image is included.
-	 * @return array
 	 */
 	private static function merge_positioned_video_gallery_items( array $media_items, array $video_gallery, int $position_offset ): array {
 		foreach ( $video_gallery as $index => $video_item ) {
@@ -535,7 +522,6 @@ class ProductMediaGallery {
 	 * @param WC_Product $product               Product object.
 	 * @param bool       $include_product_image Whether the product image is included.
 	 * @param string     $context               Product read context.
-	 * @return int
 	 */
 	private static function get_video_position_offset( WC_Product $product, bool $include_product_image, string $context ): int {
 		return $include_product_image && absint( $product->get_image_id( $context ) ) ? 1 : 0;
@@ -546,7 +532,6 @@ class ProductMediaGallery {
 	 *
 	 * @param array $item                 Video gallery item.
 	 * @param int   $fallback_position    Position used when item has no position.
-	 * @return array
 	 */
 	private static function normalize_video_gallery_item( array $item, int $fallback_position ): array {
 		$media_type    = isset( $item['media_type'] ) ? sanitize_key( $item['media_type'] ) : 'video';
@@ -588,7 +573,6 @@ class ProductMediaGallery {
 	 *
 	 * @param array $media_gallery   Media gallery items.
 	 * @param bool  $include_posters Whether to include resolved video poster IDs.
-	 * @return array
 	 */
 	private static function get_attachment_ids( array $media_gallery, bool $include_posters = false ): array {
 		$attachment_ids = array();
@@ -621,7 +605,6 @@ class ProductMediaGallery {
 	 *
 	 * @param array $media_gallery   Media gallery items.
 	 * @param bool  $include_posters Whether to include resolved video poster IDs.
-	 * @return void
 	 */
 	public static function prime_attachment_caches( array $media_gallery, bool $include_posters = false ): void {
 		$attachment_ids = self::get_attachment_ids( $media_gallery, $include_posters );
@@ -635,7 +618,6 @@ class ProductMediaGallery {
 	 * Get a normalized image media item.
 	 *
 	 * @param int $attachment_id Attachment ID.
-	 * @return array
 	 */
 	private static function get_image_media_item( int $attachment_id ): array {
 		return array(
@@ -649,7 +631,6 @@ class ProductMediaGallery {
 	 * Get a normalized video media item.
 	 *
 	 * @param array $video_item Stored video gallery item.
-	 * @return array
 	 */
 	private static function get_video_media_item( array $video_item ): array {
 		unset( $video_item['position'] );
@@ -664,7 +645,6 @@ class ProductMediaGallery {
 	 * Resolve poster IDs for video items.
 	 *
 	 * @param array $media_gallery Media gallery items.
-	 * @return array
 	 */
 	private static function resolve_video_poster_ids( array $media_gallery ): array {
 		foreach ( $media_gallery as $index => $media_item ) {
@@ -686,7 +666,6 @@ class ProductMediaGallery {
 	 * Remove duplicate media items by attachment ID.
 	 *
 	 * @param array $media_gallery Media gallery items.
-	 * @return array
 	 */
 	private static function deduplicate_media_items( array $media_gallery ): array {
 		$seen_ids = array();
@@ -717,7 +696,6 @@ class ProductMediaGallery {
 	 * Decode video gallery post meta.
 	 *
 	 * @param mixed $value Raw video gallery meta value.
-	 * @return array
 	 */
 	private static function decode_video_gallery_meta( $value ): array {
 		if ( is_array( $value ) ) {
@@ -738,7 +716,6 @@ class ProductMediaGallery {
 	 *
 	 * @param WC_Product $product Product object.
 	 * @param array      $video_gallery Video gallery items.
-	 * @return void
 	 */
 	private static function update_video_gallery_meta( WC_Product $product, array $video_gallery ): void {
 		if ( empty( $video_gallery ) ) {

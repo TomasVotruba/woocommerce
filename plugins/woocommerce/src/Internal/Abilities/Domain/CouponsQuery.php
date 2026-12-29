@@ -23,8 +23,6 @@ class CouponsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	/**
 	 * Get the ability name.
 	 *
-	 * @return string
-	 *
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
@@ -33,8 +31,6 @@ class CouponsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability registration arguments.
-	 *
-	 * @return array
 	 *
 	 * @since 11.4.0
 	 */
@@ -172,7 +168,6 @@ class CouponsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * Check coupon read access.
 	 *
 	 * @param mixed $input Ability input.
-	 * @return bool
 	 *
 	 * @since 11.4.0
 	 */
@@ -182,8 +177,6 @@ class CouponsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 	/**
 	 * Get the ability input schema.
-	 *
-	 * @return array
 	 */
 	private static function get_input_schema(): array {
 		$schema = array(

@@ -372,8 +372,6 @@ class WC_Coupon_Tests extends WC_Unit_Test_Case {
 	 * this is problematic).
 	 *
 	 * @see https://github.com/woocommerce/woocommerce/issues/27077
-	 *
-	 * @return void
 	 */
 	public function test_deleted_products_do_not_prevent_application_of_coupons(): void {
 		// Test order will have one product added already (price: 10, quantity: 4).

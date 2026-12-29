@@ -117,7 +117,6 @@ class WebflowMapper implements PlatformMapperInterface {
 	 * Returns the fieldData object on a product, or an empty stdClass for safety.
 	 *
 	 * @param object $product Product object.
-	 * @return object
 	 */
 	private function extract_field_data( object $product ): object {
 		if ( isset( $product->fieldData ) && is_object( $product->fieldData ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Webflow API uses camelCase.
@@ -159,7 +158,6 @@ class WebflowMapper implements PlatformMapperInterface {
 	 * @param object $product     Product object.
 	 * @param object $field_data  Field data object.
 	 * @param bool   $is_variable Whether this product has multiple SKUs to expose as variations.
-	 * @return array
 	 */
 	private function map_basic_fields( object $product, object $field_data, bool $is_variable ): array {
 		$basic = array();
@@ -198,7 +196,6 @@ class WebflowMapper implements PlatformMapperInterface {
 	 * Map Webflow product publication flags to WC status.
 	 *
 	 * @param object $product Product object.
-	 * @return string
 	 */
 	private function map_status( object $product ): string {
 		$is_archived = ! empty( $product->isArchived ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Webflow API uses camelCase.
@@ -350,7 +347,6 @@ class WebflowMapper implements PlatformMapperInterface {
 	 * @param array $images   Image list (mutated).
 	 * @param array $by_url   URL => index map (mutated).
 	 * @param array $entry    The image entry to add.
-	 * @return void
 	 */
 	private function add_unique_image( array &$images, array &$by_url, array $entry ): void {
 		$url = $entry['src'];
@@ -365,7 +361,6 @@ class WebflowMapper implements PlatformMapperInterface {
 	 * Map fields specific to a simple (single-SKU) product.
 	 *
 	 * @param array<int,object> $skus SKUs.
-	 * @return array
 	 */
 	private function map_simple_data( array $skus ): array {
 		$simple = array(
@@ -621,7 +616,6 @@ class WebflowMapper implements PlatformMapperInterface {
 	 * `num_decimals` rather than a hardcoded `/ 100`.
 	 *
 	 * @param mixed $money Webflow money object.
-	 * @return string|null
 	 */
 	private function price_to_decimal( $money ): ?string {
 		if ( ! is_object( $money ) || ! isset( $money->value ) ) {
@@ -643,7 +637,6 @@ class WebflowMapper implements PlatformMapperInterface {
 	 * WooCommerce's own per-currency data. Falls back to 2 for unknown codes.
 	 *
 	 * @param string $currency ISO 4217 currency code.
-	 * @return int
 	 */
 	private function get_currency_decimals( string $currency ): int {
 		if ( null === $this->currency_decimals ) {
@@ -724,7 +717,6 @@ class WebflowMapper implements PlatformMapperInterface {
 	 * Convert Webflow `weight` (with optional `weight-unit`) to the store's weight unit.
 	 *
 	 * @param object $sku_field SKU fieldData.
-	 * @return float|null
 	 */
 	private function extract_weight( object $sku_field ): ?float {
 		if ( ! isset( $sku_field->weight ) ) {
@@ -758,7 +750,6 @@ class WebflowMapper implements PlatformMapperInterface {
 	 * Normalize a Webflow weight unit string to a wc_get_weight compatible unit.
 	 *
 	 * @param string $unit Raw unit string.
-	 * @return string
 	 */
 	private function normalize_weight_unit( string $unit ): string {
 		$map = array(
@@ -799,7 +790,6 @@ class WebflowMapper implements PlatformMapperInterface {
 	 * Should this field be processed?
 	 *
 	 * @param string $field_key The field key.
-	 * @return bool
 	 */
 	private function should_process( string $field_key ): bool {
 		if ( empty( $this->fields_to_process ) ) {

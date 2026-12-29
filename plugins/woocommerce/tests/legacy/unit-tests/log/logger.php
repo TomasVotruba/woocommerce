@@ -16,8 +16,6 @@ use Automattic\WooCommerce\Internal\Admin\Logging\Settings;
 class WC_Tests_Logger extends WC_Unit_Test_Case {
 	/**
 	 * Set up to do before running any of these tests.
-	 *
-	 * @return void
 	 */
 	public static function setUpBeforeClass(): void {
 		parent::setUpBeforeClass();
@@ -26,8 +24,6 @@ class WC_Tests_Logger extends WC_Unit_Test_Case {
 
 	/**
 	 * Tear down after each test.
-	 *
-	 * @return void
 	 */
 	public function tearDown(): void {
 		self::delete_all_log_files();
@@ -36,8 +32,6 @@ class WC_Tests_Logger extends WC_Unit_Test_Case {
 
 	/**
 	 * Delete all existing log files.
-	 *
-	 * @return void
 	 */
 	private static function delete_all_log_files(): void {
 		$files = glob( Settings::get_log_directory() . '*.log' );
